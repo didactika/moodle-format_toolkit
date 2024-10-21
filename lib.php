@@ -24,7 +24,7 @@
  */
 
 defined('MOODLE_INTERNAL') || die();
-require_once($CFG->dirroot. '/course/format/lib.php');
+require_once($CFG->dirroot . '/course/format/lib.php');
 
 use core\output\inplace_editable;
 
@@ -35,22 +35,26 @@ use core\output\inplace_editable;
  * @copyright  2012 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class format_vle extends core_courseformat\base {
+class format_vle extends core_courseformat\base
+{
 
     /**
      * Returns true if this course format uses sections.
      *
      * @return bool
      */
-    public function uses_sections() {
+    public function uses_sections()
+    {
         return true;
     }
 
-    public function uses_course_index() {
+    public function uses_course_index()
+    {
         return true;
     }
 
-    public function uses_indentation(): bool {
+    public function uses_indentation(): bool
+    {
         return (get_config('format_vle', 'indentation')) ? true : false;
     }
 
@@ -62,11 +66,15 @@ class format_vle extends core_courseformat\base {
      * @param int|stdClass $section Section object from database or just field section.section
      * @return string Display name that the course format prefers, e.g. "Topic 2"
      */
-    public function get_section_name($section) {
+    public function get_section_name($section)
+    {
         $section = $this->get_section($section);
         if ((string)$section->name !== '') {
-            return format_string($section->name, true,
-                ['context' => context_course::instance($this->courseid)]);
+            return format_string(
+                $section->name,
+                true,
+                ['context' => context_course::instance($this->courseid)]
+            );
         } else {
             return $this->get_default_section_name($section);
         }
@@ -82,7 +90,8 @@ class format_vle extends core_courseformat\base {
      * @param stdClass $section Section object from database or just field course_sections section
      * @return string The default value for the section name.
      */
-    public function get_default_section_name($section) {
+    public function get_default_section_name($section)
+    {
         if ($section->section == 0) {
             // Return the general section.
             return get_string('section0name', 'format_vle');
@@ -98,7 +107,8 @@ class format_vle extends core_courseformat\base {
      *
      * @return string the page title
      */
-    public function page_title(): string {
+    public function page_title(): string
+    {
         return get_string('topicoutline');
     }
 
@@ -112,7 +122,8 @@ class format_vle extends core_courseformat\base {
      *     'sr' (int) used by multipage formats to specify to which section to return
      * @return null|moodle_url
      */
-    public function get_view_url($section, $options = []) {
+    public function get_view_url($section, $options = [])
+    {
         global $CFG;
         $course = $this->get_course();
         $url = new moodle_url('/course/view.php', ['id' => $course->id]);
@@ -143,7 +154,7 @@ class format_vle extends core_courseformat\base {
                 if (empty($CFG->linkcoursesections) && !empty($options['navigation'])) {
                     return null;
                 }
-                $url->set_anchor('section-'.$sectionno);
+                $url->set_anchor('section-' . $sectionno);
             }
         }
         return $url;
@@ -157,13 +168,15 @@ class format_vle extends core_courseformat\base {
      *
      * @return stdClass
      */
-    public function supports_ajax() {
+    public function supports_ajax()
+    {
         $ajaxsupport = new stdClass();
         $ajaxsupport->capable = true;
         return $ajaxsupport;
     }
 
-    public function supports_components() {
+    public function supports_components()
+    {
         return true;
     }
 
@@ -174,13 +187,16 @@ class format_vle extends core_courseformat\base {
      * @param navigation_node $node The course node within the navigation
      * @return void
      */
-    public function extend_course_navigation($navigation, navigation_node $node) {
+    public function extend_course_navigation($navigation, navigation_node $node)
+    {
         global $PAGE;
         // If section is specified in course/view.php, make sure it is expanded in navigation.
         if ($navigation->includesectionnum === false) {
             $selectedsection = optional_param('section', null, PARAM_INT);
-            if ($selectedsection !== null && (!defined('AJAX_SCRIPT') || AJAX_SCRIPT == '0') &&
-                    $PAGE->url->compare(new moodle_url('/course/view.php'), URL_MATCH_BASE)) {
+            if (
+                $selectedsection !== null && (!defined('AJAX_SCRIPT') || AJAX_SCRIPT == '0') &&
+                $PAGE->url->compare(new moodle_url('/course/view.php'), URL_MATCH_BASE)
+            ) {
                 $navigation->includesectionnum = $selectedsection;
             }
         }
@@ -209,7 +225,8 @@ class format_vle extends core_courseformat\base {
      *
      * @return array This will be passed in ajax respose
      */
-    public function ajax_section_move() {
+    public function ajax_section_move()
+    {
         global $PAGE;
         $titles = [];
         $course = $this->get_course();
@@ -229,7 +246,8 @@ class format_vle extends core_courseformat\base {
      * @return array of default blocks, must contain two keys BLOCK_POS_LEFT and BLOCK_POS_RIGHT
      *     each of values is an array of block names (for left and right side columns)
      */
-    public function get_default_blocks() {
+    public function get_default_blocks()
+    {
         return [
             BLOCK_POS_LEFT => [],
             BLOCK_POS_RIGHT => [],
@@ -246,7 +264,8 @@ class format_vle extends core_courseformat\base {
      * @param bool $foreditform
      * @return array of options
      */
-    public function course_format_options($foreditform = false) {
+    public function course_format_options($foreditform = false)
+    {
         static $courseformatoptions = false;
         if ($courseformatoptions === false) {
             $courseconfig = get_config('moodlecourse');
@@ -302,7 +321,8 @@ class format_vle extends core_courseformat\base {
      * @param bool $forsection 'true' if this is a section edit form, 'false' if this is course edit form.
      * @return array array of references to the added form elements.
      */
-    public function create_edit_form_elements(&$mform, $forsection = false) {
+    public function create_edit_form_elements(&$mform, $forsection = false)
+    {
         global $COURSE;
         $elements = parent::create_edit_form_elements($mform, $forsection);
 
@@ -335,7 +355,8 @@ class format_vle extends core_courseformat\base {
      *     this object contains information about the course before update
      * @return bool whether there were any changes to the options values
      */
-    public function update_course_format_options($data, $oldcourse = null) {
+    public function update_course_format_options($data, $oldcourse = null)
+    {
         $data = (array)$data;
         if ($oldcourse !== null) {
             $oldcourse = (array)$oldcourse;
@@ -359,7 +380,8 @@ class format_vle extends core_courseformat\base {
      * @param int|stdClass|section_info $section
      * @return bool
      */
-    public function can_delete_section($section) {
+    public function can_delete_section($section)
+    {
         return true;
     }
 
@@ -373,8 +395,13 @@ class format_vle extends core_courseformat\base {
      * @param null|lang_string|string $editlabel
      * @return inplace_editable
      */
-    public function inplace_editable_render_section_name($section, $linkifneeded = true,
-            $editable = null, $edithint = null, $editlabel = null) {
+    public function inplace_editable_render_section_name(
+        $section,
+        $linkifneeded = true,
+        $editable = null,
+        $edithint = null,
+        $editlabel = null
+    ) {
         if (empty($edithint)) {
             $edithint = new lang_string('editsectionname', 'format_vle');
         }
@@ -390,7 +417,8 @@ class format_vle extends core_courseformat\base {
      *
      * @return bool
      */
-    public function supports_news() {
+    public function supports_news()
+    {
         return true;
     }
 
@@ -402,7 +430,8 @@ class format_vle extends core_courseformat\base {
      * @param stdClass|section_info $section section where this module is located or will be added to
      * @return bool
      */
-    public function allow_stealth_module_visibility($cm, $section) {
+    public function allow_stealth_module_visibility($cm, $section)
+    {
         // Allow the third visibility state inside visible sections or in section 0.
         return !$section->section || $section->visible;
     }
@@ -420,7 +449,8 @@ class format_vle extends core_courseformat\base {
      * @param int $sr
      * @return null|array any data for the Javascript post-processor (must be json-encodeable)
      */
-    public function section_action($section, $action, $sr) {
+    public function section_action($section, $action, $sr)
+    {
         global $PAGE;
 
         if ($section->section && ($action === 'setmarker' || $action === 'removemarker')) {
@@ -451,7 +481,8 @@ class format_vle extends core_courseformat\base {
      * @return array the list of configuration settings
      * @since Moodle 3.5
      */
-    public function get_config_for_external() {
+    public function get_config_for_external()
+    {
         // Return everything (nothing to hide).
         $formatoptions = $this->get_format_options();
         $formatoptions['indentation'] = get_config('format_vle', 'indentation');
@@ -467,18 +498,22 @@ class format_vle extends core_courseformat\base {
  * @param mixed $newvalue
  * @return inplace_editable
  */
-function format_vle_inplace_editable($itemtype, $itemid, $newvalue) {
+function format_vle_inplace_editable($itemtype, $itemid, $newvalue)
+{
     global $DB, $CFG;
     require_once($CFG->dirroot . '/course/lib.php');
     if ($itemtype === 'sectionname' || $itemtype === 'sectionnamenl') {
         $section = $DB->get_record_sql(
             'SELECT s.* FROM {course_sections} s JOIN {course} c ON s.course = c.id WHERE s.id = ? AND c.format = ?',
-            [$itemid, 'vle'], MUST_EXIST);
+            [$itemid, 'vle'],
+            MUST_EXIST
+        );
         return course_get_format($section->course)->inplace_editable_update_section_name($section, $itemtype, $newvalue);
     }
 }
 
-function format_vle_extend_navigation(global_navigation $nav) {
+function format_vle_extend_navigation(global_navigation $nav)
+{
     $url = new moodle_url('/fotmat_vle/styles/styles.scss');
     $nav->add('Mi Plugin', $url);
 }
