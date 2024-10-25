@@ -511,9 +511,3 @@ function format_vle_inplace_editable($itemtype, $itemid, $newvalue)
         return course_get_format($section->course)->inplace_editable_update_section_name($section, $itemtype, $newvalue);
     }
 }
-
-function format_vle_extend_navigation(global_navigation $nav)
-{
-    $url = new moodle_url('/fotmat_vle/styles/styles.scss');
-    $nav->add('Mi Plugin', $url);
-}

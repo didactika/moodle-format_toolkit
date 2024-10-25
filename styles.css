@@ -78,4 +78,87 @@
     .editing .dragicon{
         display: block !important;
     }    
+    
+    .courseindex-item {
+        padding: 10px 0px !important;
+        align-items: center;
+        color: black !important;
+        border-radius: 10px !important;
+      }
+
+      #theme_boost-drawers-courseindex {
+        padding-left: 10px;
+        padding-right: 10px;
+    
+        .drawercontent {
+          padding: 0px;
+    
+          .courseindex {
+            .courseindex-section {
+              border-left: 0px;
+    
+              .courseindex-item {
+    
+                .courseindex-link {
+                  .text-truncate {
+                    font-size: 14px;
+                    font-weight: 600;
+                  }
+                }
+              }
+    
+              .courseindex-item.pageitem {
+                .text-truncate {
+                  color: #ffffff;
+                }
+              }
+    
+              .courseindex-item.pageitem:hover {    
+                span.text-truncate {
+                  color: #ffffff;
+                }
+              }
+    
+              .pageitem {
+                .badge-primary {
+                  background-color: #ffffff;
+                }
+              }
+    
+              .badge {
+                width: 20px;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+              }
+            }
+          }
+        }
+      }
+
+    body.role-student#page-course-view-vle {
+    #theme_boost-drawers-courseindex {
+        .courseindex-item-content {
+        display: none;
+        }
+    }
+    }
+    
+    .courseindex-item[role="treeitem"] {
+    padding-left: 25px !important;
+    }
+
+    #theme_boost-drawers-courseindex {      
+        .activityiconcontainer{
+          width: 27px !important;
+          height: 27px !important;
+        
+          .activityicon{
+              height: 17px !important;
+          }
+        }
+      }
+
 }
