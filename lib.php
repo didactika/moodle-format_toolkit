@@ -511,3 +511,32 @@ function format_vle_inplace_editable($itemtype, $itemid, $newvalue)
         return course_get_format($section->course)->inplace_editable_update_section_name($section, $itemtype, $newvalue);
     }
 }
+
+function format_vle_get_allowed_roles_for_group_name_view() {
+    // Cargar los roles permitidos desde la configuración
+    $allowedroles = get_config('format_vle', 'group_name_view_allowed_role');
+    if (!$allowedroles) {
+        return [];
+    }
+    // Convertir los roles a un array
+    return explode(',', $allowedroles); // Asumimos que están separados por comas.
+}
+
+/**
+ * Obtener los roles del usuario en un curso específico.
+ *
+ * @param int $userid El ID del usuario
+ * @param int $courseid El ID del curso
+ * @return array Lista de roles del usuario en el curso
+ */
+function format_vle_get_user_roles_in_course($userid, $courseid) {
+    $context = \context_course::instance($courseid);
+    $roles = get_user_roles($context, $userid);
+
+    $userroles = [];
+    foreach ($roles as $role) {
+        $userroles[] = $role->shortname;
+    }
+
+    return $userroles;
+}

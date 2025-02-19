@@ -30,7 +30,25 @@ if ($ADMIN->fulltree) {
     $settings->add(new admin_setting_configcheckbox(
         'format_vle/indentation',
         new lang_string('indentation', 'format_vle'),
-        new lang_string('indentation_help', 'format_vle').'<br />'.$link,
+        new lang_string('indentation_help', 'format_vle') . '<br />' . $link,
         1
     ));
+    $roles = array_values(get_all_roles());
+    $optionsRoles = array();
+
+    foreach ($roles as $role){
+        $optionsRoles[$role->shortname] = $role->shortname;
+    }
+    
+    $name = 'format_vle/group_name_view_allowed_role';
+    $title = get_string('setting:group_name_view_allowed_role', 'format_vle');
+    $description = get_string('setting:group_name_view_allowed_role_desc', 'format_vle');
+    $setting = new admin_setting_configmultiselect(
+        $name,
+        $title,
+        $description,
+        null,
+        $optionsRoles
+    );
+    $settings->add($setting);
 }

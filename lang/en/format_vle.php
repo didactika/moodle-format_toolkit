@@ -22,19 +22,19 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-$string['addsections'] = 'Add vle';
-$string['currentsection'] = 'This vle';
-$string['editsection'] = 'Edit vle';
-$string['editsectionname'] = 'Edit vle name';
-$string['deletesection'] = 'Delete vle';
-$string['newsectionname'] = 'New name for vle {$a}';
+$string['addsections'] = 'Add section';
+$string['currentsection'] = 'This section';
+$string['editsection'] = 'Edit section';
+$string['editsectionname'] = 'Edit section name';
+$string['deletesection'] = 'Delete section';
+$string['newsectionname'] = 'New name for section {$a}';
 $string['sectionname'] = 'Topic';
 $string['pluginname'] = 'Vle format';
 $string['section0name'] = 'General';
 $string['page-course-view-vle'] = 'Any course main page in vle format';
 $string['page-course-view-vle-x'] = 'Any course page in vle format';
-$string['hidefromothers'] = 'Hide vle';
-$string['showfromothers'] = 'Show vle';
+$string['hidefromothers'] = 'Hide section';
+$string['showfromothers'] = 'Show section';
 $string['privacy:metadata'] = 'The Topics format plugin does not store any personal data.';
 $string['indentation'] = 'Allow indentation on course page';
 $string['indentation_help'] = 'Allow teachers, and other users with the manage activities capability, to indent items on the course page.';
