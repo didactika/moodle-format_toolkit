@@ -23,8 +23,12 @@
  */
 
 namespace format_vle\output\courseformat;
+require_once(__DIR__ . "/format_vle_templatable.php");
+require_once(__DIR__ . "/../interfaces/format_vle_export_templatable.php");
 
 use core_courseformat\output\local\content as content_base;
+use format_vle\output\courseformat\format_vle_templatable;
+use format_vle\output\interfaces\format_vle_export_templatable;
 
 /**
  * Base class to render a course content.
@@ -33,25 +37,13 @@ use core_courseformat\output\local\content as content_base;
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class content extends content_base {
+class content extends content_base implements format_vle_export_templatable {
+    use format_vle_templatable;
     /**
      * @var bool Topic format has add section after each topic.
      *
      * The responsible for the buttons is core_courseformat\output\local\content\section.
      */
     protected $hasaddsection = true;
-
-    /**
-     * Get the name of the template to use for this templatable.
-     *
-     * @param \renderer_base $renderer The renderer requesting the template name
-     * @return string
-     */
-    public function get_template_name(\renderer_base $renderer): string {
-        if (true) {
-            return 'core_courseformat/local/content';
-        }
-        return 'format_vle/local/content';
-    }
 
 }

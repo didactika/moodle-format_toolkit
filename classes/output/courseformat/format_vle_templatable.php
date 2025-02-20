@@ -36,29 +36,28 @@ trait format_vle_templatable {
     public function get_template_name(\renderer_base $renderer): string {
         $fullpath = str_replace('\\', '/', get_class($this));
 
-        $specialrenderers = '@^.*/output/(local|format_vle)/(?<template>.+)$@';
+        $specialrenderers = '@^.*/output/(local|courseformat|format_vle)/(?<template>.+)$@';
         $matches = null;
 
         if (preg_match($specialrenderers, $fullpath, $matches)) {
-            $templateBase = $this->is_allow_group_name_view() ? "format_vle/local/" : "core_courseformat/local/";
+            $templateBase = format_vle_is_allow_group_name_view() ? "format_vle/group_view/" : "core_courseformat/local/";
             return "$templateBase{$matches['template']}";
         }
 
         throw new \coding_exception("Unable to determine template name for class " . get_class($this));
     }
 
-    private function is_allow_group_name_view() {
-        global $USER;
-
-        $format = $this->format;
-        $course = $format->get_course();
-        $user = $USER;
-
-        $allowedrolesForGroupView = format_vle_get_allowed_roles_for_group_name_view() ;
-        $userroles = format_vle_get_user_roles_in_course($user->id, $course->id);
-
-        return !empty(array_intersect($userroles, $allowedrolesForGroupView));
+    /**
+     * Exports data for the group name view template.
+     *
+     * @param renderer_base $output The renderer instance.
+     * @return stdClass The exported data.
+     */
+    public function export_for_group_name_view_template(\renderer_base $output): stdClass {
+        return parent::export_for_template($output);
     }
+
+    
 
 
     /**
@@ -69,7 +68,7 @@ trait format_vle_templatable {
      */
     public function export_for_template(\renderer_base $output): stdClass {
 
-        if ($this->is_allow_group_name_view()) {
+        if (format_vle_is_allow_group_name_view()) {
             $data = $this->export_for_group_name_view_template($output);
         } else {
             $data = parent::export_for_template($output);

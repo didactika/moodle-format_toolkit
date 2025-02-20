@@ -512,22 +512,28 @@ function format_vle_inplace_editable($itemtype, $itemid, $newvalue)
     }
 }
 
+/**
+ * Retrieves the allowed roles for viewing group names in the VLE format.
+ *
+ * This function fetches the roles that are permitted to view group names 
+ * from the plugin's configuration. If no roles are specified, it returns an empty array.
+ *
+ * @return array An array of allowed role IDs.
+ */
 function format_vle_get_allowed_roles_for_group_name_view() {
-    // Cargar los roles permitidos desde la configuración
     $allowedroles = get_config('format_vle', 'group_name_view_allowed_role');
     if (!$allowedroles) {
         return [];
     }
-    // Convertir los roles a un array
-    return explode(',', $allowedroles); // Asumimos que están separados por comas.
+    return explode(',', $allowedroles);
 }
 
 /**
- * Obtener los roles del usuario en un curso específico.
+ * Get the user's roles in a specific course.
  *
- * @param int $userid El ID del usuario
- * @param int $courseid El ID del curso
- * @return array Lista de roles del usuario en el curso
+ * @param int $userid The user ID.
+ * @param int $courseid The course ID.
+ * @return array List of the user's roles in the course.
  */
 function format_vle_get_user_roles_in_course($userid, $courseid) {
     $context = \context_course::instance($courseid);
@@ -539,4 +545,21 @@ function format_vle_get_user_roles_in_course($userid, $courseid) {
     }
 
     return $userroles;
+}
+
+/**
+ * Checks if the user can view group names in the course.
+ *
+ * @return bool True if allowed, false otherwise.
+ */
+function format_vle_is_allow_group_name_view() {
+    global $USER, $COURSE;
+
+    $course = $COURSE;
+    $user = $USER;
+
+    $allowedrolesForGroupView = format_vle_get_allowed_roles_for_group_name_view() ;
+    $userroles = format_vle_get_user_roles_in_course($user->id, $course->id);
+
+    return !empty(array_intersect($userroles, $allowedrolesForGroupView));
 }

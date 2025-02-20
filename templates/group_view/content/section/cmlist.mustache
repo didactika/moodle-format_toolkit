@@ -57,39 +57,26 @@
 <p>{{movingstr}} (<a href="{{{cancelcopyurl}}}">{{#str}} cancel {{/str}}</a>)</p>
 {{/showmovehere}}
 
-    <ul class="section m-0 p-0 {{^is_teacher}}img-text{{/is_teacher}} {{#hascms}} d-block {{/hascms}}" data-for="cmlist">
+    <ul class="section m-0 p-0 img-text d-block" data-for="cmlist">
         {{#cms}}
-{{^is_teacher}}
-            {{#showmovehere}}
-            <li class="movehere">
-                <a href="{{{moveurl}}}" title="{{strmovefull}}" class="movehere"></a>
-            </li>
-            {{/showmovehere}}
-            {{#cmitem}}
-                {{$ core_courseformat/local/content/section/cmitem}}
-                    {{> core_courseformat/local/content/section/cmitem}}
-                {{/ core_courseformat/local/content/section/cmitem}}
-            {{/cmitem}}
-{{/is_teacher}}
 
-{{#is_teacher}}
             <div class="mod-group border rounded my-3">
-                <h3 class="mod-group-title ml-4 mt-">{{groupname}}</h3>
+                <h3 class="mod-group-title ml-4 mt-4">{{groupname}}</h3>
                 <div class="mod-group-items">
                     {{#items}}
                         <div class="mod-item">
                             {{#cmitem}}
-                                {{$ format_vle/local/content/section/cmitem }}
-                                    {{> format_vle/local/content/section/cmitem }}
-                                {{/ format_vle/local/content/section/cmitem }}
+                                {{$ format_vle/group_view/content/section/cmitem }}
+                                    {{> format_vle/group_view/content/section/cmitem }}
+                                {{/ format_vle/group_view/content/section/cmitem }}
                             {{/cmitem}}
                         </div>
                     {{/items}}
                 </div>
             </div>
-{{/is_teacher}}
 
         {{/cms}}
+
         {{#showmovehere}}
         <li class="movehere">
             <a href="{{{movetosectionurl}}}" title="{{strmovefull}}" class="movehere"></a>
