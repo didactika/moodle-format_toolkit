@@ -36,13 +36,13 @@
 }}
 {{#hasmodavailability}}
     {{#info}}
-        <div class="availabilityinfo small course-description-item {{classes}}">
+        <div class="availabilityinfo small course-description-item {{classes}} d-flex align-items-center ml-2">
         {{^isrestricted}}
             <span class="badge badge-pill badge-warning">{{{text}}}</span>
         {{/isrestricted}}
         {{#isrestricted}}
             <div class="description-inner">
-            {{#pix}}t/unlock, core{{/pix}} {{{text}}}
+            {{#pix}}t/unlock, core{{/pix}}
             </div>
         {{/isrestricted}}
         </div>

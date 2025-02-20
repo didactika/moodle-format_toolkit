@@ -161,4 +161,20 @@
         }
       }
 
+      .mod-group-title{
+        font-size: 25px;
+        line-height: 23.50px;
+        font-weight: 500;
+      }
+
+      .group-view-activityiconcontainer .activityicon{
+        padding: 5px !important;
+        filter: invert(1);
+      }
+
+      .group-view-activityname .instancename{
+        font-size: 18px;
+        font-weight: 400;
+        color: black;
+      }
 }
