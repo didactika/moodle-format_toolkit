@@ -167,9 +167,14 @@
         font-weight: 500;
       }
 
-      .group-view-activityiconcontainer .activityicon{
-        padding: 5px !important;
-        filter: invert(1);
+      .group-view-activityiconcontainer {
+        width: 24px;
+        height: 24px;
+
+          .activityicon{
+          padding: 5px !important;
+          filter: invert(1);
+        }
       }
 
       .group-view-activityname .instancename{
@@ -177,4 +182,36 @@
         font-weight: 400;
         color: black;
       }
+
+      .group-view-lang-container{
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+      }
+
+    .description-inner {
+      position: relative;
+      display: inline-block;
+    }
+
+    .tooltiptext {
+      visibility: hidden;
+      width: 150px;
+      background-color: #F8F9FA;
+      color: #333;
+      text-align: center;
+      border-radius: 5px;
+      padding: 5px;
+      position: absolute;
+      z-index: 1;
+      top: 70%;
+      left: 25%;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .description-inner:hover .tooltiptext {
+      visibility: visible;
+      opacity: 1;
+    }
 }

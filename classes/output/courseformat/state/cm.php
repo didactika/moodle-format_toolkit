@@ -101,6 +101,11 @@ class cm extends cm_base
         return $data;
     }
 
+    /**
+     * Retrieves languages from the names of the restricted groups.
+     *
+     * @return array List of language codes in uppercase.
+     */
     private function get_langs(){
         global $PAGE, $CFG, $DB;
         $langs = [];
