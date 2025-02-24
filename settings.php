@@ -29,8 +29,8 @@ if ($ADMIN->fulltree) {
     $link = html_writer::link($url, get_string('resetindentation', 'admin'));
     $settings->add(new admin_setting_configcheckbox(
         'format_vle/indentation',
-        new lang_string('indentation', 'format_vle'),
-        new lang_string('indentation_help', 'format_vle') . '<br />' . $link,
+        new lang_string('setting:indentation', 'format_vle'),
+        new lang_string('setting:indentation_desc', 'format_vle') . '<br />' . $link,
         1
     ));
     $roles = array_values(get_all_roles());

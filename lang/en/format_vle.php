@@ -36,5 +36,10 @@ $string['page-course-view-vle-x'] = 'Any course page in vle format';
 $string['hidefromothers'] = 'Hide section';
 $string['showfromothers'] = 'Show section';
 $string['privacy:metadata'] = 'The Topics format plugin does not store any personal data.';
-$string['indentation'] = 'Allow indentation on course page';
-$string['indentation_help'] = 'Allow teachers, and other users with the manage activities capability, to indent items on the course page.';
+
+
+$string['setting:indentation'] = 'Allow indentation on course page';
+$string['setting:indentation_desc'] = 'Allow teachers, and other users with the manage activities capability, to indent items on the course page.';
+
+$string['setting:group_name_view_allowed_role'] = 'Group name in course view allowed roles';
+$string['setting:group_name_view_allowed_role_desc'] = 'Allow roles to see the grouped name view on the course page.';
