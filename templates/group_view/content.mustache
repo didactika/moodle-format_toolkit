@@ -201,7 +201,7 @@
     {{/numsections}}
 </div>
 {{#js}}
-require(['format_vle/group_view/content'], function(component) {
+require(['core_courseformat/local/content'], function(component) {
     component.init('course-format-{{uniqid}}', {}, {{sectionreturn}});
 });
 {{/js}}

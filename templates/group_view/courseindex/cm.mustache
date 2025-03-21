@@ -46,15 +46,13 @@
 
     <span id="module-cm-{{id}}" class="collaboration courseicon mr-2 ml-2 d-flex" data-toggle="tooltip" data-original-title='{{module}}'><img src='{{{iconurl}}}' class="activityicon"/></span>
 
-    {{#isteacher}}
-        <div class="lang-container d-flex flex-column">
-        {{#langs}}
-            <span class="lang-badge badge bg-primary mr-2 text-white badge-tertiary">
-                {{.}}
-            </span>
-        {{/langs}}
-        </div>
-    {{/isteacher}}
+    <div class="lang-container d-flex flex-column">
+    {{#langs}}
+        <span class="lang-badge badge bg-primary mr-2 text-white">
+            {{.}}
+        </span>
+    {{/langs}}
+    </div>
 
     {{#url}}
         {{#uservisible}}
@@ -75,29 +73,27 @@
         </span>
     {{/url}}
 
-    {{#isteacher}}
-        <div class="courseindex-teacher-icons d-flex ml-auto">
-    
-            <span class="courseindex-locked ml-auto" data-for="cm_name">
-                {{#pix}} t/locked, core {{/pix}}
+    <div class="courseindex-teacher-icons d-flex ml-auto">
+
+        <span class="courseindex-locked ml-auto" data-for="cm_name">
+            {{#pix}} t/locked, core {{/pix}}
+        </span>
+
+        {{^visible}}
+            <span class="courseindex-invisible ml-auto" data-for="cm_name">
+                {{#pix}} t/show, core {{/pix}}
             </span>
+        {{/visible}}
 
-            {{^visible}}
-                <span class="courseindex-invisible ml-auto" data-for="cm_name">
-                    {{#pix}} t/show, core {{/pix}}
-                </span>
-            {{/visible}}
+        {{#visible}}
+            <span class="courseindex-visible ml-auto" data-for="cm_name">
+                {{#pix}} t/hide, core {{/pix}}
+            </span>
+        {{/visible}}
 
-            {{#visible}}
-                <span class="courseindex-visible ml-auto" data-for="cm_name">
-                    {{#pix}} t/hide, core {{/pix}}
-                </span>
-            {{/visible}}
+        <span class="dragicon d-none">{{#pix}}i/dragdrop{{/pix}}</span>
+    </div>
 
-            <span class="dragicon d-none">{{#pix}}i/dragdrop{{/pix}}</span>
-        </div>
-
-    {{/isteacher}}
 
     {{#isstudent}}
         <span class="completioninfo" data-for="cm_completion" data-value="NaN"></span>

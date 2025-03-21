@@ -4,12 +4,12 @@
     }
       
     .lang-badge{
-    width: 25px !important;
-    height: 20px !important;
-    display: flex; 
-    justify-content: center; 
-    align-items: center;
-    border-radius: 9.5px;
+      width: 22px !important;
+      height: 17px !important;
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+      border-radius: 9.5px;
     }
 
     .lang-container{
@@ -46,8 +46,8 @@
     }
     
     .activityicon{
-    height: 20px;
-    width: 20px;
+    height: 16px;
+    width: 16px;
     opacity: 0.6;
     }
     
@@ -58,7 +58,10 @@
     }
     
     .courseindex-linktext-truncate{
-    color: #424242;
+      color: #424242;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     
     .completioninfo{
@@ -123,6 +126,10 @@
                 .badge-primary {
                   background-color: #ffffff;
                 }
+
+                .lang-badge{
+                  background-color: var(--secondary) !important;
+                }
               }
     
               .badge {
@@ -165,8 +172,25 @@
         font-size: 25px;
         line-height: 23.50px;
         font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
+      .activityname {
+        width: 100%;
+        max-width: 350px;
+        display: block;
+    }
+    
+    .instancename {
+        display: block;
+        width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
       .group-view-activityiconcontainer {
         width: 24px;
         height: 24px;
@@ -224,5 +248,9 @@
       padding-left: 15px;
       padding-right: 15px;
       opacity: 0.7;
+    }
+
+    .activity-item.hiddenactivity {
+      background-color: #EBEBEB;
     }
 }
