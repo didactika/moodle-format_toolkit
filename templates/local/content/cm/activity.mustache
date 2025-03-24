@@ -90,12 +90,6 @@
     </div>
 {{/altcontent}}
 
-{{#hasname}}
-    {{$ core_courseformat/local/content/cm/badges }}
-        {{> core_courseformat/local/content/cm/badges }}
-    {{/ core_courseformat/local/content/cm/badges }}
-{{/hasname}}
-
 {{#activityinfo}}
     <div class="activity-info mt-1 mt-md-0 d-flex flex-row justify-content-end">
         {{$ core_courseformat/local/content/cm/activity_info}}
@@ -103,6 +97,13 @@
         {{/ core_courseformat/local/content/cm/activity_info}}
     </div>
 {{/activityinfo}}
+
+{{#hasname}}
+    {{$ core_courseformat/local/content/cm/badges }}
+        {{> core_courseformat/local/content/cm/badges }}
+    {{/ core_courseformat/local/content/cm/badges }}
+{{/hasname}}
+
 <div class="description">
     {{#activityinfo}}
         {{#hasdates}}
