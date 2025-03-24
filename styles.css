@@ -1,8 +1,8 @@
+#page-course-view-participants #region-main{
+  border-radius: 10px;
+}
+
 .format-vle{
-    .courseindex-teacher-icons{
-        color: #424242;
-    }
-      
     .lang-badge{
       width: 22px !important;
       height: 17px !important;
@@ -43,6 +43,7 @@
     .courseindex-sectioncontent {
         display: flex;
         flex-direction: column;
+        gap: 10px;
     }
     
     .activityicon{
@@ -186,20 +187,25 @@
     .instancename {
         display: block;
         width: 100%;
+        max-width: 250px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+
+        .accesshide {
+          display: none;
+        }
     }
     
-      .group-view-activityiconcontainer {
-        width: 24px;
-        height: 24px;
+    .mod-group .activityiconcontainer{
+      width: 24px !important;
+      height: 24px !important;
 
-          .activityicon{
-          padding: 5px !important;
-          filter: invert(1);
-        }
+      .activityicon{
+        width: 16px !important;
+        height: 16px !important;
       }
+    }
 
       .group-view-activityname .instancename{
         font-size: 18px;
@@ -244,7 +250,7 @@
       opacity: 1;
     }
 
-    .automatic-completion-conditions .badge{
+    .mod-group .automatic-completion-conditions .badge{
       padding-left: 15px;
       padding-right: 15px;
       opacity: 0.7;
@@ -253,4 +259,19 @@
     .activity-item.hiddenactivity {
       background-color: #EBEBEB;
     }
+
+  .course-section.hidden{
+    background-color: #EBEBEB;
+    
+    .activity-item.hiddenactivity{
+      background-color: #E1E1E1;
+    }
+  }
+
+  [data-for="sectioninfo"]{
+    border-bottom: 1px solid #dee2e6;
+    p{
+      margin-bottom: 0.5rem;
+    }
+  }
 }
