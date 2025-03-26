@@ -57,7 +57,7 @@
 }}
 
 <div
-        class="courseindex-section {{#current}}current{{/current}}"
+        class="courseindex-section course-section {{#current}}current{{/current}}"
         id="{{uniqid}}-course-index-section-{{id}}"
         data-for="section"
         data-id="{{id}}"
@@ -93,6 +93,10 @@
         <a href="{{{sectionurl}}}" class="courseindex-link d-flex w-100 align-items-center" data-action="togglecourseindexsection"
            data-for="section_title" tabindex="-1">
             <span class="text-truncate w-75">{{{title}}}</span>
+            <div class="completion_index ml-auto">
+                <span class="badge badge-primary ml-2 px-2 rounded-pill"></span>
+                <i class="fa fa-check d-none"></i>
+            </div>
         </a>
     </div>
 
@@ -108,7 +112,3 @@
     </div>
 
 </div>
-
-{{#js}}
-
-{{/js}}

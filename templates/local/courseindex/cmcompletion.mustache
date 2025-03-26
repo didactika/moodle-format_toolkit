@@ -29,20 +29,20 @@
     }
 }}
 {{#iscomplete}}
-    <span class="completioninfo completion_complete" data-for="cm_completion" data-value="{{state}}">
+    <span class="completioninfo completion_complete" data-for="cm_completion" data-region="completion-info" data-value="{{state}}">
         <i class="fa fa-check mr-2"></i>
     </span>
 {{/iscomplete}}
 {{#isincomplete}}
-    <span class="completioninfo completion_incomplete" data-for="cm_completion" data-value="{{state}}">
+    <span class="completioninfo completion_incomplete" data-for="cm_completion" data-region="completion-info" data-value="{{state}}">
         <span class="badge rounded-pill bg-primary text-white align-self-center mr-2">1</span>
     </span>
 {{/isincomplete}}
 {{#isfail}}
-    <span class="completioninfo completion_fail" data-for="cm_completion" data-value="{{state}}">
+    <span class="completioninfo completion_fail" data-for="cm_completion" data-region="completion-info" data-value="{{state}}">
         {{#pix}} t/completion_fail, moodle, {{#str}} failed, completion {{/str}} {{/pix}}
     </span>
 {{/isfail}}
 {{^hasstate}}
-    <span class="completioninfo completion_none" data-for="cm_completion" data-value="{{state}}"></span>
+    <span class="completioninfo completion_none" data-for="cm_completion" data-region="completion-info" data-value="{{state}}"></span>
 {{/hasstate}}

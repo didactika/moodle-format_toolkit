@@ -105,7 +105,10 @@
     {{/sections}}
 </div> 
 {{#js}}
-	
+require(['format_vle/index-custom'],function(IndexCustom){
+IndexCustom.init();
+});
+
 require(['core_courseformat/local/courseindex/courseindex'], function(component) {
     component.init('{{uniqid}}-course-index');
 });
