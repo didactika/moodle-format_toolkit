@@ -37,7 +37,7 @@
         {{#hascmrestrictions}}restrictions{{/hascmrestrictions}}
         {{^accessvisible}}dimmed{{/accessvisible}}
         {{^visible}}hidden-item{{/visible}}
-        {{#url}} d-flex {{/url}} {{^url}} d-flex-noedit {{/url}}"
+        {{#url}} d-flex {{/url}} {{^url}} d-flex noedit {{/url}}"
     id="{{uniqid}}-course-index-cm-{{id}}"
     data-for="cm"
     data-id="{{id}}"
@@ -56,7 +56,7 @@
 
     {{#url}}
         {{#uservisible}}
-            <a class="courseindex-linktext-truncate mr-1" href="{{{url}}}" data-for="cm_name" tabindex="-1" data-toggle="tooltip" data-placement="bottom" data-original-title='{{name}}'>
+            <a class="courseindex-link text-truncate mr-1" href="{{{url}}}" data-for="cm_name" tabindex="-1" data-toggle="tooltip" data-placement="bottom" data-original-title='{{name}}'>
                 {{{name}}}
             </a>
         {{/uservisible}}
@@ -69,7 +69,9 @@
     {{/url}}
     {{^url}}
         <span class="courseindex-name text-truncate mr-1" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{name}}'>
+        <a href="#">
             {{{name}}}
+        </a>
         </span>
     {{/url}}
 
