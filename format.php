@@ -54,4 +54,3 @@ echo $renderer->render($widget);
 $PAGE->requires->js('/course/format/vle/format.js');
 
 $PAGE->requires->js_call_amd('format_vle/courseStudentView', 'CourseStudentView');
-$PAGE->requires->js_call_amd('format_vle/submission', 'scroolledPageCourseView');
