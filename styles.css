@@ -203,6 +203,10 @@
         display: none;
       }
   }
+
+  .group-view-activityname .aalink.stretched-link .instancename {
+    display: none;
+  }
   
   .mod-group .activityiconcontainer{
     width: 24px !important;
