@@ -52,5 +52,3 @@ echo $renderer->render($widget);
 
 // Include course format js module.
 $PAGE->requires->js('/course/format/vle/format.js');
-
-$PAGE->requires->js_call_amd('format_vle/courseStudentView', 'CourseStudentView');

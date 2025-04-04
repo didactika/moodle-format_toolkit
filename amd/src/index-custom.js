@@ -1,14 +1,7 @@
 import $ from "jquery";
 var lastSelectedSection = null;
 export const init = () => {
-  if ($("body.role-admin").length) {
-    $(".courseindex-item-content").removeClass("d-none");
-  }
-  if (!$(".role-student").length) {
-    $(".courseindex-item-content").removeClass("d-none");
-    $(".sectionname.course-content-item").show();
-    return;
-  }
+
 
   // Marcar el indice activo
   resaltar_seccion_indice();

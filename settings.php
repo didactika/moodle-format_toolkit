@@ -51,4 +51,28 @@ if ($ADMIN->fulltree) {
         $optionsRoles
     );
     $settings->add($setting);
+
+    $name = 'format_vle/standart_view_allowed_role';
+    $title = get_string('setting:standart_view_allowed_role', 'format_vle');
+    $description = get_string('setting:standart_view_allowed_role_desc', 'format_vle');
+    $setting = new admin_setting_configmultiselect(
+        $name,
+        $title,
+        $description,
+        null,
+        $optionsRoles
+    );
+    $settings->add($setting);
+
+    $name = 'format_vle/section_navigation_view_allowed_role';
+    $title = get_string('setting:section_navigation_view_allowed_role', 'format_vle');
+    $description = get_string('setting:section_navigation_view_allowed_role_desc', 'format_vle');
+    $setting = new admin_setting_configmultiselect(
+        $name,
+        $title,
+        $description,
+        null,
+        $optionsRoles
+    );
+    $settings->add($setting);
 }

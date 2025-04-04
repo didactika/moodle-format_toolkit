@@ -133,9 +133,7 @@ class cm extends cm_base
         return $langs;
     }
 
-    private function is_student($userid, $courseid) {
-        global $DB;
-    
+    private function is_student($userid, $courseid) {    
         $context = \context_course::instance($courseid);
         $roles = get_user_roles($context, $userid);
     
@@ -148,9 +146,7 @@ class cm extends cm_base
         return false;
     }
     
-    private function is_teacher($userid, $courseid) {
-        global $DB;
-    
+    private function is_teacher($userid, $courseid) {    
         $context = \context_course::instance($courseid);
         $roles = get_user_roles($context, $userid);
     
