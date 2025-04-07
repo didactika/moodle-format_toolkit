@@ -72,8 +72,8 @@ class cm extends cm_base
             'indent' => ($format->uses_indentation()) ? $cm->indent : 0,
             'langs' => cm::get_langs(),
             'iconurl' => "$CFG->wwwroot/theme/image.php?theme=vle&component=$cm->modname&image=monologo&filtericon=1",
-            'isstudent' => $this->is_student($USER->id, $course->id),
-            'isteacher' => $this->is_teacher($USER->id, $course->id),
+            'isstudent' => format_vle_is_student($USER->id, $course->id),
+            'isteacher' => format_vle_is_teacher($USER->id, $course->id),
         ];
 
         // Check the user access type to this cm.
@@ -107,7 +107,7 @@ class cm extends cm_base
      * @return array List of language codes in uppercase.
      */
     private function get_langs(){
-        global $PAGE, $CFG, $DB;
+        global $DB;
         $langs = [];
         $cm = $this->cm;
 
@@ -132,31 +132,4 @@ class cm extends cm_base
     
         return $langs;
     }
-
-    private function is_student($userid, $courseid) {    
-        $context = \context_course::instance($courseid);
-        $roles = get_user_roles($context, $userid);
-    
-        foreach ($roles as $role) {
-            if ($role->shortname == 'student') {
-                return true;
-            }
-        }
-    
-        return false;
-    }
-    
-    private function is_teacher($userid, $courseid) {    
-        $context = \context_course::instance($courseid);
-        $roles = get_user_roles($context, $userid);
-    
-        foreach ($roles as $role) {
-            if ($role->shortname == 'teacher' || $role->shortname == 'editingteacher') {
-                return true;
-            }
-        }
-    
-        return false;
-    }
-    
 }

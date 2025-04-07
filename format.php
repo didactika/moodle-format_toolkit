@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir.'/filelib.php');
 require_once($CFG->libdir.'/completionlib.php');
-
+global $USER;
 // Retrieve course format option fields and add them to the $course object.
 $format = course_get_format($course);
 $course = $format->get_course();
@@ -52,3 +52,12 @@ echo $renderer->render($widget);
 
 // Include course format js module.
 $PAGE->requires->js('/course/format/vle/format.js');
+
+if(format_vle_is_student($USER->id, $course->id)){
+    $PAGE->requires->js_init_code("document.addEventListener('DOMContentLoaded', function() {
+        var nav = document.querySelector('.secondary-navigation');
+        if (nav) {
+            nav.style.display = 'none';
+        }
+    });");
+}

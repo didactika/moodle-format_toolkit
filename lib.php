@@ -584,3 +584,29 @@ function format_vle_is_allow_standart_view() {
 function format_vle_is_allow_section_navigation_view() {
     return format_vle_has_permission('section_navigation_view');
 }
+
+function format_vle_is_student($userid, $courseid) {
+    $context = context_course::instance($courseid);
+    $roles = get_user_roles($context, $userid);
+
+    foreach ($roles as $role) {
+        if ($role->shortname === 'student') {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function format_vle_is_teacher($userid, $courseid) {
+    $context = context_course::instance($courseid);
+    $roles = get_user_roles($context, $userid);
+
+    foreach ($roles as $role) {
+        if ($role->shortname === 'teacher' || $role->shortname === 'editingteacher') {
+            return true;
+        }
+    }
+
+    return false;
+}
