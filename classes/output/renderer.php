@@ -85,12 +85,16 @@ class renderer extends section_renderer
         global $PAGE;
         if ($format->uses_course_index()) {
             include_course_editor($format);
-            if (format_vle_is_allow_group_name_view()) {
+            if (format_vle_is_allow_standart_view()){
+                return $this->render_from_template('format_vle/local/courseindex/drawer', []);
+            }
+            else if (format_vle_is_allow_group_name_view()) {
                 return $this->render_from_template('format_vle/group_view/courseindex/drawer', []);
             } 
             else if (format_vle_is_allow_section_navigation_view()){
-                $PAGE->requires->js_call_amd('format_vle/sectionNavigationView', 'SectionNavigationView');
+                $PAGE->requires->js_call_amd('format_vle/section_navigation/sectionNavigationView', 'SectionNavigationView');
                 $this->page->requires->css('/course/format/vle/styles/section_navigation.css');
+                return $this->render_from_template('format_vle/section_navigation/courseindex/drawer', []);
             }
             return $this->render_from_template('format_vle/local/courseindex/drawer', []);
         }
