@@ -18,7 +18,7 @@
       }
 
       .activityicon{
-          filter: invert(100%);
+          filter: invert(1);
           opacity: 1 !important;
       }
       
