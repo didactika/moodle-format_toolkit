@@ -39,7 +39,21 @@ if ($ADMIN->fulltree) {
     foreach ($roles as $role){
         $optionsRoles[$role->shortname] = $role->shortname;
     }
+
+    $standartViewDefaultRoles = ['manager'];
+    $name = 'format_vle/standart_view_allowed_role';
+    $title = get_string('setting:standart_view_allowed_role', 'format_vle');
+    $description = get_string('setting:standart_view_allowed_role_desc', 'format_vle');
+    $setting = new admin_setting_configmultiselect(
+        $name,
+        $title,
+        $description,
+        $standartViewDefaultRoles,
+        $optionsRoles
+    );
+    $settings->add($setting);
     
+    $groupNameDefaultRoles = ['teacher', 'editingteacher'];
     $name = 'format_vle/group_name_view_allowed_role';
     $title = get_string('setting:group_name_view_allowed_role', 'format_vle');
     $description = get_string('setting:group_name_view_allowed_role_desc', 'format_vle');
@@ -47,7 +61,20 @@ if ($ADMIN->fulltree) {
         $name,
         $title,
         $description,
-        null,
+        $groupNameDefaultRoles,
+        $optionsRoles
+    );
+    $settings->add($setting);
+
+    $sectionNavigationDefaultRoles = ['student'];
+    $name = 'format_vle/section_navigation_view_allowed_role';
+    $title = get_string('setting:section_navigation_view_allowed_role', 'format_vle');
+    $description = get_string('setting:section_navigation_view_allowed_role_desc', 'format_vle');
+    $setting = new admin_setting_configmultiselect(
+        $name,
+        $title,
+        $description,
+        $sectionNavigationDefaultRoles,
         $optionsRoles
     );
     $settings->add($setting);

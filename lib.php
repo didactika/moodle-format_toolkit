@@ -37,6 +37,10 @@ use core\output\inplace_editable;
  */
 class format_vle extends core_courseformat\base
 {
+    function format_vle_before_footer() {
+        global $PAGE;
+        $PAGE->requires->css('/course/format/vle/prueba.css');
+    }
 
     /**
      * Returns true if this course format uses sections.
@@ -513,22 +517,6 @@ function format_vle_inplace_editable($itemtype, $itemid, $newvalue)
 }
 
 /**
- * Retrieves the allowed roles for viewing group names in the VLE format.
- *
- * This function fetches the roles that are permitted to view group names 
- * from the plugin's configuration. If no roles are specified, it returns an empty array.
- *
- * @return array An array of allowed role IDs.
- */
-function format_vle_get_allowed_roles_for_group_name_view() {
-    $allowedroles = get_config('format_vle', 'group_name_view_allowed_role');
-    if (!$allowedroles) {
-        return [];
-    }
-    return explode(',', $allowedroles);
-}
-
-/**
  * Get the user's roles in a specific course.
  *
  * @param int $userid The user ID.
@@ -548,18 +536,77 @@ function format_vle_get_user_roles_in_course($userid, $courseid) {
 }
 
 /**
- * Checks if the user can view group names in the course.
+ * Retrieves the allowed roles for a specific view type in the VLE format.
  *
+ * @param string $viewtype The type of view (group_name_view, standart_view, section_navigation_view).
+ * @return array An array of allowed role IDs.
+ */
+function format_vle_get_allowed_roles($viewtype) {
+    $allowedroles = get_config('format_vle', "{$viewtype}_allowed_role");
+    return $allowedroles ? explode(',', $allowedroles) : [];
+}
+
+/**
+ * Checks if the user has permission to view a specific feature in the course.
+ *
+ * @param string $viewtype The type of view (group_name_view, standart_view, section_navigation_view).
+ * @return bool True if allowed, false otherwise.
+ */
+function format_vle_has_permission($viewtype) {
+    global $USER, $COURSE;
+
+    $allowedroles = format_vle_get_allowed_roles($viewtype);
+    $userroles = format_vle_get_user_roles_in_course($USER->id, $COURSE->id);
+
+    return !empty(array_intersect($userroles, $allowedroles));
+}
+
+/**
+ * Checks if the user can view group names in the course.
  * @return bool True if allowed, false otherwise.
  */
 function format_vle_is_allow_group_name_view() {
-    global $USER, $COURSE;
+    return format_vle_has_permission('group_name_view');
+}
 
-    $course = $COURSE;
-    $user = $USER;
+/**
+ * Checks if the user can have standard view access in the course.
+ * @return bool True if allowed, false otherwise.
+ */
+function format_vle_is_allow_standart_view() {
+    return format_vle_has_permission('standart_view');
+}
 
-    $allowedrolesForGroupView = format_vle_get_allowed_roles_for_group_name_view() ;
-    $userroles = format_vle_get_user_roles_in_course($user->id, $course->id);
+/**
+ * Checks if the user can view section navigation in the course.
+ * @return bool True if allowed, false otherwise.
+ */
+function format_vle_is_allow_section_navigation_view() {
+    return format_vle_has_permission('section_navigation_view');
+}
 
-    return !empty(array_intersect($userroles, $allowedrolesForGroupView));
+function format_vle_is_student($userid, $courseid) {
+    $context = context_course::instance($courseid);
+    $roles = get_user_roles($context, $userid);
+
+    foreach ($roles as $role) {
+        if ($role->shortname === 'student') {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function format_vle_is_teacher($userid, $courseid) {
+    $context = context_course::instance($courseid);
+    $roles = get_user_roles($context, $userid);
+
+    foreach ($roles as $role) {
+        if ($role->shortname === 'teacher' || $role->shortname === 'editingteacher') {
+            return true;
+        }
+    }
+
+    return false;
 }
