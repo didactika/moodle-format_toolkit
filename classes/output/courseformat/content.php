@@ -23,12 +23,9 @@
  */
 
 namespace format_vle\output\courseformat;
-require_once(__DIR__ . "/format_vle_templatable.php");
-require_once(__DIR__ . "/../interfaces/format_vle_export_templatable.php");
 
 use core_courseformat\output\local\content as content_base;
-use format_vle\output\courseformat\format_vle_templatable;
-use format_vle\output\interfaces\format_vle_export_templatable;
+use renderer_base;
 
 /**
  * Base class to render a course content.
@@ -37,13 +34,24 @@ use format_vle\output\interfaces\format_vle_export_templatable;
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class content extends content_base implements format_vle_export_templatable {
-    use format_vle_templatable;
+class content extends content_base {
+
     /**
-     * @var bool Topic format has add section after each topic.
-     *
-     * The responsible for the buttons is core_courseformat\output\local\content\section.
+     * @var bool Topic format has also add section after each topic.
      */
     protected $hasaddsection = true;
+
+    /**
+     * Export this data so it can be used as the context for a mustache template (core/inplace_editable).
+     *
+     * @param renderer_base $output typically, the renderer that's calling this function
+     * @return stdClass data context for a mustache template
+     */
+    public function export_for_template(renderer_base $output) {
+        global $PAGE;
+        $PAGE->requires->js_call_amd('format_vle/mutations', 'init');
+        $PAGE->requires->js_call_amd('format_vle/section', 'init');
+        return parent::export_for_template($output);
+    }
 
 }

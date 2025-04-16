@@ -113,7 +113,7 @@ class format_vle extends core_courseformat\base
      */
     public function page_title(): string
     {
-        return get_string('topicoutline');
+        return "get_string('topicoutline')";
     }
 
     /**

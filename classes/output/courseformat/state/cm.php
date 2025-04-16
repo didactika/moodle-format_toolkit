@@ -14,33 +14,46 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-/**
- * Contains the default content output class.
- *
- * @package   format_vle
- * @copyright 2020 Ferran Recio <ferran@moodle.com>
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
-
 namespace format_vle\output\courseformat\state;
 
-use core_courseformat\output\local\state\cm as cm_base;
+use core_courseformat\base as course_format;
+use completion_info;
+use core_courseformat\sectiondelegate;
 use renderer_base;
+use section_info;
+use cm_info;
+use renderable;
 use stdClass;
 use core_availability\info_module;
-use completion_info;
+
+defined('MOODLE_INTERNAL') || die();
+
+require_once($CFG->libdir . '/completionlib.php');
 
 /**
- * Base class to render a course content.
+ * Contains the ajax update course module structure.
  *
- * @package   format_vle
- * @copyright 2020 Ferran Recio <ferran@moodle.com>
+ * @package   core_courseformat
+ * @copyright 2021 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class cm extends cm_base
-{
-    /** @var cm_info the course module instance */
-    protected $mod;
+class cm implements renderable {
+    /**
+     * Constructor.
+     */
+    public function __construct(
+        /** @var course_format $format The course format. */
+        protected course_format $format,
+        /** @var section_info $section The section data. */
+        protected section_info $section,
+        /** @var cm_info $cm The course module data. */
+        protected cm_info $cm,
+        /** @var bool $exportcontent False if pre-rendered cmitem HTML content must be exported. */
+        protected bool $exportcontent = false,
+        /** @var ?bool $istrackeduser If is_tracked_user is pre-computed for this CM's course, it can be provided here. */
+        protected ?bool $istrackeduser = null,
+    ) {
+    }
 
     /**
      * Export this data so it can be used as state object in the course editor.
@@ -48,33 +61,37 @@ class cm extends cm_base
      * @param renderer_base $output typically, the renderer that's calling this function
      * @return stdClass data context for a mustache template
      */
-    public function export_for_template(renderer_base $output): stdClass
-    {
-        global $USER, $CFG;
-        require_once($CFG->libdir . '/externallib.php');
+    public function export_for_template(renderer_base $output): stdClass {
+        global $CFG, $USER;
 
         $format = $this->format;
         $section = $this->section;
         $cm = $this->cm;
         $course = $format->get_course();
-        $data = (object) [
+        $delegatedsectioninfo = $cm->get_delegated_section_info();
+
+        $data = (object)[
             'id' => $cm->id,
             'anchor' => "module-{$cm->id}",
-            'name' => external_format_string($cm->name, $cm->context, true),
+            'name' => \core_external\util::format_string($cm->name, $cm->context, true),
             'visible' => !empty($cm->visible),
             'stealth' => $cm->is_stealth(),
             'sectionid' => $section->id,
             'sectionnumber' => $section->section,
             'uservisible' => $cm->uservisible,
             'hascmrestrictions' => $this->get_has_restrictions(),
+            'modname' => get_string('pluginname', 'mod_' . $cm->modname),
+            'indent' => ($format->uses_indentation()) ? $cm->indent : 0,
+            'groupmode' => $cm->groupmode,
             'module' => $cm->modname,
             'plugin' => 'mod_' . $cm->modname,
-            'indent' => ($format->uses_indentation()) ? $cm->indent : 0,
-            'langs' => cm::get_langs(),
-            'iconurl' => "$CFG->wwwroot/theme/image.php?theme=vle&component=$cm->modname&image=monologo&filtericon=1",
-            'isstudent' => format_vle_is_student($USER->id, $course->id),
-            'isteacher' => format_vle_is_teacher($USER->id, $course->id),
+            // Activities with delegate section has some restriction to prevent structure loops.
+            'hasdelegatedsection' => !empty($delegatedsectioninfo),
         ];
+
+        if (!empty($delegatedsectioninfo)) {
+            $data->delegatesectionid = $delegatedsectioninfo->id;
+        }
 
         // Check the user access type to this cm.
         $info = new info_module($cm);
@@ -92,44 +109,44 @@ class cm extends cm_base
 
         // Completion status.
         $completioninfo = new completion_info($course);
-        $data->istrackeduser = $completioninfo->is_tracked_user($USER->id);
+        $data->istrackeduser = $this->istrackeduser ?? $completioninfo->is_tracked_user($USER->id);
         if ($data->istrackeduser && $completioninfo->is_enabled($cm)) {
-            $completiondata = $completioninfo->get_data($cm);
-            $data->completionstate = $completiondata->completionstate;
+            $completiondata = new \core_completion\cm_completion_details($completioninfo, $cm, $USER->id, false);
+            $data->completionstate = $completiondata->get_overall_completion();
+            $data->isoverallcomplete = $completiondata->is_overall_complete();
         }
+
+        $data->allowstealth = !empty($CFG->allowstealth) && $format->allow_stealth_module_visibility($cm, $section);
 
         return $data;
     }
 
     /**
-     * Retrieves languages from the names of the restricted groups.
+     * Return if the activity has a restrictions icon displayed or not.
      *
-     * @return array List of language codes in uppercase.
+     * @return bool if the activity has visible restrictions for the user.
      */
-    private function get_langs(){
-        global $DB;
-        $langs = [];
+    protected function get_has_restrictions(): bool {
+        global $CFG;
         $cm = $this->cm;
 
-        if (!empty ($cm->availability)) {
-          $availability = json_decode($cm->availability);
-          foreach ($availability->c as $condition) {
-            // Check if the condition type is 'group'
-            if ($condition->type == 'group') {
-              // Get the group name from the database.
-              $group = $DB->get_record('groups', array('id' => $condition->id), 'name');
-              if ($group) {
-                // Split the group name and take the part after the dot.
-                $parts = explode('.', $group->name);
-                if (count($parts) > 1) {
-                  // Convert the part after the dot to uppercase and add it to the data.
-                  array_push($langs, strtoupper($parts[1]));
-                }
-              }
-            }
-          }
+        if (empty($cm->visible) || empty($CFG->enableavailability)) {
+            return false;
         }
-    
-        return $langs;
+        // Nothing to be displayed to the user.
+        if (!$cm->is_visible_on_course_page()) {
+            return false;
+        }
+        // Not allowed to see the module but might be allowed to see some availability.
+        if (!$cm->uservisible) {
+            return !empty($cm->availableinfo);
+        }
+        // Content editors can see all restrictions if the activity is visible.
+        if (has_capability('moodle/course:viewhiddenactivities', $cm->context)) {
+            $ci = new info_module($cm);
+            return !empty($ci->get_full_information());
+        }
+        // Regular users can only see restrictions if apply to them.
+        return false;
     }
 }

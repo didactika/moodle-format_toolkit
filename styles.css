@@ -1,3 +1,18 @@
+:root {
+  --bgcolorlight: #f9f9fb; /* Fondo general claro */
+  --bordercolor: #dcdfe6; /* Gris claro para bordes */
+  --fontcolor: #2c3e50; /* Gris oscuro para texto legible */
+  
+  --primary-rgb: 52, 152, 219; /* Azul vibrante */
+  --secondary-rgb: 241, 196, 15; /* Amarillo dorado suave */
+  
+  --primary-light: #5dade2; /* Azul más claro */
+  --secondary-light: #f7dc6f; /* Amarillo más suave */
+  
+  --background-ligth-color: #ffffff; /* Fondo blanco neutro */
+}
+
+
 .format-vle{
   .lang-badge{
     width: 22px !important;

@@ -24,12 +24,12 @@
 
 namespace format_vle\output\courseformat\content\section;
 
-require_once(__DIR__ . "/../../format_vle_templatable.php");
+require_once(__DIR__ . "/../../format_vle_named_templatable.php");
 require_once(__DIR__ . "/../../../interfaces/format_vle_export_templatable.php");
 
 use core\output\named_templatable;
 use core_courseformat\base as course_format;
-use format_vle\output\courseformat\format_vle_templatable;
+use format_vle\output\courseformat\format_vle_named_templatable;
 use format_vle\output\interfaces\format_vle_export_templatable;
 use moodle_url;
 use renderable;
@@ -45,7 +45,7 @@ use stdClass;
  */
 class cmlist extends \core_courseformat\output\local\content\section\cmlist implements named_templatable, renderable, format_vle_export_templatable {
     
-    use format_vle_templatable;
+    use format_vle_named_templatable;
 
     /** @var course_format the course format class */
     protected $format;

@@ -25,7 +25,7 @@ use stdClass;
  * @copyright 2022 Andrew Lyons <andrew@nicols.co.uk>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-trait format_vle_templatable {
+trait format_vle_named_templatable {
 
     /**
      * Get the name of the template to use for this templatable.

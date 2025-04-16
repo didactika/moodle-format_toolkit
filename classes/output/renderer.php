@@ -86,7 +86,7 @@ class renderer extends section_renderer
         if ($format->uses_course_index()) {
             include_course_editor($format);
             if (format_vle_is_allow_standart_view()){
-                return $this->render_from_template('format_vle/local/courseindex/drawer', []);
+                return $this->render_from_template('core_courseformat/local/courseindex/drawer', []);
             }
             else if (format_vle_is_allow_group_name_view()) {
                 return $this->render_from_template('format_vle/group_view/courseindex/drawer', []);

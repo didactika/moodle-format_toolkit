@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace core_courseformat\output\local\state;
+namespace format_vle\output\courseformat\state;
 
 use core_availability\info_section;
 use core_courseformat\base as course_format;
@@ -22,6 +22,7 @@ use section_info;
 use renderable;
 use stdClass;
 use context_course;
+use core_courseformat\output\local\content\section as section_base;
 
 /**
  * Contains the ajax update section structure.
@@ -30,7 +31,7 @@ use context_course;
  * @copyright 2021 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class section implements renderable {
+class section extends section_base implements renderable {
 
     /** @var course_format the course format class */
     protected $format;
@@ -52,7 +53,7 @@ class section implements renderable {
     /**
      * Export this data so it can be used as state object in the course editor.
      *
-     * @param renderer_base $output typically, the renderer that's calling this function
+     * @param \renderer_base $output typically, the renderer that's calling this function
      * @return array data context for a mustache template
      */
     public function export_for_template(\renderer_base $output): stdClass {
@@ -83,11 +84,15 @@ class section implements renderable {
             'rawtitle' => $section->name,
             'cmlist' => [],
             'visible' => !empty($section->visible),
-            'sectionurl' => course_get_url($course, $section->section)->out(),
+            'sectionurl' => course_get_url($course, $section->section, ['navigation' => true])->out(false),
             'current' => $format->is_section_current($section),
             'indexcollapsed' => $indexcollapsed,
             'contentcollapsed' => $contentcollapsed,
             'hasrestrictions' => $this->get_has_restrictions(),
+            'bulkeditable' => $this->is_bulk_editable(),
+            'component' => $section->component,
+            'itemid' => $section->itemid,
+            'parentsectionid' => $section->get_component_instance()?->get_parent_section()?->id,
         ];
 
         if (empty($modinfo->sections[$section->section])) {
@@ -102,6 +107,15 @@ class section implements renderable {
         }
 
         return $data;
+    }
+
+    /**
+     * Return if the section can be selected for bulk editing.
+     * @return bool if the section can be edited in bulk
+     */
+    protected function is_bulk_editable(): bool {
+        $section = $this->section;
+        return ($section->section != 0);
     }
 
     /**
