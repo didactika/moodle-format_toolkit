@@ -37,7 +37,7 @@ require_once($CFG->libdir . '/completionlib.php');
  * @copyright 2021 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class cm implements renderable {
+class cm extends \core_courseformat\output\local\state\cm {
     /**
      * Constructor.
      */
@@ -69,6 +69,7 @@ class cm implements renderable {
         $cm = $this->cm;
         $course = $format->get_course();
         $delegatedsectioninfo = $cm->get_delegated_section_info();
+        $theme = format_vle_get_current_theme();
 
         $data = (object)[
             'id' => $cm->id,
@@ -87,6 +88,10 @@ class cm implements renderable {
             'plugin' => 'mod_' . $cm->modname,
             // Activities with delegate section has some restriction to prevent structure loops.
             'hasdelegatedsection' => !empty($delegatedsectioninfo),
+            'langs' => cm::get_langs(),
+            'iconurl' => "$CFG->wwwroot/theme/image.php?theme=$theme&component=$cm->modname&image=monologo&filtericon=1",
+            'isstudent' => format_vle_is_student($USER->id, $course->id),
+            'isteacher' => format_vle_is_teacher($USER->id, $course->id),
         ];
 
         if (!empty($delegatedsectioninfo)) {
@@ -149,4 +154,36 @@ class cm implements renderable {
         // Regular users can only see restrictions if apply to them.
         return false;
     }
+
+    /**
+     * Retrieves languages from the names of the restricted groups.
+     *
+     * @return array List of language codes in uppercase.
+     */
+    private function get_langs(){
+      global $DB;
+      $langs = [];
+      $cm = $this->cm;
+
+      if (!empty ($cm->availability)) {
+        $availability = json_decode($cm->availability);
+        foreach ($availability->c as $condition) {
+          // Check if the condition type is 'group'
+          if ($condition->type == 'group') {
+            // Get the group name from the database.
+            $group = $DB->get_record('groups', array('id' => $condition->id), 'name');
+            if ($group) {
+              // Split the group name and take the part after the dot.
+              $parts = explode('.', $group->name);
+              if (count($parts) > 1) {
+                // Convert the part after the dot to uppercase and add it to the data.
+                array_push($langs, strtoupper($parts[1]));
+              }
+            }
+          }
+        }
+      }
+  
+      return $langs;
+  }
 }
