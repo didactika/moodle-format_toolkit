@@ -41,7 +41,6 @@
     }
 }}
 <div data-region="activity-information" data-activityname="{{activityname}}" class="activity-information">
-    {{#hascompletion}}
         {{#uservisible}}
             <div data-region="completion-info">
                 {{#isautomatic}}
@@ -53,14 +52,14 @@
                         {{/completiondetails}}
                     </div>
                 {{/isautomatic}}
-                {{^isautomatic}}
-                    {{#showmanualcompletion}}
+                {{! Manual completion button }}
+                {{#showmanualcompletion}}
+                    {{#istrackeduser}}
                         {{$ core_course/completion_manual }}
                             {{> core_course/completion_manual }}
                         {{/ core_course/completion_manual }}
-                    {{/showmanualcompletion}}
-                {{/isautomatic}}
+                    {{/istrackeduser}}
+                {{/showmanualcompletion}}
             </div>
         {{/uservisible}}
-    {{/hascompletion}}
 </div>

@@ -23,6 +23,10 @@
     border-radius: 9.5px;
   }
 
+  .current-badge{
+    display: none !important;
+  }
+
   .lang-container{
   gap: 5px;
   }

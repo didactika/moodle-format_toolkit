@@ -46,23 +46,25 @@
     }
 }}
 {{#url}}
+
     <div class="activity-instance d-flex flex-column align-self-start">
         <div class="activitytitle media {{textclasses}} modtype_{{modname}} position-relative align-self-start">
-            <div class="activityiconcontainer {{purpose}} courseicon align-self-start mr-2 d-flex align-self-center">
-                <img src="{{{icon}}}" class="activityicon {{iconclass}}"
-                     alt="{{#cleanstr}} activityicon, moodle, {{{pluginname}}} {{/cleanstr}}"
-                >
-            </div>
+            {{! Icon }}
+            {{#activityicon}}
+                {{$ core_courseformat/local/content/cm/cmicon }}
+                    {{> core_courseformat/local/content/cm/cmicon }}
+                {{/ core_courseformat/local/content/cm/cmicon }}
+            {{/activityicon}}
 
             {{#langs}}
-                <div class="group-view-lang-container bg-secondary rounded {{purpose}} courseicon align-self-start mr-2 d-flex align-self-center justify-content-center text-white p-1">
+                <div class="group-view-lang-container bg-primary rounded {{purpose}} courseicon align-self-start mr-2 d-flex align-self-center justify-content-center text-white p-1">
                     {{.}}
                 </div>
             {{/langs}}
 
             <div class="media-body align-self-center">
                 <div class="group-view-activityname">
-                    <span class="instancename">{{{pluginname}}}</span>
+                    <span class="instancename">{{pluginname}}</span>
                     {{#activityname}}{{{displayvalue}}}{{/activityname}}
                 </div>
             </div>

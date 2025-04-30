@@ -24,12 +24,8 @@
 
 namespace format_vle\output\courseformat\content\cm;
 
-use cm_info;
 use core\output\named_templatable;
-use core_courseformat\base as course_format;
-use format_vle\output\courseformat\format_vle_named_templatable;
 use renderable;
-use section_info;
 use stdClass;
 
 /**
@@ -41,56 +37,6 @@ use stdClass;
  */
 class cmname extends \core_courseformat\output\local\content\cm\cmname implements named_templatable, renderable {
 
-    use format_vle_named_templatable;
-
-    /** @var course_format the course format */
-    protected $format;
-
-    /** @var section_info the section object */
-    private $section;
-
-    /** @var cm_info the course module instance */
-    protected $mod;
-
-    /** @var array optional display options */
-    protected $displayoptions;
-
-    /** @var string the activity title output class name */
-    protected $titleclass;
-
-    /** @var string the activity icon output class name */
-    protected $iconclass;
-
-    /**
-     * Constructor.
-     *
-     * @param course_format $format the course format
-     * @param section_info $section the section info
-     * @param cm_info $mod the course module ionfo
-     * @param null $unused This parameter has been deprecated since 4.1 and should not be used anymore.
-     * @param array $displayoptions optional extra display options
-     */
-    public function __construct(
-        course_format $format,
-        section_info $section,
-        cm_info $mod,
-        ?bool $unused = null,
-        array $displayoptions = []
-    ) {
-        if ($unused !== null) {
-            debugging('Deprecated argument passed to ' . __FUNCTION__, DEBUG_DEVELOPER);
-        }
-
-        $this->format = $format;
-        $this->section = $section;
-        $this->mod = $mod;
-        $this->displayoptions = $displayoptions;
-
-        // Get the necessary classes.
-        $this->titleclass = $format->get_output_classname('content\\cm\\title');
-        $this->iconclass = $format->get_output_classname('content\\cm\\cmicon');
-    }
-
     /**
      * Export this data so it can be used as the context for a mustache template.
      *
@@ -98,61 +44,70 @@ class cmname extends \core_courseformat\output\local\content\cm\cmname implement
      * @return stdClass data context for a mustache template
      */
     public function export_for_template(\renderer_base $output): array {
+        global $CFG;
         $mod = $this->mod;
         $displayoptions = $this->displayoptions;
-
+    
         if (!$this->has_name()) {
-            // Nothing to be displayed to the user.
             return [];
         }
+    
+        $iconurl = $mod->get_icon_url();
+        $iconclass = $iconurl->get_param('filtericon') ? '' : 'nofilter';
 
+        $modurl = $CFG->wwwroot . "/mod/{$mod->modname}/view.php?id={$mod->id}";
+    
         $data = [
             'url' => $mod->url,
+            'icon' => $iconurl,
+            'iconclass' => $iconclass,
             'modname' => $mod->modname,
+            'modtype' => ucfirst($mod->modname),
+            'modurl' => $modurl,
             'textclasses' => $displayoptions['textclasses'] ?? '',
-            'activityicon' => $this->get_icon_data($output),
+            'pluginname' => get_string('pluginname', 'mod_' . $mod->modname),
+            'showpluginname' => $this->format->show_editor(),
+            'purpose' => plugin_supports('mod', $mod->modname, FEATURE_MOD_PURPOSE, MOD_PURPOSE_OTHER),
             'activityname' => $this->get_title_data($output),
+            'activityicon' => $this->get_icon_data(output: $output),
+            'langs' => $this->get_langs(),
         ];
-
+    
         return $data;
     }
-
+    
     /**
-     * Get the title data.
+     * Retrieves languages from the names of the restricted groups.
      *
-     * @param \renderer_base $output typically, the renderer that's calling this function
-     * @return array data context for a mustache template
+     * @return array List of language codes in uppercase.
      */
-    protected function get_title_data(\renderer_base $output): array {
-        $title = new $this->titleclass(
-            $this->format,
-            $this->section,
-            $this->mod,
-            $this->displayoptions
-        );
-        return (array) $title->export_for_template($output);
+    private function get_langs(): array {
+        global $DB;
+
+        $langs = [];
+        $mod = $this->mod;
+
+        if (!empty($mod->availability)) {
+            $availability = json_decode($mod->availability, true);
+
+            if (isset($availability['c']) && is_array($availability['c'])) {
+                foreach ($availability['c'] as $condition) {
+                    if (isset($condition['type']) && $condition['type'] === 'group' && isset($condition['id'])) {
+                        $group = $DB->get_record('groups', ['id' => $condition['id']], 'name');
+
+                        if ($group && !empty($group->name)) {
+                            $parts = explode('.', $group->name);
+
+                            if (count($parts) > 1) {
+                                $langs[] = strtoupper($parts[1]);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return $langs;
     }
 
-    /**
-     * Get the icon data.
-     *
-     * @param \renderer_base $output typically, the renderer that's calling this function
-     * @return array data context for a mustache template
-     */
-    protected function get_icon_data(\renderer_base $output): array {
-        $icon = new $this->iconclass(
-            $this->format,
-            $this->mod,
-        );
-        return (array) $icon->export_for_template($output);
-    }
-
-    /**
-     * Return if the activity has a visible name.
-     *
-     * @return bool if the title is visible.
-     */
-    public function has_name(): bool {
-        return $this->mod->is_visible_on_course_page() && $this->mod->url;
-    }
 }

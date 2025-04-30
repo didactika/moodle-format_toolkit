@@ -27,12 +27,11 @@ namespace format_vle\output\courseformat\content\section;
 require_once(__DIR__ . "/../../format_vle_named_templatable.php");
 require_once(__DIR__ . "/../../../interfaces/format_vle_export_templatable.php");
 
-use core\output\named_templatable;
 use core_courseformat\base as course_format;
 use format_vle\output\courseformat\format_vle_named_templatable;
 use format_vle\output\interfaces\format_vle_export_templatable;
 use moodle_url;
-use renderable;
+use \core_courseformat\output\local\content\section\cmlist as cmlist_base;
 use section_info;
 use stdClass;
 
@@ -43,7 +42,7 @@ use stdClass;
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class cmlist extends \core_courseformat\output\local\content\section\cmlist implements named_templatable, renderable, format_vle_export_templatable {
+class cmlist extends cmlist_base implements format_vle_export_templatable {
     
     use format_vle_named_templatable;
 
@@ -80,7 +79,6 @@ class cmlist extends \core_courseformat\output\local\content\section\cmlist impl
     
     public function export_for_group_name_view_template(\renderer_base $output): stdClass {
         global $USER;
-
         $format = $this->format;
         $section = $this->section;
         $modinfo = $format->get_modinfo();
@@ -137,4 +135,5 @@ class cmlist extends \core_courseformat\output\local\content\section\cmlist impl
 
             return $data;
     }
+
 }

@@ -19,7 +19,7 @@ namespace format_vle\output\courseformat;
 use stdClass;
 
 /**
- * Base templatable class for coursformat templateables which are typically overridden by course formats.
+ * Base templatable class for courseformat templateables which are typically overridden by course formats.
  *
  * @package   format_vle
  * @copyright 2022 Andrew Lyons <andrew@nicols.co.uk>
