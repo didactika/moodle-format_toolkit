@@ -21,36 +21,56 @@
 
     Example context (json):
     {
-        "cms": [
+    "cms": [
+        {
+        "groupname": "Announcements",
+        "items": [
             {
-                "cmitem": {
-                    "cmformat": {
-                        "cmname": "<a class=\"aalink\" href=\"#\"><span class=\"instancename\">Forum example</span></a>",
-                        "hasname": "true"
-                    },
-                    "id": 3,
-                    "module": "forum",
-                    "extraclasses": "newmessages"
-                }
+            "cmitem": {
+                "id": "3",
+                "anchor": "module-3",
+                "module": "forum",
+                "extraclasses": "newmessages",
+                "cmformat": {
+                "modname": "Forum",
+                "activityname": "Forum example",
+                "hasname": true
+                },
+                "hasurl": true
             },
-            {
-                "cmitem": {
-                    "cmformat": {
-                        "cmname": "<a class=\"aalink\" href=\"#\"><span class=\"instancename\">Assign example</span></a>",
-                        "hasname": "true"
-                    },
-                    "id": 4,
-                    "module": "assign",
-                    "extraclasses": ""
-                }
+            "moveurl": "#",
+            "modgroup": "General"
             }
-        ],
-        "hascms": true,
-        "showmovehere": true,
-        "movingstr": "Moving this activity: folder example",
-        "cancelcopyurl": "#",
-        "movetosectionurl": "#",
-        "strmovefull": "Move 'folder example' to this location"
+        ]
+        },
+        {
+        "groupname": "Practice activity",
+        "items": [
+            {
+            "cmitem": {
+                "id": "4",
+                "anchor": "module-4",
+                "module": "assign",
+                "extraclasses": "",
+                "cmformat": {
+                "modname": "Assignment",
+                "activityname": "Assign example",
+                "hasname": true
+                },
+                "hasurl": true
+            },
+            "moveurl": "#",
+            "modgroup": "General"
+            }
+        ]
+        }
+    ],
+    "hascms": true,
+    "showmovehere": true,
+    "strmovefull": "Move 'folder example' to this location",
+    "movetosectionurl": "#",
+    "movingstr": "Moving this activity: folder example",
+    "cancelcopyurl": "#"
     }
 }}
 {{#showmovehere}}
