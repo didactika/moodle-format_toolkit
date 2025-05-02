@@ -23,6 +23,12 @@
     border-radius: 9.5px;
   }
 
+
+  .contentwithoutlink{
+
+    padding-right: 0px !important;
+  }
+
   .current-badge{
     display: none !important;
   }
