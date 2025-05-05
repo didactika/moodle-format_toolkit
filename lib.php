@@ -493,7 +493,8 @@ function format_vle_has_permission($viewtype) {
  * @return bool True if allowed, false otherwise.
  */
 function format_vle_is_allow_group_name_view() {
-    return format_vle_has_permission('group_name_view');
+    global $PAGE;
+    return format_vle_has_permission('group_name_view') && !$PAGE->user_is_editing();
 }
 
 /**

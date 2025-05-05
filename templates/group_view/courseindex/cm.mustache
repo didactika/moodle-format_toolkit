@@ -33,6 +33,7 @@
         0 : "ES",
         1 : "EN"
         },
+        "purpose": "interactive"
         "iconurl": "#",
         "isstudent": false,
         "isteacher": true,
@@ -47,11 +48,10 @@
     id="{{uniqid}}-course-index-cm-{{id}}"
     data-for="cm"
     data-id="{{id}}"
-    {{! role="treeitem" Esto es un comentario}}
 >
     {{^hasdelegatedsection}}
         {{^isstudent}}
-            <span id="module-cm-{{id}}" class="collaboration courseicon mr-2 ml-2 d-flex" data-toggle="tooltip" data-original-title='{{module}}'><img src='{{{iconurl}}}' class="activityicon"/></span>
+            <span id="module-cm-{{id}}" class="activity-icon activityiconcontainer courseicon mr-2 ml-2 d-flex" data-toggle="tooltip" data-original-title='{{module}}'><img src='{{{iconurl}}}' class="activityicon"/></span>
         {{/isstudent}}
 
         {{^isstudent}}
