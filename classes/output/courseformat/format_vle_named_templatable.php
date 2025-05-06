@@ -40,7 +40,13 @@ trait format_vle_named_templatable {
         $matches = null;
 
         if (preg_match($specialrenderers, $fullpath, $matches)) {
-            $templateBase = format_vle_is_allow_group_name_view() ? "format_vle/group_view/" : "format_vle/local/";
+            if (format_vle_is_allow_group_name_view()) {
+                $templateBase = "format_vle/group_view/";
+            } else if (format_vle_is_allow_section_navigation_view()) {
+                $templateBase = "format_vle/section_navigation/";
+            } else {
+                $templateBase = "format_vle/local/";
+            }
             return "$templateBase{$matches['template']}";
         }
 

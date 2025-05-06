@@ -57,10 +57,6 @@
     }
   }
 
-  .course-section-header {
-    display: none !important;
-  }
-
   [data-for="sectioninfo"] {
     display: none;
   }

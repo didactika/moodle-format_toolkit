@@ -105,4 +105,12 @@
             {{> format_vle/local/content/section/content }}
         {{/ format_vle/local/content/section/content }}
     </div>
+
+    {{#insertafter}}
+        {{#numsections}}
+            {{$ core_courseformat/local/content/addsection}}
+                {{> core_courseformat/local/content/section/addsectiondivider }}
+            {{/ core_courseformat/local/content/addsection}}
+        {{/numsections}}
+    {{/insertafter}}
 </li>
