@@ -76,14 +76,6 @@
   }
 }
 
-li.activity:not(.modtype_label) {
-  border-bottom: 1px solid var(--bordercolor);
-
-  .activity-item {
-    border: 0px;
-  }
-}
-
 .activity {
   .activity-item {
     padding-left: 5px;
