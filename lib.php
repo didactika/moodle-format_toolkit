@@ -548,3 +548,25 @@ function format_vle_get_current_theme() {
 
     return get_config('core', 'theme');
 }
+
+/**
+ * Returns the section ID of the first visible (non-zero) section of the course.
+ *
+ * @param stdClass $course The course object.
+ * @return int|null The ID of the first visible section, or null if none found.
+ */
+function format_vle_get_first_visible_section_id(stdClass $course): ?int {
+    global $DB;
+
+    $sections = $DB->get_records('course_sections', ['course' => $course->id], 'section ASC');
+
+    foreach ($sections as $section) {
+        if (!$section->visible) {
+            continue;
+        }
+
+        return $section->id;
+    }
+
+    return null;
+}

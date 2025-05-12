@@ -35,14 +35,14 @@
     <div class="prevsection">
         {{#hasprevious}}
         <a href="{{{previousurl}}}" class="{{#previoushidden}} dimmed_text {{/previoushidden}}">
-            <span class="larrow">{{{larrow}}}</span>{{{previousname}}}
+            <span class="larrow"><i class="icon fa fa-chevron-left fa-fw " aria-hidden="true"></i></span>{{{previousname}}}
         </a>
         {{/hasprevious}}
     </div>
     <div class="nextsection">
         {{#hasnext}}
         <a href="{{{nexturl}}}" class="{{#nexthidden}} dimmed_text {{/nexthidden}}">
-            <span class="rarrow">{{{rarrow}}}</span>{{{nextname}}}
+            {{{nextname}}} <span class="rarrow"><i class="icon fa fa-chevron-right fa-fw " aria-hidden="true"></i></span>
         </a>
         {{/hasnext}}
     </div>
