@@ -184,9 +184,9 @@
     {{#hasnavigation}}
     <div class="single-section">
         {{#sectionnavigation}}
-            {{$ core_courseformat/local/content/sectionnavigation }}
-                {{> core_courseformat/local/content/sectionnavigation }}
-            {{/ core_courseformat/local/content/sectionnavigation }}
+            {{$ format_vle/section_navigation/content/sectionnavigation }}
+                {{> format_vle/section_navigation/content/sectionnavigation }}
+            {{/ format_vle/section_navigation/content/sectionnavigation }}
         {{/sectionnavigation}}
         <ul class="{{format}}">
         {{#singlesection}}
@@ -195,11 +195,6 @@
             {{/ core_courseformat/local/content/section }}
         {{/singlesection}}
         </ul>
-        {{#sectionselector}}
-            {{$ core_courseformat/local/content/sectionselector }}
-                {{> core_courseformat/local/content/sectionselector }}
-            {{/ core_courseformat/local/content/sectionselector }}
-        {{/sectionselector}}
     </div>
     {{/hasnavigation}}
     {{#numsections}}

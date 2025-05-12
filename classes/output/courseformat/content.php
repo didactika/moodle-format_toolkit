@@ -39,7 +39,8 @@ use renderer_base;
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class content extends content_base implements format_vle_export_templatable {
+class content extends content_base implements format_vle_export_templatable
+{
     use format_vle_named_templatable;
 
     /**
@@ -53,11 +54,28 @@ class content extends content_base implements format_vle_export_templatable {
      * @param renderer_base $output typically, the renderer that's calling this function
      * @return stdClass data context for a mustache template
      */
-    public function export_for_template(renderer_base $output) {
+    public function export_for_template(renderer_base $output)
+    {
         global $PAGE;
         $PAGE->requires->js_call_amd('format_vle/mutations', 'init');
         $PAGE->requires->js_call_amd('format_vle/section', 'init');
-        return parent::export_for_template($output);
+        $format = $this->format;
+
+        $data = parent::export_for_template($output);
+
+        // Add section navigation to singles section view
+        if(format_vle_is_allow_section_navigation_view()){
+            if ($this->format->get_sectionid()) {
+                $singlesectionnum = $this->format->get_sectionnum();
+
+                $sectionnavigation = new $this->sectionnavigationclass($format, $singlesectionnum);
+                $data->sectionnavigation = $sectionnavigation->export_for_template($output);
+
+                $sectionselector = new $this->sectionselectorclass($format, $sectionnavigation);
+                $data->sectionselector = $sectionselector->export_for_template($output);
+            }
+        }
+        return $data;
     }
 
 }
