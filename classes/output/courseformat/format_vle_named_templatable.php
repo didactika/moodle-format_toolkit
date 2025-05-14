@@ -26,7 +26,7 @@ use stdClass;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 trait format_vle_named_templatable {
-
+    protected $format;
     /**
      * Get the name of the template to use for this templatable.
      *
@@ -41,7 +41,7 @@ trait format_vle_named_templatable {
 
         if (preg_match($specialrenderers, $fullpath, $matches)) {
             if (format_vle_is_allow_group_name_view()) {
-                $templateBase = "format_vle/group_view/";
+                $templateBase = "format_vle/group_name/";
             } else if (format_vle_is_allow_section_navigation_view()) {
                 $templateBase = "format_vle/section_navigation/";
             } else {
@@ -63,7 +63,15 @@ trait format_vle_named_templatable {
         return parent::export_for_template($output);
     }
 
-    
+    /**
+     * Exports data for the group name view template.
+     *
+     * @param renderer_base $output The renderer instance.
+     * @return stdClass The exported data.
+     */
+    public function export_for_section_navigation_view_template(\renderer_base $output): stdClass {
+        return parent::export_for_template($output);
+    }
 
 
     /**
@@ -73,13 +81,14 @@ trait format_vle_named_templatable {
      * @return stdClass data context for a mustache template
      */
     public function export_for_template(\renderer_base $output): stdClass {
-
-        if (format_vle_is_allow_group_name_view()) {
-            $data = $this->export_for_group_name_view_template($output);
-        } else {
+        if (format_vle_is_allow_standart_view()) {
             $data = parent::export_for_template($output);
+        } else if (format_vle_is_allow_section_navigation_view()) {
+            $data = $this->export_for_section_navigation_view_template($output);
+        } else if(format_vle_is_allow_group_name_view()) {
+            $data = $this->export_for_group_name_view_template($output);
         }
-
+            
         return $data;
     }
 

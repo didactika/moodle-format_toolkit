@@ -60,7 +60,7 @@
 
         {{#url}}
             {{#uservisible}}
-                <a class="courseindex-link text-truncate mr-1" href="{{{url}}}" data-for="cm_name" tabindex="-1" data-toggle="tooltip" data-placement="bottom" data-original-title='{{name}}'>
+                <a class="courseindex-link text-truncate mr-1 {{#isstudent}} ml-3 {{/isstudent}}" href="{{{url}}}" data-for="cm_name" tabindex="-1" data-toggle="tooltip" data-placement="bottom" data-original-title='{{name}}'>
                     {{{name}}}
                 </a>
             {{/uservisible}}

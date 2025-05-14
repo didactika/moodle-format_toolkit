@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template core_courseformat/local/content/delegatedsection
+    @template core_courseformat/local/content/section
 
     Displays a course section.
 
@@ -26,17 +26,27 @@
     {
         "num": 3,
         "id": 35,
-        "sectionname": "Section title",
         "controlmenu": "[tools menu]",
         "header": {
             "name": "Section title",
             "title": "<a href=\"http://moodle/course/view.php?id=5#section-0\">Section title</a>",
             "url": "#",
-            "ishidden": true,
-            "headinglevel": 3
+            "ishidden": true
         },
         "cmlist": {
             "cms": [
+                {
+                    "cmitem": {
+                        "cmformat": {
+                            "cmname": "<a class=\"aalink\" href=\"#\"><span class=\"instancename\">Forum example</span></a>",
+                            "hasname": "true"
+                        },
+                        "id": 3,
+                        "module": "forum",
+                        "anchor": "activity-3",
+                        "extraclasses": "newmessages"
+                    }
+                },
                 {
                     "cmitem": {
                         "cmformat": {
@@ -56,7 +66,7 @@
         "iscurrent": true,
         "currentlink": "<span class=\"accesshide\">This topic</span>",
         "availability": {
-            "info": "<span class=\"badge bg-info\">Hidden from students</span>",
+            "info": "<span class=\"badge badge-info\">Hidden from students</span>",
             "hasavailability": true
         },
         "summary": {
@@ -68,28 +78,37 @@
         },
         "cmcontrols": "[Add an activity or resource]",
         "iscoursedisplaymultipage": true,
-        "sectionreturnnum": 0,
+        "sectionreturnid": 0,
         "contentcollapsed": false,
+        "insertafter": true,
+        "numsections": 42,
         "sitehome": false,
         "highlightedlabel" : "Highlighted"
     }
 }}
-<ul class="p-0">
-    <li id="section-{{num}}"
-        class="section course-section main {{#onlysummary}} section-summary {{/onlysummary}} clearfix
-                {{#ishidden}} hidden {{/ishidden}} {{#iscurrent}}{{^displayonesection}} current {{/displayonesection}}{{/iscurrent}}
-                {{#isstealth}} orphaned {{/isstealth}} delegated-section"
-        data-sectionid="{{num}}"
-        data-sectionreturnnum="{{sectionreturnnum}}"
-        data-for="section"
-        data-id="{{id}}"
-        data-number="{{num}}"
-        data-sectionname="{{sectionname}}"
-    >
-        <div class="section-item">
-            {{$ format_vle/group_view/content/section/content }}
-                {{> format_vle/group_view/content/section/content }}
-            {{/ format_vle/group_view/content/section/content }}
-        </div>
-    </li>
-</ul>
+<li id="section-{{num}}"
+    class="section course-section main {{#onlysummary}} section-summary {{/onlysummary}} clearfix
+            {{#ishidden}} hidden {{/ishidden}} {{#iscurrent}}{{^displayonesection}} current {{/displayonesection}}{{/iscurrent}}
+            {{#isstealth}} orphaned {{/isstealth}}"
+    data-sectionid="{{num}}"
+    data-sectionreturnnum="{{sectionreturnnum}}"
+    data-for="section"
+    data-id="{{id}}"
+    data-number="{{num}}"
+    data-sectionname="{{sectionname}}"
+    {{#isstealth}} data-orphan="true" {{/isstealth}}
+>
+    <div class="section-item">
+        {{$ format_vle/group_name/content/section/content }}
+            {{> format_vle/group_name/content/section/content }}
+        {{/ format_vle/group_name/content/section/content }}
+    </div>
+
+    {{#insertafter}}
+        {{#numsections}}
+            {{$ core_courseformat/local/content/addsection}}
+                {{> core_courseformat/local/content/section/addsectiondivider }}
+            {{/ core_courseformat/local/content/addsection}}
+        {{/numsections}}
+    {{/insertafter}}
+</li>

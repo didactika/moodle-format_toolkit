@@ -10,13 +10,13 @@
   }
 }
 
-#page-course-view-vle {
+#page-course-view-section-vle {
   .header_custom {
       display: flex !important;
   }
 }
 
-#page-course-view-vle .completion_index {
+#page-course-view-section-vle .completion_index {
   display: flex !important;
 }
 
@@ -26,6 +26,11 @@
       [data-toggle="collapse"] {
         display: none;
       }
+    .delegated-section{
+      [data-toggle="collapse"] {
+        display: block;
+      }
+    }
     }
   }
 }
@@ -72,6 +77,22 @@
           }
         }
       }
+    }
+  }
+}
+
+.collapseall {
+  display: none !important;
+}
+
+.expandall{
+  display: none !important;
+}
+
+#page-course-view-section-vle {
+  .course-content {
+    ul.vle {
+      padding-left: 0px;
     }
   }
 }
@@ -155,9 +176,13 @@
     padding: 0px;
     background-color: transparent;
 
-    #page-navbar {
+  #page-navbar .breadcrumb .breadcrumb-item:first-child {
       display: none;
-    }
+  }
+
+  #page-navbar .breadcrumb .breadcrumb-item:nth-child(2)::before {
+      display: none;
+  }
 
     .secondary-navigation {
       margin-top: 5px;
@@ -232,8 +257,4 @@
       }
     }
   }
-}
-
-#collapsesections{
-  display: none;
 }
