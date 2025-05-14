@@ -40,17 +40,22 @@ trait format_vle_named_templatable {
         $matches = null;
 
         if (preg_match($specialrenderers, $fullpath, $matches)) {
-            if (format_vle_is_allow_group_name_view()) {
-                $templateBase = "format_vle/group_name/";
-            } else if (format_vle_is_allow_section_navigation_view()) {
-                $templateBase = "format_vle/section_navigation/";
-            } else {
-                $templateBase = "format_vle/local/";
-            }
+            $templateBase = "format_vle/" . strtolower($this->format->get_active_view()) . "/";
+
             return "$templateBase{$matches['template']}";
         }
 
         throw new \coding_exception("Unable to determine template name for class " . get_class($this));
+    }
+
+    /**
+     * Exports data for the standart view template.
+     *
+     * @param renderer_base $output The renderer instance.
+     * @return stdClass The exported data.
+     */
+    public function export_for_standart_view_template(\renderer_base $output): stdClass {
+        return parent::export_for_template($output);
     }
 
     /**
@@ -64,7 +69,7 @@ trait format_vle_named_templatable {
     }
 
     /**
-     * Exports data for the group name view template.
+     * Exports data for the section navigation view template.
      *
      * @param renderer_base $output The renderer instance.
      * @return stdClass The exported data.
@@ -81,15 +86,15 @@ trait format_vle_named_templatable {
      * @return stdClass data context for a mustache template
      */
     public function export_for_template(\renderer_base $output): stdClass {
-        if (format_vle_is_allow_standart_view()) {
-            $data = parent::export_for_template($output);
-        } else if (format_vle_is_allow_section_navigation_view()) {
-            $data = $this->export_for_section_navigation_view_template($output);
-        } else if(format_vle_is_allow_group_name_view()) {
-            $data = $this->export_for_group_name_view_template($output);
+        $active_view = strtolower($this->format->get_active_view());
+
+        $method_name = "export_for_{$active_view}_view_template";
+
+        if (method_exists($this, $method_name)) {
+            return $this->$method_name($output);
         }
-            
-        return $data;
+
+        return new stdClass();
     }
 
 }

@@ -82,7 +82,6 @@ class renderer extends section_renderer
      */
     public function course_index_drawer(course_format $format): ?string
     {
-        global $PAGE;
         if ($format->uses_course_index()) {
             include_course_editor($format);
 
