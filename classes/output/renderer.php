@@ -90,7 +90,7 @@ class renderer extends section_renderer
                 $this->page->requires->css('/course/format/vle/styles/section_navigation.css');
                 return $this->render_from_template('format_vle/section_navigation/courseindex/drawer', []);
             }
-            return $this->render_from_template('format_vle/local/courseindex/drawer', []);
+            return $this->render_from_template('format_vle/standart/courseindex/drawer', []);
         }
         return "";
     }

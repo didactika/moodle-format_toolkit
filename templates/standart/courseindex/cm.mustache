@@ -109,13 +109,13 @@
 
     {{#hasdelegatedsection}}
         {{#sectioninfo}}
-            {{> format_vle/local/courseindex/section }}
+            {{> format_vle/standart/courseindex/section }}
         {{/sectioninfo}}
     {{/hasdelegatedsection}}
 </li>
 
 {{#js}}
-require(['format_vle/local/courseindex/cm'], function(component) {
+require(['format_vle/standart/courseindex/cm'], function(component) {
     component.init('{{uniqid}}-course-index-cm-{{id}}');
 });
 {{/js}}

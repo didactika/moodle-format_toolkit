@@ -16,7 +16,7 @@
 /**
  * Course index placeholder replacer.
  *
- * @module     format_vle/local/courseindex/placeholder
+ * @module     format_vle/standart/courseindex/placeholder
  * @class      core_courseformat/local/courseindex/placeholder
  * @copyright  2021 Ferran Recio <ferran@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -93,7 +93,7 @@ export default class Component extends BaseComponent {
     try {
       // To render an HTML into our component we just use the regular Templates module.
       const { html, js } = await Templates.renderForPromise(
-        "format_vle/local/courseindex/courseindex",
+        "format_vle/standart/courseindex/courseindex",
         data
       );
       Templates.replaceNode(this.element, html, js);
