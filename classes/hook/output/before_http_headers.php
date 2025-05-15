@@ -3,6 +3,9 @@ namespace format_vle\hook\output;
 
 use core\hook\output\before_http_headers as before_http_headers_hook;
 use moodle_url;
+require_once($CFG->dirroot.'/course/format/vle/constants.php');
+
+use format_vle\CONSTANTS;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -22,8 +25,10 @@ final class before_http_headers {
     public static function redirect_to_section(before_http_headers_hook $hook): void {
         global $PAGE, $COURSE;
 
+        $format = course_get_format($COURSE);
+
         if ($PAGE->pagetype === 'course-view-vle' && $COURSE->format === 'vle') {
-            if (format_vle_is_allow_section_navigation_view()) {
+            if ($format->get_active_view() == CONSTANTS::VIEW_SECTION_NAVIGATION) {
                 $firstsectionid = format_vle_get_first_visible_section_id($COURSE);
 
                 if ($firstsectionid) {
@@ -32,6 +37,16 @@ final class before_http_headers {
                     redirect(new \moodle_url('/course/view.php', ['id' => $COURSE->id]));
                 }
             }
+        }
+    }
+
+    public static function add_view_body_class(before_http_headers_hook $hook){
+        global $PAGE, $COURSE;
+
+        if($COURSE->format === 'vle'){
+            $format = course_get_format($PAGE->course);
+            $activeview = $format->get_active_view();
+            $PAGE->add_body_class(strtolower($activeview) . '_view');
         }
     }
 }

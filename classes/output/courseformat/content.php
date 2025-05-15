@@ -31,6 +31,9 @@ use format_vle\output\interfaces\format_vle_export_templatable;
 use stdClass;
 use core_courseformat\output\local\content as content_base;
 use renderer_base;
+require_once($CFG->dirroot.'/course/format/vle/constants.php');
+
+use format_vle\CONSTANTS;
 
 /**
  * Base class to render a course content.
@@ -56,15 +59,17 @@ class content extends content_base implements format_vle_export_templatable
      */
     public function export_for_template(renderer_base $output)
     {
-        global $PAGE;
+        global $PAGE, $COURSE;
         $PAGE->requires->js_call_amd('format_vle/mutations', 'init');
         $PAGE->requires->js_call_amd('format_vle/section', 'init');
         $format = $this->format;
 
         $data = parent::export_for_template($output);
 
+        $format = course_get_format($COURSE);
+
         // Add section navigation to singles section view
-        if(format_vle_is_allow_section_navigation_view()){
+        if($format->get_active_view() == CONSTANTS::VIEW_SECTION_NAVIGATION){
             if ($this->format->get_sectionid()) {
                 $singlesectionnum = $this->format->get_sectionnum();
 
