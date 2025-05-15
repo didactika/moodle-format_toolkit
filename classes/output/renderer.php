@@ -82,15 +82,12 @@ class renderer extends section_renderer
      */
     public function course_index_drawer(course_format $format): ?string
     {
-        if ($format->uses_course_index()) {
-            include_course_editor($format);
-
-            if (format_vle_is_allow_section_navigation_view()) {
-                $this->page->requires->css('/course/format/vle/styles/section_navigation.css');
-                return $this->render_from_template('format_vle/section_navigation/courseindex/drawer', []);
-            }
-            return $this->render_from_template('format_vle/standart/courseindex/drawer', []);
+        if (!$format->uses_course_index()) {
+            return '';
         }
-        return "";
+        include_course_editor($format);
+        $view = strtolower($format->get_active_view());
+        $template = "format_vle/{$view}/courseindex/drawer";
+        return $this->render_from_template($template, []);
     }
 }
