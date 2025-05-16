@@ -18,13 +18,12 @@ namespace format_vle\output\courseformat\state;
 
 use core_courseformat\base as course_format;
 use completion_info;
-use core_courseformat\sectiondelegate;
 use renderer_base;
 use section_info;
 use cm_info;
-use renderable;
 use stdClass;
 use core_availability\info_module;
+use \core_courseformat\output\local\state\cm as cm_base;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -37,24 +36,7 @@ require_once($CFG->libdir . '/completionlib.php');
  * @copyright 2021 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class cm extends \core_courseformat\output\local\state\cm {
-    /**
-     * Constructor.
-     */
-    public function __construct(
-        /** @var course_format $format The course format. */
-        protected course_format $format,
-        /** @var section_info $section The section data. */
-        protected section_info $section,
-        /** @var cm_info $cm The course module data. */
-        protected cm_info $cm,
-        /** @var bool $exportcontent False if pre-rendered cmitem HTML content must be exported. */
-        protected bool $exportcontent = false,
-        /** @var ?bool $istrackeduser If is_tracked_user is pre-computed for this CM's course, it can be provided here. */
-        protected ?bool $istrackeduser = null,
-    ) {
-    }
-
+class cm extends cm_base {
     /**
      * Export this data so it can be used as state object in the course editor.
      *
@@ -89,10 +71,11 @@ class cm extends \core_courseformat\output\local\state\cm {
             // Activities with delegate section has some restriction to prevent structure loops.
             'hasdelegatedsection' => !empty($delegatedsectioninfo),
             'langs' => cm::get_langs(),
-            'iconurl' => "$CFG->wwwroot/theme/image.php?theme=$theme&component=$cm->modname&image=monologo&filtericon=1",
+            'icon' => "$CFG->wwwroot/theme/image.php?theme=$theme&component=$cm->modname&image=monologo&filtericon=1",
             'purpose' => plugin_supports('mod', $cm->modname, FEATURE_MOD_PURPOSE, MOD_PURPOSE_OTHER),
             'isstudent' => format_vle_is_student($USER->id, $course->id),
             'isteacher' => format_vle_is_teacher($USER->id, $course->id),
+            'branded' => get_config('format_vle', 'brandedicons') === '1',
         ];
 
         if (!empty($delegatedsectioninfo)) {
@@ -125,35 +108,6 @@ class cm extends \core_courseformat\output\local\state\cm {
         $data->allowstealth = !empty($CFG->allowstealth) && $format->allow_stealth_module_visibility($cm, $section);
 
         return $data;
-    }
-
-    /**
-     * Return if the activity has a restrictions icon displayed or not.
-     *
-     * @return bool if the activity has visible restrictions for the user.
-     */
-    protected function get_has_restrictions(): bool {
-        global $CFG;
-        $cm = $this->cm;
-
-        if (empty($cm->visible) || empty($CFG->enableavailability)) {
-            return false;
-        }
-        // Nothing to be displayed to the user.
-        if (!$cm->is_visible_on_course_page()) {
-            return false;
-        }
-        // Not allowed to see the module but might be allowed to see some availability.
-        if (!$cm->uservisible) {
-            return !empty($cm->availableinfo);
-        }
-        // Content editors can see all restrictions if the activity is visible.
-        if (has_capability('moodle/course:viewhiddenactivities', $cm->context)) {
-            $ci = new info_module($cm);
-            return !empty($ci->get_full_information());
-        }
-        // Regular users can only see restrictions if apply to them.
-        return false;
     }
 
     /**

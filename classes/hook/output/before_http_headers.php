@@ -25,9 +25,8 @@ final class before_http_headers {
     public static function redirect_to_section(before_http_headers_hook $hook): void {
         global $PAGE, $COURSE;
 
-        $format = course_get_format($COURSE);
-
         if ($PAGE->pagetype === 'course-view-vle' && $COURSE->format === 'vle') {
+            $format = course_get_format($COURSE);
             if ($format->get_active_view() == CONSTANTS::VIEW_SECTION_NAVIGATION) {
                 $firstsectionid = format_vle_get_first_visible_section_id($COURSE);
 

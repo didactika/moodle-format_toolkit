@@ -45,7 +45,7 @@
 >
     {{^hasdelegatedsection}}
         {{^isstudent}}
-            <span id="module-cm-{{id}}" class="collaboration courseicon mr-2 ml-2 d-flex" data-toggle="tooltip" data-original-title='{{module}}'><img src='{{{iconurl}}}' class="activityicon"/></span>
+            <span id="module-cm-{{id}}" class="activityiconcontainer collaboration courseicon mr-2 ml-2 d-flex {{purpose}} {{#branded}}isbranded{{/branded}}" data-toggle="tooltip" data-original-title='{{module}}'><img src='{{{icon}}}' class="activityicon"/></span>
         {{/isstudent}}
 
         {{^isstudent}}

@@ -78,4 +78,11 @@ if ($ADMIN->fulltree) {
         $optionsRoles
     );
     $settings->add($setting);
+
+    $settings->add(new admin_setting_configcheckbox(
+        'format_vle/brandedicons',
+        new lang_string('setting:brandedicons', 'format_vle'),
+        new lang_string('setting:brandedicons_desc', 'format_vle'),
+        0
+    ));
 }
