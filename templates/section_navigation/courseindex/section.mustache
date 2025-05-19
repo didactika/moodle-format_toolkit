@@ -94,8 +94,13 @@
            data-for="section_title" tabindex="-1">
             <span class="text-truncate w-75">{{{title}}}</span>
             <div class="completion_index ml-auto d-none">
-                <span class="badge badge-primary ml-2 px-2 rounded-pill"></span>
-                <i class="fa fa-check d-none"></i>
+            {{#pending}}
+                <span class="badge badge-primary ml-2 px-2 rounded-pill">{{pending}}</span>
+            {{/pending}}
+            
+            {{^pending}}
+                <i class="fa fa-check"></i>
+            {{/pending}}
             </div>
         </a>
     </div>
