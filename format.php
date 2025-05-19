@@ -57,7 +57,7 @@ if(format_vle_is_student($USER->id, $course->id)){
     $PAGE->requires->js_init_code("document.addEventListener('DOMContentLoaded', function() {
         var nav = document.querySelector('.secondary-navigation');
         if (nav) {
-            nav.style.display = 'none';
+            nav.remove();
         }
     });");
 }

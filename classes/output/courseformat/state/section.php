@@ -47,9 +47,9 @@ class section extends \core_courseformat\output\local\state\section {
      * @return int
      * @throws \coding_exception
      */
-    protected function count_pending_activities(?int $userid = null): int {
+    protected function count_pending_activities(): int {
         global $USER;
-        $userid     = $userid ?? $USER->id;
+        $userid     = $USER->id;
         $course     = $this->format->get_course();
         $modinfo    = $this->format->get_modinfo();
         $sectionno  = $this->section->section;

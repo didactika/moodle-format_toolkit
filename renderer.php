@@ -24,3 +24,12 @@
  */
 
 defined('MOODLE_INTERNAL') || die();
+
+global $PAGE, $COURSE;
+
+$PAGE->requires->js_call_amd('format_vle/customHeader', 'init', [(object)[
+    'fullname' => $COURSE->fullname,
+    'shortname' => $COURSE->shortname,
+    'sectionname' => format_vle_get_section_name($COURSE) ?: null,
+    'modname' => format_vle_get_module_name($COURSE) ?: null,
+]]);

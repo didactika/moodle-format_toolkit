@@ -217,3 +217,68 @@ function format_vle_get_first_visible_section_id(stdClass $course): ?int {
 
     return null;
 }
+
+/**
+ * Gets the visible name of a course section based on the 'id' URL parameter,
+ * only if currently viewing a course section page.
+ *
+ * @param stdClass $course The course object.
+ * @return string|null The visible name of the section or null if not on a section page or not found.
+ */
+function format_vle_get_section_name(stdClass $course): ?string {
+    global $DB, $CFG, $PAGE;
+
+    require_once($CFG->dirroot . '/course/lib.php');
+
+    if (basename($PAGE->url->get_path()) !== 'section.php') {
+        return null;
+    }
+
+    $sectionid = optional_param('id', null, PARAM_INT);
+    if ($sectionid === null) {
+        return null;
+    }
+
+    $section = $DB->get_record('course_sections', ['id' => $sectionid, 'course' => $course->id], '*', IGNORE_MISSING);
+    if (!$section) {
+        return null;
+    }
+
+    return get_section_name($course, $section);
+}
+
+/**
+ * Gets the visible name of the current module based on the 'id' URL parameter,
+ * only if currently viewing a module page (not the main course page).
+ *
+ * @param stdClass $course The course object.
+ * @return string|null The visible name of the module or null if not on a module page or not found.
+ */
+function format_vle_get_module_name(stdClass $course): ?string {
+    global $CFG, $PAGE;
+
+    require_once($CFG->dirroot . '/course/lib.php');
+
+    $path = $PAGE->url->get_path();
+
+    if (!(
+        preg_match('#^/mod/[^/]+/view\.php$#', $path) ||
+        preg_match('#^/course/modedit\.php$#', $path)
+    )) {
+        return null;
+    }
+
+    $cmid = optional_param('id', null, PARAM_INT);
+    if ($cmid === null) {
+        return null;    
+    }
+
+    try {
+        $cm = get_coursemodule_from_id('', $cmid, 0, false, MUST_EXIST);
+        $modinfo = get_fast_modinfo($course);
+        $cminfo = $modinfo->get_cm($cmid);
+        return $cminfo->name ?? ucfirst($cm->modname);
+    } catch (Exception $e) {
+        return null;
+    }
+}
