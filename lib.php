@@ -284,37 +284,37 @@ function format_vle_get_section_name(stdClass $course): ?string {
     return get_section_name($course, $section);
 }
 
-/**
- * Gets the visible name of the current module based on the 'id' URL parameter,
- * only if currently viewing a module page (not the main course page).
- *
- * @param stdClass $course The course object.
- * @return string|null The visible name of the module or null if not on a module page or not found.
- */
-function format_vle_get_module_name(stdClass $course): ?string {
-    global $CFG, $PAGE;
-
-    require_once($CFG->dirroot . '/course/lib.php');
+function format_vle_get_module_info(stdClass $course): ?array {
+    global $PAGE, $OUTPUT;
 
     $path = $PAGE->url->get_path();
-
-    if (!(
-        preg_match('#^/mod/[^/]+/view\.php$#', $path) ||
-        preg_match('#^/course/modedit\.php$#', $path)
-    )) {
+    if (!preg_match('#^/mod/[^/]+/view\.php$|^/course/modedit\.php$#', $path)) {
         return null;
     }
 
-    $cmid = optional_param('id', null, PARAM_INT);
-    if ($cmid === null) {
-        return null;    
-    }
+    $cmid = optional_param('id', 0, PARAM_INT);
+    if (!$cmid) return null;
 
     try {
-        $cm = get_coursemodule_from_id('', $cmid, 0, false, MUST_EXIST);
-        $modinfo = get_fast_modinfo($course);
-        $cminfo = $modinfo->get_cm($cmid);
-        return $cminfo->name ?? ucfirst($cm->modname);
+        $cm = get_fast_modinfo($course)->get_cm($cmid);
+        if (!$cm->uservisible) return null;
+
+        $iconurl = $cm->get_icon_url();
+        $iconhtml = \html_writer::empty_tag('img', [
+            'src' => $iconurl,
+            'alt' => get_string('modulename', $cm->modname),
+            'class' => 'activityicon'
+        ]);
+
+        $iconlink = \html_writer::link(
+            new \moodle_url('/mod/' . $cm->modname . '/view.php', ['id' => $cmid]),
+            $iconhtml
+        );
+
+        return [
+            'name' => $cm->get_formatted_name(),
+            'iconhtml' => $iconlink,
+        ];
     } catch (Exception $e) {
         return null;
     }

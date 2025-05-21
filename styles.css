@@ -622,3 +622,9 @@ body.section_navigation_view.path-course{
     display: none;
   }
 }
+
+format-vle body.single-section-page{
+  .course-section {
+      margin-top: 0rem;
+  }
+}

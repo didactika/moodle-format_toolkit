@@ -27,10 +27,14 @@ defined('MOODLE_INTERNAL') || die();
 
 global $PAGE, $COURSE;
 
+$modinfo = format_vle_get_module_info($COURSE);
+
 $PAGE->requires->js_call_amd('format_vle/customHeader', 'init', [(object)[
     'fullname' => $COURSE->fullname,
     'shortname' => $COURSE->shortname,
     'sectionname' => format_vle_get_section_name($COURSE) ?: null,
-    'modname' => format_vle_get_module_name($COURSE) ?: null,
+    'modname'     => $modinfo['name'] ?? null,
+    'icon'     => $modinfo['iconhtml'] ?? null,
     'backlink' => format_vle_get_back_link($COURSE)->out() ?: null,
+    'branded' => get_config('format_vle', 'brandedicons') === '1',
 ]]);
