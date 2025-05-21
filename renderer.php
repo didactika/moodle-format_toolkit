@@ -32,4 +32,5 @@ $PAGE->requires->js_call_amd('format_vle/customHeader', 'init', [(object)[
     'shortname' => $COURSE->shortname,
     'sectionname' => format_vle_get_section_name($COURSE) ?: null,
     'modname' => format_vle_get_module_name($COURSE) ?: null,
+    'backlink' => format_vle_get_back_link($COURSE)->out() ?: null,
 ]]);

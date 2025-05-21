@@ -8,12 +8,22 @@ export const init = (courseInfo) => {
         return;
     }
 
-    const breadcrumbElement = document.querySelector('.breadcrumb');
-    const breadcrumbHtml = breadcrumbElement ? breadcrumbElement.outerHTML : '';
+    const sectionNavigation = document.querySelector('.section-navigation');
+    let sectionNavigationHtml = '';
+
+    if (sectionNavigation) {
+        const clonedNav = sectionNavigation.cloneNode(true);
+
+        clonedNav.style.setProperty('display', 'flex', 'important');
+
+        sectionNavigationHtml = clonedNav.outerHTML;
+
+        sectionNavigation.remove();
+    }
 
     const context = {
         ...courseInfo,
-        breadcrumb: breadcrumbHtml,
+        sectionNavigation: sectionNavigationHtml,
     };
 
     Templates.renderForPromise('format_vle/custom_header/main', context)

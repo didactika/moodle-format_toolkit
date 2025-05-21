@@ -31,18 +31,18 @@
         "nextname": "Section 5"
     }
 }}
-<div class="section-navigation navigationtitle d-flex justify-content-between">
+<div class="section-navigation navigationtitle d-flex justify-content-end mr-2">
     <div class="prevsection">
         {{#hasprevious}}
         <a href="{{{previousurl}}}" class="{{#previoushidden}} dimmed_text {{/previoushidden}}">
-            <span class="larrow"><i class="icon fa fa-chevron-left fa-fw " aria-hidden="true"></i></span>{{{previousname}}}
+            <span class="larrow"><i class="icon fa fa-chevron-left fa-fw " aria-hidden="true"></i></span>
         </a>
         {{/hasprevious}}
     </div>
     <div class="nextsection">
         {{#hasnext}}
         <a href="{{{nexturl}}}" class="{{#nexthidden}} dimmed_text {{/nexthidden}}">
-            {{{nextname}}} <span class="rarrow"><i class="icon fa fa-chevron-right fa-fw " aria-hidden="true"></i></span>
+            <span class="rarrow"><i class="icon fa fa-chevron-right fa-fw " aria-hidden="true"></i></span>
         </a>
         {{/hasnext}}
     </div>

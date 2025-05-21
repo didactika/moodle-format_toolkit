@@ -1,8 +1,7 @@
-<header id="custom-page-header" class="header-maxwidth d-print-none sticky-top">
+<header id="custom-page-header" class="d-print-none sticky-top">
     <div class="w-100">
         <div>
             <div>
-            {{{breadcrumb}}}
                 {{^modname}}
                     <div class="d-flex align-items-center">
                         <div class="mr-auto">
@@ -10,9 +9,14 @@
                                 <div class="course-section-view"><span></span></div>
                                 <div class="d-flex">
                                     <div class="page-header-headings" id="header_title" style="position: relative;">
-                                        <p class="m-0 title-header-group">
-                                            <span class="title-course">{{fullname}}</span>
-                                            <span class="page-course-shortname badge badge-pill">{{shortname}}</span>
+                                        <p class="m-0 title-header-group d-flex">
+                                            <span class="title-course">
+                                                {{#sectionname}}
+                                                    <span class="backlink"><a href="{{backlink}}"><i class="icon fa fa-chevron-left fa-fw mr-0" aria-hidden="true"></i></a></span>
+                                                {{/sectionname}}
+                                                {{fullname}}
+                                            </span>
+                                            <span class="d-flex page-course-shortname badge badge-pill align-items-center">{{shortname}}</span>
                                         </p>
                                     </div>
                                 </div>
@@ -21,13 +25,15 @@
                     </div>
                 {{/modname}}
                 {{#sectionname}}
-                    <div class="header_custom d-flex">
+                    <div class="header_custom d-flex align-items-end justify-content-between">
                         <h1 class="h2 sectionname green-section-title" id="section-title">{{sectionname}}</h1>
+                        {{{sectionNavigation}}}
                     </div>
                 {{/sectionname}}
                 {{#modname}}
                     <div class="header_custom d-flex">
                         <h1 class="h2 sectionname green-section-title" id="section-title">{{modname}}</h1>
+                        <span class="d-flex page-course-shortname badge badge-pill align-items-center">{{shortname}}</span>
                     </div>
                 {{/modname}}
             </div>
