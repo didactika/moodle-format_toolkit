@@ -469,6 +469,11 @@ border-radius: 0px 0px 10px 10px;
 
   .section-navigation{
     display: none !important;
+
+    .dimmed_text{
+      pointer-events: none;
+      cursor: default;
+    }
     font-size: 20px;
   }
 }
