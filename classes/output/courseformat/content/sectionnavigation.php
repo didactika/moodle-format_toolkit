@@ -17,27 +17,102 @@
 /**
  * Contains the default section navigation output class.
  *
- * @package   core_courseformat
+ * @package   format_vle
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace format_vle\output\courseformat\content;
 
-require_once(__DIR__ . "/../format_vle_named_templatable.php");
-require_once(__DIR__ . "/../../interfaces/format_vle_export_templatable.php");
-
 use format_vle\output\courseformat\format_vle_named_templatable;
 use format_vle\output\interfaces\format_vle_export_templatable;
+use \core_courseformat\output\local\content\sectionnavigation as sectionnavigation_base;
 
 /**
  * Base class to render a course add section navigation.
  *
- * @package   core_courseformat
+ * @package   format_vle
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class sectionnavigation extends \core_courseformat\output\local\content\sectionnavigation implements format_vle_export_templatable
+class sectionnavigation extends sectionnavigation_base implements format_vle_export_templatable
 {
     use format_vle_named_templatable;
+
+    /**
+     * @var \stdClass|null Cached exported data to avoid recalculation.
+     */
+    private ?\stdClass $data = null;
+
+    public function export_for_template(\renderer_base $output): \stdClass {
+        global $USER;
+
+        if ($this->data !== null) {
+            return $this->data;
+        }
+
+        $course = $this->format->get_course();
+        $context = \context_course::instance($course->id);
+        $sections = $this->format->get_modinfo()->get_section_info_all();
+        $canviewhidden = has_capability('moodle/course:viewhiddensections', $context, $USER);
+        $currentsection = $sections[$this->sectionno] ?? null;
+
+        $data = (object) [
+            'larrow' => $output->larrow(),
+            'rarrow' => $output->rarrow(),
+            'currentsection' => $this->sectionno,
+            'issubsection' => $this->is_subsection($currentsection),
+        ];
+
+        $this->add_previous_section_info($data, $sections, $course, $canviewhidden);
+        $this->add_next_section_info($data, $sections, $course, $canviewhidden);
+
+        $this->data = $data;
+        return $data;
+    }
+
+    private function is_subsection(?\stdClass $section): bool {
+        return !empty($section) && $section->component === 'mod_subsection';
+    }
+
+    private function add_previous_section_info(\stdClass &$data, array $sections, \stdClass $course, bool $canviewhidden): void {
+        $index = $this->sectionno - 1;
+        while ($index >= 0) {
+            $section = $sections[$index];
+            if ($this->is_subsection($section)) {
+                $index--;
+                continue;
+            }
+
+            if ($canviewhidden || $section->uservisible) {
+                $data->previoushidden = !$section->visible;
+                $data->previousname = get_section_name($course, $section);
+                $data->previousurl = course_get_url($course, $index, ['navigation' => true]);
+                $data->hasprevious = true;
+                break;
+            }
+            $index--;
+        }
+    }
+
+    private function add_next_section_info(\stdClass &$data, array $sections, \stdClass $course, bool $canviewhidden): void {
+        $numsections = course_get_format($course)->get_last_section_number();
+        $index = $this->sectionno + 1;
+        while ($index <= $numsections) {
+            $section = $sections[$index];
+            if ($this->is_subsection($section)) {
+                $index++;
+                continue;
+            }
+
+            if ($canviewhidden || $section->uservisible) {
+                $data->nexthidden = !$section->visible;
+                $data->nextname = get_section_name($course, $section);
+                $data->nexturl = course_get_url($course, $index, ['navigation' => true]);
+                $data->hasnext = true;
+                break;
+            }
+            $index++;
+        }
+    }
 }
