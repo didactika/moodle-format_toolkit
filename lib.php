@@ -59,8 +59,8 @@ class format_vle extends format_topics {
     }
 
     protected function get_initial_active_view() {
-        if (format_vle_is_allow_standart_view()) {
-            return CONSTANTS::VIEW_STANDART;
+        if (format_vle_is_allow_standard_view()) {
+            return CONSTANTS::VIEW_STANDARD;
         } 
         if (format_vle_is_allow_section_navigation_view()) {
             return CONSTANTS::VIEW_SECTION_NAVIGATION;
@@ -68,14 +68,14 @@ class format_vle extends format_topics {
         if(format_vle_is_allow_group_name_view()) {
             return CONSTANTS::VIEW_GROUP_VIEW;
         }
-        return CONSTANTS::VIEW_STANDART;
+        return CONSTANTS::VIEW_STANDARD;
     }
 
     public function get_allowed_views(): ?array {
         $views = [];
 
-        if (format_vle_is_allow_standart_view()) {
-            $views[] = CONSTANTS::VIEW_STANDART;
+        if (format_vle_is_allow_standard_view()) {
+            $views[] = CONSTANTS::VIEW_STANDARD;
         }
 
         if (format_vle_is_allow_section_navigation_view()) {
@@ -149,7 +149,7 @@ function format_vle_get_user_roles_in_course($userid, $courseid) {
 /**
  * Retrieves the allowed roles for a specific view type in the VLE format.
  *
- * @param string $viewtype The type of view (group_name_view, standart_view, section_navigation_view).
+ * @param string $viewtype The type of view (group_name_view, standard_view, section_navigation_view).
  * @return array An array of allowed role IDs.
  */
 function format_vle_get_allowed_roles($viewtype) {
@@ -160,7 +160,7 @@ function format_vle_get_allowed_roles($viewtype) {
 /**
  * Checks if the user has permission to view a specific feature in the course.
  *
- * @param string $viewtype The type of view (group_name_view, standart_view, section_navigation_view).
+ * @param string $viewtype The type of view (group_name_view, standard_view, section_navigation_view).
  * @return bool True if allowed, false otherwise.
  */
 function format_vle_has_permission($viewtype) {
@@ -185,8 +185,8 @@ function format_vle_is_allow_group_name_view() {
  * Checks if the user can have standard view access in the course.
  * @return bool True if allowed, false otherwise.
  */
-function format_vle_is_allow_standart_view() {
-    return format_vle_has_permission('standart_view');
+function format_vle_is_allow_standard_view() {
+    return format_vle_has_permission('standard_view');
 }
 
 /**

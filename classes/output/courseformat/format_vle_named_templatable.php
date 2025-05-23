@@ -49,12 +49,12 @@ trait format_vle_named_templatable {
     }
 
     /**
-     * Exports data for the standart view template.
+     * Exports data for the standard view template.
      *
      * @param renderer_base $output The renderer instance.
      * @return stdClass The exported data.
      */
-    public function export_for_standart_view_template(\renderer_base $output): stdClass {
+    public function export_for_standard_view_template(\renderer_base $output): stdClass {
         return parent::export_for_template($output);
     }
 

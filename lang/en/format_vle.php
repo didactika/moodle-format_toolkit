@@ -46,8 +46,8 @@ $string['setting:indentation_desc'] = 'Allow teachers, and other users with the 
 $string['setting:group_name_view_allowed_role'] = 'Group name in course view allowed roles';
 $string['setting:group_name_view_allowed_role_desc'] = 'Allow roles to see the grouped name view on the course page.';
 
-$string['setting:standart_view_allowed_role'] = 'Roles allowed in the standart course view';
-$string['setting:standart_view_allowed_role_desc'] = 'Allow roles to see the standart view on the course page.';
+$string['setting:standard_view_allowed_role'] = 'Roles allowed in the standard course view';
+$string['setting:standard_view_allowed_role_desc'] = 'Allow roles to see the standard view on the course page.';
 
 $string['setting:section_navigation_view_allowed_role'] = 'Section navigation in course view allowed roles';
 $string['setting:section_navigation_view_allowed_role_desc'] = 'Allow roles to see the section navigation view on the course page.';

@@ -40,15 +40,15 @@ if ($ADMIN->fulltree) {
         $optionsRoles[$role->shortname] = $role->shortname;
     }
 
-    $standartViewDefaultRoles = ['manager'];
-    $name = 'format_vle/standart_view_allowed_role';
-    $title = get_string('setting:standart_view_allowed_role', 'format_vle');
-    $description = get_string('setting:standart_view_allowed_role_desc', 'format_vle');
+    $standardViewDefaultRoles = ['manager'];
+    $name = 'format_vle/standard_view_allowed_role';
+    $title = get_string('setting:standard_view_allowed_role', 'format_vle');
+    $description = get_string('setting:standard_view_allowed_role_desc', 'format_vle');
     $setting = new admin_setting_configmultiselect(
         $name,
         $title,
         $description,
-        $standartViewDefaultRoles,
+        $standardViewDefaultRoles,
         $optionsRoles
     );
     $settings->add($setting);

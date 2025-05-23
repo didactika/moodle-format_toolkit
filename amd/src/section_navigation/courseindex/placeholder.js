@@ -16,7 +16,7 @@
 /**
  * Course index placeholder replacer.
  *
- * @module     format_vle/standart/courseindex/placeholder
+ * @module     format_vle/standard/courseindex/placeholder
  * @class      core_courseformat/local/courseindex/placeholder
  * @copyright  2021 Ferran Recio <ferran@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
