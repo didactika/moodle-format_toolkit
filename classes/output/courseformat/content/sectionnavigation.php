@@ -51,68 +51,80 @@ class sectionnavigation extends sectionnavigation_base implements format_vle_exp
             return $this->data;
         }
 
-        $course = $this->format->get_course();
+        $format = $this->format;
+        $course = $format->get_course();
         $context = \context_course::instance($course->id);
-        $sections = $this->format->get_modinfo()->get_section_info_all();
-        $canviewhidden = has_capability('moodle/course:viewhiddensections', $context, $USER);
-        $currentsection = $sections[$this->sectionno] ?? null;
+        $modinfo = $format->get_modinfo();
+        $sections = $modinfo->get_section_info_all();
 
-        $data = (object) [
+        $canviewhidden = has_capability('moodle/course:viewhiddensections', $context, $USER);
+        $currentsectioninfo = $sections[$this->sectionno] ?? null;
+        $issubsection = $this->is_subsection($currentsectioninfo);
+
+        $data = (object)[
+            'previousurl' => '',
+            'nexturl' => '',
             'larrow' => $output->larrow(),
             'rarrow' => $output->rarrow(),
             'currentsection' => $this->sectionno,
-            'issubsection' => $this->is_subsection($currentsection),
+            'issubsection' => $issubsection,
         ];
 
-        $this->add_previous_section_info($data, $sections, $course, $canviewhidden);
-        $this->add_next_section_info($data, $sections, $course, $canviewhidden);
+        $this->populate_previous_section($data, $sections, $course, $canviewhidden);
+        $this->populate_next_section($data, $sections, $course, $canviewhidden);
 
         $this->data = $data;
         return $data;
     }
 
-    private function is_subsection(?\stdClass $section): bool {
-        return !empty($section) && $section->component === 'mod_subsection';
+    private function is_subsection($section): bool {
+        return !empty($section) && !empty($section->component) && $section->component === 'mod_subsection';
     }
 
-    private function add_previous_section_info(\stdClass &$data, array $sections, \stdClass $course, bool $canviewhidden): void {
-        $index = $this->sectionno - 1;
-        while ($index >= 0) {
-            $section = $sections[$index];
+    private function populate_previous_section(object &$data, array $sections, \stdClass $course, bool $canviewhidden): void {
+        $back = $this->sectionno - 1;
+
+        while ($back >= 0 && empty($data->previousurl)) {
+            $section = $sections[$back];
+
             if ($this->is_subsection($section)) {
-                $index--;
+                $back--;
                 continue;
             }
 
             if ($canviewhidden || $section->uservisible) {
-                $data->previoushidden = !$section->visible;
+                if (!$section->visible) {
+                    $data->previoushidden = true;
+                }
                 $data->previousname = get_section_name($course, $section);
-                $data->previousurl = course_get_url($course, $index, ['navigation' => true]);
+                $data->previousurl = course_get_url($course, $back, ['navigation' => true]);
                 $data->hasprevious = true;
-                break;
             }
-            $index--;
+            $back--;
         }
     }
 
-    private function add_next_section_info(\stdClass &$data, array $sections, \stdClass $course, bool $canviewhidden): void {
+    private function populate_next_section(object &$data, array $sections, \stdClass $course, bool $canviewhidden): void {
+        $forward = $this->sectionno + 1;
         $numsections = course_get_format($course)->get_last_section_number();
-        $index = $this->sectionno + 1;
-        while ($index <= $numsections) {
-            $section = $sections[$index];
+
+        while ($forward <= $numsections && empty($data->nexturl)) {
+            $section = $sections[$forward];
+
             if ($this->is_subsection($section)) {
-                $index++;
+                $forward++;
                 continue;
             }
 
             if ($canviewhidden || $section->uservisible) {
-                $data->nexthidden = !$section->visible;
+                if (!$section->visible) {
+                    $data->nexthidden = true;
+                }
                 $data->nextname = get_section_name($course, $section);
-                $data->nexturl = course_get_url($course, $index, ['navigation' => true]);
+                $data->nexturl = course_get_url($course, $forward, ['navigation' => true]);
                 $data->hasnext = true;
-                break;
             }
-            $index++;
+            $forward++;
         }
     }
 }
