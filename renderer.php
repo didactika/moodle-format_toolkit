@@ -36,5 +36,4 @@ $PAGE->requires->js_call_amd('format_vle/customHeader', 'init', [(object)[
     'modname'     => $modinfo['name'] ?? null,
     'icon'     => $modinfo['iconhtml'] ?? null,
     'backlink' => format_vle_get_back_link($COURSE)->out() ?: null,
-    'branded' => get_config('format_vle', 'brandedicons') === '1',
 ]]);

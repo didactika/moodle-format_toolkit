@@ -75,7 +75,6 @@ class cm extends cm_base {
             'purpose' => plugin_supports('mod', $cm->modname, FEATURE_MOD_PURPOSE, MOD_PURPOSE_OTHER),
             'isstudent' => format_vle_is_student($USER->id, $course->id),
             'isteacher' => format_vle_is_teacher($USER->id, $course->id),
-            'branded' => get_config('format_vle', 'brandedicons') === '1',
         ];
 
         if (!empty($delegatedsectioninfo)) {

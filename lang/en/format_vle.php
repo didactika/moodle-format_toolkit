@@ -51,6 +51,3 @@ $string['setting:standard_view_allowed_role_desc'] = 'Allow roles to see the sta
 
 $string['setting:section_navigation_view_allowed_role'] = 'Section navigation in course view allowed roles';
 $string['setting:section_navigation_view_allowed_role_desc'] = 'Allow roles to see the section navigation view on the course page.';
-
-$string['setting:brandedicons'] = 'Allow branded icons';
-$string['setting:brandedicons_desc'] = 'Change the icons to branded in the course';

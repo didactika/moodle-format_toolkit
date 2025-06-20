@@ -48,9 +48,6 @@ class cmicon extends cmicon_base {
      */
     public function export_for_template(\renderer_base $output): array {
         $data = parent::export_for_template($output);
-
-        $data['branded'] = get_config('format_vle', 'brandedicons');
-
         return $data;
     }
 }
