@@ -31,12 +31,17 @@
                     </div>
                 {{/sectionname}}
                 {{#modname}}
-                    <div class="header_custom d-flex">
-                        <div class="activity-icon activityiconcontainer smaller collaboration {{#branded}}isbranded{{/branded}} courseicon align-self-end me-2">
-                            {{{icon}}}
+                    <div class="header_custom d-flex flex-column">
+                        <span class="title-course">
+                                <span class="backlink"><a href="{{backlink}}" class="text-decoration-none text-reset"><i class="icon fa fa-chevron-left fa-fw mr-0" aria-hidden="true"></i>{{fullname}}</a></span>
+                        </span>
+                        <div class="d-flex">
+                            <div class="activity-icon activityiconcontainer smaller collaboration {{#branded}}isbranded{{/branded}} courseicon align-self-end me-2">
+                                {{{icon}}}
+                            </div>
+                            <h1 class="h2 sectionname green-section-title" id="section-title">{{modname}}</h1>
+                            <span class="d-flex page-course-shortname badge badge-pill align-items-center">{{shortname}}</span>
                         </div>
-                        <h1 class="h2 sectionname green-section-title" id="section-title">{{modname}}</h1>
-                        <span class="d-flex page-course-shortname badge badge-pill align-items-center">{{shortname}}</span>
                     </div>
                 {{/modname}}
             </div>

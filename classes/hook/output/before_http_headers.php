@@ -17,6 +17,27 @@ final class before_http_headers {
     /**
      * Executed just before the HTTP headers are sent.
      *
+     * Redirects to the main course view if on a section view page for the 'vle' format
+     * and the 'section_navigation_view' body class is not present.
+     *
+     * @param before_http_headers_hook $hook The hook context object.
+     */
+    public static function redirect_to_course(before_http_headers_hook $hook): void {
+        global $PAGE, $COURSE;
+
+        if ($PAGE->pagetype === 'course-view-section-vle'
+            && $COURSE->format === 'vle'
+            && (is_string($PAGE->bodyclasses)
+                ? strpos($PAGE->bodyclasses, 'section_navigation_view') === false
+                : !in_array('section_navigation_view', $PAGE->bodyclasses, true))
+        ) {
+            redirect(new \moodle_url('/course/view.php', ['id' => $COURSE->id]));
+        }
+    }
+
+    /**
+     * Executed just before the HTTP headers are sent.
+     *
      * This method checks if the current page is a course view using the 'vle' format,
      * and if so, redirects the user to a specific course section.
      *

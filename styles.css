@@ -53,7 +53,7 @@
   }
 
   .icon{
-      font-size: 16.5px;
+      font-size: 14px;
       opacity: 0.8;
   }
   }
@@ -324,6 +324,11 @@ border-radius: 0px 0px 10px 10px;
     }
   }
 
+  .sectionname{
+    pointer-events: none;
+    cursor: default;
+  }
+
   #theme_boost-drawers-courseindex {
     .drawercontent {
       .courseindex {
@@ -401,6 +406,12 @@ border-radius: 0px 0px 10px 10px;
           letter-spacing: 0.4px;
           margin-bottom: 0px;
       }
+  }
+
+  .activity-badges{
+    .badge.rounded-pill.bg-secondary.text-dark{
+      color: var(--white) !important;
+    }
   }
 
   #page-mod-quiz-report {
