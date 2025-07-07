@@ -97,28 +97,28 @@
 
   .editing .dragicon{
       display: block !important;
-  }    
-  
+  }
+
   .courseindex-item {
       padding: 10px 0px !important;
       align-items: center;
       color: #080808 !important;
       border-radius: 10px !important;
-    }
+  }
 
     #theme_boost-drawers-courseindex {
       padding-left: 10px;
       padding-right: 10px;
-  
+
       .drawercontent {
         padding: 0px;
-  
+
         .courseindex {
           .courseindex-section {
             border-left: 0px;
-  
+
             .courseindex-item {
-  
+
               .courseindex-link {
                 .text-truncate {
                   font-size: 14px;
@@ -126,7 +126,7 @@
                 }
               }
             }
-  
+
             .courseindex-item.pageitem {
               .text-truncate, .text-truncate a {
                 color: #ffffff !important;
@@ -315,6 +315,12 @@ border-radius: 0px 0px 10px 10px;
 }
 }
 
+.format-vle.single-section-page {
+    .courseindex-item.courseindex-section-title{
+      padding: 10px 10px !important;
+    }
+}
+
 #page-course-view-vle {
   .courseindex-item {
     padding: 10px 0px !important;
@@ -375,9 +381,9 @@ body#page-course-view-vle:not(.editing) .sectionname {
 }
 
 @media (min-width: 768px) {
-    .pagelayout-standard #page.drawers .main-inner, body.limitedwidth #page.drawers .main-inner {
-        max-width: 1200px !important;
-    } 
+  .pagelayout-standard #page.drawers .main-inner, body.limitedwidth #page.drawers .main-inner {
+    max-width: 1200px !important;
+  }
 }
 
 
@@ -435,17 +441,17 @@ body#page-course-view-vle:not(.editing) .sectionname {
   }
 
   #page-mod-quiz-report {
-  #topofscroll {
-    max-width: 100% !important;
+    #topofscroll {
+      max-width: 100% !important;
+    }
   }
-  }
-  
+
   #page-mod-assign-grading {
-  #topofscroll {
-    max-width: 100% !important;
+    #topofscroll {
+      max-width: 100% !important;
+    }
   }
-  }
-  
+
   .path-mod {
     .moremenu.navigation {
       margin: 0px !important;
@@ -453,43 +459,43 @@ body#page-course-view-vle:not(.editing) .sectionname {
   }
 
   #page-header {
-      display: none;
-      border-radius: 0px !important;
-      padding: 10px;
-      margin: 0px;
-      max-width: 100%;
-      
-      .nav.more-nav {
-        margin: 0px;
-      }
-      
-      .moremenu {
-        padding: 0px;
-      }
-    }
-  
-  #page-mod-forum-view.role-teacher {
-  #region-main {
+    display: none;
+    border-radius: 0px !important;
     padding: 10px;
-  }
-  }
-  
-  #page-mod-forum-view {
-  #region-main {
-    padding-bottom: 1rem;
-  }
-  }
-  
-  #page-mod-protectedpdf-view.role-student {
-  .scorm-center {
-    #preview {
-      display: none !important;
+    margin: 0px;
+    max-width: 100%;
+
+    .nav.more-nav {
+      margin: 0px;
+    }
+
+    .moremenu {
+      padding: 0px;
     }
   }
+
+  #page-mod-forum-view.role-teacher {
+    #region-main {
+      padding: 10px;
+    }
   }
-  
+
+  #page-mod-forum-view {
+    #region-main {
+      padding-bottom: 1rem;
+    }
+  }
+
+  #page-mod-protectedpdf-view.role-student {
+    .scorm-center {
+      #preview {
+        display: none !important;
+      }
+    }
+  }
+
   #page-mod-quiz-comment{
-  overflow: auto!important;
+    overflow: auto!important;
   }
 
   .backlink a{
@@ -545,11 +551,11 @@ body#page-course-view-vle:not(.editing) .sectionname {
         [data-toggle="collapse"] {
           display: none;
         }
-      .delegated-section{
-        [data-toggle="collapse"] {
-          display: block;
+        .delegated-section{
+          [data-toggle="collapse"] {
+            display: block;
+          }
         }
-      }
       }
     }
   }
