@@ -1,4 +1,10 @@
 .format-vle{
+  .activity-altcontent {
+    p{
+      margin-bottom: 0px;
+    }
+  }
+
   .lang-badge{
     width: 22px !important;
     height: 17px !important;
@@ -7,7 +13,6 @@
     align-items: center;
     border-radius: 9.5px;
   }
-
 
   .contentwithoutlink{
 
@@ -275,12 +280,9 @@
     opacity: 0.7;
   }
 
-  .activity-item.hiddenactivity {
-    background-color: #EBEBEB;
-  }
-
 .course-section.hidden{
-  background-color: #EBEBEB;
+  background-color: var(--medium-gray);
+  border-radius: 5px;
   
   .activity-item.hiddenactivity{
     background-color: #E1E1E1;
@@ -464,6 +466,7 @@ body#page-course-view-vle:not(.editing) .sectionname {
     padding: 10px;
     margin: 0px;
     max-width: 100%;
+    z-index: 1;
 
     .nav.more-nav {
       margin: 0px;
@@ -496,6 +499,10 @@ body#page-course-view-vle:not(.editing) .sectionname {
 
   #page-mod-quiz-comment{
     overflow: auto!important;
+  }
+
+  .activity-description-body{
+    padding-top: 1rem;
   }
 
   .backlink a{
@@ -623,16 +630,6 @@ body#page-course-view-vle:not(.editing) .sectionname {
 
           span {
             font-weight: 400 !important;
-          }
-        }
-      }
-
-      .activity-altcontent {
-        .description-inner {
-          p {
-            font-size: 13px;
-            letter-spacing: 0.4px;
-            font-weight: normal;
           }
         }
       }
