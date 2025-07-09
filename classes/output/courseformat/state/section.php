@@ -56,6 +56,8 @@ class section extends \core_courseformat\output\local\state\section {
         $completion = new completion_info($course);
         $pending    = 0;
 
+        $seen = [];
+
         if (empty($modinfo->sections[$sectionno])) {
             return 0;
         }
@@ -67,10 +69,17 @@ class section extends \core_courseformat\output\local\state\section {
                 continue;
             }
 
+            $key = $cm->instance;
+
+            if (isset($seen[$key])) {
+                continue;
+            }
+
             $data = $completion->get_data($cm, false, $userid);
 
             if (empty($data->completionstate) || $data->completionstate !== COMPLETION_COMPLETE) {
                 $pending++;
+                $seen[$key] = true;
             }
         }
 

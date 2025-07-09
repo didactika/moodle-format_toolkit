@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template core_courseformat/local/courseindex/cm
+    @template format_vle/section_navigation/courseindex/cm
 
     Displays a course index course-module entry.
 
@@ -32,6 +32,8 @@
         "lang": "en"
     }
 }}
+
+{{#uservisible}}
 <li class="courseindex-item
         {{#isactive}}active{{/isactive}}
         {{#hascmrestrictions}}restrictions{{/hascmrestrictions}}
@@ -51,7 +53,7 @@
         {{^isstudent}}
             <div class="lang-container d-flex flex-column">
             {{#langs}}
-                <span class="lang-badge badge bg-primary mr-2 text-white">
+                <span class="lang-badge badge bg-primary mr-1 text-white">
                     {{.}}
                 </span>
             {{/langs}}
@@ -59,17 +61,9 @@
         {{/isstudent}}
 
         {{#url}}
-            {{#uservisible}}
-                <a class="courseindex-link text-truncate mr-1 {{#isstudent}} ml-3 {{/isstudent}}" href="{{{url}}}" data-for="cm_name" tabindex="-1" data-toggle="tooltip" data-placement="bottom" data-original-title='{{name}}'>
-                    {{{name}}}
-                </a>
-            {{/uservisible}}
-            {{^uservisible}}
-                <a class="courseindex-link text-truncate mr-1" href="#{{{anchor}}}" data-for="cm_name" tabindex="-1"
-                data-anchor="true" data-toggle="tooltip" data-placement="bottom" data-original-title='{{name}}'>
-                    {{{name}}}
-                </a>
-            {{/uservisible}}
+            <a class="courseindex-link text-truncate mr-1 {{#isstudent}} ml-3 {{/isstudent}}" href="{{{url}}}" data-for="cm_name" tabindex="-1" data-toggle="tooltip" data-placement="bottom" data-original-title='{{name}}'>
+                {{{name}}}
+            </a>
         {{/url}}
         {{^url}}
             <span class="courseindex-name text-truncate mr-1" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{name}}'>
@@ -112,6 +106,7 @@
         {{/sectioninfo}}
     {{/hasdelegatedsection}}
 </li>
+{{/uservisible}}
 
 {{#js}}
 require(['format_vle/section_navigation/courseindex/cm'], function(component) {

@@ -111,6 +111,17 @@ export default class Component extends DndCmItem {
         this._activityAnchor
       );
     }
+
+    const params = new URL(window.location.href).searchParams;
+    const sectionId = params.get('id');
+    if (sectionId) {
+      const sectionItem = document.querySelector(
+              `.courseindex-section[data-id="${sectionId}"] .courseindex-item`
+          );
+      if (sectionItem) {
+            sectionItem.classList.add(this.classes.PAGEITEM);
+        }
+    }
   }
 
   /**

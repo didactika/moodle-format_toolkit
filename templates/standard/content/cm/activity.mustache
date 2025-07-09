@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template core_courseformat/local/content/cm/activity
+    @template format_vle/standard/content/cm/activity
 
     Display the activity content of a cm.
 
@@ -139,7 +139,7 @@
 
     {{! Description }}
     {{#altcontent}}
-        <div class="activity-altcontent text-break {{#hasname}}activity-description{{/hasname}}">
+        <div class="activity-altcontent text-break pt-0 border-0 mt-1 mb-0 {{#hasname}}activity-description{{/hasname}}">
             {{{altcontent}}}
         </div>
     {{/altcontent}}

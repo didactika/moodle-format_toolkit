@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template core_courseformat/local/content
+    @template format_vle/section_navigation/content
 
     Displays the complete course format.
 
@@ -171,14 +171,14 @@
     {{{completionhelp}}}
     <ul class="{{format}}" data-for="course_sectionlist">
         {{#initialsection}}
-            {{$ core_courseformat/local/content/section }}
-                {{> core_courseformat/local/content/section }}
-            {{/ core_courseformat/local/content/section }}
+            {{$ format_vle/section_navigation/content/section }}
+                {{> format_vle/section_navigation/content/section }}
+            {{/ format_vle/section_navigation/content/section }}
         {{/initialsection}}
         {{#sections}}
-            {{$ core_courseformat/local/content/section }}
-                {{> core_courseformat/local/content/section }}
-            {{/ core_courseformat/local/content/section }}
+            {{$ format_vle/section_navigation/content/section }}
+                {{> format_vle/section_navigation/content/section }}
+            {{/ format_vle/section_navigation/content/section }}
         {{/sections}}
     </ul>
     {{#hasnavigation}}
@@ -190,9 +190,9 @@
         {{/sectionnavigation}}
         <ul class="{{format}}">
         {{#singlesection}}
-            {{$ core_courseformat/local/content/section }}
-                {{> core_courseformat/local/content/section }}
-            {{/ core_courseformat/local/content/section }}
+            {{$ format_vle/section_navigation/content/section }}
+                {{> format_vle/section_navigation/content/section }}
+            {{/ format_vle/section_navigation/content/section }}
         {{/singlesection}}
         </ul>
     </div>
