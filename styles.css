@@ -63,10 +63,12 @@
       gap: 10px;
   }
 
-  .icon{
-      font-size: 12px;
-      opacity: 0.8;
-  }
+    .drawercontent{
+      .icon{
+        font-size: 12px;
+        opacity: 0.8;
+      }
+    }
   }
   
   .text-truncate{
@@ -281,9 +283,6 @@
   }
 
 .course-section.hidden{
-  background-color: var(--medium-gray);
-  border-radius: 5px;
-  
   .activity-item.hiddenactivity{
     background-color: #E1E1E1;
   }
@@ -331,10 +330,6 @@ border-radius: 0px 0px 10px 10px;
   }
 
   #topofscroll {
-    .course-title-back {
-      display: none;
-    }
-
     .course-content {
       ul.vle {
         li.section {
@@ -402,40 +397,6 @@ body#page-course-view-vle:not(.editing) .sectionname {
     margin-top: 0px !important;
   }
 
-  .page-course-shortname {
-    margin-left: 10px !important;
-    color: #616161;
-    font-size: 11px !important;
-    font-weight: 400;
-    line-height: 18px;
-    background-color: var(--medium-gray);
-    max-height: 25px;
-    align-self: center;
-  }
-  .title-course {
-    font-size: 20px;
-    font-weight: 600;
-    color: #333333;
-  }
-
-  .header_custom {
-    .title {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      color: var(--primary);
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      margin-bottom: 0px;
-    }
-
-    .activity-icon{
-      pointer-events: none;
-      cursor: default;
-    }
-  }
-
   .activity-badges, .sectionbadges{
     .badge.rounded-pill.bg-secondary.text-dark{
       color: var(--white) !important;
@@ -460,22 +421,7 @@ body#page-course-view-vle:not(.editing) .sectionname {
     }
   }
 
-  #page-header {
-    display: none;
-    border-radius: 0px !important;
-    padding: 10px;
-    margin: 0px;
-    max-width: 100%;
-    z-index: 1;
 
-    .nav.more-nav {
-      margin: 0px;
-    }
-
-    .moremenu {
-      padding: 0px;
-    }
-  }
 
   #page-mod-forum-view.role-teacher {
     #region-main {
@@ -510,8 +456,6 @@ body#page-course-view-vle:not(.editing) .sectionname {
   }
 
   .section-navigation{
-    display: none !important;
-
     .dimmed_text{
       pointer-events: none;
       cursor: default;

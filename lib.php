@@ -255,35 +255,6 @@ function format_vle_get_first_visible_section_id(stdClass $course): ?int {
     return null;
 }
 
-/**
- * Gets the visible name of a course section based on the 'id' URL parameter,
- * only if currently viewing a course section page.
- *
- * @param stdClass $course The course object.
- * @return string|null The visible name of the section or null if not on a section page or not found.
- */
-function format_vle_get_section_name(stdClass $course): ?string {
-    global $DB, $CFG, $PAGE;
-
-    require_once($CFG->dirroot . '/course/lib.php');
-
-    if (basename($PAGE->url->get_path()) !== 'section.php') {
-        return null;
-    }
-
-    $sectionid = optional_param('id', null, PARAM_INT);
-    if ($sectionid === null) {
-        return null;
-    }
-
-    $section = $DB->get_record('course_sections', ['id' => $sectionid, 'course' => $course->id], '*', IGNORE_MISSING);
-    if (!$section) {
-        return null;
-    }
-
-    return get_section_name($course, $section);
-}
-
 function format_vle_get_module_info(stdClass $course): ?array {
     global $PAGE, $OUTPUT;
 
@@ -318,49 +289,4 @@ function format_vle_get_module_info(stdClass $course): ?array {
     } catch (Exception $e) {
         return null;
     }
-}
-
-/**
- * Gets the backlink to the previous page in a Moodle course:
- * - If you are on a section page: returns to the main course view.
- * - If you are on a module page: returns to the corresponding section view.
- *
- * @param stdClass $course The current course object.
- * @return moodle_url The appropriate URL to the previous page.
- */
-function format_vle_get_back_link(stdClass $course): moodle_url {
-    global $PAGE, $CFG, $DB;
-
-    require_once($CFG->dirroot . '/course/lib.php');
-
-    $path = $PAGE->url->get_path();
-
-    if (basename($path) === 'section.php') {
-        return new moodle_url('/course/view.php', ['id' => $course->id]);
-    }
-
-    if (preg_match('#^/mod/[^/]+/view\.php$#', $path)) {
-        $cmid = optional_param('id', 0, PARAM_INT);
-
-        if ($cmid) {
-            $modinfo = get_fast_modinfo($course);
-
-            if (!empty($modinfo->cms[$cmid])) {
-                $cm = $modinfo->cms[$cmid];
-
-                if ($cm->sectionnum >= 0 && isset($cm->section)) {
-                    $section = $DB->get_record('course_sections', [
-                        'course' => $course->id,
-                        'section' => $cm->sectionnum
-                    ], 'id', IGNORE_MISSING);
-
-                    if ($section) {
-                        return new moodle_url('/course/section.php', ['id' => $section->id]);
-                    }
-                }
-            }
-        }
-    }
-
-    return new moodle_url('/course/view.php', ['id' => $course->id]);
 }

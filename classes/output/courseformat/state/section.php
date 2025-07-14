@@ -36,6 +36,7 @@ class section extends \core_courseformat\output\local\state\section {
      */
     public function export_for_template(\renderer_base $output): stdClass {
         $data = parent::export_for_template($output);
+        $data->indexcollapsed = true;
         $data->pending = $this->count_pending_activities();
         return $data;
     }

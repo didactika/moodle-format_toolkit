@@ -174,34 +174,41 @@
         {{/sections}}
     </ul>
     {{#hasnavigation}}
-    <div class="single-section">
-        {{#sectionnavigation}}
-            {{$ core_courseformat/local/content/sectionnavigation }}
-                {{> core_courseformat/local/content/sectionnavigation }}
-            {{/ core_courseformat/local/content/sectionnavigation }}
-        {{/sectionnavigation}}
-        <ul class="{{format}}">
-        {{#singlesection}}
-            {{$ core_courseformat/local/content/section }}
-                {{> core_courseformat/local/content/section }}
-            {{/ core_courseformat/local/content/section }}
-        {{/singlesection}}
-        </ul>
-        {{#sectionselector}}
-            {{$ core_courseformat/local/content/sectionselector }}
-                {{> core_courseformat/local/content/sectionselector }}
-            {{/ core_courseformat/local/content/sectionselector }}
-        {{/sectionselector}}
-    </div>
+        <div class="single-section">
+            {{#sectionnavigation}}
+                {{$ core_courseformat/local/content/sectionnavigation }}
+                    {{> core_courseformat/local/content/sectionnavigation }}
+                {{/ core_courseformat/local/content/sectionnavigation }}
+            {{/sectionnavigation}}
+            <ul class="{{format}}">
+                {{#singlesection}}
+                    {{$ core_courseformat/local/content/section }}
+                        {{> core_courseformat/local/content/section }}
+                    {{/ core_courseformat/local/content/section }}
+                {{/singlesection}}
+            </ul>
+            {{#sectionselector}}
+                {{$ core_courseformat/local/content/sectionselector }}
+                    {{> core_courseformat/local/content/sectionselector }}
+                {{/ core_courseformat/local/content/sectionselector }}
+            {{/sectionselector}}
+        </div>
     {{/hasnavigation}}
     {{#numsections}}
-        {{$ core_courseformat/local/content/addsection}}
-            {{> core_courseformat/local/content/addsection}}
-        {{/ core_courseformat/local/content/addsection}}
+        {{^singlesection}}
+            {{$ core_courseformat/local/content/addsection}}
+                {{> core_courseformat/local/content/addsection}}
+            {{/ core_courseformat/local/content/addsection}}
+        {{/singlesection}}
     {{/numsections}}
+    {{#bulkedittools}}
+        {{$ core_courseformat/local/content/bulkedittools}}
+            {{> core_courseformat/local/content/bulkedittools}}
+        {{/ core_courseformat/local/content/bulkedittools}}
+    {{/bulkedittools}}
 </div>
 {{#js}}
 require(['core_courseformat/local/content'], function(component) {
-    component.init('course-format-{{uniqid}}', {}, {{sectionreturn}});
+    component.init('page', {}, {{sectionreturn}});
 });
 {{/js}}
