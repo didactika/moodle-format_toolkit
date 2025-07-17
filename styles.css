@@ -399,54 +399,6 @@ border-radius: 0px 0px 10px 10px;
     }
   }
 
-  #page-mod-quiz-report {
-    #topofscroll {
-      max-width: 100% !important;
-    }
-  }
-
-  #page-mod-assign-grading {
-    #topofscroll {
-      max-width: 100% !important;
-    }
-  }
-
-  .path-mod {
-    .moremenu.navigation {
-      margin: 0px !important;
-    }
-  }
-
-
-
-  #page-mod-forum-view.role-teacher {
-    #region-main {
-      padding: 10px;
-    }
-  }
-
-  #page-mod-forum-view {
-    #region-main {
-      padding-bottom: 1rem;
-    }
-  }
-
-  #page-mod-protectedpdf-view.role-student {
-    .scorm-center {
-      #preview {
-        display: none !important;
-      }
-    }
-  }
-
-  #page-mod-quiz-comment{
-    overflow: auto!important;
-  }
-
-  .activity-description-body{
-    padding-top: 1rem;
-  }
-
   .backlink a{
     color: #333333;
   }
@@ -457,6 +409,37 @@ border-radius: 0px 0px 10px 10px;
       cursor: default;
     }
     font-size: 20px;
+  }
+}
+
+body#page-mod-quiz-report.format_vle {
+  #topofscroll {
+    max-width: 100% !important;
+  }
+}
+
+body#page-mod-assign-grading.format_vle {
+  #topofscroll {
+    max-width: 100% !important;
+  }
+}
+
+body#page-mod-forum-view.format_vle {
+  #region-main {
+    padding-bottom: 1rem;
+  }
+}
+
+body#page-mod-quiz-comment.format_vle{
+  overflow: auto!important;
+}
+
+body#page-mod-folder-view.format-vle{
+  .navitem{
+    margin-right: 1rem;
+  }
+  .navitem.ms-auto{
+    margin-left: 0px !important;
   }
 }
 
