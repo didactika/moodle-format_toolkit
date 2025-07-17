@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Topics course format. Display the whole course as "vle" made of modules.
+ * VLE course format. Display the whole course as "vle" made of modules.
  *
  * @package format_vle
  * @copyright 2006 The Open University

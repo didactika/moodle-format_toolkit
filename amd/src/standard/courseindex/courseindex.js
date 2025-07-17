@@ -222,13 +222,6 @@ export default class Component extends BaseComponent {
                 250
             );
         }
-
-        const currentSectionId = element.pageItem.sectionId;
-        state.section.forEach((section, id) => {
-            if (id !== currentSectionId) {
-                this._expandSectionNode(section, false);
-            }
-        });
     }
 
     /**

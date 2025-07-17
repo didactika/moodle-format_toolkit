@@ -372,10 +372,6 @@ border-radius: 0px 0px 10px 10px;
   }
 }
 
-body#page-course-view-vle:not(.editing) .sectionname {
-  pointer-events: none;
-  cursor: default;
-}
 
 @media (min-width: 768px) {
   .pagelayout-standard #page.drawers .main-inner, body.limitedwidth #page.drawers .main-inner {
@@ -461,13 +457,6 @@ body#page-course-view-vle:not(.editing) .sectionname {
       cursor: default;
     }
     font-size: 20px;
-  }
-
-  .courseindex-section-title{
-    .courseindex-link{
-      pointer-events: none;
-      cursor: default;
-    }
   }
 }
 
