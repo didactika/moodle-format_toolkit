@@ -25,6 +25,15 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-global $PAGE, $COURSE;
+global $PAGE, $COURSE, $USER;
 
 $modinfo = format_vle_get_module_info($COURSE);
+
+if(format_vle_is_student($USER->id, $COURSE->id)){
+    $PAGE->requires->js_init_code("document.addEventListener('DOMContentLoaded', function() {
+            var nav = document.querySelector('.secondary-navigation');
+            if (nav) {
+                nav.remove();
+            }
+        });");
+}

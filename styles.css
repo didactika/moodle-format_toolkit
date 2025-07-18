@@ -483,6 +483,10 @@ body#page-mod-folder-view.format-vle{
     }
   }
 
+    .courseindex-item-content.show, .courseindex-item-content.collapsing{
+      display: block !important;
+    }
+
   #page-content {
     margin-top: 0px !important;
 
