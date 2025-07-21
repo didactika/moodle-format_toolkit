@@ -117,3 +117,15 @@
     </div>
 
 </div>
+
+{{#js}}
+    require(['jquery'], function($) {
+        $(function() {
+            setTimeout(function() {
+                $('.courseindex-section').not('.current')
+                .find('.courseindex-chevron')
+                .remove();
+            }, 500);
+        });
+    });
+{{/js}}
