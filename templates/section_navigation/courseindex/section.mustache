@@ -122,9 +122,15 @@
     require(['jquery'], function($) {
         $(function() {
             setTimeout(function() {
-                $('.courseindex-section').not('.current')
-                .find('.courseindex-chevron')
-                .remove();
+                var $section = $('#{{uniqid}}-course-index-section-{{id}}');
+                var $chevron = $section.find('.courseindex-chevron');
+
+                $chevron.css('display', 'none');
+                $chevron.removeAttr('data-toggle');
+                $chevron.removeAttr('href');
+                $chevron.removeAttr('aria-controls');
+                $chevron.css('pointer-events', 'none');
+                $chevron.css('opacity', '0.5');
             }, 500);
         });
     });

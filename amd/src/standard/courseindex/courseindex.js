@@ -187,15 +187,19 @@ export default class Component extends BaseComponent {
         }
 
         if (forceValue === undefined) {
-            forceValue = (element.indexcollapsed) ? false : true;
+            forceValue = element.indexcollapsed ? true : false;
         }
 
-        // Course index is based on Bootstrap 4 collapsibles. To collapse them we need jQuery to
-        // interact with collapsibles methods. Hopefully, this will change in Bootstrap 5 because
-        // it does not require jQuery anymore (when MDL-71979 is integrated).
-        const togglerValue = (forceValue) ? 'show' : 'hide';
+        const togglerValue = forceValue ? 'show' : 'hide';
         jQuery(collapsible).collapse(togglerValue);
+
+        this.reactive.dispatch(
+            'sectionIndexCollapsed',
+            [element.id],
+            !forceValue
+        );
     }
+
 
     /**
      * Handle a page item update.
