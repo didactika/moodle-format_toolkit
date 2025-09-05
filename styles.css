@@ -54,6 +54,13 @@
       filter: brightness(0) invert(1) !important;
     }
   }
+
+  .courseindex-section-title.pageitem{
+    .courseindex-locked, .courseindex-invisible{
+      filter: brightness(0) saturate(100%) invert(100%) !important;
+      opacity: 1 !important;
+    }
+  }
   
   .drawer-left {
   .courseindex-sectioncontent {
@@ -437,6 +444,18 @@ body#page-mod-folder-view.format-vle{
   }
   .navitem.ms-auto{
     margin-left: 0px !important;
+  }
+}
+
+.moodle-dialogue-wrap{
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+
+  .moodle-dialogue-hd{
+    h3{
+      word-wrap: break-word;
+      max-width: 90%;
+    }
   }
 }
 

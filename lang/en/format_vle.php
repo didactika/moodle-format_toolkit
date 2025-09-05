@@ -39,6 +39,8 @@ $string['hidefromothers'] = 'Hide section';
 $string['showfromothers'] = 'Show section';
 $string['privacy:metadata'] = 'The Topics format plugin does not store any personal data.';
 
+$string['restricted'] = 'Restricted';
+$string['visibletostudents'] = 'Visible to students';
 
 $string['setting:indentation'] = 'Allow indentation on course page';
 $string['setting:indentation_desc'] = 'Allow teachers, and other users with the manage activities capability, to indent items on the course page.';
