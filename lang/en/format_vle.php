@@ -30,15 +30,17 @@ $string['deletesection'] = 'Delete section';
 $string['newsectionname'] = 'New name for section {$a}';
 $string['sectionname'] = 'Topic';
 $string['newsection'] = 'New section';
-$string['pluginname'] = 'Vle format';
+$string['pluginname'] = 'VLE format';
 $string['plugin_description'] = 'The course uses the VLE course format.';
 $string['section0name'] = 'General';
-$string['page-course-view-vle'] = 'Any course main page in vle format';
-$string['page-course-view-vle-x'] = 'Any course page in vle format';
+$string['page-course-view-vle'] = 'Any course main page in VLE format';
+$string['page-course-view-vle-x'] = 'Any course page in VLE format';
 $string['hidefromothers'] = 'Hide section';
 $string['showfromothers'] = 'Show section';
-$string['privacy:metadata'] = 'The Topics format plugin does not store any personal data.';
+$string['privacy:metadata'] = 'The VLE format plugin does not store any personal data.';
 
+$string['restricted'] = 'Restricted';
+$string['visibletostudents'] = 'Visible to students';
 
 $string['setting:indentation'] = 'Allow indentation on course page';
 $string['setting:indentation_desc'] = 'Allow teachers, and other users with the manage activities capability, to indent items on the course page.';

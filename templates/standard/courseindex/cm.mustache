@@ -46,13 +46,13 @@
 >
     {{^hasdelegatedsection}}
         {{^isstudent}}
-            <span id="module-cm-{{id}}" class="activityiconcontainer collaboration courseicon mr-2 ml-2 d-flex {{purpose}} {{#branded}}isbranded{{/branded}}" data-toggle="tooltip" data-original-title='{{module}}'><img src='{{{icon}}}' class="activityicon"/></span>
+            <span id="module-cm-{{id}}" class="activityiconcontainer collaboration courseicon mr-2 ml-2 d-flex {{purpose}} {{#branded}}isbranded{{/branded}}" data-placement="bottom" data-toggle="tooltip" data-original-title='{{module}}'><img src='{{{icon}}}' class="activityicon"/></span>
         {{/isstudent}}
 
         {{^isstudent}}
             <div class="lang-container d-flex flex-column">
             {{#langs}}
-                <span class="lang-badge badge bg-primary mr-1 text-white">
+                <span class="lang-badge badge bg-primary mr-2 text-white">
                     {{.}}
                 </span>
             {{/langs}}
@@ -81,18 +81,18 @@
         {{^isstudent}}
             <div class="courseindex-teacher-icons d-flex ml-auto">
 
-                <span class="courseindex-locked ml-auto" data-for="cm_name">
+                <span class="courseindex-locked ml-auto" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}} restricted, format_vle {{/str}}'>
                     {{#pix}} t/locked, core {{/pix}}
                 </span>
 
                 {{^visible}}
-                    <span class="courseindex-invisible ml-auto" data-for="cm_name">
+                    <span class="courseindex-invisible ml-auto" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}}hiddenfromstudents{{/str}}'>
                         {{#pix}} t/show, core {{/pix}}
                     </span>
                 {{/visible}}
 
                 {{#visible}}
-                    <span class="courseindex-visible ml-auto" data-for="cm_name">
+                    <span class="courseindex-visible ml-auto" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}} visibletostudents, format_vle {{/str}}'>
                         {{#pix}} t/hide, core {{/pix}}
                     </span>
                 {{/visible}}

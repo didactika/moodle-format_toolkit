@@ -1,0 +1,55 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Strings for component Topics course format.
+ *
+ * @package   format_vle
+ * @copyright 1999 onwards Martin Dougiamas  {@link http://moodle.com}
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+$string['addsections'] = 'Ajouter une section';
+$string['currentsection'] = 'Cette section';
+$string['editsection'] = 'Modifier la section';
+$string['editsectionname'] = 'Modifier le nom de la section';
+$string['deletesection'] = 'Supprimer la section';
+$string['newsectionname'] = 'Nouveau nom pour la section {$a}';
+$string['sectionname'] = 'Thème';
+$string['newsection'] = 'Nouvelle section';
+$string['pluginname'] = 'Format VLE';
+$string['plugin_description'] = 'Le cours utilise le format de cours VLE.';
+$string['section0name'] = 'Général';
+$string['page-course-view-vle'] = 'Toute page principale du cours au format VLE';
+$string['page-course-view-vle-x'] = 'Toute page du cours au format VLE';
+$string['hidefromothers'] = 'Masquer la section';
+$string['showfromothers'] = 'Afficher la section';
+$string['privacy:metadata'] = 'Le plugin de format VLE ne stocke aucune donnée personnelle.';
+
+$string['restricted'] = 'Restreint';
+$string['visibletostudents'] = 'Visible pour les étudiants';
+
+$string['setting:indentation'] = 'Autoriser l\'indentation sur la page du cours';
+$string['setting:indentation_desc'] = 'Permettre aux enseignants et aux autres utilisateurs disposant de la capacité de gérer les activités d\'indenter des éléments sur la page du cours.';
+
+$string['setting:group_name_view_allowed_role'] = 'Rôles autorisés pour la vue du nom groupé dans la page du cours';
+$string['setting:group_name_view_allowed_role_desc'] = 'Permettre à certains rôles de voir la vue avec noms groupés sur la page du cours.';
+
+$string['setting:standard_view_allowed_role'] = 'Rôles autorisés dans la vue standard du cours';
+$string['setting:standard_view_allowed_role_desc'] = 'Permettre à certains rôles de voir la vue standard sur la page du cours.';
+
+$string['setting:section_navigation_view_allowed_role'] = 'Rôles autorisés dans la vue de navigation par section du cours';
+$string['setting:section_navigation_view_allowed_role_desc'] = 'Permettre à certains rôles de voir la vue de navigation par section sur la page du cours.';
