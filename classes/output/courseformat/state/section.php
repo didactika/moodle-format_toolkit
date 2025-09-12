@@ -44,6 +44,18 @@ class section extends \core_courseformat\output\local\state\section {
     /**
      * Counts the "trackable" activities not completed by the user.
      *
+     * Ignora los módulos de tipo "label" y aquellos que no tienen condiciones de finalización.
+     *
+     * @param int|null $userid If null, uses the global $USER
+     * @return int
+     * @throws \coding_exception
+     */
+    /**
+     * Counts the "trackable" activities not completed by the user.
+     *
+     * Solo considera los módulos visibles para el usuario,
+     * ignora 'label' y los que no tienen condiciones de finalización.
+     *
      * @param int|null $userid If null, uses the global $USER
      * @return int
      * @throws \coding_exception
@@ -66,18 +78,35 @@ class section extends \core_courseformat\output\local\state\section {
         foreach ($modinfo->sections[$sectionno] as $cmid) {
             $cm = $modinfo->cms[$cmid];
 
-            if (!$cm->uservisible || !$completion->is_enabled($cm)) {
+            // Solo procesar los módulos visibles al usuario.
+            if (!$cm->uservisible) {
                 continue;
             }
 
-            $key = $cm->instance;
+            // Ignorar los módulos de tipo 'label'.
+            if (strtolower($cm->modname) === 'label') {
+                continue;
+            }
 
+            // Ignorar si no tiene completion habilitado.
+            if (!$completion->is_enabled($cm)) {
+                continue;
+            }
+
+            // Ignorar los que no tienen condiciones (ej: manual o ninguno).
+            if ($cm->completion != COMPLETION_TRACKING_AUTOMATIC) {
+                continue;
+            }
+
+            // Evitar duplicados usando el cmid (único por curso).
+            $key = $cm->id;
             if (isset($seen[$key])) {
                 continue;
             }
 
             $data = $completion->get_data($cm, false, $userid);
 
+            // Asegurar que haya condiciones reales, no solo estado vacío.
             if (empty($data->completionstate) || $data->completionstate !== COMPLETION_COMPLETE) {
                 $pending++;
                 $seen[$key] = true;

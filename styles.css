@@ -40,10 +40,6 @@
           color: white !important;
       }
       
-      .completion_incomplete .badge{
-          background-color: transparent !important  ;
-      }
-      
       .icon{
           opacity: 1 !important;
       }
@@ -154,7 +150,7 @@
   
             .pageitem {
               .badge-primary {
-                background-color: #ffffff;
+                background-color: #ffffff !important;
                 color: var(--gray-dark) !important;
               }
 
