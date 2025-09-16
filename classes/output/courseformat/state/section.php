@@ -19,6 +19,7 @@ namespace format_vle\output\courseformat\state;
 require_once($CFG->libdir . '/completionlib.php');
 use stdClass;
 use completion_info;
+use \core_courseformat\output\local\state\section as section_base;
 
 /**
  * Contains the ajax update section structure.
@@ -27,7 +28,7 @@ use completion_info;
  * @copyright 2021 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class section extends \core_courseformat\output\local\state\section {
+class section extends section_base {
     /**
      * Export this data so it can be used as state object in the course editor.
      *
@@ -42,23 +43,14 @@ class section extends \core_courseformat\output\local\state\section {
     }
 
     /**
-     * Counts the "trackable" activities not completed by the user.
+     * Counts traceable activities not completed by the user.
      *
-     * Ignora los módulos de tipo "label" y aquellos que no tienen condiciones de finalización.
-     *
-     * @param int|null $userid If null, uses the global $USER
-     * @return int
-     * @throws \coding_exception
-     */
-    /**
-     * Counts the "trackable" activities not completed by the user.
-     *
-     * Solo considera los módulos visibles para el usuario,
-     * ignora 'label' y los que no tienen condiciones de finalización.
+     * Only considers modules visible to the user,
+     * ignoring 'label' and those without completion conditions.
      *
      * @param int|null $userid If null, uses the global $USER
      * @return int
-     * @throws \coding_exception
+     * @throws\coding_exception
      */
     protected function count_pending_activities(): int {
         global $USER;
@@ -78,36 +70,28 @@ class section extends \core_courseformat\output\local\state\section {
         foreach ($modinfo->sections[$sectionno] as $cmid) {
             $cm = $modinfo->cms[$cmid];
 
-            // Solo procesar los módulos visibles al usuario.
             if (!$cm->uservisible) {
                 continue;
             }
 
-            // Ignorar los módulos de tipo 'label'.
-            if (strtolower($cm->modname) === 'label') {
-                continue;
-            }
-
-            // Ignorar si no tiene completion habilitado.
             if (!$completion->is_enabled($cm)) {
                 continue;
             }
 
-            // Ignorar los que no tienen condiciones (ej: manual o ninguno).
             if ($cm->completion != COMPLETION_TRACKING_AUTOMATIC) {
                 continue;
             }
 
-            // Evitar duplicados usando el cmid (único por curso).
             $key = $cm->id;
             if (isset($seen[$key])) {
                 continue;
             }
 
-            $data = $completion->get_data($cm, false, $userid);
+            $data = $completion->get_data($cm, true, $userid);
 
-            // Asegurar que haya condiciones reales, no solo estado vacío.
-            if (empty($data->completionstate) || $data->completionstate !== COMPLETION_COMPLETE) {
+            $state = isset($data->completionstate) ? (int)$data->completionstate : COMPLETION_INCOMPLETE;
+
+            if ($state < COMPLETION_COMPLETE) {
                 $pending++;
                 $seen[$key] = true;
             }
