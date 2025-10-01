@@ -25,7 +25,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-global $PAGE, $COURSE, $USER;
+global $PAGE, $COURSE, $USER, $DB;
 
 $modinfo = format_vle_get_module_info($COURSE);
 
@@ -36,4 +36,12 @@ if(format_vle_is_student($USER->id, $COURSE->id)){
                 nav.remove();
             }
         });");
+}
+
+if (format_vle_is_allow_section_navigation_view() && !empty($PAGE->cm->instance)) {
+    $urlRecord = $DB->get_record('url', ['id' => $PAGE->cm->instance], '*', IGNORE_MISSING);
+    if ($urlRecord) {
+        $fullurl = str_replace('&amp;', '&', url_get_full_url($urlRecord, $PAGE->cm, $COURSE));
+        redirect($fullurl);
+    }
 }

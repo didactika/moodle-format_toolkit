@@ -443,6 +443,14 @@ body#page-mod-folder-view.format-vle{
   }
 }
 
+.path-mod-assign .gradingtable thead tr {
+  position: unset !important;
+}
+
+.path-mod-assign .gradingtable {
+  overflow: auto;
+}
+
 .moodle-dialogue-wrap{
   padding: 1.25rem;
   border-radius: 0.5rem;
