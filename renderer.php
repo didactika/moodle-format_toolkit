@@ -25,11 +25,16 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+require_once(__DIR__."/constants.php");
+
 global $PAGE, $COURSE, $USER, $DB;
+
+$courseformat = course_get_format($COURSE);
 
 $modinfo = format_vle_get_module_info($COURSE);
 
-if(format_vle_is_student($USER->id, $COURSE->id)){
+$activeview = $courseformat->get_active_view();
+if($activeview === \format_vle\CONSTANTS::VIEW_SECTION_NAVIGATION) {
     $PAGE->requires->js_init_code("document.addEventListener('DOMContentLoaded', function() {
             var nav = document.querySelector('.secondary-navigation');
             if (nav) {

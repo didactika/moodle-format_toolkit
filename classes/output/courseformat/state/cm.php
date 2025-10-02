@@ -73,8 +73,6 @@ class cm extends cm_base {
             'langs' => cm::get_langs(),
             'icon' => $cm->get_icon_url()->out(),
             'purpose' => plugin_supports('mod', $cm->modname, FEATURE_MOD_PURPOSE, MOD_PURPOSE_OTHER),
-            'isstudent' => format_vle_is_student($USER->id, $course->id),
-            'isteacher' => format_vle_is_teacher($USER->id, $course->id),
         ];
 
         if (!empty($delegatedsectioninfo)) {
