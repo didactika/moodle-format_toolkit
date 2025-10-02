@@ -451,6 +451,16 @@ body#page-mod-folder-view.format-vle{
   overflow: auto;
 }
 
+.path-mod-forum{
+  .custom-select.urlselect{
+    max-width: 268px;
+  }
+
+  .discussion-nav.clearfix:nth-of-type(1) {
+    display: none;
+  }
+}
+
 .moodle-dialogue-wrap{
   padding: 1.25rem;
   border-radius: 0.5rem;
