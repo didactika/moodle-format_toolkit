@@ -15,30 +15,47 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Settings for format_vle
+ * Settings for format_vle.
  *
  * @package    format_vle
- * @copyright  2020 Amaia Anabitarte <amaia@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die;
+defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
-    $url = new moodle_url('/admin/course/resetindentation.php', ['format' => 'vle']);
-    $link = html_writer::link($url, get_string('resetindentation', 'admin'));
-    $settings->add(new admin_setting_configcheckbox(
-        'format_vle/indentation',
-        new lang_string('setting:indentation', 'format_vle'),
-        new lang_string('setting:indentation_desc', 'format_vle') . '<br />' . $link,
-        1
-    ));
+
+    $settings = new theme_boost_admin_settingspage_tabs(
+        'formatsettingvle',
+        get_string('pluginname', 'format_vle')
+    );
+
     $roles = array_values(get_all_roles());
     $optionsRoles = array();
 
     foreach ($roles as $role){
         $optionsRoles[$role->shortname] = $role->shortname;
     }
+
+    $page = new admin_settingpage('format_vle_general', get_string('settingpage:general', 'format_vle'));
+
+    $url = new moodle_url('/admin/course/resetindentation.php', ['format' => 'vle']);
+    $link = html_writer::link($url, get_string('resetindentation', 'admin'));
+
+    $name = 'format_vle/indentation';
+    $title = new lang_string('setting:indentation', 'format_vle');
+    $description = new lang_string('setting:indentation_desc', 'format_vle') . '<br />' . $link;
+    $setting = new admin_setting_configcheckbox(
+        $name,
+        $title,
+        $description,
+        1
+    );
+    $page->add($setting);
+
+    $settings->add($page);
+
+    $page = new admin_settingpage('format_vle_views', get_string('settingpage:views', 'format_vle'));
 
     $standardViewDefaultRoles = ['manager'];
     $name = 'format_vle/standard_view_allowed_role';
@@ -51,8 +68,8 @@ if ($ADMIN->fulltree) {
         $standardViewDefaultRoles,
         $optionsRoles
     );
-    $settings->add($setting);
-    
+    $page->add($setting);
+
     $groupNameDefaultRoles = ['teacher', 'editingteacher'];
     $name = 'format_vle/group_name_view_allowed_role';
     $title = get_string('setting:group_name_view_allowed_role', 'format_vle');
@@ -64,7 +81,7 @@ if ($ADMIN->fulltree) {
         $groupNameDefaultRoles,
         $optionsRoles
     );
-    $settings->add($setting);
+    $page->add($setting);
 
     $sectionNavigationDefaultRoles = ['student'];
     $name = 'format_vle/section_navigation_view_allowed_role';
@@ -77,5 +94,37 @@ if ($ADMIN->fulltree) {
         $sectionNavigationDefaultRoles,
         $optionsRoles
     );
-    $settings->add($setting);
+    $page->add($setting);
+
+    $settings->add($page);
+
+    $page = new admin_settingpage('format_vle_permissions', get_string('settingpage:permissions', 'format_vle'));
+
+    $permissionToEditSectionDefaultRoles = ['teacher', 'editingteacher'];
+    $name = 'format_vle/permission_to_edit_section';
+    $title = get_string('setting:permission_to_edit_section', 'format_vle');
+    $description = get_string('setting:permission_to_edit_section_desc', 'format_vle');
+    $setting = new admin_setting_configmultiselect(
+        $name,
+        $title,
+        $description,
+        $permissionToEditSectionDefaultRoles,
+        $optionsRoles
+    );
+    $page->add($setting);
+
+    $name = 'format_vle/section_names_to_appy_permissions';
+    $title = get_string('setting:section_names_to_appy_permissions', 'format_vle');
+    $description = get_string('setting:section_names_to_appy_permissions_desc', 'format_vle');
+    $default = 'convocatoria_ordinaria.section';
+    $setting = (new admin_setting_configtext(
+        $name,
+        $title,
+        $description,
+        $default,
+        PARAM_TEXT
+    ));
+    $page->add($setting);
+
+    $settings->add($page);
 }

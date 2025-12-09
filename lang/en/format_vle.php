@@ -53,3 +53,13 @@ $string['setting:standard_view_allowed_role_desc'] = 'Allow roles to see the sta
 
 $string['setting:section_navigation_view_allowed_role'] = 'Section navigation in course view allowed roles';
 $string['setting:section_navigation_view_allowed_role_desc'] = 'Allow roles to see the section navigation view on the course page.';
+
+$string['setting:permission_to_edit_section'] = 'Roles allowed to edit selected sections';
+$string['setting:permission_to_edit_section_desc'] = 'Allow certain roles to add activities in the indicated sections.';
+
+$string['setting:section_names_to_appy_permissions'] = 'Section names to apply permissions to edit';
+$string['setting:section_names_to_appy_permissions_desc'] = 'Comma-separated section names (",") where permissions to add activities apply.';
+
+$string['settingpage:general'] = 'General settings';
+$string['settingpage:views'] = 'Views settings';
+$string['settingpage:permissions'] = 'Permissions settings';

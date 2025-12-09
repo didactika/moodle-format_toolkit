@@ -23,10 +23,11 @@
  */
 
 namespace format_vle\output\courseformat\content;
-
+use renderer_base;
 use core_courseformat\base as course_format;
 use core_courseformat\output\local\content\section as section_base;
 use stdClass;
+use context_course;
 
 /**
  * Base class to render a course section.
@@ -53,5 +54,41 @@ class section extends section_base {
         }
 
         return $data;
+    }
+
+    /**
+     * Add the section editor attributes to the data structure.
+     *
+     * @param stdClass $data the current cm data reference
+     * @param renderer_base $output typically, the renderer that's calling this function
+     * @return bool if the cm has name data
+     */
+    protected function add_editor_data(stdClass &$data, \renderer_base $output): bool {
+        $course = $this->format->get_course();
+        $coursecontext = context_course::instance($course->id);
+        $editcaps = [];
+        if (has_capability('moodle/course:sectionvisibility', $coursecontext)) {
+            $editcaps = ['moodle/course:sectionvisibility'];
+        }
+
+        if (!format_vle_can_edit_section($this->section)) {
+            if (!$this->format->show_editor($editcaps)) {
+                return false;
+            }
+        }
+
+        // In a single section page the control menu is located in the page header.
+        if (empty($this->hidecontrols) && $this->format->get_sectionid() != $this->section->id) {
+            $controlmenu = new $this->controlmenuclass($this->format, $this->section);
+            $data->controlmenu = $controlmenu->export_for_template($output);
+        }
+        if (!$this->isstealth) {
+            $data->cmcontrols = $output->course_section_add_cm_control(
+                $course,
+                $this->section->section,
+                $this->format->get_sectionnum()
+            );
+        }
+        return true;
     }
 }

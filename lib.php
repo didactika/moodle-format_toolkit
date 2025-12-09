@@ -305,3 +305,50 @@ function format_vle_get_module_info(stdClass $course): ?array {
         return null;
     }
 }
+
+/**
+ * Checks if the user can edit a specific section based on role and section name.
+ *
+ * @param stdClass $section The course section object.
+ * @return bool True if the user can edit, false otherwise.
+ */
+function format_vle_can_edit_section($section): bool {
+    global $DB, $USER;
+
+    if ($section instanceof \section_info) {
+        $section = $DB->get_record('course_sections', [
+            'id' => $section->id
+        ], '*', MUST_EXIST);
+    }
+
+    if (!($section instanceof \stdClass)) {
+        return false;
+    }
+
+    $allowedroles = get_config('format_vle', 'permission_to_edit_section');
+    $allowedroles = $allowedroles ? explode(',', $allowedroles) : [];
+
+    if (empty($allowedroles)) {
+        return false;
+    }
+
+    $userroles = format_vle_get_user_roles_in_course($USER->id, $section->course);
+
+    if (empty(array_intersect($userroles, $allowedroles))) {
+        return false;
+    }
+
+    $allowednames = get_config('format_vle', 'section_names_to_appy_permissions');
+    $allowednames = $allowednames ? explode(',', $allowednames) : [];
+
+    if (empty($allowednames)) {
+        return false;
+    }
+
+    $allowednames = array_map('trim', $allowednames);
+    $sectionname = trim((string) $section->name);
+
+    return in_array($sectionname, $allowednames, true);
+}
+
+
