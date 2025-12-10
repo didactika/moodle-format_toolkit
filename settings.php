@@ -100,7 +100,7 @@ if ($ADMIN->fulltree) {
 
     $page = new admin_settingpage('format_vle_permissions', get_string('settingpage:permissions', 'format_vle'));
 
-    $permissionToEditSectionDefaultRoles = ['teacher', 'editingteacher'];
+    $permissionToEditSectionDefaultRoles = ['manager'];
     $name = 'format_vle/permission_to_edit_section';
     $title = get_string('setting:permission_to_edit_section', 'format_vle');
     $description = get_string('setting:permission_to_edit_section_desc', 'format_vle');

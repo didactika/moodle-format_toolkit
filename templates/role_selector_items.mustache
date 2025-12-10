@@ -1,0 +1,36 @@
+<div class="list-group list-group-flush" style="min-width: 250px;">
+    {{#roles}}
+        <div class="list-group-item d-flex justify-content-between align-items-center py-2 role-selector-item"
+             data-roleid="{{id}}"
+             style="cursor: pointer;">
+            <span>{{name}}</span>
+            <div class="checkbox-ui">
+                {{#checked}}
+                    <i class="fa fa-check-square text-primary fa-lg checkbox-icon"></i>
+                {{/checked}}
+                {{^checked}}
+                    <i class="far fa-square text-muted fa-lg checkbox-icon"></i>
+                {{/checked}}
+            </div>
+        </div>
+    {{/roles}}
+</div>
+
+{{#js}}
+    require(['jquery'], function($) {
+    $('.role-selector-item').on('click', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    var icon = $(this).find('.checkbox-icon');
+
+    if (icon.hasClass('fa-check-square')) {
+    icon.removeClass('fa fa-check-square text-primary')
+    .addClass('far fa-square text-muted');
+    } else {
+    icon.removeClass('far fa-square text-muted')
+    .addClass('fa fa-check-square text-primary');
+    }
+    });
+    });
+{{/js}}

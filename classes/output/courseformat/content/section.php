@@ -56,14 +56,9 @@ class section extends section_base {
         return $data;
     }
 
-    /**
-     * Add the section editor attributes to the data structure.
-     *
-     * @param stdClass $data the current cm data reference
-     * @param renderer_base $output typically, the renderer that's calling this function
-     * @return bool if the cm has name data
-     */
     protected function add_editor_data(stdClass &$data, \renderer_base $output): bool {
+        global $PAGE;
+
         $course = $this->format->get_course();
         $coursecontext = context_course::instance($course->id);
         $editcaps = [];
@@ -77,16 +72,33 @@ class section extends section_base {
             }
         }
 
-        // In a single section page the control menu is located in the page header.
         if (empty($this->hidecontrols) && $this->format->get_sectionid() != $this->section->id) {
             $controlmenu = new $this->controlmenuclass($this->format, $this->section);
             $data->controlmenu = $controlmenu->export_for_template($output);
         }
         if (!$this->isstealth) {
-            $data->cmcontrols = $output->course_section_add_cm_control(
-                $course,
-                $this->section->section,
+            $corerenderer = $PAGE->get_renderer('core', 'course');
+
+            $modinfo = get_fast_modinfo($course);
+
+            $sectioninfo = $modinfo->get_section_info($this->section->section);
+
+            $activitychooserbutton = new \core_course\output\activitychooserbutton(
+                $sectioninfo,
+                null,
                 $this->format->get_sectionnum()
+            );
+
+            $corerenderer->course_activitychooser($course->id);
+
+            $buttonhtml = $corerenderer->render($activitychooserbutton);
+
+            $data->cmcontrols = $corerenderer->render_from_template(
+                'core_courseformat/local/content/divider',
+                [
+                    'content' => $buttonhtml,
+                    'extraclasses' => 'always-visible my-3',
+                ]
             );
         }
         return true;
