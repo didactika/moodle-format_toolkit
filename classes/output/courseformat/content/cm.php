@@ -17,9 +17,10 @@
 /**
  * Contains the default activity list from a section.
  *
- * @package   core_courseformat
- * @copyright 2020 Ferran Recio <ferran@moodle.com>
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package    format_vle
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace format_vle\output\courseformat\content;
@@ -32,9 +33,10 @@ use context_course;
 /**
  * Base class to render a course module inside a course format.
  *
- * @package   core_courseformat
- * @copyright 2020 Ferran Recio <ferran@moodle.com>
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package    format_vle
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class cm extends cm_base {
 
@@ -54,29 +56,24 @@ class cm extends cm_base {
      * @param renderer_base $output typically, the renderer that's calling this function
      * @return bool if the cm has editor data
      */
-    protected function add_editor_data(stdClass &$data, renderer_base $output): bool {
-        $course = $this->format->get_course();
-        $coursecontext = context_course::instance($course->id);
-        $editcaps = [];
-        if (has_capability('moodle/course:activityvisibility', $coursecontext)) {
-            $editcaps = ['moodle/course:activityvisibility'];
-        }
-        if (!$this->format->show_editor($editcaps)) {
+    protected function add_editor_data(stdClass &$data, \renderer_base $output): bool {
+
+        $sectioninfo = $this->mod->get_section_info();
+
+        if (!format_vle_has_custom_permission($sectioninfo)) {
             return false;
         }
         $returnsection = $this->format->get_sectionnum();
-        // Edit actions.
-        $section = $this->mod->get_section_info();
+
         $controlmenu = new $this->controlmenuclass(
             $this->format,
-            $section,
+            $sectioninfo,
             $this->mod,
             $this->displayoptions
         );
         $data->controlmenu = $controlmenu->export_for_template($output) ?? false;
 
         if (!$this->format->supports_components()) {
-            // Add the legacy YUI move link.
             $data->moveicon = course_get_cm_move($this->mod, $returnsection);
         }
         return true;

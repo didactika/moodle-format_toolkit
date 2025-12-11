@@ -17,9 +17,10 @@
 /**
  * Contains the default section controls output class.
  *
- * @package   format_topics
- * @copyright 2020 Ferran Recio <ferran@moodle.com>
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package    format_vle
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace format_vle\output\courseformat\content\section;
@@ -37,9 +38,10 @@ use renderer_base;
 /**
  * Base class to render a course section menu.
  *
- * @package   format_topics
- * @copyright 2020 Ferran Recio <ferran@moodle.com>
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package    format_vle
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class controlmenu extends controlmenu_base {
 
@@ -61,8 +63,8 @@ class controlmenu extends controlmenu_base {
     }
 
     /**
-     * Sobrescribimos este método para inyectar el subpanel manualmente
-     * después de que el core haya procesado los controles estándar.
+     * We override this method to manually inject the subpanel
+     * after the core has processed the standard controls.
      */
     public function get_action_menu(\renderer_base $output): ?action_menu {
         $menu = parent::get_action_menu($output);
@@ -79,16 +81,18 @@ class controlmenu extends controlmenu_base {
     }
 
     /**
-     * Crea un subpanel que contiene una lista de opciones.
+     * Creates a subpanel containing a list of options.
      */
     protected function get_edit_roles_subpanel(): subpanel {
+        global $DB;
+
         $section = $this->section;
         $context = $this->format->get_context();
         $roles_data = [];
 
-        $roles = get_all_roles();
-        $activos = [1, 3]; // Simulación de roles seleccionados.
+        $activos = $DB->get_fieldset_select('format_vle_section_roles', 'roleid', 'sectionid = ?', [$section->id]);
 
+        $roles = get_all_roles();
         foreach ($roles as $role) {
             $roles_data[] = [
                 'name' => role_get_name($role, $context),
@@ -97,9 +101,7 @@ class controlmenu extends controlmenu_base {
             ];
         }
 
-        // Instanciamos la clase de apoyo.
-        $renderable_items = new role_selector_items($roles_data);
-
+        $renderable_items = new role_selector_items($roles_data, $this->section);
         return new subpanel(
             'Seleccionar roles de edición',
             $renderable_items,
@@ -109,14 +111,21 @@ class controlmenu extends controlmenu_base {
     }
 }
 
-/**
- * Al estar en este namespace, Moodle buscará: templates/content/section/role_selector_items.mustache
- */
 class role_selector_items implements \renderable, \templatable {
     public $roles;
-    public function __construct(array $roles) { $this->roles = $roles; }
+
+    /** @var \section_info the course section class */
+    protected $section;
+
+    public function __construct(array $roles, $section) {
+        $this->roles = $roles;
+        $this->section = $section;
+    }
 
     public function export_for_template(\renderer_base $output) {
-        return ['roles' => $this->roles];
+        return [
+            'roles' => $this->roles,
+            'sectionid' => $this->section->id
+        ];
     }
 }

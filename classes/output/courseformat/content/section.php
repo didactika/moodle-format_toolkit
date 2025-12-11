@@ -17,9 +17,10 @@
 /**
  * Contains the default section controls output class.
  *
- * @package   format_vle
- * @copyright 2020 Ferran Recio <ferran@moodle.com>
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package    format_vle
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace format_vle\output\courseformat\content;
@@ -32,9 +33,10 @@ use context_course;
 /**
  * Base class to render a course section.
  *
- * @package   format_vle
- * @copyright 2020 Ferran Recio <ferran@moodle.com>
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package    format_vle
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class section extends section_base {
 
@@ -60,47 +62,58 @@ class section extends section_base {
         global $PAGE;
 
         $course = $this->format->get_course();
-        $coursecontext = context_course::instance($course->id);
+        $coursecontext = \context_course::instance($course->id);
+
         $editcaps = [];
         if (has_capability('moodle/course:sectionvisibility', $coursecontext)) {
             $editcaps = ['moodle/course:sectionvisibility'];
         }
 
-        if (!format_vle_can_edit_section($this->section)) {
-            if (!$this->format->show_editor($editcaps)) {
-                return false;
+        $show_control_menu = false;
+        if (format_vle_can_edit_section($this->section)) {
+            $show_control_menu = true;
+        } elseif ($this->format->show_editor($editcaps)) {
+            $show_control_menu = true;
+        }
+
+        $show_activity_chooser = format_vle_has_custom_permission($this->section);
+
+        if (!$show_control_menu && !$show_activity_chooser) {
+            return false;
+        }
+
+        if ($show_control_menu) {
+            if (empty($this->hidecontrols) && $this->format->get_sectionid() != $this->section->id) {
+                $controlmenu = new $this->controlmenuclass($this->format, $this->section);
+                $data->controlmenu = $controlmenu->export_for_template($output);
             }
         }
 
-        if (empty($this->hidecontrols) && $this->format->get_sectionid() != $this->section->id) {
-            $controlmenu = new $this->controlmenuclass($this->format, $this->section);
-            $data->controlmenu = $controlmenu->export_for_template($output);
+        if ($show_activity_chooser) {
+            if (!$this->isstealth) {
+                $corerenderer = $PAGE->get_renderer('core', 'course');
+                $modinfo = get_fast_modinfo($course);
+                $sectioninfo = $modinfo->get_section_info($this->section->section);
+
+                $activitychooserbutton = new \core_course\output\activitychooserbutton(
+                    $sectioninfo,
+                    null,
+                    $this->format->get_sectionnum()
+                );
+
+                $corerenderer->course_activitychooser($course->id);
+                $buttonhtml = $corerenderer->render($activitychooserbutton);
+
+                $data->cmcontrols = $corerenderer->render_from_template(
+                    'core_courseformat/local/content/divider',
+                    [
+                        'content' => $buttonhtml,
+                        'extraclasses' => 'always-visible my-3',
+                    ]
+                );
+            }
         }
-        if (!$this->isstealth) {
-            $corerenderer = $PAGE->get_renderer('core', 'course');
 
-            $modinfo = get_fast_modinfo($course);
-
-            $sectioninfo = $modinfo->get_section_info($this->section->section);
-
-            $activitychooserbutton = new \core_course\output\activitychooserbutton(
-                $sectioninfo,
-                null,
-                $this->format->get_sectionnum()
-            );
-
-            $corerenderer->course_activitychooser($course->id);
-
-            $buttonhtml = $corerenderer->render($activitychooserbutton);
-
-            $data->cmcontrols = $corerenderer->render_from_template(
-                'core_courseformat/local/content/divider',
-                [
-                    'content' => $buttonhtml,
-                    'extraclasses' => 'always-visible my-3',
-                ]
-            );
-        }
         return true;
     }
 }

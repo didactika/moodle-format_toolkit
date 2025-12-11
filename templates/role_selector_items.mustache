@@ -1,4 +1,4 @@
-<div class="list-group list-group-flush" style="min-width: 250px;">
+<div id="role-selector-container-{{sectionid}}" class="list-group list-group-flush" style="min-width: 250px;">
     {{#roles}}
         <div class="list-group-item d-flex justify-content-between align-items-center py-2 role-selector-item"
              data-roleid="{{id}}"
@@ -17,20 +17,7 @@
 </div>
 
 {{#js}}
-    require(['jquery'], function($) {
-    $('.role-selector-item').on('click', function(e) {
-    e.preventDefault();
-    e.stopPropagation();
-
-    var icon = $(this).find('.checkbox-icon');
-
-    if (icon.hasClass('fa-check-square')) {
-    icon.removeClass('fa fa-check-square text-primary')
-    .addClass('far fa-square text-muted');
-    } else {
-    icon.removeClass('far fa-square text-muted')
-    .addClass('fa fa-check-square text-primary');
-    }
-    });
+    require(['format_vle/role_selector'], function(RoleSelector) {
+    RoleSelector.init('#role-selector-container-{{sectionid}}', {{sectionid}});
     });
 {{/js}}
