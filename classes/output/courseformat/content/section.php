@@ -70,15 +70,13 @@ class section extends section_base {
         }
 
         $show_control_menu = false;
-        if (format_vle_can_edit_section($this->section)) {
-            $show_control_menu = true;
-        } elseif ($this->format->show_editor($editcaps)) {
+        if (format_vle_can_edit_section($this->section) && $this->format->show_editor($editcaps)) {
             $show_control_menu = true;
         }
 
         $show_activity_chooser = format_vle_has_custom_permission($this->section);
 
-        if (!$show_control_menu && !$show_activity_chooser) {
+        if (!$show_control_menu && !$show_activity_chooser || !$this->format->show_editor($editcaps)) {
             return false;
         }
 
@@ -89,7 +87,7 @@ class section extends section_base {
             }
         }
 
-        if ($show_activity_chooser) {
+        if ($show_activity_chooser && $this->format->show_editor($editcaps)) {
             if (!$this->isstealth) {
                 $corerenderer = $PAGE->get_renderer('core', 'course');
                 $modinfo = get_fast_modinfo($course);

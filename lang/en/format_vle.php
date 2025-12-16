@@ -63,3 +63,5 @@ $string['setting:section_names_to_appy_permissions_desc'] = 'Comma-separated sec
 $string['settingpage:general'] = 'General settings';
 $string['settingpage:views'] = 'Views settings';
 $string['settingpage:permissions'] = 'Permissions settings';
+
+$string['vle:bulkedit'] = 'Enable bulkactions on course format vle';

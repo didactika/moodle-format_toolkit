@@ -46,6 +46,19 @@ class cm extends cm_base {
     public function export_for_template(\renderer_base $output): stdClass {
         $data = parent::export_for_template($output);
 
+        $course = $this->format->get_course();
+        $coursecontext = context_course::instance($course->id);
+        $sectioninfo = $this->mod->get_section_info();
+
+        $editcaps = [];
+        if (has_capability('moodle/course:activityvisibility', $coursecontext)) {
+            $editcaps = ['moodle/course:activityvisibility'];
+        }
+
+        if (!format_vle_has_custom_permission($sectioninfo) || !$this->format->show_editor($editcaps)) {
+            $data->editing = false;
+        }
+
         return $data;
     }
 
@@ -57,10 +70,15 @@ class cm extends cm_base {
      * @return bool if the cm has editor data
      */
     protected function add_editor_data(stdClass &$data, \renderer_base $output): bool {
-
+        $course = $this->format->get_course();
+        $coursecontext = context_course::instance($course->id);
         $sectioninfo = $this->mod->get_section_info();
 
-        if (!format_vle_has_custom_permission($sectioninfo)) {
+        $editcaps = [];
+        if (has_capability('moodle/course:activityvisibility', $coursecontext)) {
+            $editcaps = ['moodle/course:activityvisibility'];
+        }
+        if (!format_vle_has_custom_permission($sectioninfo) || !$this->format->show_editor($editcaps)) {
             return false;
         }
         $returnsection = $this->format->get_sectionnum();
