@@ -399,6 +399,16 @@ border-radius: 0px 0px 10px 10px;
     }
   }
 
+  .role-selector-item:hover{
+    background-color: var(--primary);
+    cursor: pointer;
+    color: #ffffff;
+
+    .checkbox-icon{
+      color: #ffffff !important;
+    }
+  }
+
   .backlink a{
     color: #333333;
   }

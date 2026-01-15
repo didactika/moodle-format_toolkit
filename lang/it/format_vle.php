@@ -28,6 +28,7 @@ $string['editsection'] = 'Modifica sezione';
 $string['editsectionname'] = 'Modifica il nome della sezione';
 $string['deletesection'] = 'Elimina sezione';
 $string['newsectionname'] = 'Nuovo nome per la sezione {$a}';
+$string['editsectionroles'] = 'Seleziona i ruoli di modifica';
 $string['sectionname'] = 'Argomento';
 $string['newsection'] = 'Nuova sezione';
 $string['pluginname'] = 'Formato VLE';

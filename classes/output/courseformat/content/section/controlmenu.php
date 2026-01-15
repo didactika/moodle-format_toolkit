@@ -103,10 +103,10 @@ class controlmenu extends controlmenu_base {
 
         $renderable_items = new role_selector_items($roles_data, $this->section);
         return new subpanel(
-            'Seleccionar roles de edición',
+            get_string('editsectionroles', 'format_vle'),
             $renderable_items,
             ['class' => 'dropdown-item dropdown-toggle'],
-            new pix_icon('i/roles', '')
+            new pix_icon('i/user', '')
         );
     }
 }
