@@ -43,6 +43,10 @@ $string['privacy:metadata'] = 'The VLE format plugin does not store any personal
 $string['restricted'] = 'Restricted';
 $string['visibletostudents'] = 'Visible to students';
 
+$string['movecm_error_permission_target'] = 'You do not have permission to move activities to the target section.';
+$string['movecm_error_permission_source'] = 'You do not have permission to move activities from the source section.';
+$string['movecm_error_btn_ok'] = 'Understood';
+
 $string['setting:indentation'] = 'Allow indentation on course page';
 $string['setting:indentation_desc'] = 'Allow teachers, and other users with the manage activities capability, to indent items on the course page.';
 

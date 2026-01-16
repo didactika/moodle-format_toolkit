@@ -59,7 +59,23 @@ class content extends content_base implements format_vle_export_templatable
     public function export_for_template(renderer_base $output)
     {
         global $PAGE, $COURSE;
-        $PAGE->requires->js_call_amd('format_vle/mutations', 'init');
+        
+        $allowed_section_ids = [];
+
+        if ($PAGE->user_is_editing()) {
+            $modinfo = get_fast_modinfo($COURSE);
+
+            foreach ($modinfo->get_section_info_all() as $section) {
+                if (function_exists('format_vle_has_custom_permission')) {
+                    if (format_vle_has_custom_permission($section)) {
+                        $allowed_section_ids[] = (int)$section->id;
+                    }
+                } else {
+                }
+            }
+        }
+        $PAGE->requires->js_call_amd('format_vle/mutations', 'init', [$allowed_section_ids]);
+
         $PAGE->requires->js_call_amd('format_vle/section', 'init');
         $data = parent::export_for_template($output);
 

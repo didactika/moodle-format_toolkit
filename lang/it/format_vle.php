@@ -43,6 +43,10 @@ $string['privacy:metadata'] = 'Il plugin del formato VLE non memorizza alcun dat
 $string['restricted'] = 'Riservato';
 $string['visibletostudents'] = 'Visibile agli studenti';
 
+$string['movecm_error_permission_target'] = 'Non hai l\'autorizzazione per spostare le attività nella sezione di destinazione.';
+$string['movecm_error_permission_source'] = 'Non hai l\'autorizzazione per spostare le attività dalla sezione di origine.';
+$string['movecm_error_btn_ok'] = 'Capito';
+
 $string['setting:indentation'] = 'Consenti l\'indentazione nella pagina del corso';
 $string['setting:indentation_desc'] = 'Consenti agli insegnanti e ad altri utenti con il permesso di gestire le attività di rientrare gli elementi nella pagina del corso.';
 

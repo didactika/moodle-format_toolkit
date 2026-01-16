@@ -43,6 +43,10 @@ $string['privacy:metadata'] = 'Le plugin de format VLE ne stocke aucune donnée 
 $string['restricted'] = 'Restreint';
 $string['visibletostudents'] = 'Visible pour les étudiants';
 
+$string['movecm_error_permission_target'] = 'Vous n\'êtes pas autorisé à déplacer des activités vers la section cible.';
+$string['movecm_error_permission_source'] = 'Vous n\'êtes pas autorisé à déplacer des activités depuis la section source.';
+$string['movecm_error_btn_ok'] = 'Compris';
+
 $string['setting:indentation'] = 'Autoriser l\'indentation sur la page du cours';
 $string['setting:indentation_desc'] = 'Permettre aux enseignants et aux autres utilisateurs disposant de la capacité de gérer les activités d\'indenter des éléments sur la page du cours.';
 

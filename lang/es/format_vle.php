@@ -43,6 +43,10 @@ $string['privacy:metadata'] = 'El complemento de formato VLE no almacena ningún
 $string['restricted'] = 'Restringido';
 $string['visibletostudents'] = 'Visible para los estudiantes';
 
+$string['movecm_error_permission_target'] = 'No tienes permiso para mover actividades a la sección de destino.';
+$string['movecm_error_permission_source'] = 'No tienes permiso para mover actividades desde la sección de origen.';
+$string['movecm_error_btn_ok'] = 'Entendido';
+
 $string['setting:indentation'] = 'Permitir sangría en la página del curso';
 $string['setting:indentation_desc'] = 'Permitir que los profesores y otros usuarios con la capacidad de administrar actividades sangren elementos en la página del curso.';
 
