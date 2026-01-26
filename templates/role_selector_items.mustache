@@ -1,0 +1,23 @@
+<div id="role-selector-container-{{sectionid}}" class="list-group list-group-flush" style="min-width: 250px;">
+    {{#roles}}
+        <div class="list-group-item d-flex justify-content-between align-items-center py-2 role-selector-item"
+             data-roleid="{{id}}"
+                >
+            <span>{{name}}</span>
+            <div class="checkbox ml-2">
+                {{#checked}}
+                    <i class="fa fa-check-square text-primary fa-lg checkbox-icon"></i>
+                {{/checked}}
+                {{^checked}}
+                    <i class="far fa-square text-muted fa-lg checkbox-icon"></i>
+                {{/checked}}
+            </div>
+        </div>
+    {{/roles}}
+</div>
+
+{{#js}}
+    require(['format_vle/role_selector'], function(RoleSelector) {
+    RoleSelector.init('#role-selector-container-{{sectionid}}', {{sectionid}});
+    });
+{{/js}}

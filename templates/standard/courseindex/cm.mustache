@@ -45,19 +45,15 @@
     {{! role="treeitem" Esto es un comentario}}
 >
     {{^hasdelegatedsection}}
-        {{^isstudent}}
-            <span id="module-cm-{{id}}" class="activityiconcontainer collaboration courseicon mr-2 ml-2 d-flex {{purpose}} {{#branded}}isbranded{{/branded}}" data-placement="bottom" data-toggle="tooltip" data-original-title='{{module}}'><img src='{{{icon}}}' class="activityicon"/></span>
-        {{/isstudent}}
+        <span id="module-cm-{{id}}" class="activityiconcontainer collaboration courseicon mr-2 ml-2 d-flex {{purpose}} {{#branded}}isbranded{{/branded}}" data-placement="bottom" data-toggle="tooltip" data-original-title='{{module}}'><img src='{{{icon}}}' class="activityicon"/></span>
 
-        {{^isstudent}}
-            <div class="lang-container d-flex flex-column">
+        <div class="lang-container d-flex flex-column">
             {{#langs}}
                 <span class="lang-badge badge bg-primary mr-2 text-white">
                     {{.}}
                 </span>
             {{/langs}}
-            </div>
-        {{/isstudent}}
+        </div>
 
         {{#url}}
             {{#uservisible}}
@@ -78,33 +74,26 @@
             </span>
         {{/url}}
 
-        {{^isstudent}}
-            <div class="courseindex-teacher-icons d-flex ml-auto">
+        <div class="courseindex-extra-information-icons d-flex ml-auto">
 
-                <span class="courseindex-locked ml-auto" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}} restricted, format_vle {{/str}}'>
-                    {{#pix}} t/locked, core {{/pix}}
+            <span class="courseindex-locked ml-auto" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}} restricted, format_vle {{/str}}'>
+                {{#pix}} t/locked, core {{/pix}}
+            </span>
+
+            {{^visible}}
+                <span class="courseindex-invisible ml-auto" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}}hiddenfromstudents{{/str}}'>
+                    {{#pix}} t/show, core {{/pix}}
                 </span>
+            {{/visible}}
 
-                {{^visible}}
-                    <span class="courseindex-invisible ml-auto" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}}hiddenfromstudents{{/str}}'>
-                        {{#pix}} t/show, core {{/pix}}
-                    </span>
-                {{/visible}}
+            {{#visible}}
+                <span class="courseindex-visible ml-auto" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}} visibletostudents, format_vle {{/str}}'>
+                    {{#pix}} t/hide, core {{/pix}}
+                </span>
+            {{/visible}}
 
-                {{#visible}}
-                    <span class="courseindex-visible ml-auto" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}} visibletostudents, format_vle {{/str}}'>
-                        {{#pix}} t/hide, core {{/pix}}
-                    </span>
-                {{/visible}}
-
-                <span class="dragicon d-none">{{#pix}}i/dragdrop{{/pix}}</span>
-            </div>
-
-        {{/isstudent}}
-
-        {{#isstudent}}
-            <span class="completioninfo" data-for="cm_completion" data-value="NaN" ></span>
-        {{/isstudent}}
+            <span class="dragicon d-none">{{#pix}}i/dragdrop{{/pix}}</span>
+        </div>
     {{/hasdelegatedsection}}
 
     {{#hasdelegatedsection}}

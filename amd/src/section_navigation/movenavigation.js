@@ -21,6 +21,5 @@ const moveSectionNav = () => {
  * Module entry point. Called by Moodle when initializing the AMD module.
  */
 export const init = () => {
-    // Execute the move immediately
     moveSectionNav();
 };

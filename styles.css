@@ -27,7 +27,7 @@
   }
   
   .pageitem{
-      .courseindex-teacher-icons{
+      .courseindex-extra-information-icons{
           color: white;
       }
 
@@ -399,6 +399,16 @@ border-radius: 0px 0px 10px 10px;
     }
   }
 
+  .role-selector-item:hover{
+    background-color: var(--primary);
+    cursor: pointer;
+    color: #ffffff;
+
+    .checkbox-icon{
+      color: #ffffff !important;
+    }
+  }
+
   .backlink a{
     color: #333333;
   }
@@ -442,6 +452,80 @@ body#page-mod-folder-view.format-vle{
     margin-left: 0px !important;
   }
 }
+
+.path-mod-assign .gradingtable thead tr {
+  position: unset !important;
+}
+
+.path-mod-assign .gradingtable {
+  overflow: auto;
+}
+
+.path-mod-forum{
+  .custom-select.urlselect{
+    max-width: 268px;
+  }
+
+  .discussion-nav.clearfix:nth-of-type(1) {
+    display: none;
+  }
+}
+
+
+.activity-description {
+  flex: 2;
+
+  .activity-description-title {
+    color: var(--primary) !important;
+  }
+}
+
+#page-grade-report-grader-index {
+  #topofscroll {
+
+    .gradeparent {
+      overflow: auto;
+    }
+  }
+}
+
+#page-course-view-participants {
+  #topofscroll {
+    background-color: transparent;
+  }
+
+  [role="main"] {
+    padding: 1rem;
+  }
+
+  #page-header {
+    border-radius: 0px !important;
+    background-color: var(--white);
+    padding: 10px;
+    margin: 0px;
+    max-width: 100%;
+
+    .course-title-back {
+      display: none;
+    }
+  }
+
+  .secondary-navigation {
+    .moremenu {
+      padding: 0px;
+      margin: 0px;
+    }
+
+    .nav.more-nav {
+      margin: 0px;
+      max-width: 100%;
+      padding-left: 5px;
+      padding-right: 5px;
+    }
+  }
+}
+
+
 
 .moodle-dialogue-wrap{
   padding: 1.25rem;

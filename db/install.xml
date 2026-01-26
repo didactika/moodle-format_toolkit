@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="course/format/vle/db" VERSION="20231010" COMMENT="XMLDB file for Moodle course/format/vle">
+    <TABLES>
+        <TABLE NAME="format_vle_section_roles" COMMENT="Stores the relationship between course sections and roles allowed to edit them">
+            <FIELDS>
+                <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+                <FIELD NAME="sectionid" TYPE="int" LENGTH="10" NOTNULL="true" COMMENT="The ID of the course section from the course_sections table"/>
+                <FIELD NAME="roleid" TYPE="int" LENGTH="10" NOTNULL="true" COMMENT="The ID of the role authorized to edit this section"/>
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+                <KEY NAME="section_role_unique" TYPE="unique" FIELDS="sectionid, roleid" COMMENT="Ensures a role is assigned only once per section"/>
+            </KEYS>
+        </TABLE>
+    </TABLES>
+</XMLDB>

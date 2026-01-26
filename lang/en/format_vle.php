@@ -28,6 +28,7 @@ $string['editsection'] = 'Edit section';
 $string['editsectionname'] = 'Edit section name';
 $string['deletesection'] = 'Delete section';
 $string['newsectionname'] = 'New name for section {$a}';
+$string['editsectionroles'] = 'Select editing roles';
 $string['sectionname'] = 'Topic';
 $string['newsection'] = 'New section';
 $string['pluginname'] = 'VLE format';
@@ -42,6 +43,10 @@ $string['privacy:metadata'] = 'The VLE format plugin does not store any personal
 $string['restricted'] = 'Restricted';
 $string['visibletostudents'] = 'Visible to students';
 
+$string['movecm_error_permission_target'] = 'You do not have permission to move activities to the target section.';
+$string['movecm_error_permission_source'] = 'You do not have permission to move activities from the source section.';
+$string['movecm_error_btn_ok'] = 'Understood';
+
 $string['setting:indentation'] = 'Allow indentation on course page';
 $string['setting:indentation_desc'] = 'Allow teachers, and other users with the manage activities capability, to indent items on the course page.';
 
@@ -53,3 +58,15 @@ $string['setting:standard_view_allowed_role_desc'] = 'Allow roles to see the sta
 
 $string['setting:section_navigation_view_allowed_role'] = 'Section navigation in course view allowed roles';
 $string['setting:section_navigation_view_allowed_role_desc'] = 'Allow roles to see the section navigation view on the course page.';
+
+$string['setting:permission_to_edit_section'] = 'Roles allowed to edit selected sections';
+$string['setting:permission_to_edit_section_desc'] = 'Allow certain roles to add activities in the indicated sections.';
+
+$string['setting:section_names_to_appy_permissions'] = 'Section names to apply permissions to edit';
+$string['setting:section_names_to_appy_permissions_desc'] = 'Comma-separated section names (",") where permissions to add activities apply.';
+
+$string['settingpage:general'] = 'General settings';
+$string['settingpage:views'] = 'Views settings';
+$string['settingpage:permissions'] = 'Permissions settings';
+
+$string['vle:bulkedit'] = 'Enable bulkactions on course format vle';

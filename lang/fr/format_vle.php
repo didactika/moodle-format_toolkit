@@ -28,6 +28,7 @@ $string['editsection'] = 'Modifier la section';
 $string['editsectionname'] = 'Modifier le nom de la section';
 $string['deletesection'] = 'Supprimer la section';
 $string['newsectionname'] = 'Nouveau nom pour la section {$a}';
+$string['editsectionroles'] = 'Sélectionnez les rôles d\'édition';
 $string['sectionname'] = 'Thème';
 $string['newsection'] = 'Nouvelle section';
 $string['pluginname'] = 'Format VLE';
@@ -42,6 +43,10 @@ $string['privacy:metadata'] = 'Le plugin de format VLE ne stocke aucune donnée 
 $string['restricted'] = 'Restreint';
 $string['visibletostudents'] = 'Visible pour les étudiants';
 
+$string['movecm_error_permission_target'] = 'Vous n\'êtes pas autorisé à déplacer des activités vers la section cible.';
+$string['movecm_error_permission_source'] = 'Vous n\'êtes pas autorisé à déplacer des activités depuis la section source.';
+$string['movecm_error_btn_ok'] = 'Compris';
+
 $string['setting:indentation'] = 'Autoriser l\'indentation sur la page du cours';
 $string['setting:indentation_desc'] = 'Permettre aux enseignants et aux autres utilisateurs disposant de la capacité de gérer les activités d\'indenter des éléments sur la page du cours.';
 
@@ -53,3 +58,12 @@ $string['setting:standard_view_allowed_role_desc'] = 'Permettre à certains rôl
 
 $string['setting:section_navigation_view_allowed_role'] = 'Rôles autorisés dans la vue de navigation par section du cours';
 $string['setting:section_navigation_view_allowed_role_desc'] = 'Permettre à certains rôles de voir la vue de navigation par section sur la page du cours.';
+
+$string['setting:section_names_to_appy_permissions'] = 'Noms des sections auxquelles appliquer les autorisations de modification';
+$string['setting:section_names_to_appy_permissions_desc'] = 'Noms des sections, séparés par des virgules (","), auxquels s\'appliquent les autorisations d\'ajout d\'activités.';
+
+$string['settingpage:general'] = 'Paramètres généraux';
+$string['settingpage:views'] = 'Paramètres des vues';
+$string['settingpage:permissions'] = 'Paramètres des autorisations';
+
+$string['vle:bulkedit'] = 'Activer les actions groupées sur le format de cours vle';

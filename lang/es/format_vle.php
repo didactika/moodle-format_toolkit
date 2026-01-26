@@ -28,6 +28,7 @@ $string['editsection'] = 'Editar sección';
 $string['editsectionname'] = 'Editar nombre de sección';
 $string['deletesection'] = 'Eliminar sección';
 $string['newsectionname'] = 'Nuevo nombre para la sección {$a}';
+$string['editsectionroles'] = 'Seleccionar roles de edición';
 $string['sectionname'] = 'Tema';
 $string['newsection'] = 'Nueva sección';
 $string['pluginname'] = 'Formato VLE';
@@ -42,6 +43,10 @@ $string['privacy:metadata'] = 'El complemento de formato VLE no almacena ningún
 $string['restricted'] = 'Restringido';
 $string['visibletostudents'] = 'Visible para los estudiantes';
 
+$string['movecm_error_permission_target'] = 'No tienes permiso para mover actividades a la sección de destino.';
+$string['movecm_error_permission_source'] = 'No tienes permiso para mover actividades desde la sección de origen.';
+$string['movecm_error_btn_ok'] = 'Entendido';
+
 $string['setting:indentation'] = 'Permitir sangría en la página del curso';
 $string['setting:indentation_desc'] = 'Permitir que los profesores y otros usuarios con la capacidad de administrar actividades sangren elementos en la página del curso.';
 
@@ -53,3 +58,12 @@ $string['setting:standard_view_allowed_role_desc'] = 'Permitir que los roles vea
 
 $string['setting:section_navigation_view_allowed_role'] = 'Roles permitidos en la vista del curso de navegación por secciones';
 $string['setting:section_navigation_view_allowed_role_desc'] = 'Permitir que los roles vean la vista de navegación de la sección en la página del curso.';
+
+$string['setting:section_names_to_appy_permissions'] = 'Nombres de las secciones a las que se aplicarán permisos de edición';
+$string['setting:section_names_to_appy_permissions_desc'] = 'Nombres de las secciones separadas por comas (",") donde se aplicarán los permisos para añadir actividades.';
+
+$string['settingpage:general'] = 'Configuración general';
+$string['settingpage:views'] = 'Configuración de vistas';
+$string['settingpage:permissions'] = 'Configuración de permisos';
+
+$string['vle:bulkedit'] = 'Habilitar acciones masivas en el formato del curso vle';

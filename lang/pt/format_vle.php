@@ -28,6 +28,7 @@ $string['editsection'] = 'Editar seção';
 $string['editsectionname'] = 'Editar nome da seção';
 $string['deletesection'] = 'Excluir seção';
 $string['newsectionname'] = 'Novo nome para a seção {$a}';
+$string['editsectionroles'] = 'Selecione as funções de edição';
 $string['sectionname'] = 'Tópico';
 $string['newsection'] = 'Nova seção';
 $string['pluginname'] = 'Formato VLE';
@@ -42,6 +43,10 @@ $string['privacy:metadata'] = 'O plugin do formato VLE não armazena dados pesso
 $string['restricted'] = 'Restrito';
 $string['visibletostudents'] = 'Visível para estudantes';
 
+$string['movecm_error_permission_target'] = 'Você não tem permissão para mover atividades para a seção de destino.';
+$string['movecm_error_permission_source'] = 'Você não tem permissão para mover atividades da seção de origem.';
+$string['movecm_error_btn_ok'] = 'Entendido';
+
 $string['setting:indentation'] = 'Permitir indentação na página do curso';
 $string['setting:indentation_desc'] = 'Permitir que professores e outros usuários com a capacidade de gerir atividades façam recuos em itens na página do curso.';
 
@@ -53,3 +58,12 @@ $string['setting:standard_view_allowed_role_desc'] = 'Permitir que determinados 
 
 $string['setting:section_navigation_view_allowed_role'] = 'Papéis permitidos na vista de navegação por secção';
 $string['setting:section_navigation_view_allowed_role_desc'] = 'Permitir que determinados papéis vejam a vista de navegação por secção na página do curso.';
+
+$string['setting:section_names_to_appy_permissions'] = 'Nomes das seções para aplicar permissões de edição';
+$string['setting:section_names_to_appy_permissions_desc'] = 'Nomes das seções separados por vírgula ("") onde se aplicam as permissões para adicionar atividades.';
+
+$string['settingpage:general'] = 'Configurações gerais';
+$string['settingpage:views'] = 'Configurações de visualização';
+$string['settingpage:permissions'] = 'Configurações de permissões';
+
+$string['vle:bulkedit'] = 'Habilitar ações em massa no formato de curso vle';

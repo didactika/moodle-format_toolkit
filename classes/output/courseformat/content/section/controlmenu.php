@@ -17,22 +17,31 @@
 /**
  * Contains the default section controls output class.
  *
- * @package   format_topics
- * @copyright 2020 Ferran Recio <ferran@moodle.com>
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package    format_vle
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace format_vle\output\courseformat\content\section;
 
 use core_courseformat\output\local\content\section\controlmenu as controlmenu_base;
+use core\output\action_menu\subpanel as subpanel;
+use core\output\pix_icon;
+use action_menu;
+use action_menu_link_secondary;
 use moodle_url;
+use renderable;
+use templatable;
+use renderer_base;
 
 /**
  * Base class to render a course section menu.
  *
- * @package   format_topics
- * @copyright 2020 Ferran Recio <ferran@moodle.com>
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package    format_vle
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class controlmenu extends controlmenu_base {
 
@@ -50,117 +59,73 @@ class controlmenu extends controlmenu_base {
      * @return array of edit control items
      */
     public function section_control_items() {
-
-        $format = $this->format;
-        $section = $this->section;
-        $coursecontext = $format->get_context();
-
-        $parentcontrols = parent::section_control_items();
-
-        if ($section->is_orphan() || !$section->section) {
-            return $parentcontrols;
-        }
-
-        $controls = [];
-        if (has_capability('moodle/course:setcurrentsection', $coursecontext)) {
-            $controls['highlight'] = $this->get_highlight_control();
-        }
-
-        // If the edit key exists, we are going to insert our controls after it.
-        if (array_key_exists("edit", $parentcontrols)) {
-            $merged = [];
-            // We can't use splice because we are using associative arrays.
-            // Step through the array and merge the arrays.
-            foreach ($parentcontrols as $key => $action) {
-                $merged[$key] = $action;
-                if ($key == "edit") {
-                    // If we have come to the edit key, merge these controls here.
-                    $merged = array_merge($merged, $controls);
-                }
-            }
-
-            return $merged;
-        } else {
-            return array_merge($controls, $parentcontrols);
-        }
+        return parent::section_control_items();
     }
 
     /**
-     * Return the course url.
-     *
-     * @return moodle_url
+     * We override this method to manually inject the subpanel
+     * after the core has processed the standard controls.
      */
-    protected function get_course_url(): moodle_url {
-        $format = $this->format;
-        $section = $this->section;
-        $course = $format->get_course();
-        $sectionreturn = $format->get_sectionnum();
+    public function get_action_menu(\renderer_base $output): ?action_menu {
+        $menu = parent::get_action_menu($output);
 
-        if ($sectionreturn) {
-            $url = course_get_url($course, $section->section);
-        } else {
-            $url = course_get_url($course);
+        if (!$menu) {
+            return null;
         }
-        $url->param('sesskey', sesskey());
-        return $url;
+
+        $rolespanel = $this->get_edit_roles_subpanel();
+
+        $menu->add($rolespanel);
+
+        return $menu;
     }
 
     /**
-     * Return the specific section highlight action.
-     *
-     * @return array the action element.
+     * Creates a subpanel containing a list of options.
      */
-    protected function get_highlight_control(): array {
-        $format = $this->format;
+    protected function get_edit_roles_subpanel(): subpanel {
+        global $DB;
+
         $section = $this->section;
-        $course = $format->get_course();
-        $sectionreturn = $format->get_sectionnum();
-        $url = $this->get_course_url();
-        if (!is_null($sectionreturn)) {
-            $url->param('sectionid', $format->get_sectionid());
-        }
+        $context = $this->format->get_context();
+        $roles_data = [];
 
-        $highlightoff = get_string('highlightoff');
-        $highlightofficon = 'i/marked';
+        $activos = $DB->get_fieldset_select('format_vle_section_roles', 'roleid', 'sectionid = ?', [$section->id]);
 
-        $highlighton = get_string('highlight');
-        $highlightonicon = 'i/marker';
-
-        if ($course->marker == $section->section) {  // Show the "light globe" on/off.
-            $url->param('marker', 0);
-            $result = [
-                'url' => $url,
-                'icon' => $highlightofficon,
-                'name' => $highlightoff,
-                'pixattr' => ['class' => ''],
-                'attr' => [
-                    'class' => 'editing_highlight',
-                    'data-action' => 'sectionUnhighlight',
-                    'data-sectionreturn' => $sectionreturn,
-                    'data-id' => $section->id,
-                    'data-icon' => $highlightofficon,
-                    'data-swapname' => $highlighton,
-                    'data-swapicon' => $highlightonicon,
-                ],
-            ];
-        } else {
-            $url->param('marker', $section->section);
-            $result = [
-                'url' => $url,
-                'icon' => $highlightonicon,
-                'name' => $highlighton,
-                'pixattr' => ['class' => ''],
-                'attr' => [
-                    'class' => 'editing_highlight',
-                    'data-action' => 'sectionHighlight',
-                    'data-sectionreturn' => $sectionreturn,
-                    'data-id' => $section->id,
-                    'data-icon' => $highlightonicon,
-                    'data-swapname' => $highlightoff,
-                    'data-swapicon' => $highlightofficon,
-                ],
+        $roles = get_all_roles();
+        foreach ($roles as $role) {
+            $roles_data[] = [
+                'name' => role_get_name($role, $context),
+                'checked' => in_array($role->id, $activos),
+                'id' => $role->id
             ];
         }
-        return $result;
+
+        $renderable_items = new role_selector_items($roles_data, $this->section);
+        return new subpanel(
+            get_string('editsectionroles', 'format_vle'),
+            $renderable_items,
+            ['class' => 'dropdown-item dropdown-toggle'],
+            new pix_icon('i/user', '')
+        );
+    }
+}
+
+class role_selector_items implements \renderable, \templatable {
+    public $roles;
+
+    /** @var \section_info the course section class */
+    protected $section;
+
+    public function __construct(array $roles, $section) {
+        $this->roles = $roles;
+        $this->section = $section;
+    }
+
+    public function export_for_template(\renderer_base $output) {
+        return [
+            'roles' => $this->roles,
+            'sectionid' => $this->section->id
+        ];
     }
 }

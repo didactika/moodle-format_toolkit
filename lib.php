@@ -238,32 +238,6 @@ function format_vle_is_allow_section_navigation_view(): bool {
     return format_vle_has_permission('section_navigation_view');
 }
 
-function format_vle_is_student($userid, $courseid) {
-    $context = context_course::instance($courseid);
-    $roles = get_user_roles($context, $userid);
-
-    foreach ($roles as $role) {
-        if ($role->shortname === 'student') {
-            return true;
-        }
-    }
-
-    return false;
-}
-
-function format_vle_is_teacher($userid, $courseid) {
-    $context = context_course::instance($courseid);
-    $roles = get_user_roles($context, $userid);
-
-    foreach ($roles as $role) {
-        if ($role->shortname === 'teacher' || $role->shortname === 'editingteacher') {
-            return true;
-        }
-    }
-
-    return false;
-}
-
 function format_vle_get_current_theme() {
     global $PAGE;
 
@@ -330,4 +304,84 @@ function format_vle_get_module_info(stdClass $course): ?array {
     } catch (Exception $e) {
         return null;
     }
+}
+
+/**
+ * Checks if the user can edit a specific section based on role and section name.
+ *
+ * @param stdClass $section The course section object.
+ * @return bool True if the user can edit, false otherwise.
+ */
+function format_vle_can_edit_section($section): bool {
+    global $DB, $USER;
+
+    if ($section instanceof \section_info) {
+        $section = $DB->get_record('course_sections', [
+            'id' => $section->id
+        ], '*', MUST_EXIST);
+    }
+
+    if (!($section instanceof \stdClass)) {
+        return false;
+    }
+
+    $allowedroles = get_config('format_vle', 'permission_to_edit_section');
+    $allowedroles = $allowedroles ? explode(',', $allowedroles) : [];
+
+    if (empty($allowedroles)) {
+        return false;
+    }
+
+    $userroles = format_vle_get_user_roles_in_course($USER->id, $section->course);
+
+    if (empty(array_intersect($userroles, $allowedroles))) {
+        return false;
+    }
+
+    $config_names = get_config('format_vle', 'section_names_to_appy_permissions');
+
+    if (trim((string)$config_names) === '.') {
+        return true;
+    }
+    $allowednames = $config_names ? explode(',', $config_names) : [];
+
+    if (empty($allowednames)) {
+        return false;
+    }
+
+    $allowednames = array_map('trim', $allowednames);
+    $sectionname = trim((string) $section->name);
+
+    return in_array($sectionname, $allowednames, true);
+}
+
+/**
+ * Checks if the current user has permissions in the section according to the custom table.
+ *
+ * @param stdClass $section Section object (must have id and course).
+ * @return bool True if permission is granted, False otherwise.
+ */
+function format_vle_has_custom_permission($section) {
+    global $DB, $USER;
+
+    $context = context_course::instance($section->course);
+    if (!has_capability('moodle/course:manageactivities', $context)) {
+        return false;
+    }
+
+    $allowed_roles = $DB->get_fieldset_select(
+        'format_vle_section_roles',
+        'roleid',
+        'sectionid = ?',
+        [$section->id]
+    );
+
+    if (empty($allowed_roles)) {
+        return false;
+    }
+
+    $my_assignments = get_user_roles($context, $USER->id, true);
+    $my_role_ids = array_column($my_assignments, 'roleid');
+
+    return !empty(array_intersect($allowed_roles, $my_role_ids));
 }
