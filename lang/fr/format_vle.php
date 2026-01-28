@@ -64,6 +64,6 @@ $string['setting:section_names_to_apply_permissions_desc'] = 'Noms des sections,
 
 $string['settingpage:general'] = 'Paramètres généraux';
 $string['settingpage:views'] = 'Paramètres des vues';
-$string['settingpage:permissions'] = 'Paramètres des autorisations';
+$string['settingpage:permissions'] = 'Autorisations par section';
 
 $string['vle:bulkedit'] = 'Activer les actions groupées sur le format de cours vle';

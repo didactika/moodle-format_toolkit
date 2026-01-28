@@ -97,34 +97,37 @@ if ($ADMIN->fulltree) {
     $page->add($setting);
 
     $settings->add($page);
+}
 
-    $page = new admin_settingpage('format_vle_permissions', get_string('settingpage:permissions', 'format_vle'));
-
-    $permissionToEditSectionDefaultRoles = ['manager'];
-    $name = 'format_vle/permission_to_edit_section';
-    $title = get_string('setting:permission_to_edit_section', 'format_vle');
-    $description = get_string('setting:permission_to_edit_section_desc', 'format_vle');
-    $setting = new admin_setting_configmultiselect(
-        $name,
-        $title,
-        $description,
-        $permissionToEditSectionDefaultRoles,
-        $optionsRoles
+if ($hassiteconfig) {
+    $vle_settings = new admin_settingpage(
+        'format_vle_settings_page',
+        get_string('settingpage:permissions', 'format_vle')
     );
-    $page->add($setting);
 
-    $name = 'format_vle/section_names_to_apply_permissions';
-    $title = get_string('setting:section_names_to_apply_permissions', 'format_vle');
-    $description = get_string('setting:section_names_to_apply_permissions_desc', 'format_vle');
-    $default = 'convocatoria_ordinaria.section';
-    $setting = (new admin_setting_configtext(
-        $name,
-        $title,
-        $description,
-        $default,
-        PARAM_TEXT
+    $url = new moodle_url('/course/format/vle/massive_permissions.php');
+    $buttonhtml = html_writer::link($url, 'Ir al Formulario Avanzado', ['class' => 'btn btn-primary']);
+
+    $vle_settings->add(new admin_setting_heading(
+        'format_vle/button_link',
+        '',
+        'Configuración adicional: ' . $buttonhtml
     ));
-    $page->add($setting);
 
-    $settings->add($page);
+    $vle_settings->add(new admin_setting_configtext(
+        'format_vle/section_names_to_apply_permissions',
+        get_string('setting:section_names_to_apply_permissions', 'format_vle'),
+        '',
+        'convocatoria_ordinaria.section'
+    ));
+
+    $ADMIN->add('roles', $vle_settings);
+
+    $ADMIN->add('roles', new admin_externalpage(
+        'format_vle_massive_permissions',
+        'VLE: Gestión Avanzada',
+        $url,
+        'moodle/site:config',
+        true
+    ));
 }

@@ -61,7 +61,7 @@ class format_vle extends format_topics {
     protected function get_initial_active_view() {
         if (format_vle_is_allow_standard_view()) {
             return CONSTANTS::VIEW_STANDARD;
-        } 
+        }
         if (format_vle_is_allow_section_navigation_view()) {
             return CONSTANTS::VIEW_SECTION_NAVIGATION;
         }
@@ -313,7 +313,11 @@ function format_vle_get_module_info(stdClass $course): ?array {
  * @return bool True if the user can edit, false otherwise.
  */
 function format_vle_can_edit_section($section): bool {
-    global $DB, $USER;
+    global $DB;
+
+    if (is_siteadmin()) {
+        return true;
+    }
 
     if ($section instanceof \section_info) {
         $section = $DB->get_record('course_sections', [
@@ -325,16 +329,8 @@ function format_vle_can_edit_section($section): bool {
         return false;
     }
 
-    $allowedroles = get_config('format_vle', 'permission_to_edit_section');
-    $allowedroles = $allowedroles ? explode(',', $allowedroles) : [];
-
-    if (empty($allowedroles)) {
-        return false;
-    }
-
-    $userroles = format_vle_get_user_roles_in_course($USER->id, $section->course);
-
-    if (empty(array_intersect($userroles, $allowedroles))) {
+    $coursecontext = \context_course::instance($section->course);
+    if (!has_capability('format/vle:edit_selected_sections', $coursecontext)) {
         return false;
     }
 
@@ -344,7 +340,6 @@ function format_vle_can_edit_section($section): bool {
         return true;
     }
     $allowednames = $config_names ? explode(',', $config_names) : [];
-
     if (empty($allowednames)) {
         return false;
     }
