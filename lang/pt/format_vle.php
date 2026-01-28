@@ -59,8 +59,8 @@ $string['setting:standard_view_allowed_role_desc'] = 'Permitir que determinados 
 $string['setting:section_navigation_view_allowed_role'] = 'Papéis permitidos na vista de navegação por secção';
 $string['setting:section_navigation_view_allowed_role_desc'] = 'Permitir que determinados papéis vejam a vista de navegação por secção na página do curso.';
 
-$string['setting:section_names_to_appy_permissions'] = 'Nomes das seções para aplicar permissões de edição';
-$string['setting:section_names_to_appy_permissions_desc'] = 'Nomes das seções separados por vírgula ("") onde se aplicam as permissões para adicionar atividades.';
+$string['setting:section_names_to_apply_permissions'] = 'Nomes das seções para aplicar permissões de edição';
+$string['setting:section_names_to_apply_permissions_desc'] = 'Nomes das seções separados por vírgula ("") onde se aplicam as permissões para adicionar atividades.';
 
 $string['settingpage:general'] = 'Configurações gerais';
 $string['settingpage:views'] = 'Configurações de visualização';

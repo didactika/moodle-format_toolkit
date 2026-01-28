@@ -113,9 +113,9 @@ if ($ADMIN->fulltree) {
     );
     $page->add($setting);
 
-    $name = 'format_vle/section_names_to_appy_permissions';
-    $title = get_string('setting:section_names_to_appy_permissions', 'format_vle');
-    $description = get_string('setting:section_names_to_appy_permissions_desc', 'format_vle');
+    $name = 'format_vle/section_names_to_apply_permissions';
+    $title = get_string('setting:section_names_to_apply_permissions', 'format_vle');
+    $description = get_string('setting:section_names_to_apply_permissions_desc', 'format_vle');
     $default = 'convocatoria_ordinaria.section';
     $setting = (new admin_setting_configtext(
         $name,

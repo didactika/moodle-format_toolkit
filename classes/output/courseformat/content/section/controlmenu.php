@@ -73,9 +73,12 @@ class controlmenu extends controlmenu_base {
             return null;
         }
 
-        $rolespanel = $this->get_edit_roles_subpanel();
+        if (format_vle_can_edit_section($this->section) || is_siteadmin()) {
 
-        $menu->add($rolespanel);
+            $rolespanel = $this->get_edit_roles_subpanel();
+
+            $menu->add($rolespanel);
+        }
 
         return $menu;
     }
@@ -92,8 +95,15 @@ class controlmenu extends controlmenu_base {
 
         $activos = $DB->get_fieldset_select('format_vle_section_roles', 'roleid', 'sectionid = ?', [$section->id]);
 
-        $roles = get_all_roles();
-        foreach ($roles as $role) {
+        $validroleids = get_roles_for_contextlevels(CONTEXT_COURSE);
+
+        $allroles = get_all_roles();
+
+        foreach ($allroles as $role) {
+            if (!in_array($role->id, $validroleids)) {
+                continue;
+            }
+
             $roles_data[] = [
                 'name' => role_get_name($role, $context),
                 'checked' => in_array($role->id, $activos),

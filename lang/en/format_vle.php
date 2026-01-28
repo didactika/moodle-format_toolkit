@@ -62,8 +62,8 @@ $string['setting:section_navigation_view_allowed_role_desc'] = 'Allow roles to s
 $string['setting:permission_to_edit_section'] = 'Roles allowed to edit selected sections';
 $string['setting:permission_to_edit_section_desc'] = 'Allow certain roles to add activities in the indicated sections.';
 
-$string['setting:section_names_to_appy_permissions'] = 'Section names to apply permissions to edit';
-$string['setting:section_names_to_appy_permissions_desc'] = 'Comma-separated section names (",") where permissions to add activities apply.';
+$string['setting:section_names_to_apply_permissions'] = 'Section names to apply permissions to edit';
+$string['setting:section_names_to_apply_permissions_desc'] = 'Comma-separated section names (",") where permissions to add activities apply.';
 
 $string['settingpage:general'] = 'General settings';
 $string['settingpage:views'] = 'Views settings';

@@ -338,7 +338,7 @@ function format_vle_can_edit_section($section): bool {
         return false;
     }
 
-    $config_names = get_config('format_vle', 'section_names_to_appy_permissions');
+    $config_names = get_config('format_vle', 'section_names_to_apply_permissions');
 
     if (trim((string)$config_names) === '.') {
         return true;

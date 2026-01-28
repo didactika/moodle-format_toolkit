@@ -59,8 +59,8 @@ $string['setting:standard_view_allowed_role_desc'] = 'Permettre à certains rôl
 $string['setting:section_navigation_view_allowed_role'] = 'Rôles autorisés dans la vue de navigation par section du cours';
 $string['setting:section_navigation_view_allowed_role_desc'] = 'Permettre à certains rôles de voir la vue de navigation par section sur la page du cours.';
 
-$string['setting:section_names_to_appy_permissions'] = 'Noms des sections auxquelles appliquer les autorisations de modification';
-$string['setting:section_names_to_appy_permissions_desc'] = 'Noms des sections, séparés par des virgules (","), auxquels s\'appliquent les autorisations d\'ajout d\'activités.';
+$string['setting:section_names_to_apply_permissions'] = 'Noms des sections auxquelles appliquer les autorisations de modification';
+$string['setting:section_names_to_apply_permissions_desc'] = 'Noms des sections, séparés par des virgules (","), auxquels s\'appliquent les autorisations d\'ajout d\'activités.';
 
 $string['settingpage:general'] = 'Paramètres généraux';
 $string['settingpage:views'] = 'Paramètres des vues';

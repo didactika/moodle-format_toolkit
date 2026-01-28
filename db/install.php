@@ -45,7 +45,7 @@ function xmldb_format_vle_install() {
         return;
     }
 
-    $section_target_name = get_config('format_vle', 'section_names_to_appy_permissions');
+    $section_target_name = get_config('format_vle', 'section_names_to_apply_permissions');
     if (empty($section_target_name)) {
         $section_target_name = 'convocatoria_ordinaria.section';
     }

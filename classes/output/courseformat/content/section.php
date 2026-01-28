@@ -69,22 +69,15 @@ class section extends section_base {
             $editcaps = ['moodle/course:sectionvisibility'];
         }
 
-        $show_control_menu = false;
-        if (format_vle_can_edit_section($this->section) && $this->format->show_editor($editcaps)) {
-            $show_control_menu = true;
-        }
-
         $show_activity_chooser = format_vle_has_custom_permission($this->section);
 
-        if (!$show_control_menu && !$show_activity_chooser || !$this->format->show_editor($editcaps)) {
+        if (!$this->format->show_editor($editcaps)) {
             return false;
         }
 
-        if ($show_control_menu) {
-            if (empty($this->hidecontrols) && $this->format->get_sectionid() != $this->section->id) {
-                $controlmenu = new $this->controlmenuclass($this->format, $this->section);
-                $data->controlmenu = $controlmenu->export_for_template($output);
-            }
+        if (empty($this->hidecontrols) && $this->format->get_sectionid() != $this->section->id) {
+            $controlmenu = new $this->controlmenuclass($this->format, $this->section);
+            $data->controlmenu = $controlmenu->export_for_template($output);
         }
 
         if ($show_activity_chooser && $this->format->show_editor($editcaps)) {
