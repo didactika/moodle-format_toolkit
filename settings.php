@@ -100,34 +100,12 @@ if ($ADMIN->fulltree) {
 }
 
 if ($hassiteconfig) {
-    $vle_settings = new admin_settingpage(
-        'format_vle_settings_page',
-        get_string('settingpage:permissions', 'format_vle')
+    $settings = new admin_externalpage(
+        'format_vle_massive_section_permissions',
+        get_string('settingpage:permissions', 'format_vle'),
+        new moodle_url('/course/format/vle/massive_section_permissions.php'),
+        'moodle/site:config'
     );
 
-    $url = new moodle_url('/course/format/vle/massive_permissions.php');
-    $buttonhtml = html_writer::link($url, 'Ir al Formulario Avanzado', ['class' => 'btn btn-primary']);
-
-    $vle_settings->add(new admin_setting_heading(
-        'format_vle/button_link',
-        '',
-        'Configuración adicional: ' . $buttonhtml
-    ));
-
-    $vle_settings->add(new admin_setting_configtext(
-        'format_vle/section_names_to_apply_permissions',
-        get_string('setting:section_names_to_apply_permissions', 'format_vle'),
-        '',
-        'convocatoria_ordinaria.section'
-    ));
-
-    $ADMIN->add('roles', $vle_settings);
-
-    $ADMIN->add('roles', new admin_externalpage(
-        'format_vle_massive_permissions',
-        'VLE: Gestión Avanzada',
-        $url,
-        'moodle/site:config',
-        true
-    ));
+    $ADMIN->add('roles', $settings);
 }

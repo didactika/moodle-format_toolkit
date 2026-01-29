@@ -73,7 +73,8 @@ class controlmenu extends controlmenu_base {
             return null;
         }
 
-        if (format_vle_can_edit_section($this->section) || is_siteadmin()) {
+        $coursecontext = \context_course::instance($this->section->course);
+        if (has_capability('format/vle:edit_selected_sections', $coursecontext) || is_siteadmin()) {
 
             $rolespanel = $this->get_edit_roles_subpanel();
 

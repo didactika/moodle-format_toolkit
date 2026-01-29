@@ -50,8 +50,8 @@ export const init = (containerId, sectionId) => {
         Ajax.call([{
             methodname: 'format_vle_update_section_role',
             args: {
-                sectionid: sectionId,
-                roleid: roleId,
+                sectionids: JSON.stringify([sectionId]),
+                roleids: JSON.stringify([roleId]),
                 action: action
             }
         }])[0].fail((ex) => {
