@@ -59,11 +59,19 @@ $string['setting:standard_view_allowed_role_desc'] = 'Permettre à certains rôl
 $string['setting:section_navigation_view_allowed_role'] = 'Rôles autorisés dans la vue de navigation par section du cours';
 $string['setting:section_navigation_view_allowed_role_desc'] = 'Permettre à certains rôles de voir la vue de navigation par section sur la page du cours.';
 
-$string['setting:section_names_to_apply_permissions'] = 'Noms des sections auxquelles appliquer les autorisations de modification';
-$string['setting:section_names_to_apply_permissions_desc'] = 'Noms des sections, séparés par des virgules (","), auxquels s\'appliquent les autorisations d\'ajout d\'activités.';
-
 $string['settingpage:general'] = 'Paramètres généraux';
 $string['settingpage:views'] = 'Paramètres des vues';
 $string['settingpage:permissions'] = 'Autorisations par section';
+
+$string['massive_section_permissions:title'] = 'Autorisations de section massive';
+$string['massive_section_permissions:only_vle_courses_apply_info'] = 'Ces modifications s\'appliqueront exclusivement aux cours utilisant le format VLE';
+$string['massive_section_permissions:action_on_permission'] = 'Action sur les autorisations';
+$string['massive_section_permissions:grant_permission'] = 'Accorder l\'autorisation';
+$string['massive_section_permissions:revoke_permission'] = 'Révoquer l\'autorisation';
+$string['massive_section_permissions:apply_to_all_courses'] = 'Appliquer à tous les cours';
+$string['massive_section_permissions:specific_courses'] = 'Cours spécifiques';
+$string['massive_section_permissions:section_names_to_apply_permissions'] = 'Noms des sections auxquelles s\'appliquent les autorisations de modification';
+$string['massive_section_permissions:section_names_to_apply_permissions_help'] = 'Liste des sections, séparées par des virgules, auxquelles s\'appliquent les autorisations d\'ajout d\'activités';
+$string['massive_section_permissions:applicable_roles'] = 'Rôles applicables';
 
 $string['vle:bulkedit'] = 'Activer les actions groupées sur le format de cours vle';

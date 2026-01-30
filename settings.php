@@ -100,12 +100,12 @@ if ($ADMIN->fulltree) {
 }
 
 if ($hassiteconfig) {
-    $settings = new admin_externalpage(
+    $externalpage = new admin_externalpage(
         'format_vle_massive_section_permissions',
         get_string('settingpage:permissions', 'format_vle'),
         new moodle_url('/course/format/vle/massive_section_permissions.php'),
         'moodle/site:config'
     );
 
-    $ADMIN->add('roles', $settings);
+    $ADMIN->add('roles', $externalpage);
 }

@@ -9,14 +9,22 @@ class section_permissions_form extends \moodleform {
     public function definition() {
         $mform = $this->_form;
 
+        $mform->addElement('html',
+            \html_writer::tag(
+                'p',
+                get_string('massive_section_permissions:only_vle_courses_apply_info', 'format_vle'),
+                ['class' => 'text-muted']
+            )
+        );
+
         // Select action
         $mform->addElement(
             'select',
             'permission_action',
-            'Acción sobre los permisos',
+            get_string('massive_section_permissions:action_on_permission', 'format_vle'),
             [
-                1 => 'Conceder permiso',
-                0 => 'Revocar permiso'
+                1 => get_string('massive_section_permissions:grant_permission', 'format_vle'),
+                0 => get_string('massive_section_permissions:revoke_permission', 'format_vle'),
             ]
         );
 
@@ -26,10 +34,10 @@ class section_permissions_form extends \moodleform {
         // Select courses
         $allcourses = $this->_customdata['allcourses'];
 
-        $mform->addElement('advcheckbox', 'all_courses', '', 'Aplicar a todos los cursos que usan el formato VLE');
+        $mform->addElement('advcheckbox', 'all_courses', '', get_string('massive_section_permissions:apply_to_all_courses', 'format_vle'));
         $mform->setDefault('all_courses', 1);
 
-        $mform->addElement('autocomplete', 'selected_courses', 'Cursos específicos', $allcourses, [
+        $mform->addElement('autocomplete', 'selected_courses', get_string('massive_section_permissions:specific_courses', 'format_vle'), $allcourses, [
             'multiple' => true,
         ]);
 
@@ -39,7 +47,7 @@ class section_permissions_form extends \moodleform {
         $mform->addElement(
             'text',
             'section_names_to_apply_permissions',
-            get_string('setting:section_names_to_apply_permissions', 'format_vle'),
+            get_string('massive_section_permissions:section_names_to_apply_permissions', 'format_vle'),
             ['size' => 30]
         );
 
@@ -55,7 +63,7 @@ class section_permissions_form extends \moodleform {
 
         $mform->addHelpButton(
             'section_names_to_apply_permissions',
-            'aaaaaaaa',
+            'massive_section_permissions:section_names_to_apply_permissions',
             'format_vle'
         );
 
@@ -76,7 +84,7 @@ class section_permissions_form extends \moodleform {
         $mform->addElement(
             'select',
             'roleids',
-            'Roles aplicables',
+            get_string('massive_section_permissions:applicable_roles', 'format_vle'),
             $roleoptions
         );
         $mform->getElement('roleids')->setMultiple(true);
@@ -84,6 +92,6 @@ class section_permissions_form extends \moodleform {
         $mform->setType('roleids', PARAM_INT);
         $mform->addRule('roleids', null, 'required', null, 'client');
 
-        $this->add_action_buttons(true, 'Guardar');
+        $this->add_action_buttons(true, get_string('savechanges'));
     }
 }

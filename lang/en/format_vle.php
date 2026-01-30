@@ -59,12 +59,20 @@ $string['setting:standard_view_allowed_role_desc'] = 'Allow roles to see the sta
 $string['setting:section_navigation_view_allowed_role'] = 'Section navigation in course view allowed roles';
 $string['setting:section_navigation_view_allowed_role_desc'] = 'Allow roles to see the section navigation view on the course page.';
 
-$string['setting:section_names_to_apply_permissions'] = 'Section names to apply permissions to edit';
-$string['setting:section_names_to_apply_permissions_desc'] = 'Comma-separated section names (",") where permissions to add activities apply.';
-
 $string['settingpage:general'] = 'General settings';
 $string['settingpage:views'] = 'Views settings';
 $string['settingpage:permissions'] = 'Permissions by section';
+
+$string['massive_section_permissions:title'] = 'Massive section permissions';
+$string['massive_section_permissions:only_vle_courses_apply_info'] = 'These changes will be applied exclusively to courses using the VLE format.';
+$string['massive_section_permissions:action_on_permission'] = 'Action on permissions';
+$string['massive_section_permissions:grant_permission'] = 'Grant permission';
+$string['massive_section_permissions:revoke_permission'] = 'Revoke permission';
+$string['massive_section_permissions:apply_to_all_courses'] = 'Apply to all courses';
+$string['massive_section_permissions:specific_courses'] = 'Specific courses';
+$string['massive_section_permissions:section_names_to_apply_permissions'] = 'Section names to apply permissions to edit';
+$string['massive_section_permissions:section_names_to_apply_permissions_help'] = 'Comma-separated section names (",") where permissions to add activities apply.';
+$string['massive_section_permissions:applicable_roles'] = 'Applicable roles';
 
 $string['vle:bulkedit'] = 'Enable bulkactions on course format vle';
 $string['vle:edit_selected_sections'] = 'Enable to add or edit activities in the indicated sections.';

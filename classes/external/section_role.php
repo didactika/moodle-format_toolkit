@@ -12,11 +12,15 @@ use context_course;
 
 class section_role extends external_api {
 
-    public static function update_parameters() {
+    public static function update_parameters(): external_function_parameters {
         return new external_function_parameters([
-            'sectionids' => new external_value(PARAM_RAW, 'Section IDs (JSON array or string)', VALUE_DEFAULT, null),
-            'roleids'    => new external_value(PARAM_RAW, 'Role IDs (JSON array or string)', VALUE_DEFAULT, null),
-            'action'     => new external_value(PARAM_ALPHA, 'add or remove', VALUE_DEFAULT, null)
+            'sectionids' => new external_multiple_structure(
+                new external_value(PARAM_INT, 'ID de la sección')
+            ),
+            'roleids' => new external_multiple_structure(
+                new external_value(PARAM_INT, 'ID del rol')
+            ),
+            'action' => new external_value(PARAM_TEXT, 'add o remove')
         ]);
     }
 
@@ -33,19 +37,6 @@ class section_role extends external_api {
         $roleids    = $params['roleids'];
         $action     = $params['action'];
 
-        if (empty($sectionids) || empty($roleids) || empty($action)) {
-            $rawInput = file_get_contents('php://input');
-            $jsonData = json_decode($rawInput, true);
-            if (json_last_error() === JSON_ERROR_NONE) {
-                if (empty($sectionids) && isset($jsonData['sectionids'])) $sectionids = $jsonData['sectionids'];
-                if (empty($roleids)    && isset($jsonData['roleids']))    $roleids    = $jsonData['roleids'];
-                if (empty($action)     && isset($jsonData['action']))     $action     = $jsonData['action'];
-            }
-        }
-
-        if (is_string($sectionids)) $sectionids = json_decode($sectionids, true) ?: [$sectionids];
-        if (is_string($roleids))    $roleids    = json_decode($roleids, true) ?: [$roleids];
-
         $results = [];
 
         foreach ($sectionids as $sectionid) {
@@ -57,7 +48,7 @@ class section_role extends external_api {
                 continue;
             }
 
-            $context = context_course::instance($section->course);
+            $context = \context_course::instance($section->course);
             self::validate_context($context);
 
             foreach ($roleids as $roleid) {

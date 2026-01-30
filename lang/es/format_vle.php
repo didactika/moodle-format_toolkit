@@ -59,11 +59,19 @@ $string['setting:standard_view_allowed_role_desc'] = 'Permitir que los roles vea
 $string['setting:section_navigation_view_allowed_role'] = 'Roles permitidos en la vista del curso de navegación por secciones';
 $string['setting:section_navigation_view_allowed_role_desc'] = 'Permitir que los roles vean la vista de navegación de la sección en la página del curso.';
 
-$string['setting:section_names_to_apply_permissions'] = 'Nombres de las secciones a las que se aplicarán permisos de edición';
-$string['setting:section_names_to_apply_permissions_desc'] = 'Nombres de las secciones separadas por comas (",") donde se aplicarán los permisos para añadir actividades.';
-
 $string['settingpage:general'] = 'Configuración general';
 $string['settingpage:views'] = 'Configuración de vistas';
 $string['settingpage:permissions'] = 'Permisos por secciones';
+
+$string['massive_section_permissions:title'] = 'Permisos por sección masivos';
+$string['massive_section_permissions:only_vle_courses_apply_info'] = 'Estos cambios se aplicarán exclusivamente a los cursos que utilicen el formato VLE';
+$string['massive_section_permissions:action_on_permission'] = 'Acción sobre los permisos';
+$string['massive_section_permissions:grant_permission'] = 'Otorgar permiso';
+$string['massive_section_permissions:revoke_permission'] = 'Revocar permiso';
+$string['massive_section_permissions:apply_to_all_courses'] = 'Aplicar a todos los cursos';
+$string['massive_section_permissions:specific_courses'] = 'Cursos específicos';
+$string['massive_section_permissions:section_names_to_apply_permissions'] = 'Nombres de las secciones a las que se aplican permisos de edición';
+$string['massive_section_permissions:section_names_to_apply_permissions_help'] = 'Nombres de las secciones separados por comas (",") donde se aplican los permisos para agregar actividades';
+$string['massive_section_permissions:applicable_roles'] = 'Roles aplicables';
 
 $string['vle:bulkedit'] = 'Habilitar acciones masivas en el formato del curso vle';
