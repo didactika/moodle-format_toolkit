@@ -105,6 +105,16 @@ class controlmenu extends controlmenu_base {
                 continue;
             }
 
+            $cap = $DB->get_record('role_capabilities', [
+                'roleid' => $role->id,
+                'capability' => 'moodle/course:manageactivities',
+                'permission' => CAP_ALLOW
+            ]);
+
+            if (!$cap) {
+                continue;
+            }
+
             $roles_data[] = [
                 'name' => role_get_name($role, $context),
                 'checked' => in_array($role->id, $activos),

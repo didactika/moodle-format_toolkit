@@ -68,17 +68,24 @@ class section_permissions_form extends \moodleform {
         );
 
         // Select roles
+        global $DB;
+
         $context = \context_system::instance();
 
-        $validroleids = get_roles_for_contextlevels(CONTEXT_COURSE);
         $allroles = get_all_roles();
 
         $roleoptions = [];
+
         foreach ($allroles as $role) {
-            if (!in_array($role->id, $validroleids)) {
-                continue;
+            $cap = $DB->get_record('role_capabilities', [
+                'roleid' => $role->id,
+                'capability' => 'moodle/course:manageactivities',
+                'permission' => CAP_ALLOW
+            ]);
+
+            if ($cap) {
+                $roleoptions[$role->id] = role_get_name($role, $context);
             }
-            $roleoptions[$role->id] = role_get_name($role, $context);
         }
 
         $mform->addElement(
