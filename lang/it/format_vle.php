@@ -50,17 +50,7 @@ $string['movecm_error_btn_ok'] = 'Capito';
 $string['setting:indentation'] = 'Consenti l\'indentazione nella pagina del corso';
 $string['setting:indentation_desc'] = 'Consenti agli insegnanti e ad altri utenti con il permesso di gestire le attività di rientrare gli elementi nella pagina del corso.';
 
-$string['setting:group_name_view_allowed_role'] = 'Ruoli autorizzati per la visualizzazione dei nomi raggruppati nella pagina del corso';
-$string['setting:group_name_view_allowed_role_desc'] = 'Consenti a determinati ruoli di vedere la vista con nomi raggruppati nella pagina del corso.';
-
-$string['setting:standard_view_allowed_role'] = 'Ruoli autorizzati nella vista standard del corso';
-$string['setting:standard_view_allowed_role_desc'] = 'Consenti a determinati ruoli di vedere la vista standard nella pagina del corso.';
-
-$string['setting:section_navigation_view_allowed_role'] = 'Ruoli autorizzati nella vista di navigazione per sezione';
-$string['setting:section_navigation_view_allowed_role_desc'] = 'Consenti a determinati ruoli di vedere la vista di navigazione per sezione nella pagina del corso.';
-
 $string['settingpage:general'] = 'Impostazioni generali';
-$string['settingpage:views'] = 'Impostazioni viste';
 $string['settingpage:permissions'] = 'Permessi per sezione';
 
 $string['massive_section_permissions:title'] = 'Autorizzazioni Sezione Massive';
@@ -75,3 +65,7 @@ $string['massive_section_permissions:section_names_to_apply_permissions_help'] =
 $string['massive_section_permissions:applicable_roles'] = 'Ruoli applicabili';
 
 $string['vle:bulkedit'] = 'Abilita le azioni in blocco sul formato del corso vle';
+$string['vle:edit_selected_sections'] = 'Consente di aggiungere o modificare attività nelle sezioni indicate.';
+$string['vle:allow_group_name_view'] = 'Consente di visualizzare la vista per nome raggruppato nella pagina del corso.';
+$string['vle:allow_section_navigation_view'] = 'Consente di visualizzare la vista di navigazione delle sezioni nella pagina del corso.';
+$string['vle:allow_standard_view'] = 'Consente di visualizzare la vista standard nella pagina del corso.';

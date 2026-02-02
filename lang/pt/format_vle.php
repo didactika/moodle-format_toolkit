@@ -50,17 +50,7 @@ $string['movecm_error_btn_ok'] = 'Entendido';
 $string['setting:indentation'] = 'Permitir indentação na página do curso';
 $string['setting:indentation_desc'] = 'Permitir que professores e outros usuários com a capacidade de gerir atividades façam recuos em itens na página do curso.';
 
-$string['setting:group_name_view_allowed_role'] = 'Papéis permitidos na vista de nomes agrupados';
-$string['setting:group_name_view_allowed_role_desc'] = 'Permitir que determinados papéis vejam a vista com nomes agrupados na página do curso.';
-
-$string['setting:standard_view_allowed_role'] = 'Papéis permitidos na vista padrão do curso';
-$string['setting:standard_view_allowed_role_desc'] = 'Permitir que determinados papéis vejam a vista padrão na página do curso.';
-
-$string['setting:section_navigation_view_allowed_role'] = 'Papéis permitidos na vista de navegação por secção';
-$string['setting:section_navigation_view_allowed_role_desc'] = 'Permitir que determinados papéis vejam a vista de navegação por secção na página do curso.';
-
 $string['settingpage:general'] = 'Configurações gerais';
-$string['settingpage:views'] = 'Configurações de visualização';
 $string['settingpage:permissions'] = 'Permissões por seção';
 
 $string['massive_section_permissions:title'] = 'Permissões da Seção em Massa';
@@ -75,3 +65,7 @@ $string['massive_section_permissions:section_names_to_apply_permissions_help'] =
 $string['massive_section_permissions:applicable_roles'] = 'Funções aplicáveis';
 
 $string['vle:bulkedit'] = 'Habilitar ações em massa no formato de curso vle';
+$string['vle:edit_selected_sections'] = 'Permite adicionar ou editar atividades nas seções indicadas.';
+$string['vle:allow_group_name_view'] = 'Permite visualizar a visualização agrupada por nome na página do curso.';
+$string['vle:allow_section_navigation_view'] = 'Permite visualizar a navegação entre seções na página do curso.';
+$string['vle:allow_standard_view'] = 'Permite visualizar a visualização padrão na página do curso.';

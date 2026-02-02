@@ -50,17 +50,7 @@ $string['movecm_error_btn_ok'] = 'Understood';
 $string['setting:indentation'] = 'Allow indentation on course page';
 $string['setting:indentation_desc'] = 'Allow teachers, and other users with the manage activities capability, to indent items on the course page.';
 
-$string['setting:group_name_view_allowed_role'] = 'Group name in course view allowed roles';
-$string['setting:group_name_view_allowed_role_desc'] = 'Allow roles to see the grouped name view on the course page.';
-
-$string['setting:standard_view_allowed_role'] = 'Roles allowed in the standard course view';
-$string['setting:standard_view_allowed_role_desc'] = 'Allow roles to see the standard view on the course page.';
-
-$string['setting:section_navigation_view_allowed_role'] = 'Section navigation in course view allowed roles';
-$string['setting:section_navigation_view_allowed_role_desc'] = 'Allow roles to see the section navigation view on the course page.';
-
 $string['settingpage:general'] = 'General settings';
-$string['settingpage:views'] = 'Views settings';
 $string['settingpage:permissions'] = 'Permissions by section';
 
 $string['massive_section_permissions:title'] = 'Massive section permissions';
@@ -76,3 +66,6 @@ $string['massive_section_permissions:applicable_roles'] = 'Applicable roles';
 
 $string['vle:bulkedit'] = 'Enable bulkactions on course format vle';
 $string['vle:edit_selected_sections'] = 'Enable to add or edit activities in the indicated sections.';
+$string['vle:allow_group_name_view'] = 'Allow to see the grouped name view on the course page.';
+$string['vle:allow_section_navigation_view'] = 'Allow to see the section navigation view on the course page.';
+$string['vle:allow_standard_view'] = 'Allow to see the standard view on the course page.';

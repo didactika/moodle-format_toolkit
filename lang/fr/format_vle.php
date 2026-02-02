@@ -50,17 +50,7 @@ $string['movecm_error_btn_ok'] = 'Compris';
 $string['setting:indentation'] = 'Autoriser l\'indentation sur la page du cours';
 $string['setting:indentation_desc'] = 'Permettre aux enseignants et aux autres utilisateurs disposant de la capacité de gérer les activités d\'indenter des éléments sur la page du cours.';
 
-$string['setting:group_name_view_allowed_role'] = 'Rôles autorisés pour la vue du nom groupé dans la page du cours';
-$string['setting:group_name_view_allowed_role_desc'] = 'Permettre à certains rôles de voir la vue avec noms groupés sur la page du cours.';
-
-$string['setting:standard_view_allowed_role'] = 'Rôles autorisés dans la vue standard du cours';
-$string['setting:standard_view_allowed_role_desc'] = 'Permettre à certains rôles de voir la vue standard sur la page du cours.';
-
-$string['setting:section_navigation_view_allowed_role'] = 'Rôles autorisés dans la vue de navigation par section du cours';
-$string['setting:section_navigation_view_allowed_role_desc'] = 'Permettre à certains rôles de voir la vue de navigation par section sur la page du cours.';
-
 $string['settingpage:general'] = 'Paramètres généraux';
-$string['settingpage:views'] = 'Paramètres des vues';
 $string['settingpage:permissions'] = 'Autorisations par section';
 
 $string['massive_section_permissions:title'] = 'Autorisations de section massive';
@@ -75,3 +65,7 @@ $string['massive_section_permissions:section_names_to_apply_permissions_help'] =
 $string['massive_section_permissions:applicable_roles'] = 'Rôles applicables';
 
 $string['vle:bulkedit'] = 'Activer les actions groupées sur le format de cours vle';
+$string['vle:edit_selected_sections'] = 'Autoriser l\'ajout ou la modification d\'activités dans les sections indiquées.';
+$string['vle:allow_group_name_view'] = 'Autoriser l\'affichage par nom groupé sur la page du cours.';
+$string['vle:allow_section_navigation_view'] = 'Autoriser l\'affichage de la navigation par section sur la page du cours.';
+$string['vle:allow_standard_view'] = 'Autoriser l\'affichage standard sur la page du cours.';

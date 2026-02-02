@@ -54,49 +54,6 @@ if ($ADMIN->fulltree) {
     $page->add($setting);
 
     $settings->add($page);
-
-    $page = new admin_settingpage('format_vle_views', get_string('settingpage:views', 'format_vle'));
-
-    $standardViewDefaultRoles = ['manager'];
-    $name = 'format_vle/standard_view_allowed_role';
-    $title = get_string('setting:standard_view_allowed_role', 'format_vle');
-    $description = get_string('setting:standard_view_allowed_role_desc', 'format_vle');
-    $setting = new admin_setting_configmultiselect(
-        $name,
-        $title,
-        $description,
-        $standardViewDefaultRoles,
-        $optionsRoles
-    );
-    $page->add($setting);
-
-    $groupNameDefaultRoles = ['teacher', 'editingteacher'];
-    $name = 'format_vle/group_name_view_allowed_role';
-    $title = get_string('setting:group_name_view_allowed_role', 'format_vle');
-    $description = get_string('setting:group_name_view_allowed_role_desc', 'format_vle');
-    $setting = new admin_setting_configmultiselect(
-        $name,
-        $title,
-        $description,
-        $groupNameDefaultRoles,
-        $optionsRoles
-    );
-    $page->add($setting);
-
-    $sectionNavigationDefaultRoles = ['student'];
-    $name = 'format_vle/section_navigation_view_allowed_role';
-    $title = get_string('setting:section_navigation_view_allowed_role', 'format_vle');
-    $description = get_string('setting:section_navigation_view_allowed_role_desc', 'format_vle');
-    $setting = new admin_setting_configmultiselect(
-        $name,
-        $title,
-        $description,
-        $sectionNavigationDefaultRoles,
-        $optionsRoles
-    );
-    $page->add($setting);
-
-    $settings->add($page);
 }
 
 if ($hassiteconfig) {

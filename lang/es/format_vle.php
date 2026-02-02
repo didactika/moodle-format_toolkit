@@ -50,17 +50,7 @@ $string['movecm_error_btn_ok'] = 'Entendido';
 $string['setting:indentation'] = 'Permitir sangría en la página del curso';
 $string['setting:indentation_desc'] = 'Permitir que los profesores y otros usuarios con la capacidad de administrar actividades sangren elementos en la página del curso.';
 
-$string['setting:group_name_view_allowed_role'] = 'Roles permitidos en la vista del curso de agrupamiento de nombres';
-$string['setting:group_name_view_allowed_role_desc'] = 'Permitir que los roles vean la vista de nombre agrupado en la página del curso.';
-
-$string['setting:standard_view_allowed_role'] = 'Roles permitidos en la vista del curso estándar';
-$string['setting:standard_view_allowed_role_desc'] = 'Permitir que los roles vean la vista estándar en la página del curso.';
-
-$string['setting:section_navigation_view_allowed_role'] = 'Roles permitidos en la vista del curso de navegación por secciones';
-$string['setting:section_navigation_view_allowed_role_desc'] = 'Permitir que los roles vean la vista de navegación de la sección en la página del curso.';
-
 $string['settingpage:general'] = 'Configuración general';
-$string['settingpage:views'] = 'Configuración de vistas';
 $string['settingpage:permissions'] = 'Permisos por secciones';
 
 $string['massive_section_permissions:title'] = 'Permisos por sección masivos';
@@ -75,3 +65,7 @@ $string['massive_section_permissions:section_names_to_apply_permissions_help'] =
 $string['massive_section_permissions:applicable_roles'] = 'Roles aplicables';
 
 $string['vle:bulkedit'] = 'Habilitar acciones masivas en el formato del curso vle';
+$string['vle:edit_selected_sections'] = 'Permitir añadir o editar actividades en las secciones indicadas.';
+$string['vle:allow_group_name_view'] = 'Permitir ver la vista de nombres agrupados en la página del curso.';
+$string['vle:allow_section_navigation_view'] = 'Permitir ver la vista de navegación de secciones en la página del curso.';
+$string['vle:allow_standard_view'] = 'Permitir ver la vista estándar en la página del curso.';
