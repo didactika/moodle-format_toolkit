@@ -80,7 +80,7 @@ class section extends section_base {
             $data->controlmenu = $controlmenu->export_for_template($output);
         }
 
-        if ($show_activity_chooser && $this->format->show_editor($editcaps)) {
+        if (($show_activity_chooser || is_siteadmin()) && $this->format->show_editor($editcaps)) {
             if (!$this->isstealth) {
                 $corerenderer = $PAGE->get_renderer('core', 'course');
                 $modinfo = get_fast_modinfo($course);
