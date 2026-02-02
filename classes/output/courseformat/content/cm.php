@@ -55,7 +55,7 @@ class cm extends cm_base {
             $editcaps = ['moodle/course:activityvisibility'];
         }
 
-        if (is_siteadmin() || (format_vle_has_custom_permission($sectioninfo) && $this->format->show_editor($editcaps))) {
+        if ((is_siteadmin() || (format_vle_has_custom_permission($sectioninfo))) && $this->format->show_editor($editcaps)) {
             $data->editing = true;
         } else {
             $data->editing = false;
@@ -80,7 +80,7 @@ class cm extends cm_base {
         if (has_capability('moodle/course:activityvisibility', $coursecontext)) {
             $editcaps = ['moodle/course:activityvisibility'];
         }
-        if (!is_siteadmin() && (!format_vle_has_custom_permission($sectioninfo) || !$this->format->show_editor($editcaps))) {
+        if ((!is_siteadmin() && (!format_vle_has_custom_permission($sectioninfo))) || !$this->format->show_editor($editcaps)) {
             return false;
         }
         $returnsection = $this->format->get_sectionnum();

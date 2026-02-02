@@ -74,7 +74,7 @@ class completion extends completion_base {
         );
         $completioninfo->editurl = $editurl->out(false);
 
-        if (is_siteadmin() || (format_vle_has_custom_permission($this->mod->get_section_info()) && $PAGE->user_is_editing())) {
+        if ((is_siteadmin() || (format_vle_has_custom_permission($this->mod->get_section_info()))) && $PAGE->user_is_editing()) {
             $completioninfo->editing = $PAGE->user_is_editing();
         } else {
             $completioninfo->editing = false;

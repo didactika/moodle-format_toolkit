@@ -63,7 +63,7 @@ class title extends title_base {
             $editcaps = ['moodle/course:activityvisibility'];
         }
 
-        if (is_siteadmin() || (format_vle_has_custom_permission($sectioninfo) && $this->format->show_editor($editcaps))) {
+        if ((is_siteadmin() || (format_vle_has_custom_permission($sectioninfo))) && $this->format->show_editor($editcaps)) {
             $this->editable = true;
         } else {
             $this->editable = false;
