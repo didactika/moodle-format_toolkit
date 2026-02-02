@@ -18,8 +18,9 @@
  * Upgrade script for the format_vle plugin.
  *
  * @package    format_vle
- * @copyright  2023 Tu Nombre o Entidad
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2026 Didactika.org
+ * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
