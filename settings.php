@@ -65,4 +65,13 @@ if ($hassiteconfig) {
     );
 
     $ADMIN->add('roles', $externalpage);
+
+    $externalpage = new admin_externalpage(
+        'format_vle_course_sections_management',
+        'Gestión de secciones por grupo/rol',
+        new moodle_url('/course/format/vle/course_sections_management.php'),
+        'moodle/site:config'
+    );
+
+    $ADMIN->add('courses', $externalpage);
 }

@@ -15,10 +15,10 @@ class section_role extends external_api {
     public static function update_parameters(): external_function_parameters {
         return new external_function_parameters([
             'sectionids' => new external_multiple_structure(
-                new external_value(PARAM_INT, 'ID de la sección')
+                new external_value(PARAM_INT, 'Section ID')
             ),
             'roleids' => new external_multiple_structure(
-                new external_value(PARAM_INT, 'ID del rol')
+                new external_value(PARAM_INT, 'Role ID')
             ),
             'action' => new external_value(PARAM_TEXT, 'add o remove')
         ]);
