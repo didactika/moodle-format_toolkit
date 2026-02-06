@@ -51,7 +51,8 @@ $string['setting:indentation'] = 'Permitir sangría en la página del curso';
 $string['setting:indentation_desc'] = 'Permitir que los profesores y otros usuarios con la capacidad de administrar actividades sangren elementos en la página del curso.';
 
 $string['settingpage:general'] = 'Configuración general';
-$string['settingpage:permissions'] = 'Permisos por secciones';
+$string['settingpage:massive_section_permissions'] = 'Permisos por secciones';
+$string['settingpage:course_sections_management'] = 'Gestión de secciones por rol';
 
 $string['massive_section_permissions:title'] = 'Permisos por sección masivos';
 $string['massive_section_permissions:only_vle_courses_apply_info'] = 'Estos cambios se aplicarán exclusivamente a los cursos que utilicen el formato VLE';
@@ -63,6 +64,21 @@ $string['massive_section_permissions:specific_courses'] = 'Cursos específicos';
 $string['massive_section_permissions:section_names_to_apply_permissions'] = 'Nombres de las secciones a las que se aplican permisos de edición';
 $string['massive_section_permissions:section_names_to_apply_permissions_help'] = 'Nombres de las secciones separados por comas (",") donde se aplican los permisos para agregar actividades';
 $string['massive_section_permissions:applicable_roles'] = 'Roles aplicables';
+
+$string['course_sections_management:title'] = 'Gestión de secciones por curso (Formato VLE)';
+$string['course_sections_management:courses'] = 'Cursos';
+$string['course_sections_management:selected_course_sections'] = 'Secciones del curso seleccionado';
+$string['course_sections_management:add_remove_sections'] = 'Agregar / eliminar roles permitidos a editar esta sección';
+$string['course_sections_management:select_course_and_section'] = 'Selecciona curso y sección primero';
+
+$string['section_management_roles_selection:title'] = 'Roles permitidos';
+$string['section_management_roles_selection:heading'] = 'Roles permitidos';
+$string['section_management_roles_selection:page_heading'] = 'Roles permitidos para editar la sección: {$a}';
+$string['section_management_roles_selection:roles_with_permission'] = 'Roles con permiso de editar esta sección';
+$string['section_management_roles_selection:roles_without_permission'] = 'Roles con permiso de editar esta sección';
+$string['section_management_roles_selection:add'] = '◄ Agregar';
+$string['section_management_roles_selection:remove'] = 'Quitar ►';
+$string['section_management_roles_selection:back_to_menu'] = 'Volver al menú de secciones';
 
 $string['vle:bulkedit'] = 'Habilitar acciones masivas en el formato del curso vle';
 $string['vle:edit_selected_sections'] = 'Permitir añadir o editar actividades en las secciones indicadas.';

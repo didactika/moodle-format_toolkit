@@ -51,7 +51,8 @@ $string['setting:indentation'] = 'Consenti l\'indentazione nella pagina del cors
 $string['setting:indentation_desc'] = 'Consenti agli insegnanti e ad altri utenti con il permesso di gestire le attività di rientrare gli elementi nella pagina del corso.';
 
 $string['settingpage:general'] = 'Impostazioni generali';
-$string['settingpage:permissions'] = 'Permessi per sezione';
+$string['settingpage:massive_section_permissions'] = 'Permessi per sezione';
+$string['settingpage:course_sections_management'] = 'Gestione delle sezioni per ruolo';
 
 $string['massive_section_permissions:title'] = 'Autorizzazioni Sezione Massive';
 $string['massive_section_permissions:only_vle_courses_apply_info'] = 'Queste modifiche si applicheranno esclusivamente ai corsi che utilizzano il formato VLE';
@@ -63,6 +64,21 @@ $string['massive_section_permissions:specific_courses'] = 'Corsi specifici';
 $string['massive_section_permissions:section_names_to_apply_permissions'] = 'Nomi delle sezioni a cui si applicano i permessi di modifica';
 $string['massive_section_permissions:section_names_to_apply_permissions_help'] = 'Nomi delle sezioni, separati da virgole, a cui si applicano i permessi per aggiungere attività';
 $string['massive_section_permissions:applicable_roles'] = 'Ruoli applicabili';
+
+$string['course_sections_management:title'] = 'Gestione delle sezioni del corso (Formato VLE)';
+$string['course_sections_management:courses'] = 'Corsi';
+$string['course_sections_management:selected_course_sections'] = 'Sezioni del corso selezionato';
+$string['course_sections_management:add_remove_sections'] = 'Aggiungi/Rimuovi ruoli consentiti per modificare questa sezione';
+$string['course_sections_management:select_course_and_section'] = 'Seleziona prima corso e sezione';
+
+$string['section_management_roles_selection:title'] = 'Ruoli consentiti';
+$string['section_management_roles_selection:heading'] = 'Ruoli consentiti';
+$string['section_management_roles_selection:page_heading'] = 'Ruoli autorizzati a modificare la sezione: {$a}';
+$string['section_management_roles_selection:roles_with_permission'] = 'Ruoli autorizzati a modificare questa sezione';
+$string['section_management_roles_selection:roles_without_permission'] = 'Ruoli autorizzati a modificare questa sezione';
+$string['section_management_roles_selection:add'] = '◄ Aggiungi';
+$string['section_management_roles_selection:remove'] = 'Rimuovi ►';
+$string['section_management_roles_selection:back_to_menu'] = 'Torna al menu delle sezioni';
 
 $string['vle:bulkedit'] = 'Abilita le azioni in blocco sul formato del corso vle';
 $string['vle:edit_selected_sections'] = 'Consente di aggiungere o modificare attività nelle sezioni indicate.';

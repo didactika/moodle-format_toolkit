@@ -2,7 +2,7 @@
  * Module for managing the allowed roles in a VLE section.
  * Allows you to add or remove editing roles and move them between boxes in real time.
  *
- * @module format_vle/section_management_roles_selection
+ * @module format_vle/settings/section_management_roles_selection
  */
 
 import Ajax from 'core/ajax';
@@ -59,7 +59,7 @@ export const init = (sectionId) => {
                 moveOptions(availableSelect, assignedSelect, selected);
             })
             .catch(error => {
-                alert('Error al agregar roles: ' + error.message);
+                alert('Error adding roles: ' + error.message);
             });
     });
 
@@ -83,7 +83,7 @@ export const init = (sectionId) => {
                 moveOptions(assignedSelect, availableSelect, selected);
             })
             .catch(error => {
-                alert('Error al quitar roles: ' + error.message);
+                alert('Error removing roles: ' + error.message);
             });
     });
 };

@@ -14,15 +14,15 @@ $PAGE->set_url(new moodle_url('/course/format/vle/section_management_roles_selec
     'sectionid' => $sectionid
 ]));
 $PAGE->set_pagelayout('course');
-$PAGE->set_title('Roles permitidos');
-$PAGE->set_heading('Roles permitidos');
+$PAGE->set_title(get_string('section_management_roles_selection:title', 'format_vle'));
+$PAGE->set_heading(get_string('section_management_roles_selection:title', 'format_vle'));
 
 $course = $DB->get_record('course', ['id'=>$courseid], '*', MUST_EXIST);
 $section = $DB->get_record('course_sections', ['id'=>$sectionid, 'course'=>$courseid], '*', MUST_EXIST);
 $sectionname = !empty($section->name) ? format_string($section->name) : get_string('section').' '.$section->section;
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading('Roles permitidos para editar la sección: '.$sectionname);
+echo $OUTPUT->heading(get_string('section_management_roles_selection:page_heading', 'format_vle', $sectionname));
 
 $allroles = get_all_roles();
 $roleoptions = [];
@@ -61,9 +61,8 @@ foreach ($roleoptions as $roleid => $rolename) {
     <form id="rolesform">
         <table class="generaltable generalbox groupmanagementtable boxaligncenter">
             <tr>
-                <!-- Roles asignados -->
                 <td>
-                    <p><label>Roles con permiso de editar esta sección</label></p>
+                    <p><label><?php echo get_string('section_management_roles_selection:roles_with_permission', 'format_vle'); ?></label></p>
                     <select id="assigned-roles" size="10" class="form-control" style="height:300px;" multiple>
                         <?php foreach ($assigned as $r): ?>
                             <option value="<?php echo $r->id; ?>"><?php echo $r->name; ?></option>
@@ -73,14 +72,14 @@ foreach ($roleoptions as $roleid => $rolename) {
 
                 <td>
                     <p class="arrow_button mt-4">
-                        <button type="button" class="btn btn-primary mb-2" id="add-role">← Agregar</button>
+                        <button type="button" class="btn btn-primary mb-2" id="add-role"><?php echo get_string('section_management_roles_selection:add', 'format_vle'); ?></button>
                         <br />
-                        <button type="button" class="btn btn-secondary" id="remove-role">Quitar →</button>
+                        <button type="button" class="btn btn-secondary" id="remove-role"><?php echo get_string('section_management_roles_selection:remove', 'format_vle'); ?></button>
                     </p>
                 </td>
 
                 <td>
-                    <p><label>Roles sin permiso de editar esta sección</label></p>
+                    <p><label><?php echo get_string('section_management_roles_selection:roles_without_permission', 'format_vle'); ?></label></p>
                     <select id="available-roles" size="10" class="form-control" style="height:300px;" multiple>
                         <?php foreach ($notassigned as $r): ?>
                             <option value="<?php echo $r->id; ?>"><?php echo $r->name; ?></option>
@@ -95,7 +94,7 @@ foreach ($roleoptions as $roleid => $rolename) {
 <?php
 
 $PAGE->requires->js_call_amd(
-    'format_vle/section_management_roles_selection',
+    'format_vle/settings/section_management_roles_selection',
     'init',
     [$sectionid]
 );
@@ -104,9 +103,10 @@ $backurl = new moodle_url('/course/format/vle/course_sections_management.php');
 
 echo html_writer::tag(
     'p',
-    html_writer::tag('a', '← Volver al menú de secciones', [
+    html_writer::tag('a', get_string('section_management_roles_selection:back_to_menu', 'format_vle'), [
         'href' => $backurl,
-        'class' => 'btn btn-secondary'
+        'class' => 'btn btn-secondary',
+        'name' => 'cancel'
     ])
 );
 

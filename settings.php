@@ -59,7 +59,7 @@ if ($ADMIN->fulltree) {
 if ($hassiteconfig) {
     $externalpage = new admin_externalpage(
         'format_vle_massive_section_permissions',
-        get_string('settingpage:permissions', 'format_vle'),
+        get_string('settingpage:massive_section_permissions', 'format_vle'),
         new moodle_url('/course/format/vle/massive_section_permissions.php'),
         'moodle/site:config'
     );
@@ -68,7 +68,7 @@ if ($hassiteconfig) {
 
     $externalpage = new admin_externalpage(
         'format_vle_course_sections_management',
-        'Gestión de secciones por grupo/rol',
+        get_string('settingpage:course_sections_management', 'format_vle'),
         new moodle_url('/course/format/vle/course_sections_management.php'),
         'moodle/site:config'
     );
