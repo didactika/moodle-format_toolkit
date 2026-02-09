@@ -1,13 +1,9 @@
 <div class="d-flex gap-4">
     <div class="w-50 mr-5">
         <h4>{{#str}} course_sections_management:courses, format_vle {{/str}} </h4>
-        <select id="course-list" size="10" class="form-control" style="height:300px">
-            {{#courses}}
-                <option value="{{id}}">
-                    {{name}} ({{numsections}})
-                </option>
-            {{/courses}}
-        </select>
+        <div id="course-selector">
+            {{> format_vle/settings/course_sections_management/course_selector }}
+        </div>
 
         <div class="mt-3">
             <input
@@ -22,7 +18,9 @@
 
     <div class="w-50">
         <h4>{{#str}} course_sections_management:selected_course_sections, format_vle {{/str}} </h4>
-        <select id="section-list" size="10" class="form-control" style="height:300px"></select>
+        <div id="section-selector">
+            {{> format_vle/settings/course_sections_management/section_selector }}
+        </div>
 
         <button
                 type="button"

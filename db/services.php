@@ -16,4 +16,11 @@ $functions = [
         'type'        => 'read',
         'ajax'        => true,
     ],
+    'format_vle_get_courses' => [
+        'classname'   => 'format_vle\external\get_courses',
+        'methodname'  => 'get',
+        'description' => 'It obtains the courses',
+        'type'        => 'read',
+        'ajax'        => true,
+    ],
 ];

@@ -38,7 +38,7 @@ $PAGE->requires->js_call_amd(
 );
 
 echo $OUTPUT->render_from_template(
-    'format_vle/course_sections_management',
+    'format_vle/settings/course_sections_management/main',
     $data
 );
 
