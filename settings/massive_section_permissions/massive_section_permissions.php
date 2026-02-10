@@ -1,7 +1,7 @@
 <?php
-require_once(__DIR__ . '/../../../config.php');
+require_once(__DIR__ . '/../../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
-require_once(__DIR__ . '/classes/form/section_permissions_form.php');
+require_once(__DIR__ . '/../../classes/form/section_permissions_form.php');
 use format_vle\external\section_role as section_role_ws;
 
 admin_externalpage_setup('format_vle_massive_section_permissions');

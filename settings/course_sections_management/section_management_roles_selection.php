@@ -1,6 +1,8 @@
 <?php
-require_once(__DIR__ . '/../../../config.php');
+require_once(__DIR__ . '/../../../../../config.php');
 require_once($CFG->libdir.'/adminlib.php');
+
+global $DB, $PAGE, $OUTPUT;
 
 $courseid  = required_param('courseid', PARAM_INT);
 $sectionid = required_param('sectionid', PARAM_INT);
@@ -9,7 +11,7 @@ require_login($courseid);
 $context = context_course::instance($courseid);
 $PAGE->set_context($context);
 
-$PAGE->set_url(new moodle_url('/course/format/vle/section_management_roles_selection.php', [
+$PAGE->set_url(new moodle_url('/course/format/vle/settings/course_sections_management/section_management_roles_selection.php', [
     'courseid' => $courseid,
     'sectionid' => $sectionid
 ]));
@@ -99,7 +101,7 @@ $PAGE->requires->js_call_amd(
     [$sectionid]
 );
 
-$backurl = new moodle_url('/course/format/vle/course_sections_management.php');
+$backurl = new moodle_url('/course/format/vle/settings/course_sections_management/course_sections_management.php');
 
 echo html_writer::tag(
     'p',

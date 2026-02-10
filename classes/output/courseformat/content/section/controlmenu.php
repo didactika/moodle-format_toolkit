@@ -34,6 +34,7 @@ use moodle_url;
 use renderable;
 use templatable;
 use renderer_base;
+use format_vle\output\courseformat\content\section\role_selector_items as role_selector_items;
 
 /**
  * Base class to render a course section menu.
@@ -84,20 +85,21 @@ class controlmenu extends controlmenu_base {
         return $menu;
     }
 
-    /**
-     * Creates a subpanel containing a list of options.
-     */
-    protected function get_edit_roles_subpanel(): subpanel {
+    protected function get_section_roles_data(): array {
         global $DB;
 
         $section = $this->section;
         $context = $this->format->get_context();
-        $roles_data = [];
+        $rolesdata = [];
 
-        $activos = $DB->get_fieldset_select('format_vle_section_roles', 'roleid', 'sectionid = ?', [$section->id]);
+        $activos = $DB->get_fieldset_select(
+            'format_vle_section_roles',
+            'roleid',
+            'sectionid = ?',
+            [$section->id]
+        );
 
         $validroleids = get_roles_for_contextlevels(CONTEXT_COURSE);
-
         $allroles = get_all_roles();
 
         foreach ($allroles as $role) {
@@ -105,48 +107,36 @@ class controlmenu extends controlmenu_base {
                 continue;
             }
 
-            $cap = $DB->get_record('role_capabilities', [
+            if (!$DB->record_exists('role_capabilities', [
                 'roleid' => $role->id,
                 'capability' => 'moodle/course:manageactivities',
                 'permission' => CAP_ALLOW
-            ]);
-
-            if (!$cap) {
+            ])) {
                 continue;
             }
 
-            $roles_data[] = [
+            $rolesdata[] = [
+                'id' => $role->id,
                 'name' => role_get_name($role, $context),
                 'checked' => in_array($role->id, $activos),
-                'id' => $role->id
             ];
         }
 
-        $renderable_items = new role_selector_items($roles_data, $this->section);
+        return $rolesdata;
+    }
+
+    /**
+     * Creates a subpanel containing a list of options.
+     */
+    protected function get_edit_roles_subpanel(): subpanel {
+        $rolesdata = $this->get_section_roles_data();
+        $renderable_items = new role_selector_items($rolesdata, $this->section);
+
         return new subpanel(
             get_string('editsectionroles', 'format_vle'),
             $renderable_items,
             ['class' => 'dropdown-item dropdown-toggle'],
             new pix_icon('i/user', '')
         );
-    }
-}
-
-class role_selector_items implements \renderable, \templatable {
-    public $roles;
-
-    /** @var \section_info the course section class */
-    protected $section;
-
-    public function __construct(array $roles, $section) {
-        $this->roles = $roles;
-        $this->section = $section;
-    }
-
-    public function export_for_template(\renderer_base $output) {
-        return [
-            'roles' => $this->roles,
-            'sectionid' => $this->section->id
-        ];
     }
 }

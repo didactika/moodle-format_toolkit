@@ -1,5 +1,5 @@
 <?php
-require_once(__DIR__ . '/../../../config.php');
+require_once(__DIR__ . '/../../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 global $DB, $PAGE, $OUTPUT;
 admin_externalpage_setup('format_vle_course_sections_management');
@@ -28,7 +28,7 @@ $data = [
         ];
     }, $courses)),
     'rolesurl' => (new moodle_url(
-        '/course/format/vle/section_management_roles_selection.php'
+        '/course/format/vle/settings/course_sections_management/section_management_roles_selection.php'
         ))->out(false),
 ];
 

@@ -60,7 +60,7 @@ if ($hassiteconfig) {
     $externalpage = new admin_externalpage(
         'format_vle_massive_section_permissions',
         get_string('settingpage:massive_section_permissions', 'format_vle'),
-        new moodle_url('/course/format/vle/massive_section_permissions.php'),
+        new moodle_url('/course/format/vle/settings/massive_section_permissions/massive_section_permissions.php'),
         'moodle/site:config'
     );
 
@@ -69,7 +69,7 @@ if ($hassiteconfig) {
     $externalpage = new admin_externalpage(
         'format_vle_course_sections_management',
         get_string('settingpage:course_sections_management', 'format_vle'),
-        new moodle_url('/course/format/vle/course_sections_management.php'),
+        new moodle_url('/course/format/vle/settings/course_sections_management/course_sections_management.php'),
         'moodle/site:config'
     );
 
