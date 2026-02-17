@@ -28,47 +28,18 @@ defined('MOODLE_INTERNAL') || die();
 function xmldb_format_vle_install() {
     global $DB;
 
-    $new_format = 'vle';
-    $courses = $DB->get_records_sql("SELECT id, format FROM {course} WHERE id != 1");
+    $dbman = $DB->get_manager();
 
-    foreach ($courses as $course) {
-        if ($course->format !== $new_format) {
-            $DB->set_field('course', 'format', $new_format, ['id' => $course->id]);
-        }
+    $table = new xmldb_table('format_vle_section_roles');
+
+    $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+    $table->add_field('sectionid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+    $table->add_field('roleid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+
+    $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+    $table->add_key('section_role_unique', XMLDB_KEY_UNIQUE, ['sectionid', 'roleid']);
+
+    if (!$dbman->table_exists($table)) {
+        $dbman->create_table($table);
     }
-
-    $target_roles = ['manager', 'teacher', 'editingteacher'];
-    $role_records = $DB->get_records_list('role', 'shortname', $target_roles, '', 'id');
-
-    if (empty($role_records)) {
-        upgrade_set_timeout();
-        return;
-    }
-
-    $section_target_name = get_config('format_vle', 'section_names_to_appy_permissions');
-    if (empty($section_target_name)) {
-        $section_target_name = 'convocatoria_ordinaria.section';
-    }
-
-    $sql = "SELECT s.id 
-              FROM {course_sections} s
-              JOIN {course} c ON s.course = c.id
-             WHERE c.format = ? AND s.name = ? AND c.id != 1";
-
-    $sections = $DB->get_fieldset_sql($sql, [$new_format, $section_target_name]);
-
-    foreach ($sections as $sectionid) {
-        foreach ($role_records as $role) {
-            $data = [
-                'sectionid' => $sectionid,
-                'roleid'    => $role->id
-            ];
-
-            if (!$DB->record_exists('format_vle_section_roles', $data)) {
-                $DB->insert_record('format_vle_section_roles', $data);
-            }
-        }
-    }
-
-    upgrade_set_timeout();
 }

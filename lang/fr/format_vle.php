@@ -50,20 +50,38 @@ $string['movecm_error_btn_ok'] = 'Compris';
 $string['setting:indentation'] = 'Autoriser l\'indentation sur la page du cours';
 $string['setting:indentation_desc'] = 'Permettre aux enseignants et aux autres utilisateurs disposant de la capacité de gérer les activités d\'indenter des éléments sur la page du cours.';
 
-$string['setting:group_name_view_allowed_role'] = 'Rôles autorisés pour la vue du nom groupé dans la page du cours';
-$string['setting:group_name_view_allowed_role_desc'] = 'Permettre à certains rôles de voir la vue avec noms groupés sur la page du cours.';
-
-$string['setting:standard_view_allowed_role'] = 'Rôles autorisés dans la vue standard du cours';
-$string['setting:standard_view_allowed_role_desc'] = 'Permettre à certains rôles de voir la vue standard sur la page du cours.';
-
-$string['setting:section_navigation_view_allowed_role'] = 'Rôles autorisés dans la vue de navigation par section du cours';
-$string['setting:section_navigation_view_allowed_role_desc'] = 'Permettre à certains rôles de voir la vue de navigation par section sur la page du cours.';
-
-$string['setting:section_names_to_appy_permissions'] = 'Noms des sections auxquelles appliquer les autorisations de modification';
-$string['setting:section_names_to_appy_permissions_desc'] = 'Noms des sections, séparés par des virgules (","), auxquels s\'appliquent les autorisations d\'ajout d\'activités.';
-
 $string['settingpage:general'] = 'Paramètres généraux';
-$string['settingpage:views'] = 'Paramètres des vues';
-$string['settingpage:permissions'] = 'Paramètres des autorisations';
+$string['settingpage:massive_section_permissions'] = 'Autorisations par section';
+$string['settingpage:course_sections_management'] = 'Gestion des sections par rôle';
 
+$string['massive_section_permissions:title'] = 'Autorisations de section massive';
+$string['massive_section_permissions:only_vle_courses_apply_info'] = 'Ces modifications s\'appliqueront exclusivement aux cours utilisant le format VLE';
+$string['massive_section_permissions:action_on_permission'] = 'Action sur les autorisations';
+$string['massive_section_permissions:grant_permission'] = 'Accorder l\'autorisation';
+$string['massive_section_permissions:revoke_permission'] = 'Révoquer l\'autorisation';
+$string['massive_section_permissions:apply_to_all_courses'] = 'Appliquer à tous les cours';
+$string['massive_section_permissions:specific_courses'] = 'Cours spécifiques';
+$string['massive_section_permissions:section_names_to_apply_permissions'] = 'Noms des sections auxquelles s\'appliquent les autorisations de modification';
+$string['massive_section_permissions:section_names_to_apply_permissions_help'] = 'Liste des sections, séparées par des virgules, auxquelles s\'appliquent les autorisations d\'ajout d\'activités';
+$string['massive_section_permissions:applicable_roles'] = 'Rôles applicables';
+
+$string['course_sections_management:title'] = 'Gestion des sections de cours (Format VLE)';
+$string['course_sections_management:courses'] = 'Cours';
+$string['course_sections_management:selected_course_sections'] = 'Sections du cours sélectionné';
+$string['course_sections_management:add_remove_sections'] = 'Ajouter/Supprimer les rôles autorisés à modifier cette section';
+$string['course_sections_management:select_course_and_section'] = 'Sélectionnez d\'abord le cours et la section';
+
+$string['section_management_roles_selection:title'] = 'Rôles autorisés';
+$string['section_management_roles_selection:heading'] = 'Rôles autorisés';
+$string['section_management_roles_selection:page_heading'] = 'Rôles autorisés à modifier la section: {$a}';
+$string['section_management_roles_selection:roles_with_permission'] = 'Rôles autorisés à modifier cette section';
+$string['section_management_roles_selection:roles_without_permission'] = 'Rôles autorisés à modifier cette section';
+$string['section_management_roles_selection:add'] = '◄ Ajouter';
+$string['section_management_roles_selection:remove'] = 'Supprimer ►';
+
+$string['section_management_roles_selection:back_to_menu'] = 'Retour au menu des sections';
 $string['vle:bulkedit'] = 'Activer les actions groupées sur le format de cours vle';
+$string['vle:edit_selected_sections'] = 'Autoriser l\'ajout ou la modification d\'activités dans les sections indiquées.';
+$string['vle:allow_group_name_view'] = 'Autoriser l\'affichage par nom groupé sur la page du cours.';
+$string['vle:allow_section_navigation_view'] = 'Autoriser l\'affichage de la navigation par section sur la page du cours.';
+$string['vle:allow_standard_view'] = 'Autoriser l\'affichage standard sur la page du cours.';

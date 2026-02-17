@@ -54,77 +54,24 @@ if ($ADMIN->fulltree) {
     $page->add($setting);
 
     $settings->add($page);
+}
 
-    $page = new admin_settingpage('format_vle_views', get_string('settingpage:views', 'format_vle'));
-
-    $standardViewDefaultRoles = ['manager'];
-    $name = 'format_vle/standard_view_allowed_role';
-    $title = get_string('setting:standard_view_allowed_role', 'format_vle');
-    $description = get_string('setting:standard_view_allowed_role_desc', 'format_vle');
-    $setting = new admin_setting_configmultiselect(
-        $name,
-        $title,
-        $description,
-        $standardViewDefaultRoles,
-        $optionsRoles
+if ($hassiteconfig) {
+    $externalpage = new admin_externalpage(
+        'format_vle_massive_section_permissions',
+        get_string('settingpage:massive_section_permissions', 'format_vle'),
+        new moodle_url('/course/format/vle/settings/massive_section_permissions/massive_section_permissions.php'),
+        'moodle/site:config'
     );
-    $page->add($setting);
 
-    $groupNameDefaultRoles = ['teacher', 'editingteacher'];
-    $name = 'format_vle/group_name_view_allowed_role';
-    $title = get_string('setting:group_name_view_allowed_role', 'format_vle');
-    $description = get_string('setting:group_name_view_allowed_role_desc', 'format_vle');
-    $setting = new admin_setting_configmultiselect(
-        $name,
-        $title,
-        $description,
-        $groupNameDefaultRoles,
-        $optionsRoles
+    $ADMIN->add('roles', $externalpage);
+
+    $externalpage = new admin_externalpage(
+        'format_vle_course_sections_management',
+        get_string('settingpage:course_sections_management', 'format_vle'),
+        new moodle_url('/course/format/vle/settings/course_sections_management/course_sections_management.php'),
+        'moodle/site:config'
     );
-    $page->add($setting);
 
-    $sectionNavigationDefaultRoles = ['student'];
-    $name = 'format_vle/section_navigation_view_allowed_role';
-    $title = get_string('setting:section_navigation_view_allowed_role', 'format_vle');
-    $description = get_string('setting:section_navigation_view_allowed_role_desc', 'format_vle');
-    $setting = new admin_setting_configmultiselect(
-        $name,
-        $title,
-        $description,
-        $sectionNavigationDefaultRoles,
-        $optionsRoles
-    );
-    $page->add($setting);
-
-    $settings->add($page);
-
-    $page = new admin_settingpage('format_vle_permissions', get_string('settingpage:permissions', 'format_vle'));
-
-    $permissionToEditSectionDefaultRoles = ['manager'];
-    $name = 'format_vle/permission_to_edit_section';
-    $title = get_string('setting:permission_to_edit_section', 'format_vle');
-    $description = get_string('setting:permission_to_edit_section_desc', 'format_vle');
-    $setting = new admin_setting_configmultiselect(
-        $name,
-        $title,
-        $description,
-        $permissionToEditSectionDefaultRoles,
-        $optionsRoles
-    );
-    $page->add($setting);
-
-    $name = 'format_vle/section_names_to_appy_permissions';
-    $title = get_string('setting:section_names_to_appy_permissions', 'format_vle');
-    $description = get_string('setting:section_names_to_appy_permissions_desc', 'format_vle');
-    $default = 'convocatoria_ordinaria.section';
-    $setting = (new admin_setting_configtext(
-        $name,
-        $title,
-        $description,
-        $default,
-        PARAM_TEXT
-    ));
-    $page->add($setting);
-
-    $settings->add($page);
+    $ADMIN->add('courses', $externalpage);
 }

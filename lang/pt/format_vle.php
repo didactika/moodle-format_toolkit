@@ -50,20 +50,38 @@ $string['movecm_error_btn_ok'] = 'Entendido';
 $string['setting:indentation'] = 'Permitir indentação na página do curso';
 $string['setting:indentation_desc'] = 'Permitir que professores e outros usuários com a capacidade de gerir atividades façam recuos em itens na página do curso.';
 
-$string['setting:group_name_view_allowed_role'] = 'Papéis permitidos na vista de nomes agrupados';
-$string['setting:group_name_view_allowed_role_desc'] = 'Permitir que determinados papéis vejam a vista com nomes agrupados na página do curso.';
-
-$string['setting:standard_view_allowed_role'] = 'Papéis permitidos na vista padrão do curso';
-$string['setting:standard_view_allowed_role_desc'] = 'Permitir que determinados papéis vejam a vista padrão na página do curso.';
-
-$string['setting:section_navigation_view_allowed_role'] = 'Papéis permitidos na vista de navegação por secção';
-$string['setting:section_navigation_view_allowed_role_desc'] = 'Permitir que determinados papéis vejam a vista de navegação por secção na página do curso.';
-
-$string['setting:section_names_to_appy_permissions'] = 'Nomes das seções para aplicar permissões de edição';
-$string['setting:section_names_to_appy_permissions_desc'] = 'Nomes das seções separados por vírgula ("") onde se aplicam as permissões para adicionar atividades.';
-
 $string['settingpage:general'] = 'Configurações gerais';
-$string['settingpage:views'] = 'Configurações de visualização';
-$string['settingpage:permissions'] = 'Configurações de permissões';
+$string['settingpage:massive_section_permissions'] = 'Permissões por seção';
+$string['settingpage:course_sections_management'] = 'Gerenciamento de seção por função';
+
+$string['massive_section_permissions:title'] = 'Permissões da Seção em Massa';
+$string['massive_section_permissions:only_vle_courses_apply_info'] = 'Essas alterações serão aplicadas exclusivamente aos cursos que utilizam o formato AVA';
+$string['massive_section_permissions:action_on_permission'] = 'Ação sobre Permissões';
+$string['massive_section_permissions:grant_permission'] = 'Conceder Permissão';
+$string['massive_section_permissions:revoke_permission'] = 'Revogar Permissão';
+$string['massive_section_permissions:apply_to_all_courses'] = 'Aplicar a Todos os Cursos';
+$string['massive_section_permissions:specific_courses'] = 'Cursos Específicos';
+$string['massive_section_permissions:section_names_to_apply_permissions'] = 'Nomes das seções às quais se aplicam as permissões de edição';
+$string['massive_section_permissions:section_names_to_apply_permissions_help'] = 'Nomes das seções separados por vírgula onde se aplicam as permissões para adicionar atividades';
+$string['massive_section_permissions:applicable_roles'] = 'Funções aplicáveis';
+
+$string['course_sections_management:title'] = 'Gerenciamento de Seções do Curso (Formato VLE)';
+$string['course_sections_management:courses'] = 'Cursos';
+$string['course_sections_management:selected_course_sections'] = 'Seções do Curso Selecionado';
+$string['course_sections_management:add_remove_sections'] = 'Adicionar/Remover Permissões para Editar Esta Seção';
+$string['course_sections_management:select_course_and_section'] = 'Selecionar Curso e Seção Primeiro';
+
+$string['section_management_roles_selection:title'] = 'Permissões';
+$string['section_management_roles_selection:heading'] = 'Permissões';
+$string['section_management_roles_selection:page_heading'] = 'Funções permitidas para editar a seção: {$a}';
+$string['section_management_roles_selection:roles_with_permission'] = 'Funções com permissão para editar esta seção';
+$string['section_management_roles_selection:roles_without_permission'] = 'Funções com permissão para editar esta seção';
+$string['section_management_roles_selection:add'] = '◄ Adicionar';
+$string['section_management_roles_selection:remove'] = 'Remover ►';
+$string['section_management_roles_selection:back_to_menu'] = 'Voltar ao menu de seções';
 
 $string['vle:bulkedit'] = 'Habilitar ações em massa no formato de curso vle';
+$string['vle:edit_selected_sections'] = 'Permite adicionar ou editar atividades nas seções indicadas.';
+$string['vle:allow_group_name_view'] = 'Permite visualizar a visualização agrupada por nome na página do curso.';
+$string['vle:allow_section_navigation_view'] = 'Permite visualizar a navegação entre seções na página do curso.';
+$string['vle:allow_standard_view'] = 'Permite visualizar a visualização padrão na página do curso.';

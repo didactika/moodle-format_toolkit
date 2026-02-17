@@ -34,6 +34,7 @@ use moodle_url;
 use renderable;
 use templatable;
 use renderer_base;
+use format_vle\output\courseformat\content\section\role_selector_items as role_selector_items;
 
 /**
  * Base class to render a course section menu.
@@ -73,59 +74,69 @@ class controlmenu extends controlmenu_base {
             return null;
         }
 
-        $rolespanel = $this->get_edit_roles_subpanel();
+        $coursecontext = \context_course::instance($this->section->course);
+        if (has_capability('format/vle:edit_selected_sections', $coursecontext) || is_siteadmin()) {
 
-        $menu->add($rolespanel);
+            $rolespanel = $this->get_edit_roles_subpanel();
+
+            $menu->add($rolespanel);
+        }
 
         return $menu;
+    }
+
+    protected function get_section_roles_data(): array {
+        global $DB;
+
+        $section = $this->section;
+        $context = $this->format->get_context();
+        $rolesdata = [];
+
+        $activos = $DB->get_fieldset_select(
+            'format_vle_section_roles',
+            'roleid',
+            'sectionid = ?',
+            [$section->id]
+        );
+
+        $validroleids = get_roles_for_contextlevels(CONTEXT_COURSE);
+        $allroles = get_all_roles();
+
+        foreach ($allroles as $role) {
+            if (!in_array($role->id, $validroleids)) {
+                continue;
+            }
+
+            if (!$DB->record_exists('role_capabilities', [
+                'roleid' => $role->id,
+                'capability' => 'moodle/course:manageactivities',
+                'permission' => CAP_ALLOW
+            ])) {
+                continue;
+            }
+
+            $rolesdata[] = [
+                'id' => $role->id,
+                'name' => role_get_name($role, $context),
+                'checked' => in_array($role->id, $activos),
+            ];
+        }
+
+        return $rolesdata;
     }
 
     /**
      * Creates a subpanel containing a list of options.
      */
     protected function get_edit_roles_subpanel(): subpanel {
-        global $DB;
+        $rolesdata = $this->get_section_roles_data();
+        $renderable_items = new role_selector_items($rolesdata, $this->section);
 
-        $section = $this->section;
-        $context = $this->format->get_context();
-        $roles_data = [];
-
-        $activos = $DB->get_fieldset_select('format_vle_section_roles', 'roleid', 'sectionid = ?', [$section->id]);
-
-        $roles = get_all_roles();
-        foreach ($roles as $role) {
-            $roles_data[] = [
-                'name' => role_get_name($role, $context),
-                'checked' => in_array($role->id, $activos),
-                'id' => $role->id
-            ];
-        }
-
-        $renderable_items = new role_selector_items($roles_data, $this->section);
         return new subpanel(
             get_string('editsectionroles', 'format_vle'),
             $renderable_items,
             ['class' => 'dropdown-item dropdown-toggle'],
             new pix_icon('i/user', '')
         );
-    }
-}
-
-class role_selector_items implements \renderable, \templatable {
-    public $roles;
-
-    /** @var \section_info the course section class */
-    protected $section;
-
-    public function __construct(array $roles, $section) {
-        $this->roles = $roles;
-        $this->section = $section;
-    }
-
-    public function export_for_template(\renderer_base $output) {
-        return [
-            'roles' => $this->roles,
-            'sectionid' => $this->section->id
-        ];
     }
 }
