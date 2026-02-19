@@ -73,5 +73,5 @@ if ($hassiteconfig) {
         'moodle/site:config'
     );
 
-    $ADMIN->add('courses', $externalpage);
+    $ADMIN->add('roles', $externalpage);
 }

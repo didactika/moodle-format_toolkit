@@ -7,30 +7,106 @@ use format_vle\external\section_role as section_role_ws;
 admin_externalpage_setup('format_vle_massive_section_permissions');
 
 global $DB, $PAGE, $OUTPUT;
+
+$sql = "
+    SELECT DISTINCT cc.id, cc.name
+      FROM {course_categories} cc
+      JOIN {course} c ON c.category = cc.id
+     WHERE c.format = :format
+       AND c.id <> :siteid
+  ORDER BY cc.name ASC
+";
+$records = $DB->get_records_sql($sql, [
+    'format' => 'vle',
+    'siteid' => SITEID
+]);
+$allcategories = [];
+foreach ($records as $record) {
+    $allcategories[$record->id] = $record->name;
+}
+unset($allcategories[SITEID]);
+
+
 $allcourses = $DB->get_records_menu('course', ['format' => 'vle'], 'fullname ASC', 'id, fullname');
 unset($allcourses[SITEID]);
 
 $selected = [];
 
-$mform = new \format_vle\form\section_permissions_form(null, ['allcourses' => $allcourses]);
+$mform = new \format_vle\form\section_permissions_form(
+    null,
+    [
+        'allcourses' => $allcourses,
+        'allcategories' => $allcategories
+    ]
+);
 
 if ($data = $mform->get_data()) {
 
+    if (!empty($data->all_categories)) {
+
+        // Todas las categorías con cursos vle
+        $categoryids = $DB->get_fieldset_sql("
+        SELECT DISTINCT cc.id
+          FROM {course_categories} cc
+          JOIN {course} c ON c.category = cc.id
+         WHERE c.format = :format
+           AND c.id <> :siteid
+    ", [
+            'format' => 'vle',
+            'siteid' => SITEID
+        ]);
+
+    } else {
+        $categoryids = !empty($data->selected_categories)
+            ? $data->selected_categories
+            : [];
+    }
+
+
     if (!empty($data->all_courses)) {
-        $courseids = $DB->get_fieldset_select(
-            'course',
-            'id',
-            'format = :format AND id <> :siteid',
-            [
+
+        if (!empty($categoryids)) {
+
+            list($catsql, $catparams) = $DB->get_in_or_equal($categoryids, SQL_PARAMS_NAMED);
+
+            $courseids = $DB->get_fieldset_sql("
+            SELECT id
+              FROM {course}
+             WHERE format = :format
+               AND id <> :siteid
+               AND category $catsql
+        ", array_merge([
                 'format' => 'vle',
                 'siteid' => SITEID
-            ]
-        );
+            ], $catparams));
+
+        } else {
+            $courseids = [];
+        }
+
     } else {
+
         $courseids = !empty($data->selected_courses)
             ? $data->selected_courses
             : [];
+
+        if (!empty($categoryids) && !empty($courseids)) {
+
+            list($catsql, $catparams) = $DB->get_in_or_equal($categoryids, SQL_PARAMS_NAMED);
+            list($coursesql, $courseparams) = $DB->get_in_or_equal($courseids, SQL_PARAMS_NAMED);
+
+            $courseids = $DB->get_fieldset_sql("
+            SELECT id
+              FROM {course}
+             WHERE id $coursesql
+               AND category $catsql
+               AND format = :format
+        ", array_merge($catparams, $courseparams, [
+                'format' => 'vle'
+            ]));
+        }
     }
+
 
     $sectionnames = array_filter(array_map(
         'trim',
