@@ -26,20 +26,9 @@ $sectionname = !empty($section->name) ? format_string($section->name) : get_stri
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('section_management_roles_selection:page_heading', 'format_vle', $sectionname));
 
-$allroles = get_all_roles();
-$roleoptions = [];
-$systemcontext = context_system::instance();
+$coursecontext = \context_course::instance(SITEID);
 
-foreach ($allroles as $role) {
-    $cap = $DB->get_record('role_capabilities', [
-        'roleid' => $role->id,
-        'capability' => 'moodle/course:manageactivities',
-        'permission' => CAP_ALLOW
-    ]);
-    if ($cap) {
-        $roleoptions[$role->id] = role_get_name($role, $systemcontext);
-    }
-}
+$roleoptions = get_assignable_roles($coursecontext);
 
 $assignedrolesrecords = $DB->get_records('format_vle_section_roles', ['sectionid'=>$sectionid]);
 $assignedroleids = array_map(function($r) { return $r->roleid; }, $assignedrolesrecords);

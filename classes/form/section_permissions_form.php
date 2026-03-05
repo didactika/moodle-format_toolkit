@@ -31,6 +31,18 @@ class section_permissions_form extends \moodleform {
         $mform->setType('permission_action', PARAM_INT);
         $mform->addRule('permission_action', null, 'required', null, 'client');
 
+        // Select category
+        $allcategories = $this->_customdata['allcategories'];
+
+        $mform->addElement('advcheckbox', 'all_categories', '', get_string('massive_section_permissions:apply_to_all_categories', 'format_vle'));
+        $mform->setDefault('all_categories', 1);
+
+        $mform->addElement('autocomplete', 'selected_categories', get_string('massive_section_permissions:specific_categories', 'format_vle'), $allcategories, [
+            'multiple' => true,
+        ]);
+
+        $mform->hideIf('selected_categories', 'all_categories', 'checked');
+
         // Select courses
         $allcourses = $this->_customdata['allcourses'];
 
@@ -69,24 +81,9 @@ class section_permissions_form extends \moodleform {
 
         // Select roles
         global $DB;
+        $coursecontext = \context_course::instance(SITEID);
 
-        $context = \context_system::instance();
-
-        $allroles = get_all_roles();
-
-        $roleoptions = [];
-
-        foreach ($allroles as $role) {
-            $cap = $DB->get_record('role_capabilities', [
-                'roleid' => $role->id,
-                'capability' => 'moodle/course:manageactivities',
-                'permission' => CAP_ALLOW
-            ]);
-
-            if ($cap) {
-                $roleoptions[$role->id] = role_get_name($role, $context);
-            }
-        }
+        $roleoptions = get_assignable_roles($coursecontext);
 
         $mform->addElement(
             'select',
