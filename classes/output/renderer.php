@@ -19,12 +19,15 @@ namespace format_vle\output;
 use core_courseformat\output\section_renderer;
 use core_courseformat\base as course_format;
 use moodle_page;
+use context_course;
 
 /**
  * Basic renderer for vle format.
  *
- * @copyright 2012 Dan Poltawski
- * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package    format_vle
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class renderer extends section_renderer
 {
@@ -89,5 +92,27 @@ class renderer extends section_renderer
         $view = strtolower($format->get_active_view());
         $template = "format_vle/{$view}/courseindex/drawer";
         return $this->render_from_template($template, []);
+    }
+
+    /**
+     * Render the enable bulk editing button.
+     * @param course_format $format the course format
+     * @return string|null the enable bulk button HTML (or null if no bulk available).
+     */
+    public function bulk_editing_button(course_format $format): ?string {
+        if (!$format->show_editor() || !$format->supports_components()) {
+            return null;
+        }
+
+        $course = $format->get_course();
+        $context = context_course::instance($course->id);
+
+        if (!has_capability('format/vle:bulkedit', $context)) {
+            return null;
+        }
+
+        $widgetclass = $format->get_output_classname('content\\bulkedittoggler');
+        $widget = new $widgetclass($format);
+        return $this->render($widget);
     }
 }

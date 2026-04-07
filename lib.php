@@ -15,12 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * This file contains main class for vle course format.
+ * This file contains main class for topics course format.
  *
  * @since     Moodle 2.0
- * @package   format_vle
+ * @package    format_topics
  * @copyright 2009 Sam Hemelryk
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -32,8 +32,9 @@ use format_vle\CONSTANTS;
  * Main class for the vle course format.
  *
  * @package    format_vle
- * @copyright  2012 Marina Glancy
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class format_vle extends format_topics {
 
@@ -61,7 +62,7 @@ class format_vle extends format_topics {
     protected function get_initial_active_view() {
         if (format_vle_is_allow_standard_view()) {
             return CONSTANTS::VIEW_STANDARD;
-        } 
+        }
         if (format_vle_is_allow_section_navigation_view()) {
             return CONSTANTS::VIEW_SECTION_NAVIGATION;
         }
@@ -169,57 +170,15 @@ function format_vle_inplace_editable($itemtype, $itemid, $newvalue) {
 }
 
 /**
- * Get the user's roles in a specific course.
- *
- * @param int $userid The user ID.
- * @param int $courseid The course ID.
- * @return array List of the user's roles in the course.
- */
-function format_vle_get_user_roles_in_course($userid, $courseid) {
-    $context = \context_course::instance($courseid);
-    $roles = get_user_roles($context, $userid);
-
-    $userroles = [];
-    foreach ($roles as $role) {
-        $userroles[] = $role->shortname;
-    }
-
-    return $userroles;
-}
-
-/**
- * Retrieves the allowed roles for a specific view type in the VLE format.
- *
- * @param string $viewtype The type of view (group_name_view, standard_view, section_navigation_view).
- * @return array An array of allowed role IDs.
- */
-function format_vle_get_allowed_roles($viewtype) {
-    $allowedroles = get_config('format_vle', "{$viewtype}_allowed_role");
-    return $allowedroles ? explode(',', $allowedroles) : [];
-}
-
-/**
- * Checks if the user has permission to view a specific feature in the course.
- *
- * @param string $viewtype The type of view (group_name_view, standard_view, section_navigation_view).
- * @return bool True if allowed, false otherwise.
- */
-function format_vle_has_permission($viewtype) {
-    global $USER, $COURSE;
-
-    $allowedroles = format_vle_get_allowed_roles($viewtype);
-    $userroles = format_vle_get_user_roles_in_course($USER->id, $COURSE->id);
-
-    return !empty(array_intersect($userroles, $allowedroles));
-}
-
-/**
  * Checks if the user can view group names in the course.
  * @return bool True if allowed, false otherwise.
  */
 function format_vle_is_allow_group_name_view() {
-    global $PAGE;
-    return format_vle_has_permission('group_name_view') && !$PAGE->user_is_editing();
+    global $PAGE, $COURSE;
+
+    $context = context_course::instance($COURSE->id);
+
+    return has_capability('format/vle:allow_group_name_view', $context) && !$PAGE->user_is_editing();
 }
 
 /**
@@ -227,41 +186,19 @@ function format_vle_is_allow_group_name_view() {
  * @return bool True if allowed, false otherwise.
  */
 function format_vle_is_allow_standard_view() {
-    return format_vle_has_permission('standard_view');
+    global $COURSE;
+
+    $context = context_course::instance($COURSE->id);
+
+    return has_capability('format/vle:allow_standard_view', $context);
 }
 
-/**
- * Checks if the user can view section navigation in the course.
- * @return bool True if allowed, false otherwise.
- */
-function format_vle_is_allow_section_navigation_view(): bool {
-    return format_vle_has_permission('section_navigation_view');
-}
+function format_vle_is_allow_section_navigation_view() {
+    global $COURSE;
 
-function format_vle_is_student($userid, $courseid) {
-    $context = context_course::instance($courseid);
-    $roles = get_user_roles($context, $userid);
+    $context = context_course::instance($COURSE->id);
 
-    foreach ($roles as $role) {
-        if ($role->shortname === 'student') {
-            return true;
-        }
-    }
-
-    return false;
-}
-
-function format_vle_is_teacher($userid, $courseid) {
-    $context = context_course::instance($courseid);
-    $roles = get_user_roles($context, $userid);
-
-    foreach ($roles as $role) {
-        if ($role->shortname === 'teacher' || $role->shortname === 'editingteacher') {
-            return true;
-        }
-    }
-
-    return false;
+    return has_capability('format/vle:allow_section_navigation_view', $context);
 }
 
 function format_vle_get_current_theme() {
@@ -330,4 +267,35 @@ function format_vle_get_module_info(stdClass $course): ?array {
     } catch (Exception $e) {
         return null;
     }
+}
+
+/**
+ * Checks if the current user has permissions in the section according to the custom table.
+ *
+ * @param stdClass $section Section object (must have id and course).
+ * @return bool True if permission is granted, False otherwise.
+ */
+function format_vle_has_custom_permission($section) {
+    global $DB, $USER;
+
+    $context = context_course::instance($section->course);
+    if (!has_capability('moodle/course:manageactivities', $context)) {
+        return false;
+    }
+
+    $allowed_roles = $DB->get_fieldset_select(
+        'format_vle_section_roles',
+        'roleid',
+        'sectionid = ?',
+        [$section->id]
+    );
+
+    if (empty($allowed_roles)) {
+        return false;
+    }
+
+    $my_assignments = get_user_roles($context, $USER->id, true);
+    $my_role_ids = array_column($my_assignments, 'roleid');
+
+    return !empty(array_intersect($allowed_roles, $my_role_ids));
 }

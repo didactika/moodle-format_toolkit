@@ -11,9 +11,11 @@ const moveSectionNav = () => {
     }
     $nav.detach();
 
-    const $target = $('#page-header .header-actions-container');
+    const $target = $('#page-header .sectionname');
     if ($target.length) {
         $target.append($nav);
+
+        $('.header-container').addClass('w-100');
     }
 };
 
@@ -21,6 +23,5 @@ const moveSectionNav = () => {
  * Module entry point. Called by Moodle when initializing the AMD module.
  */
 export const init = () => {
-    // Execute the move immediately
     moveSectionNav();
 };

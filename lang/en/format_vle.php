@@ -28,6 +28,7 @@ $string['editsection'] = 'Edit section';
 $string['editsectionname'] = 'Edit section name';
 $string['deletesection'] = 'Delete section';
 $string['newsectionname'] = 'New name for section {$a}';
+$string['editsectionroles'] = 'Select editing roles';
 $string['sectionname'] = 'Topic';
 $string['newsection'] = 'New section';
 $string['pluginname'] = 'VLE format';
@@ -42,14 +43,47 @@ $string['privacy:metadata'] = 'The VLE format plugin does not store any personal
 $string['restricted'] = 'Restricted';
 $string['visibletostudents'] = 'Visible to students';
 
+$string['movecm_error_permission_target'] = 'You do not have permission to move activities to the target section.';
+$string['movecm_error_permission_source'] = 'You do not have permission to move activities from the source section.';
+$string['movecm_error_btn_ok'] = 'Understood';
+
 $string['setting:indentation'] = 'Allow indentation on course page';
 $string['setting:indentation_desc'] = 'Allow teachers, and other users with the manage activities capability, to indent items on the course page.';
 
-$string['setting:group_name_view_allowed_role'] = 'Group name in course view allowed roles';
-$string['setting:group_name_view_allowed_role_desc'] = 'Allow roles to see the grouped name view on the course page.';
+$string['settingpage:general'] = 'General settings';
+$string['settingpage:massive_section_permissions'] = 'Permissions by section';
+$string['settingpage:course_sections_management'] = 'Section management by role';
 
-$string['setting:standard_view_allowed_role'] = 'Roles allowed in the standard course view';
-$string['setting:standard_view_allowed_role_desc'] = 'Allow roles to see the standard view on the course page.';
+$string['massive_section_permissions:title'] = 'Massive section permissions';
+$string['massive_section_permissions:only_vle_courses_apply_info'] = 'These changes will be applied exclusively to courses using the VLE format.';
+$string['massive_section_permissions:action_on_permission'] = 'Action on permissions';
+$string['massive_section_permissions:grant_permission'] = 'Grant permission';
+$string['massive_section_permissions:revoke_permission'] = 'Revoke permission';
+$string['massive_section_permissions:apply_to_all_categories'] = 'Apply to all categories';
+$string['massive_section_permissions:specific_categories'] = 'Apply to specific categories';
+$string['massive_section_permissions:apply_to_all_courses'] = 'Apply to all courses';
+$string['massive_section_permissions:specific_courses'] = 'Specific courses';
+$string['massive_section_permissions:section_names_to_apply_permissions'] = 'Section names to apply permissions to edit';
+$string['massive_section_permissions:section_names_to_apply_permissions_help'] = 'Comma-separated section names (",") where permissions to add activities apply.';
+$string['massive_section_permissions:applicable_roles'] = 'Applicable roles';
 
-$string['setting:section_navigation_view_allowed_role'] = 'Section navigation in course view allowed roles';
-$string['setting:section_navigation_view_allowed_role_desc'] = 'Allow roles to see the section navigation view on the course page.';
+$string['course_sections_management:title'] = 'Course Section Management (VLE Format)';
+$string['course_sections_management:courses'] = 'Courses';
+$string['course_sections_management:selected_course_sections'] = 'Sections of the Selected Course';
+$string['course_sections_management:add_remove_sections'] = 'Add/Remove Allowed Roles to Edit This Section';
+$string['course_sections_management:select_course_and_section'] = 'Select Course and Section First';
+
+$string['section_management_roles_selection:title'] = 'Allowed Roles';
+$string['section_management_roles_selection:heading'] = 'Allowed Roles';
+$string['section_management_roles_selection:page_heading'] = 'Roles allowed to edit the section: {$a}';
+$string['section_management_roles_selection:roles_with_permission'] = 'Roles with permission to edit this section';
+$string['section_management_roles_selection:roles_without_permission'] = 'Roles with permission to edit this section';
+$string['section_management_roles_selection:add'] = '◄ Add';
+$string['section_management_roles_selection:remove'] = 'Remove ►';
+$string['section_management_roles_selection:back_to_menu'] = 'Back to the sections menu';
+
+$string['vle:bulkedit'] = 'Enable bulkactions on course format vle';
+$string['vle:edit_selected_sections'] = 'Enable to add or edit activities in the indicated sections.';
+$string['vle:allow_group_name_view'] = 'Allow to see the grouped name view on the course page.';
+$string['vle:allow_section_navigation_view'] = 'Allow to see the section navigation view on the course page.';
+$string['vle:allow_standard_view'] = 'Allow to see the standard view on the course page.';

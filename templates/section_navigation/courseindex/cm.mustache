@@ -46,23 +46,9 @@
     {{! role="treeitem" Esto es un comentario}}
 >
     {{^hasdelegatedsection}}
-        {{^isstudent}}
-            <span id="module-cm-{{id}}" class="activityiconcontainer collaboration courseicon mr-2 ml-2 d-flex {{purpose}} {{#branded}}isbranded{{/branded}}" data-toggle="tooltip" data-original-title='{{module}}'><img src='{{{icon}}}' class="activityicon"/></span>
-        {{/isstudent}}
-
-        {{^isstudent}}
-            <div class="lang-container d-flex flex-column">
-            {{#langs}}
-                <span class="lang-badge badge bg-primary mr-1 text-white">
-                    {{.}}
-                </span>
-            {{/langs}}
-            </div>
-        {{/isstudent}}
-
         {{#url}}
             {{#uservisible}}
-                <a class="courseindex-link text-truncate mr-1 {{#isstudent}} ml-3 {{/isstudent}}" href="{{{url}}}" data-for="cm_name" tabindex="-1" data-toggle="tooltip" data-placement="bottom" data-original-title='{{name}}'>
+                <a class="courseindex-link text-truncate mr-1 ml-3" href="{{{url}}}" data-for="cm_name" tabindex="-1" data-toggle="tooltip" data-placement="bottom" data-original-title='{{name}}'>
                     {{{name}}}
                 </a>
             {{/uservisible}}
@@ -79,33 +65,7 @@
             </span>
         {{/url}}
 
-        {{^isstudent}}
-            <div class="courseindex-teacher-icons d-flex ml-auto">
-        
-                <span class="courseindex-locked ml-auto" data-for="cm_name">
-                    {{#pix}} t/locked, core {{/pix}}
-                </span>
-
-                {{^visible}}
-                    <span class="courseindex-invisible ml-auto" data-for="cm_name">
-                        {{#pix}} t/show, core {{/pix}}
-                    </span>
-                {{/visible}}
-
-                {{#visible}}
-                    <span class="courseindex-visible ml-auto" data-for="cm_name">
-                        {{#pix}} t/hide, core {{/pix}}
-                    </span>
-                {{/visible}}
-
-                <span class="dragicon d-none">{{#pix}}i/dragdrop{{/pix}}</span>
-            </div>
-
-        {{/isstudent}}
-
-        {{#isstudent}}
             <span class="completioninfo" data-for="cm_completion" data-value="NaN" ></span>
-        {{/isstudent}}
     {{/hasdelegatedsection}}
 
     {{#hasdelegatedsection}}
