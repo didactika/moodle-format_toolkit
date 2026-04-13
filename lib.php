@@ -290,6 +290,12 @@ function format_vle_has_custom_permission($section) {
         [$section->id]
     );
 
+    // Users with the capability at system level (e.g. managers) bypass role restrictions.
+    $systemcontext = context_system::instance();
+    if (has_capability('moodle/course:manageactivities', $systemcontext)) {
+        return true;
+    }
+
     if (empty($allowed_roles)) {
         return false;
     }
