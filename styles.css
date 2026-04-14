@@ -453,6 +453,18 @@ body#page-mod-folder-view.format-vle{
   }
 }
 
+/* Hide the Settings tab on activity pages for users without section-level permission. */
+body.vle-hide-module-settings .secondary-navigation li[data-key="modedit"] {
+    display: none !important;
+}
+
+/* Hide course-level management tabs for section-restricted users.
+   These tabs link to pages that expose all activities across all sections. */
+body.vle-section-restricted .secondary-navigation li:has(a[href*="/course/completion"]),
+body.vle-section-restricted .secondary-navigation li:has([data-key="coursecompletion"]) {
+    display: none !important;
+}
+
 .path-mod-assign .gradingtable thead tr {
   position: unset !important;
 }
