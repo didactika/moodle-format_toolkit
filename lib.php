@@ -295,6 +295,9 @@ function format_vle_has_custom_permission($section) {
     if (has_capability('moodle/course:manageactivities', $systemcontext)) {
         return true;
     }
+    if(has_capability('format/vle:bulkedit', $context)) {
+        return true;
+    }
 
     if (empty($allowed_roles)) {
         return false;
