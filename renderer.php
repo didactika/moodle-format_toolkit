@@ -44,8 +44,13 @@ if($activeview === \format_vle\CONSTANTS::VIEW_SECTION_NAVIGATION) {
         });");
 }
 
-if (format_vle_is_allow_section_navigation_view() && !empty($PAGE->cm->instance) && $PAGE->cm->modname === 'url') {
+if (format_vle_is_allow_section_navigation_view()
+    && !has_capability('moodle/course:manageactivities', $PAGE->context)
+    && !empty($PAGE->cm->instance)
+    && $PAGE->cm->modname === 'url'
+) {
     $urlRecord = $DB->get_record('url', ['id' => $PAGE->cm->instance], '*', IGNORE_MISSING);
+
     if ($urlRecord) {
         $fullurl = str_replace('&amp;', '&', url_get_full_url($urlRecord, $PAGE->cm, $COURSE));
         redirect($fullurl);
