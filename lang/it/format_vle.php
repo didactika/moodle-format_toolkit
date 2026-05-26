@@ -89,3 +89,4 @@ $string['vle:allow_section_navigation_view'] = 'Consente di visualizzare la vist
 $string['vle:allow_standard_view'] = 'Consente di visualizzare la vista standard nella pagina del corso.';
 
 
+

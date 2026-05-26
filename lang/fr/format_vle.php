@@ -89,3 +89,4 @@ $string['vle:allow_section_navigation_view'] = 'Autoriser l\'affichage de la nav
 $string['vle:allow_standard_view'] = 'Autoriser l\'affichage standard sur la page du cours.';
 
 
+
