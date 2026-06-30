@@ -87,3 +87,6 @@ $string['vle:edit_selected_sections'] = 'Consente di aggiungere o modificare att
 $string['vle:allow_group_name_view'] = 'Consente di visualizzare la vista per nome raggruppato nella pagina del corso.';
 $string['vle:allow_section_navigation_view'] = 'Consente di visualizzare la vista di navigazione delle sezioni nella pagina del corso.';
 $string['vle:allow_standard_view'] = 'Consente di visualizzare la vista standard nella pagina del corso.';
+
+
+

@@ -25,7 +25,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once(__DIR__."/constants.php");
+require_once(__DIR__ . "/constants.php");
 require_once($CFG->dirroot . '/mod/url/locallib.php');
 
 global $PAGE, $COURSE, $USER, $DB;
@@ -35,7 +35,7 @@ $courseformat = course_get_format($COURSE);
 $modinfo = format_vle_get_module_info($COURSE);
 
 $activeview = $courseformat->get_active_view();
-if($activeview === \format_vle\CONSTANTS::VIEW_SECTION_NAVIGATION) {
+if ($activeview === \format_vle\CONSTANTS::VIEW_SECTION_NAVIGATION) {
     $PAGE->requires->js_init_code("document.addEventListener('DOMContentLoaded', function() {
             var nav = document.querySelector('.secondary-navigation');
             if (nav) {
@@ -44,15 +44,17 @@ if($activeview === \format_vle\CONSTANTS::VIEW_SECTION_NAVIGATION) {
         });");
 }
 
-if (format_vle_is_allow_section_navigation_view()
+if (
+    format_vle_is_allow_section_navigation_view()
     && !has_capability('moodle/course:manageactivities', $PAGE->context)
-    && !empty($PAGE->cm->instance)
-    && $PAGE->cm->modname === 'url'
 ) {
-    $urlRecord = $DB->get_record('url', ['id' => $PAGE->cm->instance], '*', IGNORE_MISSING);
+    if (!empty($PAGE->cm->instance) && $PAGE->cm->modname === 'url') {
+        $urlRecord = $DB->get_record('url', ['id' => $PAGE->cm->instance], '*', IGNORE_MISSING);
 
-    if ($urlRecord) {
-        $fullurl = str_replace('&amp;', '&', url_get_full_url($urlRecord, $PAGE->cm, $COURSE));
-        redirect($fullurl);
+        if ($urlRecord) {
+            $fullurl = str_replace('&amp;', '&', url_get_full_url($urlRecord, $PAGE->cm, $COURSE));
+            redirect($fullurl);
+        }
     }
+    
 }

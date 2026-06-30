@@ -87,3 +87,6 @@ $string['vle:edit_selected_sections'] = 'Permite adicionar ou editar atividades 
 $string['vle:allow_group_name_view'] = 'Permite visualizar a visualização agrupada por nome na página do curso.';
 $string['vle:allow_section_navigation_view'] = 'Permite visualizar a navegação entre seções na página do curso.';
 $string['vle:allow_standard_view'] = 'Permite visualizar a visualização padrão na página do curso.';
+
+
+
