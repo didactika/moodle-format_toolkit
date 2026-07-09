@@ -87,3 +87,6 @@ $string['vle:edit_selected_sections'] = 'Autoriser l\'ajout ou la modification d
 $string['vle:allow_group_name_view'] = 'Autoriser l\'affichage par nom groupé sur la page du cours.';
 $string['vle:allow_section_navigation_view'] = 'Autoriser l\'affichage de la navigation par section sur la page du cours.';
 $string['vle:allow_standard_view'] = 'Autoriser l\'affichage standard sur la page du cours.';
+
+
+
