@@ -1,0 +1,52 @@
+<?php
+require_once(__DIR__ . '/../../../../../config.php');
+require_once($CFG->libdir . '/adminlib.php');
+
+require_login();
+$context = context_system::instance();
+require_capability('moodle/site:config', $context);
+
+$id = optional_param('id', 0, PARAM_INT);
+admin_externalpage_setup('format_vle_content_rules');
+
+$rulesurl = new moodle_url('/course/format/vle/settings/rules/manage.php');
+$mform = new \format_vle\form\rule_form();
+
+if ($mform->is_cancelled()) {
+    redirect($rulesurl);
+}
+
+if ($id) {
+    $rule = $DB->get_record('format_vle_content_rules', ['id' => $id], '*', MUST_EXIST);
+    $mform->set_data($rule);
+    $pagetitle = get_string('editrule', 'format_vle');
+} else {
+    $pagetitle = get_string('addnewrule', 'format_vle');
+}
+
+if ($data = $mform->get_data()) {
+    $currenttime = time();
+    $data->timemodified = $currenttime;
+
+    foreach (\format_vle\match\base_match::get_all_types() as $class) {
+        if ($class::get_type() === $data->match_type) {
+            $class::prepare_data_for_db($data);
+            break;
+        }
+    }
+
+    if (!empty($data->id)) {
+        $DB->update_record('format_vle_content_rules', $data);
+        $notification = get_string('rulesaved', 'format_vle');
+    } else {
+        $data->timecreated = $currenttime;
+        $DB->insert_record('format_vle_content_rules', $data);
+        $notification = get_string('ruleadded', 'format_vle');
+    }
+    redirect($rulesurl, $notification, null, \core\output\notification::NOTIFY_SUCCESS);
+}
+
+echo $OUTPUT->header();
+echo $OUTPUT->heading($pagetitle);
+$mform->display();
+echo $OUTPUT->footer();

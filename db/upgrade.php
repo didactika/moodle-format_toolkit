@@ -56,5 +56,28 @@ function xmldb_format_vle_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026011601, 'format', 'vle');
     }
 
+    if ($oldversion < 2026070900) {
+
+        $table = new xmldb_table('format_vle_content_rules');
+
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('name', XMLDB_TYPE_CHAR, '100', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('match_type', XMLDB_TYPE_CHAR, '20', null, XMLDB_NOTNULL, null, 'url_query');
+        $table->add_field('match_pattern', XMLDB_TYPE_CHAR, '255', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('match_options', XMLDB_TYPE_CHAR, '255', null, null, null, null);
+        $table->add_field('replace_type', XMLDB_TYPE_CHAR, '20', null, XMLDB_NOTNULL, null, 'iframe');
+        $table->add_field('template', XMLDB_TYPE_TEXT, null, null, XMLDB_NOTNULL, null, null);
+        $table->add_field('status', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '1');
+        $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('timemodified', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+
+        upgrade_plugin_savepoint(true, 2026070900, 'format', 'vle');
+    }
     return true;
 }

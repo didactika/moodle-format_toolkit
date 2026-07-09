@@ -78,13 +78,37 @@
 {{#moveicon}} {{{moveicon}}} {{/moveicon}}
 <div class="activity-grid {{^hasname}}noname-grid{{/hasname}}">
 
-    {{! Icon, Name & Badge }}
+    {{! Icon, Name & Badge OR VLE CUSTOM REPLACEMENT }}
     {{#hasname}}
+
         {{#cmname}}
             {{$ core_courseformat/local/content/cm/cmname }}
                 {{> core_courseformat/local/content/cm/cmname }}
             {{/ core_courseformat/local/content/cm/cmname }}
         {{/cmname}}
+
+        {{#has_vle_replacement}}
+            <div class="vle-custom-embed mt-2 mx-auto backend-replacement-loaded"
+                 style="grid-column: 2; width: 100%; max-width: 320px; cursor: pointer;"
+                 onclick="var link = this.closest('.activity-grid').querySelector('a.aalink'); if(link) link.click();">
+
+                {{#is_vle_thumbnail}}
+                    <div style="width: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: relative; background: #000;">
+                        <img src="{{{vle_replacement_content}}}" alt="Miniatura de video" style="width: 100%; display: block;">
+
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.7); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                            <svg width="24" height="24" fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                {{/is_vle_thumbnail}}
+
+                {{^is_vle_thumbnail}}
+                    {{{vle_replacement_content}}}
+                {{/is_vle_thumbnail}}
+
+            </div>
+        {{/has_vle_replacement}}
+
     {{/hasname}}
 
     {{! Dates }}

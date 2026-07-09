@@ -13,4 +13,22 @@
             </KEYS>
         </TABLE>
     </TABLES>
+
+    <TABLE NAME="format_vle_content_rules" COMMENT="Reglas de reemplazo de contenido y URLs para format_vle">
+        <FIELDS>
+            <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+            <FIELD NAME="name" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="Nombre descriptivo de la regla"/>
+            <FIELD NAME="match_type" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="url_query" SEQUENCE="false" COMMENT="Tipo de coincidencia: url_query, exact_text"/>
+            <FIELD NAME="match_pattern" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="La URL base o fragmento a buscar"/>
+            <FIELD NAME="match_options" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Parámetros query esperados separados por coma"/>
+            <FIELD NAME="replace_type" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="iframe" SEQUENCE="false" COMMENT="Tipo de reemplazo: iframe, html, text"/>
+            <FIELD NAME="template" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="La plantilla html con la que se reemplazará"/>
+            <FIELD NAME="status" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Estado de la regla: 0=Inactiva, 1=Activa"/>
+            <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        </FIELDS>
+        <KEYS>
+            <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        </KEYS>
+    </TABLE>
 </XMLDB>

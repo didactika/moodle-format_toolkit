@@ -51,6 +51,13 @@ if ($ADMIN->fulltree) {
         $description,
         1
     );
+
+    $page->add($setting);
+
+    $name = 'format_vle/enable_content_rules';
+    $title = new lang_string('setting:enable_content_rules', 'format_vle');
+    $description = new lang_string('setting:enable_content_rules_desc', 'format_vle');
+    $setting = new admin_setting_configcheckbox($name, $title, $description, 0);
     $page->add($setting);
 
     $settings->add($page);
@@ -73,5 +80,10 @@ if ($hassiteconfig) {
         'moodle/site:config'
     );
 
-    $ADMIN->add('roles', $externalpage);
+    $ADMIN->add('roles', new admin_externalpage(
+        'format_vle_content_rules',
+        get_string('settingpage:content_rules', 'format_vle'),
+        new moodle_url('/course/format/vle/settings/rules/manage.php'),
+        'moodle/site:config'
+    ));
 }

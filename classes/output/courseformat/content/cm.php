@@ -44,6 +44,8 @@ class cm extends cm_base {
     protected $format;
 
     public function export_for_template(\renderer_base $output): stdClass {
+        global $DB;
+
         $data = parent::export_for_template($output);
 
         $course = $this->format->get_course();
@@ -59,6 +61,63 @@ class cm extends cm_base {
             $data->editing = true;
         } else {
             $data->editing = false;
+        }
+
+        $data->has_vle_replacement = false;
+        $data->is_vle_thumbnail = false;
+        $data->vle_replacement_content = '';
+
+        if (get_config('format_vle', 'enable_content_rules')) {
+
+            $externalurl = null;
+            if ($this->mod->modname === 'url') {
+                $externalurl = $DB->get_field('url', 'externalurl', ['id' => $this->mod->instance]);
+            }
+
+            $rules = $DB->get_records('format_vle_content_rules', ['status' => 1], 'timecreated ASC');
+
+            foreach ($rules as $rule) {
+                foreach (\format_vle\match\base_match::get_all_types() as $class) {
+                    if ($class::get_type() === $rule->match_type) {
+
+                        $input_data = null;
+
+                        if ($rule->match_type === 'exact_text') {
+                            $input_data = $this->mod->name;
+                        } else {
+                            if ($this->mod->modname !== 'url' || !$externalurl) {
+                                continue;
+                            }
+                            $input_data = $externalurl;
+                        }
+
+                        $replacementhtml = $class::execute($input_data, $rule);
+
+                        if ($replacementhtml !== null) {
+                            $data->has_vle_replacement = true;
+
+                            $data->is_vle_thumbnail = (isset($rule->replace_type) && $rule->replace_type === 'iframe');
+
+                            if ($this->mod->modname === 'url' && $externalurl) {
+                                $parsed_url = parse_url($externalurl);
+                                $query_params = [];
+
+                                if (isset($parsed_url['query'])) {
+                                    parse_str($parsed_url['query'], $query_params);
+                                }
+
+                                foreach ($query_params as $param_name => $param_value) {
+                                    $replacementhtml = str_replace('{' . $param_name . '}', $param_value, $replacementhtml);
+                                }
+                            }
+
+                            $data->vle_replacement_content = $replacementhtml;
+
+                            break 2;
+                        }
+                    }
+                }
+            }
         }
 
         return $data;
