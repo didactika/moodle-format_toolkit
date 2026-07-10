@@ -82,11 +82,37 @@ $string['section_management_roles_selection:add'] = '◄ Aggiungi';
 $string['section_management_roles_selection:remove'] = 'Rimuovi ►';
 $string['section_management_roles_selection:back_to_menu'] = 'Torna al menu delle sezioni';
 
+$string['course_modules_filters:content_rules'] = 'Gestione regole di contenuto';
+$string['course_modules_filters:enable_content_rules'] = 'Abilita sostituzione contenuto';
+$string['course_modules_filters:enable_content_rules_desc'] = 'Consente di analizzare e trasformare aspetti specifici dei moduli nella visualizzazione del corso in base a regole dinamiche.';
+$string['course_modules_filters:rules_disabled_warning'] = 'Attenzione: il motore di sostituzione dei contenuti del formato è disabilitato nelle impostazioni generali.';
+$string['course_modules_filters:rules_management_desc'] = 'Configura gli snippet da sostituire e i parametri che il plugin deve rilevare per trasformarli automaticamente in elementi interattivi.';
+$string['course_modules_filters:addnewrule'] = 'Aggiungi nuova regola';
+$string['course_modules_filters:rule_geometry'] = 'Configurazione sostituzione';
+$string['course_modules_filters:rule_name'] = 'Nome regola';
+$string['course_modules_filters:rule_match_pattern'] = 'Pattern di corrispondenza';
+$string['course_modules_filters:rule_match_pattern_help'] = 'Snippet che attiverà il filtro. Esempio: "url: urlaaaaa.es", "text: lorem ipsum"';
+$string['course_modules_filters:rule_match_options'] = 'Parametri di query';
+$string['course_modules_filters:rule_match_options_help'] = 'Variabili GET separate da virgola che Moodle leggerà dall\'URL per inserirle nel template. Esempio: id,subtitles';
+$string['course_modules_filters:rule_match_type'] = 'Tipo di corrispondenza';
+$string['course_modules_filters:match_type_text'] = 'Corrispondenza testo';
+$string['course_modules_filters:match_type_url'] = 'Corrispondenza URL';
+$string['course_modules_filters:rule_replace_type'] = 'Formato di output';
+$string['course_modules_filters:edit_rule'] = 'Modifica regola di sostituzione';
+$string['course_modules_filters:type_preview'] = 'Anteprima con miniatura incorporata';
+$string['course_modules_filters:type_html'] = 'Snippet HTML / Testo';
+$string['course_modules_filters:rule_template'] = 'Template di sostituzione';
+$string['course_modules_filters:rule_template_help'] = 'Codice HTML risultante. Usa le parentesi graffe con i nomi dei parametri di query definiti sopra per inserirli dinamicamente. Esempio: <iframe src="https://urlaaaaa.es/embed/{id}?sub={subtitles}"></iframe>';
+$string['course_modules_filters:rule_status'] = 'Stato della regola';
+$string['course_modules_filters:editrule'] = 'Modifica regola di contenuto';
+$string['course_modules_filters:rulesaved'] = 'La regola di sostituzione è stata salvata correttamente.';
+$string['course_modules_filters:ruleadded'] = 'Nuova regola di sostituzione aggiunta correttamente.';
+$string['course_modules_filters:ruledeleted'] = 'La regola è stata eliminata correttamente.';
+$string['course_modules_filters:norules'] = 'Non sono ancora state configurate regole di sostituzione. Clicca su "Aggiungi nuova regola" per iniziare.';
+
 $string['vle:bulkedit'] = 'Abilita le azioni in blocco sul formato del corso vle';
 $string['vle:edit_selected_sections'] = 'Consente di aggiungere o modificare attività nelle sezioni indicate.';
 $string['vle:allow_group_name_view'] = 'Consente di visualizzare la vista per nome raggruppato nella pagina del corso.';
 $string['vle:allow_section_navigation_view'] = 'Consente di visualizzare la vista di navigazione delle sezioni nella pagina del corso.';
 $string['vle:allow_standard_view'] = 'Consente di visualizzare la vista standard nella pagina del corso.';
-
-
 

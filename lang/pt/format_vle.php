@@ -90,3 +90,33 @@ $string['vle:allow_standard_view'] = 'Permite visualizar a visualização padrã
 
 
 
+
+
+$string['course_modules_filters:content_rules'] = 'Gerenciamento de Regras de Conteúdo';
+$string['course_modules_filters:enable_content_rules'] = 'Habilitar Substituição de Conteúdo';
+$string['course_modules_filters:enable_content_rules_desc'] = 'Permite analisar e transformar aspectos específicos dos módulos na visualização do curso com base em regras dinâmicas.';
+$string['course_modules_filters:rules_disabled_warning'] = 'Aviso: O mecanismo de substituição de conteúdo do formato está desabilitado nas configurações gerais.';
+$string['course_modules_filters:rules_management_desc'] = 'Configure os trechos a serem substituídos e os parâmetros que o plugin deve detectar para transformá-los automaticamente em elementos interativos.';
+$string['course_modules_filters:addnewrule'] = 'Adicionar nova regra';
+$string['course_modules_filters:rule_geometry'] = 'Configuração de Substituição';
+$string['course_modules_filters:rule_name'] = 'Nome da Regra';
+$string['course_modules_filters:rule_match_pattern'] = 'Padrão de Correspondência';
+$string['course_modules_filters:rule_match_pattern_help'] = 'Trecho que acionará o filtro. Exemplo: "url: urlaaaaa.es", "text: lorem ipsum"';
+$string['course_modules_filters:rule_match_options'] = 'Parâmetros de Consulta';
+$string['course_modules_filters:rule_match_options_help'] = 'Variáveis GET separadas por vírgula que o Moodle lerá da URL para injetar no modelo. Exemplo: id,subtitles';$string['course_modules_filters:rule_match_type'] = 'Tipo de correspondência';
+$string['course_modules_filters:edit_rule'] = 'Editar regra de substituição';
+$string['course_modules_filters:match_type_text'] = 'Correspondência de texto';
+$string['course_modules_filters:match_type_url'] = 'Correspondência de URL';
+$string['course_modules_filters:rule_replace_type'] = 'Formato de Saída';
+$string['course_modules_filters:type_preview'] = 'Pré-visualização de miniatura incorporada';
+$string['course_modules_filters:type_html'] = 'Trecho HTML / Texto';
+$string['course_modules_filters:rule_template'] = 'Modelo de Substituição';
+$string['course_modules_filters:rule_template_help'] = 'Código HTML resultante. Use chaves com os nomes dos parâmetros de consulta definidos acima para injetá-los dinamicamente. Exemplo: <iframe src="https://urlaaaaa.es/embed/{id}?sub={subtitles}"></iframe>';
+$string['course_modules_filters:rule_status'] = 'Status da regra';
+$string['course_modules_filters:editrule'] = 'Editar regra de conteúdo';
+$string['course_modules_filters:rulesaved'] = 'A regra de substituição foi salva com sucesso.';
+$string['course_modules_filters:ruleadded'] = 'Nova regra de substituição adicionada com sucesso.';
+$string['course_modules_filters:active'] = 'Ativa';
+$string['course_modules_filters:inactive'] = 'Inativa';
+$string['course_modules_filters:ruledeleted'] = 'A regra foi excluída com sucesso.';
+$string['course_modules_filters:norules'] = 'Nenhuma regra de substituição foi configurada ainda. Clique em "Adicionar nova regra" para começar.';

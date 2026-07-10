@@ -10,29 +10,38 @@ class url_query extends base_match {
     }
 
     public static function get_label(): string {
-        return get_string('match_type_url', 'format_vle');
+        return get_string('course_modules_filters:match_type_url', 'format_vle');
     }
 
     public static function add_form_fields(\MoodleQuickForm $mform) {
-        $mform->addElement('text', 'match_options', get_string('rule_match_options', 'format_vle'), ['size' => '40']);
+        $mform->addElement('text', 'match_options', get_string('course_modules_filters:rule_match_options', 'format_vle'), ['size' => '40']);
         $mform->setType('match_options', PARAM_TAGLIST);
-        $mform->addHelpButton('match_options', 'rule_match_options', 'format_vle');
+        $mform->addHelpButton('match_options', 'course_modules_filters:rule_match_options', 'format_vle');
 
         $mform->hideIf('match_options', 'match_type', 'neq', self::get_type());
     }
 
     public static function prepare_data_for_db(\stdClass $data): void {
-        if (isset($data->match_options)) {
-            $data->match_options = trim($data->match_options);
+        $data->match_options = isset($data->match_options) ? trim($data->match_options) : '';
+
+        if (!isset($data->replace_type) || !in_array($data->replace_type, ['preview', 'html'])) {
+            $data->replace_type = 'preview';
         }
     }
 
-    public static function execute(string $input, \stdClass $rule): ?string {
-        if (strpos($input, $rule->match_pattern) === false) {
-            return null;
+    public static function apply_rule(\stdClass $data, \cm_info $mod, \stdClass $rule): bool {
+        global $DB;
+
+        if ($mod->modname !== 'url') {
+            return false;
         }
 
-        $urlparts = parse_url($input);
+        $externalurl = $DB->get_field('url', 'externalurl', ['id' => $mod->instance]);
+        if (!$externalurl || strpos($externalurl, $rule->match_pattern) === false) {
+            return false;
+        }
+
+        $urlparts = parse_url($externalurl);
         $params = [];
         if (!empty($urlparts['query'])) {
             parse_str($urlparts['query'], $params);
@@ -47,6 +56,12 @@ class url_query extends base_match {
             $html = str_replace('{' . $param . '}', $value, $html);
         }
 
-        return $html;
+        $data->vle_replacement = (object)[
+            'content'   => $html,
+            'is_preview' => ($rule->replace_type === 'preview'),
+            'is_html'   => ($rule->replace_type === 'html')
+        ];
+
+        return true;
     }
 }

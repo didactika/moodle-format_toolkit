@@ -90,3 +90,33 @@ $string['vle:allow_standard_view'] = 'Autoriser l\'affichage standard sur la pag
 
 
 
+
+
+
+$string['course_modules_filters:content_rules'] = 'Gestion des règles de contenu';
+$string['course_modules_filters:enable_content_rules'] = 'Activer le remplacement de contenu';
+$string['course_modules_filters:enable_content_rules_desc'] = 'Permet d\'analyser et de transformer des aspects spécifiques des modules dans la vue du cours, selon des règles dynamiques.';
+$string['course_modules_filters:rules_disabled_warning'] = 'Attention : le moteur de remplacement de contenu du format est désactivé dans les paramètres généraux.';
+$string['course_modules_filters:rules_management_desc'] = 'Configurez les fragments à remplacer et les paramètres que le plugin doit détecter pour les transformer automatiquement en éléments interactifs.';
+$string['course_modules_filters:addnewrule'] = 'Ajouter une nouvelle règle';
+$string['course_modules_filters:rule_geometry'] = 'Configuration du remplacement';
+$string['course_modules_filters:rule_name'] = 'Nom de la règle';
+$string['course_modules_filters:rule_match_pattern'] = 'Motif de correspondance';
+$string['course_modules_filters:rule_match_pattern_help'] = 'Fragment qui déclenchera le filtre. Exemple : "url: urlaaaaa.es", "text: lorem ipsum"';
+$string['course_modules_filters:rule_match_options'] = 'Paramètres de requête';
+$string['course_modules_filters:rule_match_options_help'] = 'Variables GET séparées par des virgules que Moodle lira dans l\'URL pour les injecter dans le modèle. Exemple : id,subtitles';
+$string['course_modules_filters:rule_match_type'] = 'Type de correspondance';
+$string['course_modules_filters:match_type_text'] = 'Correspondance de texte';
+$string['course_modules_filters:match_type_url'] = 'Correspondance d\'URL';
+$string['course_modules_filters:rule_replace_type'] = 'Format de sortie';
+$string['course_modules_filters:edit_rule'] = 'Modifier la règle de remplacement';
+$string['course_modules_filters:type_preview'] = 'Aperçu sous forme de vignette intégrée';
+$string['course_modules_filters:type_html'] = 'Fragment HTML / Texte';
+$string['course_modules_filters:rule_template'] = 'Modèle de remplacement';
+$string['course_modules_filters:rule_template_help'] = 'Code HTML résultant. Utilisez des accolades avec les noms des paramètres de requête définis ci-dessus pour les injecter dynamiquement. Exemple : <iframe src="https://urlaaaaa.es/embed/{id}?sub={subtitles}"></iframe>';
+$string['course_modules_filters:rule_status'] = 'État de la règle';
+$string['course_modules_filters:editrule'] = 'Modifier la règle de contenu';
+$string['course_modules_filters:rulesaved'] = 'La règle de remplacement a été enregistrée avec succès.';
+$string['course_modules_filters:ruleadded'] = 'Nouvelle règle de remplacement ajoutée avec succès.';
+$string['course_modules_filters:ruledeleted'] = 'La règle a été supprimée avec succès.';
+$string['course_modules_filters:norules'] = 'Aucune règle de remplacement \'a encore été configurée. Cliquez sur « Ajouter une nouvelle règle » pour commencer.';

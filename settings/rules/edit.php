@@ -19,9 +19,9 @@ if ($mform->is_cancelled()) {
 if ($id) {
     $rule = $DB->get_record('format_vle_content_rules', ['id' => $id], '*', MUST_EXIST);
     $mform->set_data($rule);
-    $pagetitle = get_string('editrule', 'format_vle');
+    $pagetitle = get_string('course_modules_filters:editrule', 'format_vle');
 } else {
-    $pagetitle = get_string('addnewrule', 'format_vle');
+    $pagetitle = get_string('course_modules_filters:addnewrule', 'format_vle');
 }
 
 if ($data = $mform->get_data()) {
@@ -37,11 +37,11 @@ if ($data = $mform->get_data()) {
 
     if (!empty($data->id)) {
         $DB->update_record('format_vle_content_rules', $data);
-        $notification = get_string('rulesaved', 'format_vle');
+        $notification = get_string('course_modules_filters:rulesaved', 'format_vle');
     } else {
         $data->timecreated = $currenttime;
         $DB->insert_record('format_vle_content_rules', $data);
-        $notification = get_string('ruleadded', 'format_vle');
+        $notification = get_string('course_modules_filters:ruleadded', 'format_vle');
     }
     redirect($rulesurl, $notification, null, \core\output\notification::NOTIFY_SUCCESS);
 }

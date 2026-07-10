@@ -13,45 +13,45 @@ $manageurl = new moodle_url('/course/format/vle/settings/rules/manage.php');
 if ($action === 'delete' && $id) {
     require_sesskey();
     $DB->delete_records('format_vle_content_rules', ['id' => $id]);
-    redirect($manageurl, get_string('ruledeleted', 'format_vle'), null, \core\output\notification::NOTIFY_SUCCESS);
+    redirect($manageurl, get_string('course_modules_filters:ruledeleted', 'format_vle'), null, \core\output\notification::NOTIFY_SUCCESS);
 }
 
 admin_externalpage_setup('format_vle_content_rules');
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('settingpage:content_rules', 'format_vle'));
+echo $OUTPUT->heading(get_string('course_modules_filters:content_rules', 'format_vle'));
 
 if (!get_config('format_vle', 'enable_content_rules')) {
-    echo $OUTPUT->notification(get_string('rules_disabled_warning', 'format_vle'), \core\output\notification::NOTIFY_WARNING);
+    echo $OUTPUT->notification(get_string('course_modules_filters:rules_disabled_warning', 'format_vle'), \core\output\notification::NOTIFY_WARNING);
 }
 
-echo html_writer::tag('p', get_string('rules_management_desc', 'format_vle'), ['class' => 'text-muted mb-4']);
+echo html_writer::tag('course_modules_filters:p', get_string('course_modules_filters:rules_management_desc', 'format_vle'), ['class' => 'text-muted mb-4']);
 
 $addurl = new moodle_url('/course/format/vle/settings/rules/edit.php');
 echo html_writer::div(
-    $OUTPUT->single_button($addurl, get_string('addnewrule', 'format_vle'), 'get', ['class' => 'btn-primary']),
+    $OUTPUT->single_button($addurl, get_string('course_modules_filters:addnewrule', 'format_vle'), 'get', ['class' => 'btn-primary']),
     'mb-4'
 );
 
 $rules = $DB->get_records('format_vle_content_rules', null, 'timecreated DESC');
 
 if (empty($rules)) {
-    echo $OUTPUT->notification(get_string('norules', 'format_vle'), 'info', false);
+    echo $OUTPUT->notification(get_string('course_modules_filters:norules', 'format_vle'), 'info', false);
 } else {
     $table = new html_table();
     $table->attributes['class'] = 'admintable generaltable';
     $table->head = [
-        get_string('rule_name', 'format_vle'),
-        get_string('rule_match_type', 'format_vle'),
-        get_string('rule_match_pattern', 'format_vle'),
-        get_string('rule_replace_type', 'format_vle'),
-        get_string('rule_status', 'format_vle'),
+        get_string('course_modules_filters:rule_name', 'format_vle'),
+        get_string('course_modules_filters:rule_match_type', 'format_vle'),
+        get_string('course_modules_filters:rule_match_pattern', 'format_vle'),
+        get_string('course_modules_filters:rule_replace_type', 'format_vle'),
+        get_string('course_modules_filters:rule_status', 'format_vle'),
         get_string('actions')
     ];
 
     foreach ($rules as $rule) {
         $statusbadge = $rule->status
-            ? html_writer::span(get_string('active', 'format_vle'), 'badge badge-success bg-success text-white p-1')
-            : html_writer::span(get_string('inactive', 'format_vle'), 'badge badge-secondary bg-secondary text-white p-1');
+            ? html_writer::span(get_string('active', 'core'), 'badge badge-success bg-success text-white p-1')
+            : html_writer::span(get_string('inactive', 'core'), 'badge badge-secondary bg-secondary text-white p-1');
 
         $matchtypevisual = $rule->match_type;
         foreach (\format_vle\match\base_match::get_all_types() as $class) {
@@ -72,7 +72,7 @@ if (empty($rules)) {
         $table->data[] = [
             format_string($rule->name),
             $matchtypevisual,
-            html_writer::tag('code', s($rule->match_pattern)),
+            html_writer::tag('course_modules_filters:code', s($rule->match_pattern)),
             $rule->replace_type,
             $statusbadge,
             $actionlinks

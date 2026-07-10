@@ -18,11 +18,12 @@ abstract class base_match {
     abstract public static function prepare_data_for_db(\stdClass $data): void;
 
     /**
-     * Processes the input and generates the replacement if there is a match.
+     * Evaluates the module and applies the necessary modifications to the template object.
      *
-     * @param string $input The text or external URL to evaluate.
-     * @param \stdClass $rule The complete rule record from the database.
-     * @return string|null The resulting HTML, or null if it does not apply.
+     * @param \stdClass $data Data for the Mustache template.
+     * @param \cm_info $mod Information about the current Moodle module.
+     * @param \stdClass $rule Rule record from the database.
+     * @return bool True if processing of other rules should stop, false if it should continue.
      */
-    abstract public static function execute(string $input, \stdClass $rule): ?string;
+    abstract public static function apply_rule(\stdClass $data, \cm_info $mod, \stdClass $rule): bool;
 }
