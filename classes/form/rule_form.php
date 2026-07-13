@@ -38,6 +38,7 @@ class rule_form extends \moodleform {
         $replaceoptions = [
             'preview' => get_string('course_modules_filters:type_preview', 'format_vle'),
             'html'   => get_string('course_modules_filters:type_html', 'format_vle'),
+            'iframe'  => get_string('course_modules_filters:type_iframe_embed', 'format_vle'),
         ];
         $mform->addElement('select', 'replace_type', get_string('course_modules_filters:rule_replace_type', 'format_vle'), $replaceoptions);
         $mform->setDefault('replace_type', 'preview');

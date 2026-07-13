@@ -100,7 +100,9 @@ $string['course_modules_filters:rule_match_options_help'] = 'Comma-separated GET
 $string['course_modules_filters:rule_replace_type'] = 'Output Format';
 $string['course_modules_filters:edit_rule'] = 'Edit replacement rule';
 $string['course_modules_filters:type_preview'] = 'Embedded thumbnail preview';
-$string['course_modules_filters:type_html'] = 'HTML Snippet / Text'; $string['course_modules_filters:rule_template'] = 'Replacement Template';
+$string['course_modules_filters:type_html'] = 'HTML Snippet / Text';
+$string['course_modules_filters:type_iframe_embed'] = 'Iframe embedded';
+$string['course_modules_filters:rule_template'] = 'Replacement Template';
 $string['course_modules_filters:rule_template_help'] = 'Resulting HTML code. Use curly braces with the names of the query parameters defined above to inject them dynamically. Example: <iframe src="https://urlaaaaa.es/embed/{id}?sub={subtitles}"></iframe>';
 $string['course_modules_filters:rule_status'] = 'Rule status';
 $string['course_modules_filters:editrule'] = 'Edit Content Rule';

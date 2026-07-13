@@ -101,6 +101,7 @@ $string['course_modules_filters:rule_replace_type'] = 'Formato di output';
 $string['course_modules_filters:edit_rule'] = 'Modifica regola di sostituzione';
 $string['course_modules_filters:type_preview'] = 'Anteprima con miniatura incorporata';
 $string['course_modules_filters:type_html'] = 'Snippet HTML / Testo';
+$string['course_modules_filters:type_iframe_embed'] = 'Iframe incorporato';
 $string['course_modules_filters:rule_template'] = 'Template di sostituzione';
 $string['course_modules_filters:rule_template_help'] = 'Codice HTML risultante. Usa le parentesi graffe con i nomi dei parametri di query definiti sopra per inserirli dinamicamente. Esempio: <iframe src="https://urlaaaaa.es/embed/{id}?sub={subtitles}"></iframe>';
 $string['course_modules_filters:rule_status'] = 'Stato della regola';

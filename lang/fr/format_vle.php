@@ -81,18 +81,6 @@ $string['section_management_roles_selection:roles_without_permission'] = 'Rôles
 $string['section_management_roles_selection:add'] = '◄ Ajouter';
 $string['section_management_roles_selection:remove'] = 'Supprimer ►';
 
-$string['section_management_roles_selection:back_to_menu'] = 'Retour au menu des sections';
-$string['vle:bulkedit'] = 'Activer les actions groupées sur le format de cours vle';
-$string['vle:edit_selected_sections'] = 'Autoriser l\'ajout ou la modification d\'activités dans les sections indiquées.';
-$string['vle:allow_group_name_view'] = 'Autoriser l\'affichage par nom groupé sur la page du cours.';
-$string['vle:allow_section_navigation_view'] = 'Autoriser l\'affichage de la navigation par section sur la page du cours.';
-$string['vle:allow_standard_view'] = 'Autoriser l\'affichage standard sur la page du cours.';
-
-
-
-
-
-
 $string['course_modules_filters:content_rules'] = 'Gestion des règles de contenu';
 $string['course_modules_filters:enable_content_rules'] = 'Activer le remplacement de contenu';
 $string['course_modules_filters:enable_content_rules_desc'] = 'Permet d\'analyser et de transformer des aspects spécifiques des modules dans la vue du cours, selon des règles dynamiques.';
@@ -112,6 +100,7 @@ $string['course_modules_filters:rule_replace_type'] = 'Format de sortie';
 $string['course_modules_filters:edit_rule'] = 'Modifier la règle de remplacement';
 $string['course_modules_filters:type_preview'] = 'Aperçu sous forme de vignette intégrée';
 $string['course_modules_filters:type_html'] = 'Fragment HTML / Texte';
+$string['course_modules_filters:type_iframe_embed'] = 'Intégration par iframe';
 $string['course_modules_filters:rule_template'] = 'Modèle de remplacement';
 $string['course_modules_filters:rule_template_help'] = 'Code HTML résultant. Utilisez des accolades avec les noms des paramètres de requête définis ci-dessus pour les injecter dynamiquement. Exemple : <iframe src="https://urlaaaaa.es/embed/{id}?sub={subtitles}"></iframe>';
 $string['course_modules_filters:rule_status'] = 'État de la règle';
@@ -120,3 +109,11 @@ $string['course_modules_filters:rulesaved'] = 'La règle de remplacement a été
 $string['course_modules_filters:ruleadded'] = 'Nouvelle règle de remplacement ajoutée avec succès.';
 $string['course_modules_filters:ruledeleted'] = 'La règle a été supprimée avec succès.';
 $string['course_modules_filters:norules'] = 'Aucune règle de remplacement \'a encore été configurée. Cliquez sur « Ajouter une nouvelle règle » pour commencer.';
+
+$string['section_management_roles_selection:back_to_menu'] = 'Retour au menu des sections';
+$string['vle:bulkedit'] = 'Activer les actions groupées sur le format de cours vle';
+$string['vle:edit_selected_sections'] = 'Autoriser l\'ajout ou la modification d\'activités dans les sections indiquées.';
+$string['vle:allow_group_name_view'] = 'Autoriser l\'affichage par nom groupé sur la page du cours.';
+$string['vle:allow_section_navigation_view'] = 'Autoriser l\'affichage de la navigation par section sur la page du cours.';
+$string['vle:allow_standard_view'] = 'Autoriser l\'affichage standard sur la page du cours.';
+

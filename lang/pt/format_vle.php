@@ -110,6 +110,7 @@ $string['course_modules_filters:match_type_url'] = 'Correspondência de URL';
 $string['course_modules_filters:rule_replace_type'] = 'Formato de Saída';
 $string['course_modules_filters:type_preview'] = 'Pré-visualização de miniatura incorporada';
 $string['course_modules_filters:type_html'] = 'Trecho HTML / Texto';
+$string['course_modules_filters:type_iframe_embed'] = 'Incorporação via iframe';
 $string['course_modules_filters:rule_template'] = 'Modelo de Substituição';
 $string['course_modules_filters:rule_template_help'] = 'Código HTML resultante. Use chaves com os nomes dos parâmetros de consulta definidos acima para injetá-los dinamicamente. Exemplo: <iframe src="https://urlaaaaa.es/embed/{id}?sub={subtitles}"></iframe>';
 $string['course_modules_filters:rule_status'] = 'Status da regra';

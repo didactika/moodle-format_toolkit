@@ -24,7 +24,7 @@ class url_query extends base_match {
     public static function prepare_data_for_db(\stdClass $data): void {
         $data->match_options = isset($data->match_options) ? trim($data->match_options) : '';
 
-        if (!isset($data->replace_type) || !in_array($data->replace_type, ['preview', 'html'])) {
+        if (!isset($data->replace_type) || !in_array($data->replace_type, ['preview', 'html', 'iframe'])) {
             $data->replace_type = 'preview';
         }
     }
@@ -57,9 +57,10 @@ class url_query extends base_match {
         }
 
         $data->vle_replacement = (object)[
-            'content'   => $html,
+            'content'    => $html,
             'is_preview' => ($rule->replace_type === 'preview'),
-            'is_html'   => ($rule->replace_type === 'html')
+            'is_html'    => ($rule->replace_type === 'html'),
+            'is_iframe'  => ($rule->replace_type === 'iframe')
         ];
 
         return true;

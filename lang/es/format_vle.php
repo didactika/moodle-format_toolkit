@@ -101,6 +101,7 @@ $string['course_modules_filters:rule_replace_type'] = 'Formato de Salida';
 $string['course_modules_filters:edit_rule'] = 'Editar Regla de Reemplazo';
 $string['course_modules_filters:type_preview'] = 'Preview de miniatura embebida';
 $string['course_modules_filters:type_html'] = 'Fragmento HTML / Texto';
+$string['course_modules_filters:type_iframe_embed'] = 'Iframe embebido';
 $string['course_modules_filters:rule_template'] = 'Plantilla de Reemplazo';
 $string['course_modules_filters:rule_template_help'] = 'Código HTML resultante. Usa llaves con el nombre de los parámetros query definidos arriba para inyectarlos dinámicamente. Ejemplo: <iframe src="https://urlaaaaa.es/embed/{id}?sub={subtitles}"></iframe>';
 $string['course_modules_filters:rule_status'] = 'Estado de la regla';
