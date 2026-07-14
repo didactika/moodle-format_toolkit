@@ -60,6 +60,15 @@ if ($ADMIN->fulltree) {
     $setting = new admin_setting_configcheckbox($name, $title, $description, 0);
     $page->add($setting);
 
+    $rulesurl = new moodle_url('/course/format/vle/settings/rules/manage.php');
+    $rulesbutton = html_writer::link($rulesurl, get_string('course_modules_filters:content_rules', 'format_vle'), ['class' => 'btn btn-secondary mt-2']);
+
+    $page->add(new admin_setting_heading(
+        'format_vle_rules_shortcut',
+        get_string('course_modules_filters:content_rules', 'format_vle'),
+        get_string('course_modules_filters:enable_content_rules_desc', 'format_vle') . '<br />' . $rulesbutton
+    ));
+
     $settings->add($page);
 }
 
@@ -80,7 +89,7 @@ if ($hassiteconfig) {
         'moodle/site:config'
     );
 
-    $ADMIN->add('roles', new admin_externalpage(
+    $ADMIN->add('formatsettings', new admin_externalpage(
         'format_vle_content_rules',
         get_string('course_modules_filters:content_rules', 'format_vle'),
         new moodle_url('/course/format/vle/settings/rules/manage.php'),

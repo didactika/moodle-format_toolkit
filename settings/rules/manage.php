@@ -81,7 +81,7 @@ if (empty($rules)) {
         $table->data[] = [
             format_string($rule->name),
             $matchtypevisual,
-            html_writer::tag('course_modules_filters:code', s($rule->match_pattern)),
+            html_writer::tag('code', s($rule->match_pattern)),
             $rule->replace_type,
             $statusbadge,
             $actionlinks

@@ -27,17 +27,35 @@ class exact_text extends base_match {
             return false;
         }
 
-        $phrase = (string)$rule->match_pattern;
+        $regex = '#' . str_replace('#', '\#', $rule->match_pattern) . '#iu';
 
-        if (isset($data->altcontent) && stripos($data->altcontent, $phrase) !== false) {
-            $data->altcontent = str_ireplace($phrase, $rule->template, $data->altcontent);
+        $replacer = function($matches) use ($rule) {
+            $html = $rule->template;
+            foreach ($matches as $key => $value) {
+                $html = str_replace('{' . $key . '}', $value, $html);
+                $html = str_replace('$' . $key, $value, $html);
+            }
+            return $html;
+        };
+
+        if (isset($data->altcontent)) {
+            $processed_content = @preg_replace_callback($regex, $replacer, $data->altcontent);
+            if ($processed_content !== null) {
+                $data->altcontent = $processed_content;
+            }
         }
 
         if (isset($data->cmname)) {
             if (is_object($data->cmname) && isset($data->cmname->displayvalue)) {
-                $data->cmname->displayvalue = str_ireplace($phrase, $rule->template, $data->cmname->displayvalue);
+                $processed_name = @preg_replace_callback($regex, $replacer, $data->cmname->displayvalue);
+                if ($processed_name !== null) {
+                    $data->cmname->displayvalue = $processed_name;
+                }
             } elseif (is_array($data->cmname) && isset($data->cmname['displayvalue'])) {
-                $data->cmname['displayvalue'] = str_ireplace($phrase, $rule->template, $data->cmname['displayvalue']);
+                $processed_name = @preg_replace_callback($regex, $replacer, $data->cmname['displayvalue']);
+                if ($processed_name !== null) {
+                    $data->cmname['displayvalue'] = $processed_name;
+                }
             }
         }
 

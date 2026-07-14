@@ -72,9 +72,13 @@ class cm extends cm_base {
         $data->vle_replacement = null;
 
         if (get_config('format_vle', 'enable_content_rules')) {
-            $rules = $DB->get_records('format_vle_content_rules', ['status' => 1], 'timecreated ASC');
+            static $vlerules = null;
 
-            foreach ($rules as $rule) {
+            if ($vlerules === null) {
+                $vlerules = $DB->get_records('format_vle_content_rules', ['status' => 1], 'timecreated ASC');
+            }
+
+            foreach ($vlerules as $rule) {
                 foreach (\format_vle\match\base_match::get_all_types() as $class) {
                     if ($class::get_type() === $rule->match_type) {
 
