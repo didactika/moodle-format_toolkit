@@ -87,7 +87,7 @@ class url_query extends base_match {
 
             $width = !empty($options['width']) ? $options['width'] : '320px';
 
-            $data->replacement = (object)[
+            $data->modulefilters = (object)[
                 'content'    => $html,
                 'is_preview' => ($rule->replace_type === 'preview'),
                 'is_html'    => ($rule->replace_type === 'html'),

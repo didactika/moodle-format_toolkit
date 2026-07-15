@@ -80,17 +80,17 @@
 
     {{! Icon & Name }}
     {{#cmname}}
-        <div class="{{#vle_hide_native_name}}hide-cmname{{/vle_hide_native_name}}" style="display: contents;">
+        <div class="{{#hide_native_name}}hide-cmname{{/hide_native_name}}" style="display: contents;">
             {{$ core_courseformat/local/content/cm/cmname }}
                 {{> core_courseformat/local/content/cm/cmname }}
             {{/ core_courseformat/local/content/cm/cmname }}
         </div>
     {{/cmname}}
 
-    {{! VLE Custom Replacement }}
-    {{#vle_replacement}}
-        {{> format_vle/standard/content/cm/vle_replacement }}
-    {{/vle_replacement}}
+    {{! VLE Custom replacement }}
+    {{#modulefilters}}
+        {{> format_vle/standard/content/cm/modulefilters }}
+    {{/modulefilters}}
 
     {{! Dates }}
     {{#dates}}

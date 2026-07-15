@@ -69,7 +69,7 @@ class cm extends cm_base {
             $data->editing = false;
         }
 
-        $data->vle_replacement = null;
+        $data->modulefilters = null;
 
         if (get_config('format_vle', 'enable_content_rules')) {
             static $vlerules = null;
@@ -84,8 +84,8 @@ class cm extends cm_base {
 
                         if ($class::apply_rule($data, $this->mod, $rule)) {
 
-                            if (!empty($data->vle_replacement->hide_name) && empty($data->editing)) {
-                                $data->vle_hide_native_name = true;
+                            if (!empty($data->modulefilters->hide_name) && empty($data->editing)) {
+                                $data->hide_native_name = true;
                             }
 
                             break 2;
