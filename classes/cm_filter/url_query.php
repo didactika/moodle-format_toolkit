@@ -40,7 +40,7 @@ class url_query extends base_filter {
             'align' => !empty($data->align) ? $data->align : 'center',
             'width' => !empty($data->width) ? $data->width : '320px',
         ];
-        $data->match_options = json_encode($options);
+        $data->display_options = json_encode($options);
 
         unset($data->hide_name);
         unset($data->align);
@@ -75,7 +75,7 @@ class url_query extends base_filter {
                 $html = str_replace('$' . $key, $safevalue, $html);
             }
 
-            $options = @json_decode($rule->match_options, true) ?: [];
+            $options = @json_decode($rule->display_options, true) ?: [];
 
             $align = !empty($options['align']) ? $options['align'] : 'center';
             $margin = 'margin-left: auto; margin-right: auto;';

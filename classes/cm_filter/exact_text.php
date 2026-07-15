@@ -17,7 +17,7 @@ class exact_text extends base_filter {
     }
 
     public static function prepare_data_for_db(\stdClass $data): void {
-        $data->match_options = '';
+        $data->display_options = null;
 
         $data->replace_type = 'html';
     }
