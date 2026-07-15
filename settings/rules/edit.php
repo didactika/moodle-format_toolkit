@@ -18,6 +18,16 @@ if ($mform->is_cancelled()) {
 
 if ($id) {
     $rule = $DB->get_record('format_vle_content_rules', ['id' => $id], '*', MUST_EXIST);
+
+    if (!empty($rule->match_options)) {
+        $options = @json_decode($rule->match_options, true);
+        if (is_array($options)) {
+            foreach ($options as $key => $value) {
+                $rule->{$key} = $value;
+            }
+        }
+    }
+
     $mform->set_data($rule);
     $pagetitle = get_string('course_modules_filters:editrule', 'format_vle');
 } else {

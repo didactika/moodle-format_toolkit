@@ -14,10 +14,37 @@ class url_query extends base_match {
     }
 
     public static function add_form_fields(\MoodleQuickForm $mform) {
+        $mform->addElement('advcheckbox', 'hide_name', get_string('course_modules_filters:hide_name', 'format_vle'), get_string('course_modules_filters:hide_name_desc', 'format_vle'));
+        $mform->setDefault('hide_name', 0);
+        $mform->hideIf('hide_name', 'match_type', 'neq', self::get_type());
+
+        $alignoptions = [
+            'left'   => get_string('left', 'core_editor'),
+            'center' => get_string('course_modules_filters:align_center', 'format_vle'),
+            'right'  => get_string('right', 'core_editor'),
+        ];
+        $mform->addElement('select', 'align', get_string('course_modules_filters:align', 'format_vle'), $alignoptions);
+        $mform->setDefault('align', 'center');
+        $mform->hideIf('align', 'match_type', 'neq', self::get_type());
+
+        $mform->addElement('text', 'width', get_string('course_modules_filters:width', 'format_vle'));
+        $mform->setType('width', PARAM_TEXT);
+        $mform->setDefault('width', '320px');
+        $mform->addHelpButton('width', 'course_modules_filters:width', 'format_vle');
+        $mform->hideIf('width', 'match_type', 'neq', self::get_type());
     }
 
     public static function prepare_data_for_db(\stdClass $data): void {
-        $data->match_options = '';
+        $options = [
+            'hide_name' => !empty($data->hide_name) ? 1 : 0,
+            'align' => !empty($data->align) ? $data->align : 'center',
+            'width' => !empty($data->width) ? $data->width : '320px',
+        ];
+        $data->match_options = json_encode($options);
+
+        unset($data->hide_name);
+        unset($data->align);
+        unset($data->width);
 
         if (!isset($data->replace_type) || !in_array($data->replace_type, ['preview', 'html', 'iframe'])) {
             $data->replace_type = 'preview';
@@ -48,11 +75,26 @@ class url_query extends base_match {
                 $html = str_replace('$' . $key, $safevalue, $html);
             }
 
-            $data->vle_replacement = (object)[
+            $options = @json_decode($rule->match_options, true) ?: [];
+
+            $align = !empty($options['align']) ? $options['align'] : 'center';
+            $margin = 'margin-left: auto; margin-right: auto;';
+            if ($align === 'left') {
+                $margin = 'margin-left: 0; margin-right: auto;';
+            } else if ($align === 'right') {
+                $margin = 'margin-left: auto; margin-right: 0;';
+            }
+
+            $width = !empty($options['width']) ? $options['width'] : '320px';
+
+            $data->replacement = (object)[
                 'content'    => $html,
                 'is_preview' => ($rule->replace_type === 'preview'),
                 'is_html'    => ($rule->replace_type === 'html'),
-                'is_iframe'  => ($rule->replace_type === 'iframe')
+                'is_iframe'  => ($rule->replace_type === 'iframe'),
+                'hide_name'  => !empty($options['hide_name']),
+                'width'  => $width,
+                'margin' => $margin
             ];
 
             return true;

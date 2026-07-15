@@ -738,3 +738,7 @@ format-vle body.single-section-page{
       margin-top: 0rem;
   }
 }
+
+.hide-cmname .instancename {
+  display: none !important;
+}

@@ -83,6 +83,11 @@ class cm extends cm_base {
                     if ($class::get_type() === $rule->match_type) {
 
                         if ($class::apply_rule($data, $this->mod, $rule)) {
+
+                            if (!empty($data->vle_replacement->hide_name) && empty($data->editing)) {
+                                $data->vle_hide_native_name = true;
+                            }
+
                             break 2;
                         }
                     }
