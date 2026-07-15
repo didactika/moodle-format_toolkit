@@ -9,7 +9,7 @@ require_capability('moodle/site:config', $context);
 $id = optional_param('id', 0, PARAM_INT);
 admin_externalpage_setup('format_vle_content_rules');
 
-$rulesurl = new moodle_url('/course/format/vle/settings/rules/manage.php');
+$rulesurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php');
 $mform = new \format_vle\form\rule_form();
 
 if ($mform->is_cancelled()) {
@@ -38,7 +38,7 @@ if ($data = $mform->get_data()) {
     $currenttime = time();
     $data->timemodified = $currenttime;
 
-    foreach (\format_vle\match\base_match::get_all_types() as $class) {
+    foreach (\format_vle\cm_filter\base_filter::get_all_types() as $class) {
         if ($class::get_type() === $data->match_type) {
             $class::prepare_data_for_db($data);
             break;

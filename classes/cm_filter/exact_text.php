@@ -1,9 +1,9 @@
 <?php
-namespace format_vle\match;
+namespace format_vle\cm_filter;
 
 defined('MOODLE_INTERNAL') || die();
 
-class exact_text extends base_match {
+class exact_text extends base_filter {
 
     public static function get_type(): string {
         return 'exact_text';

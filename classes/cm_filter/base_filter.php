@@ -1,14 +1,14 @@
 <?php
-namespace format_vle\match;
+namespace format_vle\cm_filter;
 
 defined('MOODLE_INTERNAL') || die();
 
-abstract class base_match {
+abstract class base_filter {
 
     public static function get_all_types(): array {
         return [
-            \format_vle\match\url_query::class,
-            \format_vle\match\exact_text::class,
+            \format_vle\cm_filter\url_query::class,
+            \format_vle\cm_filter\exact_text::class,
         ];
     }
 

@@ -79,7 +79,7 @@ class cm extends cm_base {
             }
 
             foreach ($vlerules as $rule) {
-                foreach (\format_vle\match\base_match::get_all_types() as $class) {
+                foreach (\format_vle\cm_filter\base_filter::get_all_types() as $class) {
                     if ($class::get_type() === $rule->match_type) {
 
                         if ($class::apply_rule($data, $this->mod, $rule)) {

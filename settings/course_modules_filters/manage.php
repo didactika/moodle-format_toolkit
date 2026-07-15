@@ -8,7 +8,7 @@ require_capability('moodle/site:config', $context);
 
 $action = optional_param('action', '', PARAM_ALPHANUMEXT);
 $id = optional_param('id', 0, PARAM_INT);
-$manageurl = new moodle_url('/course/format/vle/settings/rules/manage.php');
+$manageurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php');
 
 if ($id) {
     if ($action === 'delete') {
@@ -61,16 +61,16 @@ if (empty($rules)) {
         }
 
         $matchtypevisual = $rule->match_type;
-        foreach (\format_vle\match\base_match::get_all_types() as $class) {
+        foreach (\format_vle\cm_filter\base_filter::get_all_types() as $class) {
             if ($class::get_type() === $rule->match_type) {
                 $matchtypevisual = $class::get_label();
                 break;
             }
         }
 
-        $toggleurl = new moodle_url('/course/format/vle/settings/rules/manage.php', ['action' => 'toggle', 'id' => $rule->id, 'sesskey' => sesskey()]);
-        $editurl = new moodle_url('/course/format/vle/settings/rules/edit.php', ['id' => $rule->id]);
-        $deleteurl = new moodle_url('/course/format/vle/settings/rules/manage.php', ['action' => 'delete', 'id' => $rule->id, 'sesskey' => sesskey()]);
+        $toggleurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php', ['action' => 'toggle', 'id' => $rule->id, 'sesskey' => sesskey()]);
+        $editurl = new moodle_url('/course/format/vle/settings/course_modules_filters/edit.php', ['id' => $rule->id]);
+        $deleteurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php', ['action' => 'delete', 'id' => $rule->id, 'sesskey' => sesskey()]);
 
         $actionlinks = html_writer::link($toggleurl, $toggleicon, ['class' => 'mr-2 pr-2']);
         $actionlinks .= html_writer::link($editurl, $OUTPUT->pix_icon('t/edit', get_string('edit')), ['class' => 'mr-2 pr-2']);
@@ -90,7 +90,7 @@ if (empty($rules)) {
     echo html_writer::table($table);
 }
 
-$addurl = new moodle_url('/course/format/vle/settings/rules/edit.php');
+$addurl = new moodle_url('/course/format/vle/settings/course_modules_filters/edit.php');
 echo html_writer::div(
     html_writer::link($addurl, get_string('course_modules_filters:addnewrule', 'format_vle'), ['class' => 'btn btn-primary']),
     'mb-4'

@@ -1,9 +1,9 @@
 <?php
-namespace format_vle\match;
+namespace format_vle\cm_filter;
 
 defined('MOODLE_INTERNAL') || die();
 
-class url_query extends base_match {
+class url_query extends base_filter {
 
     public static function get_type(): string {
         return 'url_query';
