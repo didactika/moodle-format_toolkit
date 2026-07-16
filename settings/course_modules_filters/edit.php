@@ -2,12 +2,11 @@
 require_once(__DIR__ . '/../../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
-require_login();
-$context = context_system::instance();
-require_capability('moodle/site:config', $context);
-
 $id = optional_param('id', 0, PARAM_INT);
 admin_externalpage_setup('format_vle_content_rules');
+
+$editurl = new moodle_url('/course/format/vle/settings/course_modules_filters/edit.php', ['id' => $id]);
+$PAGE->set_url($editurl);
 
 $rulesurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php');
 $mform = new \format_vle\form\rule_form();

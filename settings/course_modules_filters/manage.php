@@ -2,9 +2,7 @@
 require_once(__DIR__ . '/../../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
-require_login();
-$context = context_system::instance();
-require_capability('moodle/site:config', $context);
+admin_externalpage_setup('format_vle_content_rules');
 
 $action = optional_param('action', '', PARAM_ALPHANUMEXT);
 $id = optional_param('id', 0, PARAM_INT);
@@ -25,7 +23,6 @@ if ($id) {
     }
 }
 
-admin_externalpage_setup('format_vle_content_rules');
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('course_modules_filters:content_rules', 'format_vle'));
 

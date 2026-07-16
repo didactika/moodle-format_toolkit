@@ -23,64 +23,61 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-if ($ADMIN->fulltree) {
+if ($hassiteconfig) {
 
-    $settings = new theme_boost_admin_settingspage_tabs(
-        'formatsettingvle',
+    $ADMIN->add('formatsettings', new admin_category(
+        'format_vle_category',
         get_string('pluginname', 'format_vle')
-    );
-
-    $roles = array_values(get_all_roles());
-    $optionsRoles = array();
-
-    foreach ($roles as $role){
-        $optionsRoles[$role->shortname] = $role->shortname;
-    }
-
-    $page = new admin_settingpage('format_vle_general', get_string('settingpage:general', 'format_vle'));
-
-    $url = new moodle_url('/admin/course/resetindentation.php', ['format' => 'vle']);
-    $link = html_writer::link($url, get_string('resetindentation', 'admin'));
-
-    $name = 'format_vle/indentation';
-    $title = new lang_string('setting:indentation', 'format_vle');
-    $description = new lang_string('setting:indentation_desc', 'format_vle') . '<br />' . $link;
-    $setting = new admin_setting_configcheckbox(
-        $name,
-        $title,
-        $description,
-        1
-    );
-
-    $page->add($setting);
-
-    $name = 'format_vle/enable_content_rules';
-    $title = new lang_string('course_modules_filters:enable_content_rules', 'format_vle');
-    $description = new lang_string('course_modules_filters:enable_content_rules_desc', 'format_vle');
-    $setting = new admin_setting_configcheckbox($name, $title, $description, 0);
-    $page->add($setting);
-
-    $rulesurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php');
-    $rulesbutton = html_writer::link($rulesurl, get_string('course_modules_filters:content_rules', 'format_vle'), ['class' => 'btn btn-secondary mt-2']);
-
-    $page->add(new admin_setting_heading(
-        'format_vle_rules_shortcut',
-        get_string('course_modules_filters:content_rules', 'format_vle'),
-        get_string('course_modules_filters:enable_content_rules_desc', 'format_vle') . '<br />' . $rulesbutton
     ));
 
-    $settings->add($page);
-}
+    if ($ADMIN->fulltree) {
 
-if ($hassiteconfig) {
+        $settings = new theme_boost_admin_settingspage_tabs(
+            'formatsettingvle',
+            get_string('pluginname', 'format_vle')
+        );
+
+        $roles = array_values(get_all_roles());
+        $optionsRoles = array();
+
+        foreach ($roles as $role) {
+            $optionsRoles[$role->shortname] = $role->shortname;
+        }
+
+        $page = new admin_settingpage('format_vle_general', get_string('settingpage:general', 'format_vle'));
+
+        $url = new moodle_url('/admin/course/resetindentation.php', ['format' => 'vle']);
+        $link = html_writer::link($url, get_string('resetindentation', 'admin'));
+
+        $name = 'format_vle/indentation';
+        $title = new lang_string('setting:indentation', 'format_vle');
+        $description = new lang_string('setting:indentation_desc', 'format_vle') . '<br />' . $link;
+        $setting = new admin_setting_configcheckbox(
+            $name,
+            $title,
+            $description,
+            1
+        );
+
+        $page->add($setting);
+
+        $name = 'format_vle/enable_content_rules';
+        $title = new lang_string('course_modules_filters:enable_content_rules', 'format_vle');
+        $description = new lang_string('course_modules_filters:enable_content_rules_desc', 'format_vle');
+        $setting = new admin_setting_configcheckbox($name, $title, $description, 0);
+        $page->add($setting);
+
+        $settings->add($page);
+    }
+    $ADMIN->add('format_vle_category', $settings);
+
     $externalpage = new admin_externalpage(
         'format_vle_massive_section_permissions',
         get_string('settingpage:massive_section_permissions', 'format_vle'),
         new moodle_url('/course/format/vle/settings/massive_section_permissions/massive_section_permissions.php'),
         'moodle/site:config'
     );
-
-    $ADMIN->add('roles', $externalpage);
+    $ADMIN->add('format_vle_category', $externalpage);
 
     $externalpage = new admin_externalpage(
         'format_vle_course_sections_management',
@@ -88,11 +85,15 @@ if ($hassiteconfig) {
         new moodle_url('/course/format/vle/settings/course_sections_management/course_sections_management.php'),
         'moodle/site:config'
     );
+    $ADMIN->add('format_vle_category', $externalpage);
 
-    $ADMIN->add('formatsettings', new admin_externalpage(
+    $externalpage = new admin_externalpage(
         'format_vle_content_rules',
         get_string('course_modules_filters:content_rules', 'format_vle'),
         new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php'),
         'moodle/site:config'
-    ));
+    );
+    $ADMIN->add('format_vle_category', $externalpage);
+
+    $settings = null;
 }
