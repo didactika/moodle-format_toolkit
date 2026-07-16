@@ -23,7 +23,7 @@ class exact_text extends base_filter {
     }
 
     public static function apply_rule(\stdClass $data, \cm_info $mod, \stdClass $rule): bool {
-        if ($mod->modname !== 'label' || empty($rule->match_pattern)) {
+        if (empty($rule->match_pattern)) {
             return false;
         }
 
@@ -38,22 +38,22 @@ class exact_text extends base_filter {
             return $html;
         };
 
-        if (isset($data->altcontent)) {
-            $processed_content = @preg_replace_callback($regex, $replacer, $data->altcontent);
-            if ($processed_content !== null) {
+        if (!empty($data->altcontent)) {
+            $processed_content = @preg_replace_callback($regex, $replacer, $data->altcontent, -1, $count);
+            if ($processed_content !== null && $count > 0) {
                 $data->altcontent = $processed_content;
             }
         }
 
         if (isset($data->cmname)) {
-            if (is_object($data->cmname) && isset($data->cmname->displayvalue)) {
-                $processed_name = @preg_replace_callback($regex, $replacer, $data->cmname->displayvalue);
-                if ($processed_name !== null) {
+            if (is_object($data->cmname) && !empty($data->cmname->displayvalue)) {
+                $processed_name = @preg_replace_callback($regex, $replacer, $data->cmname->displayvalue, -1, $count);
+                if ($processed_name !== null && $count > 0) {
                     $data->cmname->displayvalue = $processed_name;
                 }
-            } elseif (is_array($data->cmname) && isset($data->cmname['displayvalue'])) {
-                $processed_name = @preg_replace_callback($regex, $replacer, $data->cmname['displayvalue']);
-                if ($processed_name !== null) {
+            } elseif (is_array($data->cmname) && !empty($data->cmname['displayvalue'])) {
+                $processed_name = @preg_replace_callback($regex, $replacer, $data->cmname['displayvalue'], -1, $count);
+                if ($processed_name !== null && $count > 0) {
                     $data->cmname['displayvalue'] = $processed_name;
                 }
             }

@@ -5,6 +5,9 @@ defined('MOODLE_INTERNAL') || die();
 
 class url_query extends base_filter {
 
+    /** @var array Cache to store the URLs of loaded courses and avoid duplicate queries */
+    private static $urlcache = [];
+
     public static function get_type(): string {
         return 'url_query';
     }
@@ -58,8 +61,22 @@ class url_query extends base_filter {
             return false;
         }
 
-        $externalurl = $DB->get_field('url', 'externalurl', ['id' => $mod->instance]);
-        if (empty($externalurl) || !is_string($externalurl)) {
+        $courseid = $mod->course;
+
+        if (!isset(self::$urlcache[$courseid])) {
+            self::$urlcache[$courseid] = [];
+
+            $urls = $DB->get_records('url', ['course' => $courseid], '', 'id, externalurl');
+            if ($urls) {
+                foreach ($urls as $urlrecord) {
+                    self::$urlcache[$courseid][$urlrecord->id] = $urlrecord->externalurl;
+                }
+            }
+        }
+
+        $externalurl = self::$urlcache[$courseid][$mod->instance] ?? '';
+
+        if (empty($externalurl)) {
             return false;
         }
 
