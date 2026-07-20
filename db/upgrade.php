@@ -78,5 +78,17 @@ function xmldb_format_vle_upgrade($oldversion) {
 
         upgrade_plugin_savepoint(true, 2026071500, 'format', 'vle');
     }
+
+    if ($oldversion < 2026072000) {
+        $table = new xmldb_table('format_vle_content_rules');
+        $field = new xmldb_field('sortorder', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'status');
+
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        upgrade_plugin_savepoint(true, 2026072000, 'format', 'vle');
+    }
+
     return true;
 }

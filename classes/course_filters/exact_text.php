@@ -1,5 +1,5 @@
 <?php
-namespace format_vle\cm_filter;
+namespace format_vle\course_filters;
 
 defined('MOODLE_INTERNAL') || die();
 

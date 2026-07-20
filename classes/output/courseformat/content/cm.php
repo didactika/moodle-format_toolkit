@@ -50,8 +50,6 @@ class cm extends cm_base {
      * @return \stdClass Object containing the data formatted for the template.
      */
     public function export_for_template(\renderer_base $output): \stdClass {
-        global $DB;
-
         $data = parent::export_for_template($output);
 
         $course = $this->format->get_course();
@@ -72,27 +70,7 @@ class cm extends cm_base {
         $data->modulefilters = null;
 
         if (get_config('format_vle', 'enable_content_rules')) {
-            static $vlerules = null;
-
-            if ($vlerules === null) {
-                $vlerules = $DB->get_records('format_vle_content_rules', ['status' => 1], 'timecreated ASC');
-            }
-
-            foreach ($vlerules as $rule) {
-                foreach (\format_vle\cm_filter\base_filter::get_all_types() as $class) {
-                    if ($class::get_type() === $rule->match_type) {
-
-                        if ($class::apply_rule($data, $this->mod, $rule)) {
-
-                            if (!empty($data->modulefilters->hide_name) && empty($data->editing)) {
-                                $data->hide_native_name = true;
-                            }
-
-                            break 2;
-                        }
-                    }
-                }
-            }
+            \format_vle\course_filters\manager::apply_highest_priority_filter($data, $this->mod);
         }
 
         return $data;

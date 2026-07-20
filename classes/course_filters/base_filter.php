@@ -1,5 +1,5 @@
 <?php
-namespace format_vle\cm_filter;
+namespace format_vle\course_filters;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -7,8 +7,8 @@ abstract class base_filter {
 
     public static function get_all_types(): array {
         return [
-            \format_vle\cm_filter\url_query::class,
-            \format_vle\cm_filter\exact_text::class,
+            \format_vle\course_filters\url_query::class,
+            \format_vle\course_filters\exact_text::class,
         ];
     }
 

@@ -37,7 +37,7 @@ if ($data = $mform->get_data()) {
     $currenttime = time();
     $data->timemodified = $currenttime;
 
-    foreach (\format_vle\cm_filter\base_filter::get_all_types() as $class) {
+    foreach (\format_vle\course_filters\base_filter::get_all_types() as $class) {
         if ($class::get_type() === $data->match_type) {
             $class::prepare_data_for_db($data);
             break;
@@ -46,11 +46,11 @@ if ($data = $mform->get_data()) {
 
     if (!empty($data->id)) {
         $DB->update_record('format_vle_content_rules', $data);
-        $notification = get_string('course_modules_filters:rulesaved', 'format_vle');
+        $notification = get_string('course_modules_filters:filtersaved', 'format_vle');
     } else {
         $data->timecreated = $currenttime;
         $DB->insert_record('format_vle_content_rules', $data);
-        $notification = get_string('course_modules_filters:ruleadded', 'format_vle');
+        $notification = get_string('course_modules_filters:filteradded', 'format_vle');
     }
     redirect($rulesurl, $notification, null, \core\output\notification::NOTIFY_SUCCESS);
 }

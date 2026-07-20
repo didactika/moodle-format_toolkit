@@ -8,17 +8,22 @@ $action = optional_param('action', '', PARAM_ALPHANUMEXT);
 $id = optional_param('id', 0, PARAM_INT);
 $manageurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php');
 
+use format_vle\course_filters\manager;
+
 if ($id && $action) {
     require_sesskey();
+
     if ($action === 'delete') {
-        $DB->delete_records('format_vle_content_rules', ['id' => $id]);
-        redirect($manageurl, get_string('course_modules_filters:ruledeleted', 'format_vle'), null, \core\output\notification::NOTIFY_SUCCESS);
+        manager::delete_filter($id);
+        redirect($manageurl, get_string('course_modules_filters:filterdeleted', 'format_vle'), null, \core\output\notification::NOTIFY_SUCCESS);
+
     } elseif ($action === 'toggle') {
-        $rule = $DB->get_record('format_vle_content_rules', ['id' => $id], '*', MUST_EXIST);
-        $rule->status = $rule->status ? 0 : 1;
-        $rule->timemodified = time();
-        $DB->update_record('format_vle_content_rules', $rule);
+        manager::toggle_filter_status($id);
         redirect($manageurl, get_string('changessaved'), null, \core\output\notification::NOTIFY_SUCCESS);
+
+    } elseif ($action === 'moveup' || $action === 'movedown') {
+        manager::move_filter_priority($id, $action);
+        redirect($manageurl);
     }
 }
 
@@ -31,9 +36,9 @@ if (!get_config('format_vle', 'enable_content_rules')) {
 
 echo html_writer::tag('p', get_string('course_modules_filters:filter_management_desc', 'format_vle'), ['class' => 'text-muted mb-4']);
 
-$rules = $DB->get_records('format_vle_content_rules', null, 'timecreated DESC');
+$filters = manager::get_all_filters();
 
-if (empty($rules)) {
+if (empty($filters)) {
     echo $OUTPUT->notification(get_string('course_modules_filters:norules', 'format_vle'), 'info', false);
 } else {
     $table = new html_table();
@@ -46,43 +51,46 @@ if (empty($rules)) {
         get_string('actions')
     ];
 
-    foreach ($rules as $rule) {
-        if ($rule->status) {
-            $toggleicon = $OUTPUT->pix_icon('t/hide', get_string('disable', 'core'));
-            $toggletitle = get_string('disable', 'core');
-        } else {
-            $toggleicon = $OUTPUT->pix_icon('t/show', get_string('enable', 'core'));
-            $toggletitle = get_string('enable', 'core');
-        }
+    $count = count($filters);
+    $filterlist = array_values($filters);
 
-        $matchtypevisual = $rule->match_type;
-        foreach (\format_vle\cm_filter\base_filter::get_all_types() as $class) {
-            if ($class::get_type() === $rule->match_type) {
+    foreach ($filterlist as $index => $filter) {
+        $is_enabled = !empty($filter->status);
+        $toggleicon = $OUTPUT->pix_icon($is_enabled ? 't/hide' : 't/show', get_string($is_enabled ? 'disable' : 'enable', 'core'));
+
+        $matchtypevisual = $filter->match_type;
+        foreach (\format_vle\course_filters\base_filter::get_all_types() as $class) {
+            if ($class::get_type() === $filter->match_type) {
                 $matchtypevisual = $class::get_label();
                 break;
             }
         }
 
-        $toggleurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php', ['action' => 'toggle', 'id' => $rule->id, 'sesskey' => sesskey()]);
-        $editurl = new moodle_url('/course/format/vle/settings/course_modules_filters/edit.php', ['id' => $rule->id]);
-        $deleteurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php', ['action' => 'delete', 'id' => $rule->id, 'sesskey' => sesskey()]);
+        $baseurlparams = ['id' => $filter->id, 'sesskey' => sesskey()];
+        $toggleurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php', array_merge(['action' => 'toggle'], $baseurlparams));
+        $editurl = new moodle_url('/course/format/vle/settings/course_modules_filters/edit.php', ['id' => $filter->id]);
+        $deleteurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php', array_merge(['action' => 'delete'], $baseurlparams));
+        $moveupurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php', array_merge(['action' => 'moveup'], $baseurlparams));
+        $movedownurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php', array_merge(['action' => 'movedown'], $baseurlparams));
 
-        $actionlinks = html_writer::link($toggleurl, $toggleicon, ['class' => 'mr-2 pr-2', 'title' => $toggletitle]);
-        $actionlinks .= html_writer::link($editurl, $OUTPUT->pix_icon('t/edit', get_string('edit')), ['class' => 'mr-2 pr-2', 'title' => get_string('edit')]);
-        $actionlinks .= html_writer::link($deleteurl, $OUTPUT->pix_icon('t/delete', get_string('delete')), [
-            'data-confirm' => get_string('deletecheck', 'moodle'),
-            'title' => get_string('delete')
-        ]);
+        $actions = [];
+
+        $actions[] = ($index > 0) ? html_writer::link($moveupurl, $OUTPUT->pix_icon('t/up', get_string('moveup')), ['class' => 'mr-2']) : html_writer::span($OUTPUT->spacer(), 'mr-2');
+        $actions[] = ($index < $count - 1) ? html_writer::link($movedownurl, $OUTPUT->pix_icon('t/down', get_string('movedown')), ['class' => 'mr-2']) : html_writer::span($OUTPUT->spacer(), 'mr-2');
+
+        $actions[] = html_writer::link($toggleurl, $toggleicon, ['class' => 'mr-2']);
+        $actions[] = html_writer::link($editurl, $OUTPUT->pix_icon('t/edit', get_string('edit')), ['class' => 'mr-2']);
+        $actions[] = html_writer::link($deleteurl, $OUTPUT->pix_icon('t/delete', get_string('delete')), ['data-confirm' => get_string('deletecheck', 'moodle')]);
 
         $row = new html_table_row([
-            format_string($rule->name),
+            format_string($filter->name),
             $matchtypevisual,
-            html_writer::tag('code', s($rule->match_pattern)),
-            $rule->replace_type,
-            $actionlinks
+            html_writer::tag('code', s($filter->match_pattern)),
+            $filter->replace_type,
+            implode('', $actions)
         ]);
 
-        if (!$rule->status) {
+        if (!$is_enabled) {
             $row->attributes['class'] = 'dimmed_text';
         }
 

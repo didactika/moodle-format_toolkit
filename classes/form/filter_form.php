@@ -22,18 +22,18 @@ class filter_form extends \moodleform {
         $mform->addRule('name', get_string('required'), 'required', null, 'client');
 
         $matchoptions = [];
-        foreach (\format_vle\cm_filter\base_filter::get_all_types() as $class) {
+        foreach (\format_vle\course_filters\base_filter::get_all_types() as $class) {
             $matchoptions[$class::get_type()] = $class::get_label();
         }
         $mform->addElement('select', 'match_type', get_string('course_modules_filters:filter_match_type', 'format_vle'), $matchoptions);
-        $mform->setDefault('match_type', \format_vle\cm_filter\url_query::get_type());
+        $mform->setDefault('match_type', \format_vle\course_filters\url_query::get_type());
 
         $mform->addElement('text', 'match_pattern', get_string('course_modules_filters:filter_match_pattern', 'format_vle'), ['size' => '60']);
         $mform->setType('match_pattern', PARAM_RAW);
         $mform->addHelpButton('match_pattern', 'course_modules_filters:filter_match_pattern', 'format_vle');
         $mform->addRule('match_pattern', get_string('required'), 'required', null, 'client');
 
-        foreach (\format_vle\cm_filter\base_filter::get_all_types() as $class) {
+        foreach (\format_vle\course_filters\base_filter::get_all_types() as $class) {
             $class::add_form_fields($mform);
         }
 
@@ -45,7 +45,7 @@ class filter_form extends \moodleform {
         $mform->addElement('select', 'replace_type', get_string('course_modules_filters:filter_replace_type', 'format_vle'), $replaceoptions);
         $mform->setDefault('replace_type', 'preview');
 
-        $mform->hideIf('replace_type', 'match_type', 'eq', \format_vle\cm_filter\exact_text::get_type());
+        $mform->hideIf('replace_type', 'match_type', 'eq', \format_vle\course_filters\exact_text::get_type());
 
         $mform->addElement('textarea', 'template', get_string('course_modules_filters:filter_template', 'format_vle'), ['rows' => 4, 'cols' => 60]);
         $mform->setType('template', PARAM_RAW);
