@@ -9,7 +9,7 @@ $editurl = new moodle_url('/course/format/vle/settings/course_modules_filters/ed
 $PAGE->set_url($editurl);
 
 $rulesurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php');
-$mform = new \format_vle\form\rule_form();
+$mform = new \format_vle\form\filter_form();
 
 if ($mform->is_cancelled()) {
     redirect($rulesurl);
@@ -28,9 +28,9 @@ if ($id) {
     }
 
     $mform->set_data($rule);
-    $pagetitle = get_string('course_modules_filters:editrule', 'format_vle');
+    $pagetitle = get_string('course_modules_filters:editfilter', 'format_vle');
 } else {
-    $pagetitle = get_string('course_modules_filters:addnewrule', 'format_vle');
+    $pagetitle = get_string('course_modules_filters:addnewfilter', 'format_vle');
 }
 
 if ($data = $mform->get_data()) {

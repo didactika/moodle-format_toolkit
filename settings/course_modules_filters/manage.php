@@ -23,13 +23,13 @@ if ($id && $action) {
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('course_modules_filters:content_rules', 'format_vle'));
+echo $OUTPUT->heading(get_string('course_modules_filters:course_filters', 'format_vle'));
 
 if (!get_config('format_vle', 'enable_content_rules')) {
-    echo $OUTPUT->notification(get_string('course_modules_filters:rules_disabled_warning', 'format_vle'), \core\output\notification::NOTIFY_WARNING);
+    echo $OUTPUT->notification(get_string('course_modules_filters:filter_disabled_warning', 'format_vle'), \core\output\notification::NOTIFY_WARNING);
 }
 
-echo html_writer::tag('p', get_string('course_modules_filters:rules_management_desc', 'format_vle'), ['class' => 'text-muted mb-4']);
+echo html_writer::tag('p', get_string('course_modules_filters:filter_management_desc', 'format_vle'), ['class' => 'text-muted mb-4']);
 
 $rules = $DB->get_records('format_vle_content_rules', null, 'timecreated DESC');
 
@@ -39,10 +39,10 @@ if (empty($rules)) {
     $table = new html_table();
     $table->attributes['class'] = 'admintable generaltable';
     $table->head = [
-        get_string('course_modules_filters:rule_name', 'format_vle'),
-        get_string('course_modules_filters:rule_match_type', 'format_vle'),
-        get_string('course_modules_filters:rule_match_pattern', 'format_vle'),
-        get_string('course_modules_filters:rule_replace_type', 'format_vle'),
+        get_string('course_modules_filters:filter_name', 'format_vle'),
+        get_string('course_modules_filters:filter_match_type', 'format_vle'),
+        get_string('course_modules_filters:filter_match_pattern', 'format_vle'),
+        get_string('course_modules_filters:filter_replace_type', 'format_vle'),
         get_string('actions')
     ];
 
@@ -93,7 +93,7 @@ if (empty($rules)) {
 
 $addurl = new moodle_url('/course/format/vle/settings/course_modules_filters/edit.php');
 echo html_writer::div(
-    html_writer::link($addurl, get_string('course_modules_filters:addnewrule', 'format_vle'), ['class' => 'btn btn-primary']),
+    html_writer::link($addurl, get_string('course_modules_filters:addnewfilter', 'format_vle'), ['class' => 'btn btn-primary']),
     'mb-4 mt-3'
 );
 

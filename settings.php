@@ -89,7 +89,7 @@ if ($hassiteconfig) {
 
     $externalpage = new admin_externalpage(
         'format_vle_content_rules',
-        get_string('course_modules_filters:content_rules', 'format_vle'),
+        get_string('course_modules_filters:course_filters', 'format_vle'),
         new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php'),
         'moodle/site:config'
     );
