@@ -61,9 +61,9 @@ if ($hassiteconfig) {
 
         $page->add($setting);
 
-        $name = 'format_vle/enable_content_rules';
-        $title = new lang_string('course_modules_filters:enable_content_rules', 'format_vle');
-        $description = new lang_string('course_modules_filters:enable_content_rules_desc', 'format_vle');
+        $name = 'format_vle/enable_course_filters';
+        $title = new lang_string('course_modules_filters:enable_course_filters', 'format_vle');
+        $description = new lang_string('course_modules_filters:enable_course_filters_desc', 'format_vle');
         $setting = new admin_setting_configcheckbox($name, $title, $description, 0);
         $page->add($setting);
 
