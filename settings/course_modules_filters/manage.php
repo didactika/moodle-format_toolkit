@@ -2,7 +2,7 @@
 require_once(__DIR__ . '/../../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
-admin_externalpage_setup('format_vle_content_rules');
+admin_externalpage_setup('format_vle_filters');
 
 $action = optional_param('action', '', PARAM_ALPHANUMEXT);
 $id = optional_param('id', 0, PARAM_INT);
@@ -30,7 +30,7 @@ if ($id && $action) {
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('course_modules_filters:course_filters', 'format_vle'));
 
-if (!get_config('format_vle', 'enable_content_rules')) {
+if (!get_config('format_vle', 'enable_course_filters')) {
     echo $OUTPUT->notification(get_string('course_modules_filters:filter_disabled_warning', 'format_vle'), \core\output\notification::NOTIFY_WARNING);
 }
 
@@ -39,15 +39,14 @@ echo html_writer::tag('p', get_string('course_modules_filters:filter_management_
 $filters = manager::get_all_filters();
 
 if (empty($filters)) {
-    echo $OUTPUT->notification(get_string('course_modules_filters:norules', 'format_vle'), 'info', false);
+    echo $OUTPUT->notification(get_string('course_modules_filters:nofilters', 'format_vle'), 'info', false);
 } else {
     $table = new html_table();
     $table->attributes['class'] = 'admintable generaltable';
     $table->head = [
         get_string('course_modules_filters:filter_name', 'format_vle'),
-        get_string('course_modules_filters:filter_match_type', 'format_vle'),
+        get_string('course_modules_filters:target_modules', 'format_vle'),
         get_string('course_modules_filters:filter_match_pattern', 'format_vle'),
-        get_string('course_modules_filters:filter_replace_type', 'format_vle'),
         get_string('actions')
     ];
 
@@ -58,13 +57,9 @@ if (empty($filters)) {
         $is_enabled = !empty($filter->status);
         $toggleicon = $OUTPUT->pix_icon($is_enabled ? 't/hide' : 't/show', get_string($is_enabled ? 'disable' : 'enable', 'core'));
 
-        $matchtypevisual = $filter->match_type;
-        foreach (\format_vle\course_filters\base_filter::get_all_types() as $class) {
-            if ($class::get_type() === $filter->match_type) {
-                $matchtypevisual = $class::get_label();
-                break;
-            }
-        }
+        $modules = json_decode($filter->target_modules, true) ?: [];
+        $modnames = array_map(function($m) { return get_string('modulename', "mod_$m"); }, $modules);
+        $modvisual = empty($modnames) ? html_writer::tag('em', get_string('none')) : implode(', ', $modnames);
 
         $baseurlparams = ['id' => $filter->id, 'sesskey' => sesskey()];
         $toggleurl = new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php', array_merge(['action' => 'toggle'], $baseurlparams));
@@ -84,9 +79,8 @@ if (empty($filters)) {
 
         $row = new html_table_row([
             format_string($filter->name),
-            $matchtypevisual,
+            $modvisual,
             html_writer::tag('code', s($filter->match_pattern)),
-            $filter->replace_type,
             implode('', $actions)
         ]);
 

@@ -20,7 +20,7 @@ class manager {
      */
     public static function get_all_filters(): array {
         global $DB;
-        return $DB->get_records('format_vle_content_rules', null, 'sortorder ASC, id ASC');
+        return $DB->get_records('format_vle_filters', [], 'sortorder ASC, id ASC');
     }
 
     /**
@@ -30,7 +30,7 @@ class manager {
      */
     public static function get_active_filters(): array {
         global $DB;
-        return $DB->get_records('format_vle_content_rules', ['status' => 1], 'sortorder ASC, id ASC');
+        return $DB->get_records('format_vle_filters', ['status' => 1], 'sortorder ASC, id ASC');
     }
 
     /**
@@ -43,22 +43,38 @@ class manager {
      */
     public static function apply_highest_priority_filter(\stdClass &$data, \cm_info $mod): bool {
         $filters = self::get_active_filters();
+        $registeredhandlers = \format_vle\course_filters\base_filter::get_registered_handlers();
 
         foreach ($filters as $filter) {
-            foreach (\format_vle\course_filters\base_filter::get_all_types() as $class) {
-                if ($class::get_type() === $filter->match_type) {
+            $targets = json_decode($filter->target_modules, true) ?: [];
+            if (!empty($targets) && !in_array($mod->modname, $targets)) {
+                continue;
+            }
 
-                    if ($class::apply_rule($data, $mod, $filter)) {
-                        if (!empty($data->modulefilters->hide_name) && empty($data->editing)) {
-                            $data->hide_native_name = true;
-                        }
-                        return true;
-                    }
+            $applied = false;
+
+            if (isset($registeredhandlers[$mod->modname])) {
+                $handlerclass = $registeredhandlers[$mod->modname];
+                if ($handlerclass::apply_rule($data, $mod, $filter)) {
+                    $applied = true;
                 }
             }
+
+            if (\format_vle\course_filters\generic::apply_rule($data, $mod, $filter)) {
+                $applied = true;
+            }
+
+            if ($applied) {
+                if (!empty($data->modulefilters->hide_name) && empty($data->editing)) {
+                    $data->hide_native_name = true;
+                }
+                return true;
+            }
         }
+
         return false;
     }
+
 
     /**
      * Toggles the enabled/disabled state of a filter.
@@ -67,10 +83,9 @@ class manager {
      */
     public static function toggle_filter_status(int $id): void {
         global $DB;
-        $filter = $DB->get_record('format_vle_content_rules', ['id' => $id], '*', MUST_EXIST);
+        $filter = $DB->get_record('format_vle_filters', ['id' => $id], 'id, status', MUST_EXIST);
         $filter->status = $filter->status ? 0 : 1;
-        $filter->timemodified = time();
-        $DB->update_record('format_vle_content_rules', $filter);
+        $DB->update_record('format_vle_filters', $filter);
     }
 
     /**
@@ -80,7 +95,7 @@ class manager {
      */
     public static function delete_filter(int $id): void {
         global $DB;
-        $DB->delete_records('format_vle_content_rules', ['id' => $id]);
+        $DB->delete_records('format_vle_filters', ['id' => $id]);
     }
 
     /**
@@ -92,33 +107,28 @@ class manager {
     public static function move_filter_priority(int $id, string $direction): void {
         global $DB;
         $filters = self::get_all_filters();
-        $filterlist = array_values($filters);
-        $currentindex = false;
+        $sequence = array_keys($filters);
+        $pos = array_search($id, $sequence);
 
-        foreach ($filterlist as $i => $f) {
-            if ($f->id == $id) {
-                $currentindex = $i;
-                break;
-            }
-        }
+        if ($pos === false) return;
 
-        if ($currentindex !== false) {
-            if ($direction === 'moveup' && $currentindex > 0) {
-                $temp = $filterlist[$currentindex - 1];
-                $filterlist[$currentindex - 1] = $filterlist[$currentindex];
-                $filterlist[$currentindex] = $temp;
-            } elseif ($direction === 'movedown' && $currentindex < count($filterlist) - 1) {
-                $temp = $filterlist[$currentindex + 1];
-                $filterlist[$currentindex + 1] = $filterlist[$currentindex];
-                $filterlist[$currentindex] = $temp;
+        $swap_pos = ($direction === 'moveup') ? $pos - 1 : $pos + 1;
+
+        if (isset($sequence[$swap_pos])) {
+            $current = $filters[$sequence[$pos]];
+            $swap = $filters[$sequence[$swap_pos]];
+
+            $temp = $current->sortorder;
+            $current->sortorder = $swap->sortorder;
+            $swap->sortorder = $temp;
+
+            if ($current->sortorder == $swap->sortorder) {
+                $current->sortorder = $pos;
+                $swap->sortorder = $swap_pos;
             }
 
-            foreach ($filterlist as $index => $f) {
-                $neworder = $index + 1;
-                if ($f->sortorder != $neworder) {
-                    $DB->set_field('format_vle_content_rules', 'sortorder', $neworder, ['id' => $f->id]);
-                }
-            }
+            $DB->update_record('format_vle_filters', $current);
+            $DB->update_record('format_vle_filters', $swap);
         }
     }
 }
