@@ -52,9 +52,13 @@ $exportallurl = new moodle_url('/course/format/vle/settings/course_modules_filte
 
 echo html_writer::start_div('d-flex justify-content-between align-items-center mb-3');
 echo $OUTPUT->heading(get_string('course_modules_filters:course_filters', 'format_vle'), 2, 'mb-0');
+
+$import_content    = html_writer::tag('i', '', ['class' => 'fa fa-upload mr-2']) . get_string('import');
+$exportall_content = html_writer::tag('i', '', ['class' => 'fa fa-file-archive-o mr-2']) . get_string('course_modules_filters:export_all', 'format_vle');
+
 echo html_writer::div(
-    html_writer::link($importurl, get_string('import'), ['class' => 'btn btn-secondary mr-2']) .
-    html_writer::link($exportallurl, get_string('course_modules_filters:export_all', 'format_vle'), ['class' => 'btn btn-outline-secondary'])
+    html_writer::link($importurl, $import_content, ['class' => 'btn btn-primary mr-2']) .
+    html_writer::link($exportallurl, $exportall_content, ['class' => 'btn btn-outline-secondary'])
 );
 echo html_writer::end_div();
 
@@ -80,7 +84,10 @@ if (empty($filters)) {
     echo html_writer::tag('span', get_string('course_modules_filters:selected_count', 'format_vle', 0), ['class' => 'font-weight-bold mr-3', 'id' => 'bulk-count-display']);
 
     echo html_writer::tag('button', $OUTPUT->pix_icon('t/show', '', 'moodle', ['class' => 'text-white mr-1']) . get_string('enable'), ['type' => 'submit', 'name' => 'action', 'value' => 'bulk_enable', 'id' => 'bulk-enable-btn', 'class' => 'btn btn-sm btn-info text-white mr-2 d-none align-items-center']);
-    echo html_writer::tag('button', $OUTPUT->pix_icon('t/hide', '', 'moodle', ['class' => 'text-white mr-1']) . get_string('disable'), ['type' => 'submit', 'name' => 'action', 'value' => 'bulk_disable', 'id' => 'bulk-disable-btn', 'class' => 'btn btn-sm btn-info text-white mr-2 d-none align-items-center']);
+
+    $disable_content = html_writer::tag('i', '', ['class' => 'fa fa-ban mr-1']) . get_string('disable');
+    echo html_writer::tag('button', $disable_content, ['type' => 'submit', 'name' => 'action', 'value' => 'bulk_disable', 'id' => 'bulk-disable-btn', 'class' => 'btn btn-sm btn-secondary bulk-btn-disable mr-1 d-none align-items-center']);
+
     echo html_writer::tag('button', $OUTPUT->pix_icon('i/export', '', 'moodle', ['class' => 'text-white mr-1']) . get_string('export', 'core_grades'), ['type' => 'submit', 'formaction' => (new moodle_url('/course/format/vle/settings/course_modules_filters/export.php'))->out(), 'class' => 'btn btn-sm btn-info text-white mr-2 d-flex align-items-center']);
     echo html_writer::tag('button', $OUTPUT->pix_icon('t/delete', '', 'moodle', ['class' => 'text-white mr-1']) . get_string('delete'), ['type' => 'submit', 'name' => 'action', 'value' => 'bulk_delete', 'class' => 'btn btn-sm btn-danger d-flex align-items-center', 'onclick' => "return confirm('{$confirmbulkmsg}');"]);
 
@@ -151,7 +158,8 @@ if (empty($filters)) {
                 let countStr = '{$strselectedtemplate}'.replace('{\$a}', chk.length);
                 document.getElementById('bulk-count-display').textContent = countStr;
                 document.getElementById('bulk-enable-btn').className = chk.some(c => c.dataset.status=='0') ? 'btn btn-sm btn-info text-white mr-2 d-flex align-items-center' : 'd-none';
-                document.getElementById('bulk-disable-btn').className = chk.some(c => c.dataset.status=='1') ? 'btn btn-sm btn-info text-white mr-2 d-flex align-items-center' : 'd-none';
+
+                document.getElementById('bulk-disable-btn').className = chk.some(c => c.dataset.status=='1') ? 'btn btn-sm btn-secondary bulk-btn-disable mr-1 d-flex align-items-center' : 'd-none';
             }
         });
     ");
