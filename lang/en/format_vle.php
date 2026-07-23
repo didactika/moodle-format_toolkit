@@ -120,6 +120,7 @@ $string['course_modules_filters:type_html'] = 'HTML Snippet / Text';
 $string['course_modules_filters:type_iframe_embed'] = 'Iframe embedded';
 $string['course_modules_filters:filter_template'] = 'Replacement Template';
 $string['course_modules_filters:filter_template_help'] = 'Resulting HTML code. Use curly braces or the dollar sign to inject the capture groups for your Regular Expression. You can use numbers for regular groups ({1}, $1) or names for named groups ({id_video}, $id_video). Example: <iframe src="https://youtube.com/embed/{id_video}"></iframe>';
+$string['course_modules_filters:ignore_display'] = 'Ignore Moodle display settings (allows interaction with embeds like iframes)';
 $string['course_modules_filters:filter_status'] = 'Filter status';
 $string['course_modules_filters:test_header'] = 'Real-Time Tester';
 $string['course_modules_filters:test_desc'] = 'Test your Regular Expression and your Template before saving.';

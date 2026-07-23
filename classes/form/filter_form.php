@@ -47,7 +47,10 @@ class filter_form extends \moodleform {
         $mform->addHelpButton('template', 'course_modules_filters:filter_template', 'format_vle');
         $mform->addRule('template', get_string('required'), 'required', null, 'client');
 
-        $mform->addElement('advcheckbox', 'status', get_string('course_modules_filters:filter_status', 'format_vle'), get_string('active', 'core'));
+        $mform->addElement('advcheckbox', 'ignore_display', get_string('course_modules_filters:ignore_display', 'format_vle'));
+        $mform->setDefault('ignore_display', 0);
+
+        $mform->addElement('checkbox', 'status', get_string('course_modules_filters:filter_status', 'format_vle'), get_string('active', 'core'));
         $mform->setDefault('status', 1);
 
         $registeredhandlers = \format_vle\course_filters\base_filter::get_registered_handlers();
@@ -84,6 +87,46 @@ class filter_form extends \moodleform {
         $this->add_action_buttons(true, get_string('savechanges'));
     }
 
+    /**
+     * We override set_data to ensure data_preprocessing is executed
+     * when loading data from existing database records.
+     */
+    public function set_data($default_values) {
+        if (is_object($default_values)) {
+            $default_values = (array)$default_values;
+        }
+        $this->data_preprocessing($default_values);
+        parent::set_data((object)$default_values);
+    }
+
+    public function data_preprocessing(&$default_values) {
+        if (!empty($default_values['display_options'])) {
+            $options = is_array($default_values['display_options'])
+                ? $default_values['display_options']
+                : json_decode($default_values['display_options'], true);
+
+            if (is_array($options)) {
+                if (isset($options['ignore_display'])) {
+                    $default_values['ignore_display'] = !empty($options['ignore_display']) ? 1 : 0;
+                }
+
+                if (isset($options['url']) && is_array($options['url'])) {
+                    $default_values['url_replace_type'] = $options['url']['replace_type'] ?? 'preview';
+                    $default_values['url_hide_name'] = !empty($options['url']['hide_name']) ? 1 : 0;
+                    $default_values['url_align'] = $options['url']['align'] ?? 'center';
+                    $default_values['url_width'] = $options['url']['width'] ?? '100%';
+                }
+            }
+        }
+
+        if (!empty($default_values['target_modules']) && is_string($default_values['target_modules'])) {
+            $default_values['target_modules'] = json_decode($default_values['target_modules'], true);
+        }
+        if (!empty($default_values['target_fields']) && is_string($default_values['target_fields'])) {
+            $default_values['target_fields'] = json_decode($default_values['target_fields'], true);
+        }
+    }
+
     public function validation($data, $files) {
         $errors = parent::validation($data, $files);
 
@@ -111,15 +154,18 @@ class filter_form extends \moodleform {
             }
 
             $displayoptions = [];
-            $registeredhandlers = \format_vle\course_filters\base_filter::get_registered_handlers();
+
+            $displayoptions['ignore_display'] = !empty($data->ignore_display) ? 1 : 0;
 
             $data->target_modules_array = $targetmodules;
-
+            $registeredhandlers = \format_vle\course_filters\base_filter::get_registered_handlers();
             foreach ($registeredhandlers as $handlerclass) {
                 $handlerclass::prepare_data_for_db($data, $displayoptions);
             }
 
             unset($data->target_modules_array);
+            unset($data->ignore_display);
+
             $data->display_options = !empty($displayoptions) ? json_encode($displayoptions) : null;
         }
         return $data;

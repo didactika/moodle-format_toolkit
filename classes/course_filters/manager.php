@@ -68,6 +68,45 @@ class manager {
                 if (!empty($data->modulefilters->hide_name) && empty($data->editing)) {
                     $data->hide_native_name = true;
                 }
+
+                $options = json_decode($filter->display_options, true) ?: [];
+
+                if (!empty($options['ignore_display'])) {
+
+                    $data->hasurl = false;
+                    $data->url = null;
+                    $data->onclick = '';
+                    $data->activitylink = '';
+
+                    if (isset($data->linkclasses)) {
+                        $data->linkclasses = str_replace(['aalink', 'stretched-link'], '', $data->linkclasses);
+                    }
+
+                    if (isset($data->cmname)) {
+                        if (is_array($data->cmname)) {
+                            unset($data->cmname['url'], $data->cmname['onclick']);
+                            $data->cmname['hasurl'] = false;
+                            if (isset($data->cmname['displayvalue'])) {
+                                $html_val = $data->cmname['displayvalue'];
+                                $html_val = preg_replace('/href="[^"]*"/i', '', $html_val);
+                                $html_val = preg_replace('/onclick="[^"]*"/i', '', $html_val);
+                                $html_val = preg_replace('/\b(aalink|stretched-link)\b/i', '', $html_val);
+                                $data->cmname['displayvalue'] = $html_val;
+                            }
+                        } elseif (is_object($data->cmname)) {
+                            unset($data->cmname->url, $data->cmname->onclick);
+                            $data->cmname->hasurl = false;
+                            if (isset($data->cmname->displayvalue)) {
+                                $html_val = $data->cmname->displayvalue;
+                                $html_val = preg_replace('/href="[^"]*"/i', '', $html_val);
+                                $html_val = preg_replace('/onclick="[^"]*"/i', '', $html_val);
+                                $html_val = preg_replace('/\b(aalink|stretched-link)\b/i', '', $html_val);
+                                $data->cmname->displayvalue = $html_val;
+                            }
+                        }
+                    }
+                }
+
                 return true;
             }
         }

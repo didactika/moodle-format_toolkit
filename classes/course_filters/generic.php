@@ -13,12 +13,11 @@ class generic {
         }
 
         $pattern = '#' . str_replace('#', '\#', $filter->match_pattern) . '#iu';
+        $template = $filter->template;
 
         if (in_array('name', $targets)) {
             if (@preg_match($pattern, $mod->name)) {
-
-                $newname = preg_replace($pattern, $filter->template, $mod->name);
-
+                $newname = preg_replace($pattern, $template, $mod->name);
                 self::set_new_name($data, $mod, $newname);
 
                 if (!isset($data->modulefilters)) {
@@ -33,12 +32,12 @@ class generic {
 
         if (in_array('description', $targets)) {
             if (isset($data->text) && @preg_match($pattern, $data->text)) {
-                $data->text = preg_replace($pattern, $filter->template, $data->text);
+                $data->text = preg_replace($pattern, $template, $data->text);
                 $applied = true;
             }
 
             if (isset($data->altcontent) && @preg_match($pattern, $data->altcontent)) {
-                $data->altcontent = preg_replace($pattern, $filter->template, $data->altcontent);
+                $data->altcontent = preg_replace($pattern, $template, $data->altcontent);
                 $applied = true;
             }
         }

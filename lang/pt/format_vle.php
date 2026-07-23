@@ -130,6 +130,7 @@ $string['course_modules_filters:type_html'] = 'Fragmento HTML / Texto';
 $string['course_modules_filters:type_iframe_embed'] = 'Iframe incorporado';
 $string['course_modules_filters:filter_template'] = 'Modelo de substituição';
 $string['course_modules_filters:filter_template_help'] = 'Código HTML resultante. Use chavetas ou o símbolo do dólar para injetar os grupos de captura da sua Expressão Regular. Pode usar números para grupos normais ({1}, $1) ou nomes para grupos nomeados ({id_video}, $id_video). Exemplo: <iframe src="https://youtube.com/embed/{id_video}"></iframe>';
+$string['course_modules_filters:ignore_display'] = 'Ignorar configuração de exibição do Moodle (permite interagir com incorporações como iframes)';
 $string['course_modules_filters:filter_status'] = 'Estado do filtro';
 $string['course_modules_filters:test_header'] = 'Testador em tempo real';
 $string['course_modules_filters:test_desc'] = 'Teste a sua Expressão Regular e o seu Modelo antes de guardar.';

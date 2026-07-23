@@ -84,6 +84,7 @@ class mod_url extends base_filter {
             $options = json_decode($rule->display_options, true) ?: [];
             $urlopts = $options['url'] ?? [];
             $replacetype = $urlopts['replace_type'] ?? 'preview';
+            $ignore_display = !empty($options['ignore_display']);
 
             $targets = json_decode($rule->target_fields, true) ?: [];
 
@@ -133,6 +134,7 @@ class mod_url extends base_filter {
                     'hide_name'       => false,
                     'width'           => '100%',
                     'margin'          => '',
+                    'ignore_display'  => $ignore_display,
                 ];
                 return true;
             }
@@ -148,6 +150,7 @@ class mod_url extends base_filter {
                 'hide_name'  => !empty($urlopts['hide_name']),
                 'width'      => $urlopts['width'] ?? '100%',
                 'margin'     => $margin,
+                'ignore_display' => $ignore_display,
             ];
 
             return true;

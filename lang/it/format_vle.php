@@ -120,6 +120,7 @@ $string['course_modules_filters:type_html'] = 'Frammento HTML / Testo';
 $string['course_modules_filters:type_iframe_embed'] = 'Iframe incorporato';
 $string['course_modules_filters:filter_template'] = 'Modello di sostituzione';
 $string['course_modules_filters:filter_template_help'] = 'Codice HTML risultante. Usa le parentesi graffe o il simbolo del dollaro per iniettare i gruppi di cattura della tua espressione regolare. Puoi usare i numeri per i gruppi normali ({1}, $1) o i nomi per i gruppi con nome ({id_video}, $id_video). Esempio: <iframe src="https://youtube.com/embed/{id_video}"></iframe>';
+$string['course_modules_filters:ignore_display'] = 'Ignora le impostazioni di visualizzazione di Moodle (consente l\'interazione con gli elementi incorporati come gli iframe)';
 $string['course_modules_filters:filter_status'] = 'Stato del filtro';
 $string['course_modules_filters:test_header'] = 'Tester in tempo reale';
 $string['course_modules_filters:test_desc'] = 'Verifica la tua espressione regolare e il tuo modello prima di salvare.';
