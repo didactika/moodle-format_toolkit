@@ -72,37 +72,51 @@ class manager {
                 $options = json_decode($filter->display_options, true) ?: [];
 
                 if (!empty($options['ignore_display'])) {
-                    $data->url = 'javascript:void(0);';
-                    $data->onclick = 'event.preventDefault();';
-                    $data->activitylink = 'javascript:void(0);';
+                    $standardurl = new \moodle_url('/mod/' . $mod->modname . '/view.php', ['id' => $mod->id]);
+                    $standardurlstr = $standardurl->out(false);
 
-                    if (isset($data->linkclasses)) {
-                        $data->linkclasses = str_replace(['aalink', 'stretched-link'], '', $data->linkclasses);
+                    $data->hasurl = true;
+                    $data->url = $standardurlstr;
+
+                    if (property_exists($data, 'onclick')) {
+                        unset($data->onclick);
                     }
 
-                    if (isset($data->cmname)) {
-                        if (is_array($data->cmname)) {
-                            $data->cmname['url'] = 'javascript:void(0);';
-                            $data->cmname['onclick'] = 'event.preventDefault();';
-                            if (isset($data->cmname['displayvalue'])) {
-                                $html_val = $data->cmname['displayvalue'];
-                                $html_val = preg_replace('/href="[^"]*"/i', 'href="javascript:void(0);"', $html_val);
-                                $html_val = preg_replace('/onclick="[^"]*"/i', 'onclick="event.preventDefault();"', $html_val);
-                                $html_val = preg_replace('/\b(aalink|stretched-link)\b/i', '', $html_val);
-                                $data->cmname['displayvalue'] = $html_val;
+                    $clean_onclick = function(&$item) use (&$clean_onclick, $standardurlstr) {
+                        if (is_array($item)) {
+                            if (array_key_exists('onclick', $item)) {
+                                unset($item['onclick']);
                             }
-                        } elseif (is_object($data->cmname)) {
-                            $data->cmname->url = 'javascript:void(0);';
-                            $data->cmname->onclick = 'event.preventDefault();';
-                            if (isset($data->cmname->displayvalue)) {
-                                $html_val = $data->cmname->displayvalue;
-                                $html_val = preg_replace('/href="[^"]*"/i', 'href="javascript:void(0);"', $html_val);
-                                $html_val = preg_replace('/onclick="[^"]*"/i', 'onclick="event.preventDefault();"', $html_val);
-                                $html_val = preg_replace('/\b(aalink|stretched-link)\b/i', '', $html_val);
-                                $data->cmname->displayvalue = $html_val;
+                            if (array_key_exists('url', $item) && is_string($item['url'])) {
+                                $item['url'] = $standardurlstr;
+                            }
+                            if (isset($item['displayvalue']) && is_string($item['displayvalue'])) {
+                                $item['displayvalue'] = preg_replace('/onclick="[^"]*"/i', '', $item['displayvalue']);
+                            }
+                            foreach ($item as &$val) {
+                                if (is_array($val) || is_object($val)) {
+                                    $clean_onclick($val);
+                                }
+                            }
+                        } elseif (is_object($item)) {
+                            if (property_exists($item, 'onclick')) {
+                                unset($item->onclick);
+                            }
+                            if (property_exists($item, 'url') && is_string($item->url)) {
+                                $item->url = $standardurlstr;
+                            }
+                            if (property_exists($item, 'displayvalue') && is_string($item->displayvalue)) {
+                                $item->displayvalue = preg_replace('/onclick="[^"]*"/i', '', $item->displayvalue);
+                            }
+                            foreach (get_object_vars($item) as $key => $val) {
+                                if (is_array($val) || is_object($val)) {
+                                    $clean_onclick($item->$key);
+                                }
                             }
                         }
-                    }
+                    };
+
+                    $clean_onclick($data);
                 }
 
                 return true;
