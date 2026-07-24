@@ -84,6 +84,8 @@ class filter_form extends \moodleform {
         ";
         $PAGE->requires->js_amd_inline($togglejs);
 
+        $PAGE->requires->js_call_amd('format_vle/settings/course_modules_filters/rule_edition_preview', 'init');
+
         $this->add_action_buttons(true, get_string('savechanges'));
     }
 
