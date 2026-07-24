@@ -2,36 +2,38 @@
     @template format_vle/standard/content/cm/modulefilters
     Handles the different visual course modules filters.
 }}
-<div class="custom-embed mt-2 module-filters-spawn"
-     style="grid-column: 2; width: 100%; max-width: {{{width}}}; {{{margin}}};">
+{{^is_replace_name}}
+    <div class="custom-embed mt-2 module-filters-spawn"
+         style="grid-column: 2; width: 100%; max-width: {{{width}}}; {{{margin}}};">
 
-{{#is_preview}}
-    <div style="width: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: relative; background: #000; cursor: pointer;"
-    {{#ignore_display}}onclick="window.location.href = M.cfg.wwwroot + '/mod/' + '{{modname}}'.toLowerCase() + '/view.php?id={{id}}';"{{/ignore_display}}
-    {{^ignore_display}}onclick="var link = this.closest('.activity-grid, .activity-item, .activityinstance, .activity').querySelector('a.aalink, a'); if(link) link.click();"{{/ignore_display}}>
-        <img src="{{{content}}}" alt="Preview" style="width: 100%; display: block;">
-    </div>
-{{/is_preview}}
+    {{#is_preview}}
+        <div style="width: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: relative; background: #000; cursor: pointer;"
+        {{#ignore_display}}onclick="window.location.href = M.cfg.wwwroot + '/mod/' + '{{modname}}'.toLowerCase() + '/view.php?id={{id}}';"{{/ignore_display}}
+        {{^ignore_display}}onclick="var link = this.closest('.activity-grid, .activity-item, .activityinstance, .activity').querySelector('a.aalink, a'); if(link) link.click();"{{/ignore_display}}>
+            <img src="{{{content}}}" alt="Preview" style="width: 100%; display: block;">
+        </div>
+    {{/is_preview}}
 
-{{#is_html}}
-    <div style="cursor: pointer;"
-    {{#ignore_display}}onclick="window.location.href = M.cfg.wwwroot + '/mod/' + '{{modname}}'.toLowerCase() + '/view.php?id={{id}}';"{{/ignore_display}}
-    {{^ignore_display}}onclick="var link = this.closest('.activity-grid, .activity-item, .activityinstance, .activity').querySelector('a.aalink, a'); if(link) link.click();"{{/ignore_display}}>
-    {{{content}}}
-    </div>
-{{/is_html}}
+    {{#is_html}}
+        <div style="cursor: pointer;"
+        {{#ignore_display}}onclick="window.location.href = M.cfg.wwwroot + '/mod/' + '{{modname}}'.toLowerCase() + '/view.php?id={{id}}';"{{/ignore_display}}
+        {{^ignore_display}}onclick="var link = this.closest('.activity-grid, .activity-item, .activityinstance, .activity').querySelector('a.aalink, a'); if(link) link.click();"{{/ignore_display}}>
+        {{{content}}}
+        </div>
+    {{/is_html}}
 
-{{#is_iframe}}
-    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); {{^ignore_display}}cursor: pointer;{{/ignore_display}}"
-         {{^ignore_display}}onclick="var link = this.closest('.activity-grid, .activity-item, .activityinstance, .activity').querySelector('a.aalink, a'); if(link) link.click();"{{/ignore_display}}>
-        <iframe src="{{{content}}}"
-                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-        </iframe>
-        {{^ignore_display}}
-            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; background: transparent;"></div>
-        {{/ignore_display}}
+    {{#is_iframe}}
+        <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); {{^ignore_display}}cursor: pointer;{{/ignore_display}}"
+             {{^ignore_display}}onclick="var link = this.closest('.activity-grid, .activity-item, .activityinstance, .activity').querySelector('a.aalink, a'); if(link) link.click();"{{/ignore_display}}>
+            <iframe src="{{{content}}}"
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+            </iframe>
+            {{^ignore_display}}
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; background: transparent;"></div>
+            {{/ignore_display}}
+        </div>
+    {{/is_iframe}}
     </div>
-{{/is_iframe}}
-</div>
+{{/is_replace_name}}

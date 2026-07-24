@@ -93,7 +93,7 @@ class mod_url extends base_filter {
                 $modify_name = empty($targets) || in_array('name', $targets);
                 $modify_desc = in_array('description', $targets);
 
-                if ($modify_name) {
+                if ($modify_name && trim($html) !== '') {
                     $newname = $html;
                     if (@preg_match($regex, $mod->name)) {
                         $newname = preg_replace($regex, $html, $mod->name);
@@ -109,19 +109,11 @@ class mod_url extends base_filter {
                 }
 
                 if ($modify_desc) {
-                    if (isset($data->text)) {
-                        if (@preg_match($regex, $data->text)) {
-                            $data->text = preg_replace($regex, $html, $data->text);
-                        } else {
-                            $data->text = $html;
-                        }
+                    if (isset($data->text) && @preg_match($regex, $data->text)) {
+                        $data->text = preg_replace($regex, $html, $data->text);
                     }
-                    if (isset($data->altcontent)) {
-                        if (@preg_match($regex, $data->altcontent)) {
-                            $data->altcontent = preg_replace($regex, $html, $data->altcontent);
-                        } else {
-                            $data->altcontent = $html;
-                        }
+                    if (isset($data->altcontent) && @preg_match($regex, $data->altcontent)) {
+                        $data->altcontent = preg_replace($regex, $html, $data->altcontent);
                     }
                 }
 
@@ -131,7 +123,7 @@ class mod_url extends base_filter {
                     'is_preview'      => false,
                     'is_html'         => false,
                     'is_iframe'       => false,
-                    'hide_name'       => false,
+                    'hide_name'       => !empty($urlopts['hide_name']),
                     'width'           => '100%',
                     'margin'          => '',
                     'ignore_display'  => $ignore_display,

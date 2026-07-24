@@ -18,13 +18,16 @@ class generic {
         if (in_array('name', $targets)) {
             if (@preg_match($pattern, $mod->name)) {
                 $newname = preg_replace($pattern, $template, $mod->name);
-                self::set_new_name($data, $mod, $newname);
+
+                if (trim($newname) !== '') {
+                    self::set_new_name($data, $mod, $newname);
+                }
 
                 if (!isset($data->modulefilters)) {
                     $data->modulefilters = new \stdClass();
+                    $data->modulefilters->content = '';
+                    $data->modulefilters->is_replace_name = true;
                 }
-                $data->modulefilters->content = '';
-                $data->modulefilters->is_replace_name = true;
 
                 $applied = true;
             }
@@ -49,6 +52,10 @@ class generic {
      * Safely applies the name change throughout the activity data object (Moodle 4.x).
      */
     public static function set_new_name(\stdClass &$data, \cm_info $mod, string $newname): void {
+        if (trim($newname) === '') {
+            return;
+        }
+
         $oldname = $mod->name;
 
         $data->instancename = $newname;

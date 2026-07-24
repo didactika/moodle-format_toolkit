@@ -60,7 +60,7 @@ class manager {
                 }
             }
 
-            if (\format_vle\course_filters\generic::apply_rule($data, $mod, $filter)) {
+            if (!$applied && \format_vle\course_filters\generic::apply_rule($data, $mod, $filter)) {
                 $applied = true;
             }
 
@@ -72,11 +72,9 @@ class manager {
                 $options = json_decode($filter->display_options, true) ?: [];
 
                 if (!empty($options['ignore_display'])) {
-
-                    $data->hasurl = false;
-                    $data->url = null;
-                    $data->onclick = '';
-                    $data->activitylink = '';
+                    $data->url = 'javascript:void(0);';
+                    $data->onclick = 'event.preventDefault();';
+                    $data->activitylink = 'javascript:void(0);';
 
                     if (isset($data->linkclasses)) {
                         $data->linkclasses = str_replace(['aalink', 'stretched-link'], '', $data->linkclasses);
@@ -84,22 +82,22 @@ class manager {
 
                     if (isset($data->cmname)) {
                         if (is_array($data->cmname)) {
-                            unset($data->cmname['url'], $data->cmname['onclick']);
-                            $data->cmname['hasurl'] = false;
+                            $data->cmname['url'] = 'javascript:void(0);';
+                            $data->cmname['onclick'] = 'event.preventDefault();';
                             if (isset($data->cmname['displayvalue'])) {
                                 $html_val = $data->cmname['displayvalue'];
-                                $html_val = preg_replace('/href="[^"]*"/i', '', $html_val);
-                                $html_val = preg_replace('/onclick="[^"]*"/i', '', $html_val);
+                                $html_val = preg_replace('/href="[^"]*"/i', 'href="javascript:void(0);"', $html_val);
+                                $html_val = preg_replace('/onclick="[^"]*"/i', 'onclick="event.preventDefault();"', $html_val);
                                 $html_val = preg_replace('/\b(aalink|stretched-link)\b/i', '', $html_val);
                                 $data->cmname['displayvalue'] = $html_val;
                             }
                         } elseif (is_object($data->cmname)) {
-                            unset($data->cmname->url, $data->cmname->onclick);
-                            $data->cmname->hasurl = false;
+                            $data->cmname->url = 'javascript:void(0);';
+                            $data->cmname->onclick = 'event.preventDefault();';
                             if (isset($data->cmname->displayvalue)) {
                                 $html_val = $data->cmname->displayvalue;
-                                $html_val = preg_replace('/href="[^"]*"/i', '', $html_val);
-                                $html_val = preg_replace('/onclick="[^"]*"/i', '', $html_val);
+                                $html_val = preg_replace('/href="[^"]*"/i', 'href="javascript:void(0);"', $html_val);
+                                $html_val = preg_replace('/onclick="[^"]*"/i', 'onclick="event.preventDefault();"', $html_val);
                                 $html_val = preg_replace('/\b(aalink|stretched-link)\b/i', '', $html_val);
                                 $data->cmname->displayvalue = $html_val;
                             }
