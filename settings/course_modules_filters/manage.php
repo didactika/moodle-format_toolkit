@@ -111,7 +111,7 @@ if (empty($filters)) {
         $is_enabled = !empty($filter->status);
         $toggleicon = $OUTPUT->pix_icon($is_enabled ? 't/hide' : 't/show', get_string($is_enabled ? 'disable' : 'enable', 'core'));
 
-        $modules = json_decode($filter->target_modules, true) ?: [];
+        $modules = json_decode($filter->target_modules ?? '', true) ?: [];
         $modnames = array_map(function($m) { return get_string('modulename', "mod_$m"); }, $modules);
         $modvisual = empty($modnames) ? html_writer::tag('em', get_string('none')) : implode(', ', $modnames);
 

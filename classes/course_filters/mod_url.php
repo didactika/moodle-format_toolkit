@@ -81,12 +81,12 @@ class mod_url extends base_filter {
                 $html = str_replace(['{' . $key . '}', '$' . $key], s($value), $html);
             }
 
-            $options = json_decode($rule->display_options, true) ?: [];
+            $options = $rule->display_options_arr ?? [];
             $urlopts = $options['url'] ?? [];
             $replacetype = $urlopts['replace_type'] ?? 'preview';
             $ignore_display = !empty($options['ignore_display']);
 
-            $targets = json_decode($rule->target_fields, true) ?: [];
+            $targets = $rule->target_fields_arr ?? [];
 
             if ($replacetype === 'replace_name') {
 

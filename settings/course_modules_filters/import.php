@@ -28,6 +28,9 @@ if ($form->is_cancelled()) {
             'imported' => $results['imported'],
             'skipped'  => $results['skipped']
         ]);
+
+        \format_vle\course_filters\manager::purge_caches();
+
         redirect($manageurl, $msg, null, \core\output\notification::NOTIFY_SUCCESS);
     }
 }

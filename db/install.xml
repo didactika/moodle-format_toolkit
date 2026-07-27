@@ -20,7 +20,6 @@
             <FIELDS>
                 <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true" COMMENT="Primary key for this table"/>
                 <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="Descriptive name of the rule"/>
-                <FIELD NAME="filter_type" TYPE="char" LENGTH="50" NOTNULL="true" SEQUENCE="false" COMMENT="Type of filter (e.g. generic, url)"/>
                 <FIELD NAME="match_pattern" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="The regex pattern to search for"/>
                 <FIELD NAME="template" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="The HTML template that will replace it"/>
                 <FIELD NAME="target_modules" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="JSON array of modules this applies to"/>

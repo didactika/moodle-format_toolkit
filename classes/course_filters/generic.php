@@ -5,15 +5,14 @@ defined('MOODLE_INTERNAL') || die();
 
 class generic {
     public static function apply_rule(\stdClass &$data, \cm_info $mod, \stdClass $filter): bool {
-        $targets = json_decode($filter->target_fields, true) ?: [];
+        $targets = $filter->target_fields_arr;
+        $pattern = $filter->compiled_pattern;
+        $template = $filter->template;
         $applied = false;
 
-        if (empty($filter->match_pattern)) {
+        if (empty($pattern) || empty($targets)) {
             return false;
         }
-
-        $pattern = '#' . str_replace('#', '\#', $filter->match_pattern) . '#iu';
-        $template = $filter->template;
 
         if (in_array('name', $targets)) {
             if (@preg_match($pattern, $mod->name)) {

@@ -13,24 +13,72 @@ defined('MOODLE_INTERNAL') || die();
  */
 class manager {
 
+    /** @var array|null Static cache to avoid repeated requests during the same load */
+    protected static $allfilters = null;
+    protected static $activefilters = null;
+
+    /**
+     * Clears the caches (static and MUC).
+     * Must be called whenever a filter is modified, created, or deleted.
+     */
+    public static function purge_caches(): void {
+        self::$allfilters = null;
+        self::$activefilters = null;
+        $cache = \cache::make('format_vle', 'coursefilters');
+        $cache->delete('all');
+    }
+
     /**
      * Retrieves all registered filters, sorted strictly by priority.
+     * Implements static caching, MUC caching, and JSON pre-processing.
      *
      * @return array
      */
     public static function get_all_filters(): array {
-        global $DB;
-        return $DB->get_records('format_vle_filters', [], 'sortorder ASC, id ASC');
+        if (self::$allfilters !== null) {
+            return self::$allfilters;
+        }
+
+        $cache = \cache::make('format_vle', 'coursefilters');
+        $filters = $cache->get('all');
+
+        if ($filters === false) {
+            global $DB;
+            $filters = $DB->get_records('format_vle_filters', [], 'sortorder ASC, id ASC');
+
+            foreach ($filters as $filter) {
+                $filter->target_modules_arr = json_decode($filter->target_modules ?? '', true) ?: [];
+                $filter->target_fields_arr = json_decode($filter->target_fields ?? '', true) ?: [];
+                $filter->display_options_arr = json_decode($filter->display_options ?? '', true) ?: [];
+
+                $pattern = $filter->match_pattern ?? '';
+                $filter->compiled_pattern = '#' . str_replace('#', '\#', $pattern) . '#iu';
+            }
+
+            $cache->set('all', $filters);
+        }
+
+        self::$allfilters = $filters;
+        return self::$allfilters;
     }
 
     /**
      * Retrieves only the active filters.
+     * It draws directly from get_all_filters to inherit its performance.
      *
      * @return array
      */
     public static function get_active_filters(): array {
-        global $DB;
-        return $DB->get_records('format_vle_filters', ['status' => 1], 'sortorder ASC, id ASC');
+        if (self::$activefilters !== null) {
+            return self::$activefilters;
+        }
+
+        $allfilters = self::get_all_filters();
+        self::$activefilters = array_filter($allfilters, function($filter) {
+            return !empty($filter->status);
+        });
+
+        return self::$activefilters;
     }
 
     /**
@@ -46,8 +94,9 @@ class manager {
         $registeredhandlers = \format_vle\course_filters\base_filter::get_registered_handlers();
 
         foreach ($filters as $filter) {
-            $targets = json_decode($filter->target_modules, true) ?: [];
-            if (!empty($targets) && !in_array($mod->modname, $targets)) {
+            $targets = $filter->target_modules_arr;
+
+            if (empty($targets) || !in_array($mod->modname, $targets)) {
                 continue;
             }
 
@@ -69,7 +118,7 @@ class manager {
                     $data->hide_native_name = true;
                 }
 
-                $options = json_decode($filter->display_options, true) ?: [];
+                $options = $filter->display_options_arr;
 
                 if (!empty($options['ignore_display'])) {
                     $standardurl = new \moodle_url('/mod/' . $mod->modname . '/view.php', ['id' => $mod->id]);
@@ -137,6 +186,8 @@ class manager {
         $filter = $DB->get_record('format_vle_filters', ['id' => $id], 'id, status', MUST_EXIST);
         $filter->status = $filter->status ? 0 : 1;
         $DB->update_record('format_vle_filters', $filter);
+
+        self::purge_caches();
     }
 
     /**
@@ -147,6 +198,8 @@ class manager {
     public static function delete_filter(int $id): void {
         global $DB;
         $DB->delete_records('format_vle_filters', ['id' => $id]);
+
+        self::purge_caches();
     }
 
     /**
@@ -178,8 +231,13 @@ class manager {
                 $swap->sortorder = $swap_pos;
             }
 
-            $DB->update_record('format_vle_filters', $current);
-            $DB->update_record('format_vle_filters', $swap);
+            $update_current = (object)['id' => $current->id, 'sortorder' => $current->sortorder];
+            $update_swap = (object)['id' => $swap->id, 'sortorder' => $swap->sortorder];
+
+            $DB->update_record('format_vle_filters', $update_current);
+            $DB->update_record('format_vle_filters', $update_swap);
+
+            self::purge_caches();
         }
     }
 }

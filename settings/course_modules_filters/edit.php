@@ -53,6 +53,8 @@ if ($data = $mform->get_data()) {
         $notification = get_string('course_modules_filters:filteradded', 'format_vle');
     }
 
+    \format_vle\course_filters\manager::purge_caches();
+
     redirect($rulesurl, $notification, null, \core\output\notification::NOTIFY_SUCCESS);
 }
 

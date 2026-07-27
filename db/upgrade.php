@@ -56,12 +56,11 @@ function xmldb_format_vle_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026011601, 'format', 'vle');
     }
 
-    if ($oldversion < 2026072100) {
+    if ($oldversion < 2026072700) {
         $table = new xmldb_table('format_vle_filters');
 
         $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
         $table->add_field('name', XMLDB_TYPE_CHAR, '255', null, XMLDB_NOTNULL, null, null);
-        $table->add_field('filter_type', XMLDB_TYPE_CHAR, '50', null, XMLDB_NOTNULL, null, null);
         $table->add_field('match_pattern', XMLDB_TYPE_TEXT, null, null, XMLDB_NOTNULL, null, null);
         $table->add_field('template', XMLDB_TYPE_TEXT, null, null, XMLDB_NOTNULL, null, null);
         $table->add_field('target_modules', XMLDB_TYPE_TEXT, null, null, null, null, null);
@@ -78,7 +77,7 @@ function xmldb_format_vle_upgrade($oldversion) {
             $dbman->create_table($table);
         }
 
-        upgrade_plugin_savepoint(true, 2026072100, 'format', 'vle');
+        upgrade_plugin_savepoint(true, 2026072700, 'format', 'vle');
     }
 
     return true;
