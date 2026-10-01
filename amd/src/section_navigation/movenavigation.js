@@ -15,6 +15,8 @@ const moveSectionNav = () => {
     if ($target.length) {
         $target.append($nav);
 
+        $nav.attr('style', 'display: flex !important;');
+
         $('.header-container').addClass('w-100');
     }
 };

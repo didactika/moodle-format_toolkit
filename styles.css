@@ -576,6 +576,10 @@ body.vle-section-restricted .secondary-navigation li:has([data-key="coursecomple
     }
   }
 
+  .section-navigation.navigationtitle{
+    display: none !important;
+  }
+
   #courseindex-content {
     .courseindex {
       .courseindex-section {
