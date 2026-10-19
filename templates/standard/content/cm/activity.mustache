@@ -76,16 +76,21 @@
     }
 }}
 {{#moveicon}} {{{moveicon}}} {{/moveicon}}
-<div class="activity-grid {{^hasname}}noname-grid{{/hasname}}">
+<div class="activity-grid">
 
-    {{! Icon, Name & Badge }}
-    {{#hasname}}
-        {{#cmname}}
+    {{! Icon & Name }}
+    {{#cmname}}
+        <div class="{{#hide_native_name}}hide-cmname{{/hide_native_name}}" style="display: contents;">
             {{$ core_courseformat/local/content/cm/cmname }}
                 {{> core_courseformat/local/content/cm/cmname }}
             {{/ core_courseformat/local/content/cm/cmname }}
-        {{/cmname}}
-    {{/hasname}}
+        </div>
+    {{/cmname}}
+
+    {{! VLE Custom Module Filters }}
+    {{#modulefilters}}
+        {{> format_vle/standard/content/cm/modulefilters }}
+    {{/modulefilters}}
 
     {{! Dates }}
     {{#dates}}

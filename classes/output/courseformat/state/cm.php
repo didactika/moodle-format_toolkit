@@ -104,6 +104,12 @@ class cm extends cm_base {
 
         $data->allowstealth = !empty($CFG->allowstealth) && $format->allow_stealth_module_visibility($cm, $section);
 
+        $data->modulefilters = new \stdClass();
+
+        if (get_config('format_vle', 'enable_course_filters')) {
+            \format_vle\course_filters\manager::apply_highest_priority_filter($data, $cm);
+        }
+
         return $data;
     }
 

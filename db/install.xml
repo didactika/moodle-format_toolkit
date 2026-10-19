@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="course/format/vle/db" VERSION="20231010" COMMENT="XMLDB file for Moodle course/format/vle">
+<XMLDB PATH="course/format/vle/db" VERSION="20260721" COMMENT="XMLDB file for Moodle course/format/vle"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
     <TABLES>
         <TABLE NAME="format_vle_section_roles" COMMENT="Stores the relationship between course sections and roles allowed to edit them">
             <FIELDS>
@@ -10,6 +13,25 @@
             <KEYS>
                 <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
                 <KEY NAME="section_role_unique" TYPE="unique" FIELDS="sectionid, roleid" COMMENT="Ensures a role is assigned only once per section"/>
+            </KEYS>
+        </TABLE>
+
+        <TABLE NAME="format_vle_filters" COMMENT="Content and URL replacement rules for format_vle">
+            <FIELDS>
+                <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true" COMMENT="Primary key for this table"/>
+                <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="Descriptive name of the rule"/>
+                <FIELD NAME="match_pattern" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="The regex pattern to search for"/>
+                <FIELD NAME="template" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="The HTML template that will replace it"/>
+                <FIELD NAME="target_modules" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="JSON array of modules this applies to"/>
+                <FIELD NAME="target_fields" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="JSON array of fields to search inside"/>
+                <FIELD NAME="display_options" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Visual and behavior configuration for the output (JSON)"/>
+                <FIELD NAME="status" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Rule status: 0=Inactive, 1=Active"/>
+                <FIELD NAME="sortorder" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Execution priority"/>
+                <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Timestamp of when the record was created"/>
+                <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Timestamp of when the record was last modified"/>
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id" COMMENT="Primary key for format_vle_filters"/>
             </KEYS>
         </TABLE>
     </TABLES>

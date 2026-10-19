@@ -43,7 +43,13 @@ class cm extends cm_base {
     /** @var course_format the course format */
     protected $format;
 
-    public function export_for_template(\renderer_base $output): stdClass {
+    /**
+     * Exports the data required for the activity container's Mustache template.
+     *
+     * @param \renderer_base $output The Moodle renderer.
+     * @return \stdClass Object containing the data formatted for the template.
+     */
+    public function export_for_template(\renderer_base $output): \stdClass {
         $data = parent::export_for_template($output);
 
         $course = $this->format->get_course();
@@ -59,6 +65,12 @@ class cm extends cm_base {
             $data->editing = true;
         } else {
             $data->editing = false;
+        }
+
+        $data->modulefilters = new \stdClass();
+
+        if (get_config('format_vle', 'enable_course_filters')) {
+            \format_vle\course_filters\manager::apply_highest_priority_filter($data, $this->mod);
         }
 
         return $data;

@@ -72,11 +72,8 @@
             {{> core_courseformat/local/content/cm/bulkselect }}
         {{/ core_courseformat/local/content/cm/bulkselect }}
     {{/cmbulk}}
-    {{!
-      Place the actual content of the activity-item in a separate template to make it easier for other formats to add
-      additional content to the activity wrapper.
-    }}
-    {{$ format_vle/section_navigation/content/cm/activity }}
-        {{> format_vle/section_navigation/content/cm/activity }}
-    {{/ format_vle/section_navigation/content/cm/activity }}
+
+    {{$ format_vle/standard/content/cm/activity }}
+        {{> format_vle/standard/content/cm/activity }}
+    {{/ format_vle/standard/content/cm/activity }}
 </div>

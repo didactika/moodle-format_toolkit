@@ -7,9 +7,7 @@ global $DB, $PAGE, $OUTPUT;
 $courseid  = required_param('courseid', PARAM_INT);
 $sectionid = required_param('sectionid', PARAM_INT);
 
-require_login($courseid);
-$context = context_course::instance($courseid);
-$PAGE->set_context($context);
+admin_externalpage_setup('format_vle_course_sections_management');
 
 $PAGE->set_url(new moodle_url('/course/format/vle/settings/course_sections_management/section_management_roles_selection.php', [
     'courseid' => $courseid,

@@ -688,7 +688,7 @@ body.vle-section-restricted .secondary-navigation li:has([data-key="coursecomple
       }
 
       .activity-name-area .instancename {
-        display: -webkit-box !important;
+        display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
@@ -741,4 +741,8 @@ format-vle body.single-section-page{
   .course-section {
       margin-top: 0rem;
   }
+}
+
+.hide-cmname .instancename {
+  display: none !important;
 }
