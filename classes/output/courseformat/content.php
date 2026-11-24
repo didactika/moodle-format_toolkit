@@ -92,6 +92,9 @@ class content extends content_base implements format_vle_export_templatable
                 $data->sectionselector = $sectionselector->export_for_template($output);
             }
         }
+
+        \format_vle\feature_manager::extend_content_data($data);
+
         return $data;
     }
 

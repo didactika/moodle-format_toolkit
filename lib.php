@@ -278,6 +278,12 @@ function format_vle_get_module_info(stdClass $course): ?array {
 function format_vle_has_custom_permission($section) {
     global $DB, $USER;
 
+    // Check if any subplugin provides custom permission logic for this section.
+    $subdecision = \format_vle\feature_manager::check_section_permission($section, (int)$USER->id);
+    if ($subdecision !== null) {
+        return $subdecision;
+    }
+
     $context = context_course::instance($section->course);
     if (!has_capability('moodle/course:manageactivities', $context)) {
         return false;

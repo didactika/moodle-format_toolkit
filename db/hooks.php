@@ -32,4 +32,9 @@ $callbacks = [
         'callback' => [\format_vle\hook\output\before_http_headers::class, 'restrict_section_user_course_pages'],
         'priority' => 900,
     ],
+    [
+        'hook'     => \core\hook\output\before_http_headers::class,
+        'callback' => [\format_vle\hook\output\before_http_headers::class, 'execute_subplugins'],
+        'priority' => 700,
+    ],
 ];
