@@ -1,0 +1,41 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Settings configuration for vlefeature_coursefilters.
+ *
+ * @package    vlefeature_coursefilters
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+if ($hassiteconfig) {
+    $managepage = new admin_externalpage(
+        'vlefeature_coursefilters',
+        get_string('course_modules_filters:course_filters', 'vlefeature_coursefilters'),
+        new moodle_url('/course/format/vle/feature/coursefilters/settings/manage.php'),
+        'moodle/site:config'
+    );
+
+    if ($ADMIN->locate('format_vle_category')) {
+        $ADMIN->add('format_vle_category', $managepage);
+    } else {
+        $ADMIN->add('formatsettings', $managepage);
+    }
+}

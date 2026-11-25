@@ -87,13 +87,7 @@ if ($hassiteconfig) {
     );
     $ADMIN->add('format_vle_category', $externalpage);
 
-    $externalpage = new admin_externalpage(
-        'format_vle_filters',
-        get_string('course_modules_filters:course_filters', 'format_vle'),
-        new moodle_url('/course/format/vle/settings/course_modules_filters/manage.php'),
-        'moodle/site:config'
-    );
-    $ADMIN->add('format_vle_category', $externalpage);
+
 
     $settings = null;
 }

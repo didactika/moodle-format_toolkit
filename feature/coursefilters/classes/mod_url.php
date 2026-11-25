@@ -1,8 +1,31 @@
 <?php
-namespace format_vle\course_filters;
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+namespace vlefeature_coursefilters;
 
 defined('MOODLE_INTERNAL') || die();
 
+/**
+ * Filter handler specialized for mod_url (URLs, videos, iframes, previews).
+ *
+ * @package    vlefeature_coursefilters
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class mod_url extends base_filter {
 
     /** @var array Cache to store the URLs of loaded courses and avoid duplicate queries */
@@ -13,29 +36,29 @@ class mod_url extends base_filter {
     }
 
     public static function add_form_fields(\MoodleQuickForm $mform): void {
-        $mform->addElement('header', 'url_options', get_string('course_modules_filters:url_options', 'format_vle'));
+        $mform->addElement('header', 'url_options', get_string('course_modules_filters:url_options', 'vlefeature_coursefilters'));
 
         $replaceoptions = [
-            'preview'      => get_string('course_modules_filters:type_preview', 'format_vle'),
-            'html'         => get_string('course_modules_filters:type_html', 'format_vle'),
-            'iframe'       => get_string('course_modules_filters:type_iframe_embed', 'format_vle'),
-            'replace_name' => get_string('course_modules_filters:type_replace_name', 'format_vle'),
+            'preview'      => get_string('course_modules_filters:type_preview', 'vlefeature_coursefilters'),
+            'html'         => get_string('course_modules_filters:type_html', 'vlefeature_coursefilters'),
+            'iframe'       => get_string('course_modules_filters:type_iframe_embed', 'vlefeature_coursefilters'),
+            'replace_name' => get_string('course_modules_filters:type_replace_name', 'vlefeature_coursefilters'),
         ];
-        $mform->addElement('select', 'url_replace_type', get_string('course_modules_filters:filter_replace_type', 'format_vle'), $replaceoptions);
+        $mform->addElement('select', 'url_replace_type', get_string('course_modules_filters:filter_replace_type', 'vlefeature_coursefilters'), $replaceoptions);
         $mform->setDefault('url_replace_type', 'preview');
 
-        $mform->addElement('advcheckbox', 'url_hide_name', get_string('course_modules_filters:hide_name', 'format_vle'));
+        $mform->addElement('advcheckbox', 'url_hide_name', get_string('course_modules_filters:hide_name', 'vlefeature_coursefilters'));
         $mform->setDefault('url_hide_name', 0);
 
         $alignoptions = [
             'left'   => get_string('left', 'core_editor'),
-            'center' => get_string('course_modules_filters:align_center', 'format_vle'),
+            'center' => get_string('course_modules_filters:align_center', 'vlefeature_coursefilters'),
             'right'  => get_string('right', 'core_editor'),
         ];
-        $mform->addElement('select', 'url_align', get_string('course_modules_filters:align', 'format_vle'), $alignoptions);
+        $mform->addElement('select', 'url_align', get_string('course_modules_filters:align', 'vlefeature_coursefilters'), $alignoptions);
         $mform->setDefault('url_align', 'center');
 
-        $mform->addElement('text', 'url_width', get_string('course_modules_filters:width', 'format_vle'));
+        $mform->addElement('text', 'url_width', get_string('course_modules_filters:width', 'vlefeature_coursefilters'));
         $mform->setType('url_width', PARAM_TEXT);
         $mform->setDefault('url_width', '100%');
     }
@@ -98,51 +121,57 @@ class mod_url extends base_filter {
                     if (@preg_match($regex, $mod->name)) {
                         $newname = preg_replace($regex, $html, $mod->name);
                     }
-
-                    if (class_exists('\format_vle\course_filters\generic')) {
-                        \format_vle\course_filters\generic::set_new_name($data, $mod, $newname);
-                    }
-
-                    if (method_exists($mod, 'set_name')) {
-                        $mod->set_name($newname);
-                    }
+                    generic::set_new_name($data, $mod, $newname);
                 }
 
                 if ($modify_desc) {
-                    if (isset($data->text) && @preg_match($regex, $data->text)) {
+                    if (isset($data->text)) {
                         $data->text = preg_replace($regex, $html, $data->text);
                     }
-                    if (isset($data->altcontent) && @preg_match($regex, $data->altcontent)) {
+                    if (isset($data->altcontent)) {
                         $data->altcontent = preg_replace($regex, $html, $data->altcontent);
                     }
                 }
 
                 $data->modulefilters = (object)[
-                    'content'         => '',
+                    'content' => '',
                     'is_replace_name' => true,
-                    'is_preview'      => false,
-                    'is_html'         => false,
-                    'is_iframe'       => false,
-                    'hide_name'       => !empty($urlopts['hide_name']),
-                    'width'           => '100%',
-                    'margin'          => '',
-                    'ignore_display'  => $ignore_display,
+                    'hide_name' => !empty($urlopts['hide_name']),
+                    'ignore_display' => $ignore_display
                 ];
+
                 return true;
             }
 
             $align = $urlopts['align'] ?? 'center';
-            $margin = ($align === 'left') ? 'margin-left: 0; margin-right: auto;' : (($align === 'right') ? 'margin-left: auto; margin-right: 0;' : 'margin-left: auto; margin-right: auto;');
+            $width = $urlopts['width'] ?? '100%';
+
+            $alignstyle = match($align) {
+                'left' => 'margin-right: auto; text-align: left;',
+                'right' => 'margin-left: auto; text-align: right;',
+                default => 'margin: 0 auto; text-align: center;'
+            };
+
+            $widthstyle = (is_numeric($width)) ? $width . 'px' : $width;
+
+            $output = \html_writer::start_div('vle-filter-container', [
+                'style' => "max-width: {$widthstyle}; width: 100%; {$alignstyle}"
+            ]);
+
+            if ($replacetype === 'iframe') {
+                $output .= \html_writer::start_div('embed-responsive embed-responsive-16by9 my-2');
+                $output .= $html;
+                $output .= \html_writer::end_div();
+            } else {
+                $output .= $html;
+            }
+
+            $output .= \html_writer::end_div();
 
             $data->modulefilters = (object)[
-                'content'    => $html,
-                'is_preview' => $replacetype === 'preview',
-                'is_html'    => $replacetype === 'html',
-                'is_iframe'  => $replacetype === 'iframe',
-                'hide_name'  => !empty($urlopts['hide_name']),
-                'width'      => $urlopts['width'] ?? '100%',
-                'margin'     => $margin,
-                'ignore_display' => $ignore_display,
+                'content' => $output,
+                'hide_name' => !empty($urlopts['hide_name']),
+                'ignore_display' => $ignore_display
             ];
 
             return true;

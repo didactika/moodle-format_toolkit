@@ -1,36 +1,85 @@
 <?php
-namespace format_vle\course_filters;
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+namespace vlefeature_coursefilters;
 
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * Manager for the unified management and organization of Course Filters.
+ * Manager for the unified management and execution of Course Filters.
  *
- * @package    format_vle
+ * @package    vlefeature_coursefilters
  * @copyright  2026 Didactika.org
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class manager {
 
-    /** @var array|null Static cache to avoid repeated requests during the same load */
+    /** @var array|null Static cache for all filters */
     protected static $allfilters = null;
+    /** @var array|null Static cache for active filters */
     protected static $activefilters = null;
+    /** @var string|null Cached table name */
+    protected static $tablename = null;
 
     /**
-     * Clears the caches (static and MUC).
-     * Must be called whenever a filter is modified, created, or deleted.
+     * Resolves the table name, supporting both vlefeature_coursefilters and format_vle_filters.
+     */
+    public static function get_table_name(): string {
+        global $DB;
+        if (self::$tablename !== null) {
+            return self::$tablename;
+        }
+
+        $dbman = $DB->get_manager();
+        if ($dbman->table_exists('vlefeature_coursefilters')) {
+            self::$tablename = 'vlefeature_coursefilters';
+        } else {
+            self::$tablename = 'format_vle_filters';
+        }
+
+        return self::$tablename;
+    }
+
+    /**
+     * Helper to get the cache instance.
+     */
+    protected static function get_cache(): \cache {
+        try {
+            return \cache::make('vlefeature_coursefilters', 'coursefilters');
+        } catch (\Exception $e) {
+            return \cache::make('format_vle', 'coursefilters');
+        }
+    }
+
+    /**
+     * Clears static and MUC caches.
      */
     public static function purge_caches(): void {
         self::$allfilters = null;
         self::$activefilters = null;
-        $cache = \cache::make('format_vle', 'coursefilters');
-        $cache->delete('all');
+        try {
+            self::get_cache()->delete('all');
+        } catch (\Exception $e) {
+            // Ignore if cache not yet initialized.
+        }
     }
 
     /**
-     * Retrieves all registered filters, sorted strictly by priority.
-     * Implements static caching, MUC caching, and JSON pre-processing.
+     * Retrieves all registered filters, sorted by priority.
      *
      * @return array
      */
@@ -39,12 +88,18 @@ class manager {
             return self::$allfilters;
         }
 
-        $cache = \cache::make('format_vle', 'coursefilters');
-        $filters = $cache->get('all');
+        $cache = self::get_cache();
+        $filters = false;
+        try {
+            $filters = $cache->get('all');
+        } catch (\Exception $e) {
+            $filters = false;
+        }
 
         if ($filters === false) {
             global $DB;
-            $filters = $DB->get_records('format_vle_filters', [], 'sortorder ASC, id ASC');
+            $table = self::get_table_name();
+            $filters = $DB->get_records($table, [], 'sortorder ASC, id ASC');
 
             foreach ($filters as $filter) {
                 $filter->target_modules_arr = json_decode($filter->target_modules ?? '', true) ?: [];
@@ -55,7 +110,11 @@ class manager {
                 $filter->compiled_pattern = '#' . str_replace('#', '\#', $pattern) . '#iu';
             }
 
-            $cache->set('all', $filters);
+            try {
+                $cache->set('all', $filters);
+            } catch (\Exception $e) {
+                // Ignore.
+            }
         }
 
         self::$allfilters = $filters;
@@ -64,7 +123,6 @@ class manager {
 
     /**
      * Retrieves only the active filters.
-     * It draws directly from get_all_filters to inherit its performance.
      *
      * @return array
      */
@@ -91,7 +149,7 @@ class manager {
      */
     public static function apply_highest_priority_filter(\stdClass &$data, \cm_info $mod): bool {
         $filters = self::get_active_filters();
-        $registeredhandlers = \format_vle\course_filters\base_filter::get_registered_handlers();
+        $registeredhandlers = base_filter::get_registered_handlers();
 
         foreach ($filters as $filter) {
             $targets = $filter->target_modules_arr;
@@ -109,7 +167,7 @@ class manager {
                 }
             }
 
-            if (!$applied && \format_vle\course_filters\generic::apply_rule($data, $mod, $filter)) {
+            if (!$applied && generic::apply_rule($data, $mod, $filter)) {
                 $applied = true;
             }
 
@@ -175,7 +233,6 @@ class manager {
         return false;
     }
 
-
     /**
      * Toggles the enabled/disabled state of a filter.
      *
@@ -183,9 +240,10 @@ class manager {
      */
     public static function toggle_filter_status(int $id): void {
         global $DB;
-        $filter = $DB->get_record('format_vle_filters', ['id' => $id], 'id, status', MUST_EXIST);
+        $table = self::get_table_name();
+        $filter = $DB->get_record($table, ['id' => $id], 'id, status', MUST_EXIST);
         $filter->status = $filter->status ? 0 : 1;
-        $DB->update_record('format_vle_filters', $filter);
+        $DB->update_record($table, $filter);
 
         self::purge_caches();
     }
@@ -197,19 +255,21 @@ class manager {
      */
     public static function delete_filter(int $id): void {
         global $DB;
-        $DB->delete_records('format_vle_filters', ['id' => $id]);
+        $table = self::get_table_name();
+        $DB->delete_records($table, ['id' => $id]);
 
         self::purge_caches();
     }
 
     /**
-     * Shifts the hierarchy of a filter by recalculating and normalizing the numerical order.
+     * Shifts the hierarchy of a filter by recalculating numerical order.
      *
      * @param int $id
-     * @param string $direction ('moveup' o 'movedown')
+     * @param string $direction ('moveup' or 'movedown')
      */
     public static function move_filter_priority(int $id, string $direction): void {
         global $DB;
+        $table = self::get_table_name();
         $filters = self::get_all_filters();
         $sequence = array_keys($filters);
         $pos = array_search($id, $sequence);
@@ -234,8 +294,8 @@ class manager {
             $update_current = (object)['id' => $current->id, 'sortorder' => $current->sortorder];
             $update_swap = (object)['id' => $swap->id, 'sortorder' => $swap->sortorder];
 
-            $DB->update_record('format_vle_filters', $update_current);
-            $DB->update_record('format_vle_filters', $update_swap);
+            $DB->update_record($table, $update_current);
+            $DB->update_record($table, $update_swap);
 
             self::purge_caches();
         }

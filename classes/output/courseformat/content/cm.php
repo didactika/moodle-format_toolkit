@@ -69,10 +69,6 @@ class cm extends cm_base {
 
         $data->modulefilters = new \stdClass();
 
-        if (get_config('format_vle', 'enable_course_filters')) {
-            \format_vle\course_filters\manager::apply_highest_priority_filter($data, $this->mod);
-        }
-
         \format_vle\feature_manager::extend_cm_data($data, $this->mod);
 
         return $data;
