@@ -19,7 +19,7 @@
  *
  * @package    format_vle
  * @copyright  2026 Didactika.org
- * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @author     Maikol Toyo <maikoladriantoyoroque@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
