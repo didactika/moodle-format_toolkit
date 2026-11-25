@@ -26,6 +26,7 @@ namespace format_vle\output\courseformat;
 require_once(__DIR__ . "/format_vle_named_templatable.php");
 require_once(__DIR__ . "/../interfaces/format_vle_export_templatable.php");
 
+use format_vle\output\courseformat\format_vle_named_templatable;
 use format_vle\output\interfaces\format_vle_export_templatable;
 use stdClass;
 use core_courseformat\output\local\content as content_base;

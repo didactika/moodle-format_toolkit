@@ -28,7 +28,7 @@ use renderer_base;
 use core_courseformat\base as course_format;
 use core_courseformat\output\local\content\section as section_base;
 use stdClass;
-use context_course;
+use context_course;use function format_vle\output\courseformat\content\format_vle_has_custom_permission;
 
 /**
  * Base class to render a course section.

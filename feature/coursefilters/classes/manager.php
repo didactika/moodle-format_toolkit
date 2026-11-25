@@ -16,6 +16,9 @@
 
 namespace vlefeature_coursefilters;
 
+use vlefeature_coursefilters\base_filter;
+use vlefeature_coursefilters\generic;
+
 defined('MOODLE_INTERNAL') || die();
 
 /**

@@ -1,45 +1,28 @@
 <?php
-require_once(__DIR__ . '/../../../../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
-global $DB, $PAGE, $OUTPUT;
-admin_externalpage_setup('format_vle_course_sections_management');
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('course_sections_management:title', 'format_vle'));
+/**
+ * Backward compatibility redirect to vlefeature_sectionroles course sections management page.
+ *
+ * @package    format_vle
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 
-$sql = "
-    SELECT c.id, c.fullname, COUNT(cs.id) AS numsections
-      FROM {course} c
- LEFT JOIN {course_sections} cs ON cs.course = c.id
-     WHERE c.format = :format
-  GROUP BY c.id, c.fullname
-  ORDER BY c.fullname
-";
+require_once(__DIR__ . '/../../../../config.php');
 
-$courses = $DB->get_records_sql($sql, ['format' => 'vle']);
-
-
-$data = [
-    'courses' => array_values(array_map(function($c) {
-        return [
-            'id' => $c->id,
-            'name' => format_string($c->fullname),
-            'numsections' => $c->numsections
-        ];
-    }, $courses)),
-    'rolesurl' => (new moodle_url(
-        '/course/format/vle/settings/course_sections_management/section_management_roles_selection.php'
-        ))->out(false),
-];
-
-$PAGE->requires->js_call_amd(
-    'format_vle/settings/course_sections_management',
-    'init'
-);
-
-echo $OUTPUT->render_from_template(
-    'format_vle/settings/course_sections_management/main',
-    $data
-);
-
-echo $OUTPUT->footer();
+redirect(new \moodle_url('/course/format/vle/feature/sectionroles/settings/course_sections_management.php'));

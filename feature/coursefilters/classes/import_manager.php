@@ -16,6 +16,8 @@
 
 namespace vlefeature_coursefilters;
 
+use vlefeature_coursefilters\manager;
+
 defined('MOODLE_INTERNAL') || die();
 
 /**
@@ -37,7 +39,7 @@ class import_manager {
         $files = $fs->get_area_files($context->id, 'user', 'draft', $draftitemid, '', false);
 
         if (empty($files)) {
-            $results['errors'][] = get_string('course_modules_filters:no_file_uploaded', 'vlefeature_coursefilters');
+            $results['errors'][] = get_string('course_modules_filters:no_file_uploaded', 'format_vle');
             return $results;
         }
 
@@ -161,7 +163,7 @@ class import_manager {
         }
 
         if (empty($data)) {
-            $results['errors'][] = get_string('course_modules_filters:invalid_yaml_file', 'vlefeature_coursefilters');
+            $results['errors'][] = get_string('course_modules_filters:invalid_yaml_file', 'format_vle');
             return $results;
         }
 
@@ -171,7 +173,7 @@ class import_manager {
             $itemnum = $index + 1;
 
             if (empty($item['name']) || empty($item['match_pattern']) || empty($item['template'])) {
-                $results['errors'][] = get_string('course_modules_filters:item_missing_required_fields', 'vlefeature_coursefilters', $itemnum);
+                $results['errors'][] = get_string('course_modules_filters:item_missing_required_fields', 'format_vle', $itemnum);
                 continue;
             }
 

@@ -16,6 +16,7 @@
 
 require_once(__DIR__ . '/../../../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
+require_once($CFG->dirroot . '/course/format/vle/lib.php');
 
 $id = optional_param('id', 0, PARAM_INT);
 admin_externalpage_setup('vlefeature_coursefilters');
@@ -51,9 +52,9 @@ if ($id) {
     }
 
     $mform->set_data($rule);
-    $pagetitle = get_string('course_modules_filters:editfilter', 'vlefeature_coursefilters');
+    $pagetitle = get_string('course_modules_filters:editfilter', 'format_vle');
 } else {
-    $pagetitle = get_string('course_modules_filters:addnewfilter', 'vlefeature_coursefilters');
+    $pagetitle = get_string('course_modules_filters:addnewfilter', 'format_vle');
 }
 
 if ($data = $mform->get_data()) {
@@ -62,12 +63,12 @@ if ($data = $mform->get_data()) {
 
     if (!empty($data->id)) {
         $DB->update_record($table, $data);
-        $notification = get_string('course_modules_filters:filtersaved', 'vlefeature_coursefilters');
+        $notification = get_string('course_modules_filters:filtersaved', 'format_vle');
     } else {
         $data->timecreated = $currenttime;
         $data->sortorder = $DB->count_records($table);
         $DB->insert_record($table, $data);
-        $notification = get_string('course_modules_filters:filteradded', 'vlefeature_coursefilters');
+        $notification = get_string('course_modules_filters:filteradded', 'format_vle');
     }
 
     \vlefeature_coursefilters\manager::purge_caches();

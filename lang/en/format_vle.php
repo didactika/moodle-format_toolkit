@@ -137,6 +137,9 @@ $string['course_modules_filters:filtersaved'] = 'The filter has been saved succe
 $string['course_modules_filters:filteradded'] = 'New filter added successfully.';
 $string['course_modules_filters:filterdeleted'] = 'The filter has been deleted successfully.';
 $string['course_modules_filters:nofilters'] = 'No filters have been configured yet. Click "Add new filter" to get started.';
+$string['course_modules_filters:no_file_uploaded'] = 'No file was uploaded.';
+$string['course_modules_filters:invalid_yaml_file'] = 'The uploaded file does not contain valid YAML or JSON data.';
+$string['course_modules_filters:item_missing_required_fields'] = 'Item #{$a} is missing required fields (name, match_pattern, or template).';
 
 $string['vle:bulkedit'] = 'Enable bulkactions on course format vle';
 $string['vle:edit_selected_sections'] = 'Enable to add or edit activities in the indicated sections.';

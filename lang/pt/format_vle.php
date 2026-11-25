@@ -147,3 +147,6 @@ $string['course_modules_filters:filtersaved'] = 'O filtro foi guardado com suces
 $string['course_modules_filters:filteradded'] = 'Novo filtro adicionado com sucesso.';
 $string['course_modules_filters:filterdeleted'] = 'O filtro foi eliminado com sucesso.';
 $string['course_modules_filters:nofilters'] = 'Ainda não existem filtros configurados. Clique em "Adicionar novo filtro" para começar.';
+$string['course_modules_filters:no_file_uploaded'] = 'Nenhum arquivo foi enviado.';
+$string['course_modules_filters:invalid_yaml_file'] = 'O arquivo enviado não contém dados YAML ou JSON válidos.';
+$string['course_modules_filters:item_missing_required_fields'] = 'O item #{$a} não contém campos obrigatórios (nome, match_pattern ou modelo).';

@@ -34,7 +34,6 @@ use moodle_url;
 use renderable;
 use templatable;
 use renderer_base;
-use format_vle\output\courseformat\content\section\role_selector_items as role_selector_items;
 
 /**
  * Base class to render a course section menu.
@@ -64,7 +63,7 @@ class controlmenu extends controlmenu_base {
     }
 
     /**
-     * We override this method to manually inject the subpanel
+     * We override this method to allow subplugins to inject controls
      * after the core has processed the standard controls.
      */
     public function get_action_menu(\renderer_base $output): ?action_menu {
@@ -74,69 +73,8 @@ class controlmenu extends controlmenu_base {
             return null;
         }
 
-        $coursecontext = \context_course::instance($this->section->course);
-        if (has_capability('format/vle:edit_selected_sections', $coursecontext) || is_siteadmin()) {
-
-            $rolespanel = $this->get_edit_roles_subpanel();
-
-            $menu->add($rolespanel);
-        }
+        \format_vle\feature_manager::extend_section_control_menu($menu, $this->section, $this->format);
 
         return $menu;
-    }
-
-    protected function get_section_roles_data(): array {
-        global $DB;
-
-        $section = $this->section;
-        $context = $this->format->get_context();
-        $rolesdata = [];
-
-        $activos = $DB->get_fieldset_select(
-            'format_vle_section_roles',
-            'roleid',
-            'sectionid = ?',
-            [$section->id]
-        );
-
-        $validroleids = get_roles_for_contextlevels(CONTEXT_COURSE);
-        $allroles = get_all_roles();
-
-        foreach ($allroles as $role) {
-            if (!in_array($role->id, $validroleids)) {
-                continue;
-            }
-
-            if (!$DB->record_exists('role_capabilities', [
-                'roleid' => $role->id,
-                'capability' => 'moodle/course:manageactivities',
-                'permission' => CAP_ALLOW
-            ])) {
-                continue;
-            }
-
-            $rolesdata[] = [
-                'id' => $role->id,
-                'name' => role_get_name($role, $context),
-                'checked' => in_array($role->id, $activos),
-            ];
-        }
-
-        return $rolesdata;
-    }
-
-    /**
-     * Creates a subpanel containing a list of options.
-     */
-    protected function get_edit_roles_subpanel(): subpanel {
-        $rolesdata = $this->get_section_roles_data();
-        $renderable_items = new role_selector_items($rolesdata, $this->section);
-
-        return new subpanel(
-            get_string('editsectionroles', 'format_vle'),
-            $renderable_items,
-            ['class' => 'dropdown-item dropdown-toggle'],
-            new pix_icon('i/user', '')
-        );
     }
 }

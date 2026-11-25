@@ -16,6 +16,7 @@
 
 require_once(__DIR__ . '/../../../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
+require_once($CFG->dirroot . '/course/format/vle/lib.php');
 
 admin_externalpage_setup('vlefeature_coursefilters');
 
@@ -32,7 +33,7 @@ if ($action) {
 
     if ($action === 'delete' && $id) {
         manager::delete_filter($id);
-        redirect($manageurl, get_string('course_modules_filters:filterdeleted', 'vlefeature_coursefilters'), null, \core\output\notification::NOTIFY_SUCCESS);
+        redirect($manageurl, get_string('course_modules_filters:filterdeleted', 'format_vle'), null, \core\output\notification::NOTIFY_SUCCESS);
     } elseif ($action === 'toggle' && $id) {
         manager::toggle_filter_status($id);
         redirect($manageurl, get_string('changessaved'), null, \core\output\notification::NOTIFY_SUCCESS);
@@ -68,10 +69,10 @@ $importurl    = new moodle_url('/course/format/vle/feature/coursefilters/setting
 $exportallurl = new moodle_url('/course/format/vle/feature/coursefilters/settings/export.php', ['all' => 1, 'sesskey' => sesskey()]);
 
 echo html_writer::start_div('d-flex justify-content-between align-items-center mb-3');
-echo $OUTPUT->heading(get_string('course_modules_filters:course_filters', 'vlefeature_coursefilters'), 2, 'mb-0');
+echo $OUTPUT->heading(get_string('course_modules_filters:course_filters', 'format_vle'), 2, 'mb-0');
 
 $import_content    = html_writer::tag('i', '', ['class' => 'fa fa-upload mr-2']) . get_string('import');
-$exportall_content = html_writer::tag('i', '', ['class' => 'fa fa-file-archive-o mr-2']) . get_string('course_modules_filters:export_all', 'vlefeature_coursefilters');
+$exportall_content = html_writer::tag('i', '', ['class' => 'fa fa-file-archive-o mr-2']) . get_string('course_modules_filters:export_all', 'format_vle');
 
 echo html_writer::div(
     html_writer::link($importurl, $import_content, ['class' => 'btn btn-primary mr-2']) .
@@ -84,25 +85,25 @@ if ($enabled === false) {
     $enabled = get_config('format_vle', 'enable_course_filters');
 }
 if (!$enabled) {
-    echo $OUTPUT->notification(get_string('course_modules_filters:filter_disabled_warning', 'vlefeature_coursefilters'), \core\output\notification::NOTIFY_WARNING);
+    echo $OUTPUT->notification(get_string('course_modules_filters:filter_disabled_warning', 'format_vle'), \core\output\notification::NOTIFY_WARNING);
 }
 
-echo html_writer::tag('p', get_string('course_modules_filters:filter_management_desc', 'vlefeature_coursefilters'), ['class' => 'text-muted mb-4']);
+echo html_writer::tag('p', get_string('course_modules_filters:filter_management_desc', 'format_vle'), ['class' => 'text-muted mb-4']);
 
 $filters = manager::get_all_filters();
 
 if (empty($filters)) {
-    echo $OUTPUT->notification(get_string('course_modules_filters:nofilters', 'vlefeature_coursefilters'), 'info', false);
+    echo $OUTPUT->notification(get_string('course_modules_filters:nofilters', 'format_vle'), 'info', false);
 } else {
     echo html_writer::start_tag('form', ['method' => 'post', 'action' => $manageurl, 'id' => 'filters-manage-form']);
     echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
 
-    $confirmbulkmsg = addslashes_js(get_string('course_modules_filters:deletecheckbulk', 'vlefeature_coursefilters'));
+    $confirmbulkmsg = addslashes_js(get_string('course_modules_filters:deletecheckbulk', 'format_vle'));
 
     echo html_writer::start_div('mb-3', ['id' => 'bulk-actions-wrapper']);
     echo html_writer::start_div('d-none align-items-center', ['id' => 'bulk-actions-container']);
 
-    echo html_writer::tag('span', get_string('course_modules_filters:selected_count', 'vlefeature_coursefilters', 0), ['class' => 'font-weight-bold mr-3', 'id' => 'bulk-count-display']);
+    echo html_writer::tag('span', get_string('course_modules_filters:selected_count', 'format_vle', 0), ['class' => 'font-weight-bold mr-3', 'id' => 'bulk-count-display']);
 
     echo html_writer::tag('button', $OUTPUT->pix_icon('t/show', '', 'moodle', ['class' => 'text-white mr-1']) . get_string('enable'), ['type' => 'submit', 'name' => 'action', 'value' => 'bulk_enable', 'id' => 'bulk-enable-btn', 'class' => 'btn btn-sm btn-info text-white mr-2 d-none align-items-center']);
 
@@ -119,9 +120,9 @@ if (empty($filters)) {
     $table->attributes['class'] = 'admintable generaltable';
     $table->head = [
         html_writer::empty_tag('input', ['type' => 'checkbox', 'id' => 'select-all-filters']),
-        get_string('course_modules_filters:filter_name', 'vlefeature_coursefilters'),
-        get_string('course_modules_filters:target_modules', 'vlefeature_coursefilters'),
-        get_string('course_modules_filters:filter_match_pattern', 'vlefeature_coursefilters'),
+        get_string('course_modules_filters:filter_name', 'format_vle'),
+        get_string('course_modules_filters:target_modules', 'format_vle'),
+        get_string('course_modules_filters:filter_match_pattern', 'format_vle'),
         get_string('actions')
     ];
 
@@ -166,7 +167,7 @@ if (empty($filters)) {
     echo html_writer::table($table);
     echo html_writer::end_tag('form');
 
-    $strselectedtemplate = addslashes_js(get_string('course_modules_filters:selected_count', 'vlefeature_coursefilters', '{$a}'));
+    $strselectedtemplate = addslashes_js(get_string('course_modules_filters:selected_count', 'format_vle', '{$a}'));
 
     echo html_writer::tag('script', "
         document.getElementById('filters-manage-form').addEventListener('change', e => {
@@ -186,7 +187,7 @@ if (empty($filters)) {
 }
 
 echo html_writer::div(
-    html_writer::link($addurl, get_string('course_modules_filters:addnewfilter', 'vlefeature_coursefilters'), ['class' => 'btn btn-primary']),
+    html_writer::link($addurl, get_string('course_modules_filters:addnewfilter', 'format_vle'), ['class' => 'btn btn-primary']),
     'mt-3 mb-4'
 );
 

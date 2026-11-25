@@ -61,6 +61,15 @@ abstract class feature_base {
     public function extend_content_data(stdClass &$data): void {}
 
     /**
+     * Allows subplugins to add items or subpanels to the section control menu.
+     *
+     * @param \action_menu $menu The section action menu.
+     * @param section_info $section The course section object.
+     * @param \core_courseformat\base $format The course format instance.
+     */
+    public function extend_section_control_menu(\action_menu $menu, section_info $section, \core_courseformat\base $format): void {}
+
+    /**
      * Allows subplugins to execute logic before HTTP headers are sent (e.g. early redirects, body classes).
      */
     public function before_http_headers(): void {}

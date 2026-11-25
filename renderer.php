@@ -56,5 +56,4 @@ if (
             redirect($fullurl);
         }
     }
-    
 }

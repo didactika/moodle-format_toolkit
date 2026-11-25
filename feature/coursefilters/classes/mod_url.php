@@ -16,6 +16,9 @@
 
 namespace vlefeature_coursefilters;
 
+use vlefeature_coursefilters\base_filter;
+use vlefeature_coursefilters\generic;
+
 defined('MOODLE_INTERNAL') || die();
 
 /**
@@ -36,29 +39,29 @@ class mod_url extends base_filter {
     }
 
     public static function add_form_fields(\MoodleQuickForm $mform): void {
-        $mform->addElement('header', 'url_options', get_string('course_modules_filters:url_options', 'vlefeature_coursefilters'));
+        $mform->addElement('header', 'url_options', get_string('course_modules_filters:url_options', 'format_vle'));
 
         $replaceoptions = [
-            'preview'      => get_string('course_modules_filters:type_preview', 'vlefeature_coursefilters'),
-            'html'         => get_string('course_modules_filters:type_html', 'vlefeature_coursefilters'),
-            'iframe'       => get_string('course_modules_filters:type_iframe_embed', 'vlefeature_coursefilters'),
-            'replace_name' => get_string('course_modules_filters:type_replace_name', 'vlefeature_coursefilters'),
+            'preview'      => get_string('course_modules_filters:type_preview', 'format_vle'),
+            'html'         => get_string('course_modules_filters:type_html', 'format_vle'),
+            'iframe'       => get_string('course_modules_filters:type_iframe_embed', 'format_vle'),
+            'replace_name' => get_string('course_modules_filters:type_replace_name', 'format_vle'),
         ];
-        $mform->addElement('select', 'url_replace_type', get_string('course_modules_filters:filter_replace_type', 'vlefeature_coursefilters'), $replaceoptions);
+        $mform->addElement('select', 'url_replace_type', get_string('course_modules_filters:filter_replace_type', 'format_vle'), $replaceoptions);
         $mform->setDefault('url_replace_type', 'preview');
 
-        $mform->addElement('advcheckbox', 'url_hide_name', get_string('course_modules_filters:hide_name', 'vlefeature_coursefilters'));
+        $mform->addElement('advcheckbox', 'url_hide_name', get_string('course_modules_filters:hide_name', 'format_vle'));
         $mform->setDefault('url_hide_name', 0);
 
         $alignoptions = [
             'left'   => get_string('left', 'core_editor'),
-            'center' => get_string('course_modules_filters:align_center', 'vlefeature_coursefilters'),
+            'center' => get_string('course_modules_filters:align_center', 'format_vle'),
             'right'  => get_string('right', 'core_editor'),
         ];
-        $mform->addElement('select', 'url_align', get_string('course_modules_filters:align', 'vlefeature_coursefilters'), $alignoptions);
+        $mform->addElement('select', 'url_align', get_string('course_modules_filters:align', 'format_vle'), $alignoptions);
         $mform->setDefault('url_align', 'center');
 
-        $mform->addElement('text', 'url_width', get_string('course_modules_filters:width', 'vlefeature_coursefilters'));
+        $mform->addElement('text', 'url_width', get_string('course_modules_filters:width', 'format_vle'));
         $mform->setType('url_width', PARAM_TEXT);
         $mform->setDefault('url_width', '100%');
     }

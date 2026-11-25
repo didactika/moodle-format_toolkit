@@ -16,6 +16,7 @@
 
 require_once(__DIR__ . '/../../../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
+require_once($CFG->dirroot . '/course/format/vle/lib.php');
 
 admin_externalpage_setup('vlefeature_coursefilters');
 
@@ -39,7 +40,7 @@ if ($form->is_cancelled()) {
             \core\notification::error($err);
         }
     } else {
-        $msg = get_string('course_modules_filters:import_success', 'vlefeature_coursefilters', [
+        $msg = get_string('course_modules_filters:import_success', 'format_vle', [
             'imported' => $results['imported'],
             'skipped'  => $results['skipped']
         ]);
@@ -51,7 +52,7 @@ if ($form->is_cancelled()) {
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('course_modules_filters:import_filters', 'vlefeature_coursefilters'));
+echo $OUTPUT->heading(get_string('course_modules_filters:import_filters', 'format_vle'));
 
 $form->display();
 

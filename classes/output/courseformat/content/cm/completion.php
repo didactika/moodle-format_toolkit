@@ -26,7 +26,7 @@ use core\output\local\dropdown\dialog as dropdown_dialog;
 use core_completion\cm_completion_details;
 use core_courseformat\base as course_format;
 use core_courseformat\output\local\courseformat_named_templatable;
-use core_courseformat\output\local\content\cm\completion as completion_base;
+use core_courseformat\output\local\content\cm\completion as completion_base;use function format_vle\output\courseformat\content\cm\format_vle_has_custom_permission;
 
 /**
  * Base class to render course module completion.

@@ -26,9 +26,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($hassiteconfig) {
+    $strtitle = get_string('course_modules_filters:course_filters', 'format_vle');
+
     $managepage = new admin_externalpage(
         'vlefeature_coursefilters',
-        get_string('course_modules_filters:course_filters', 'vlefeature_coursefilters'),
+        $strtitle,
         new moodle_url('/course/format/vle/feature/coursefilters/settings/manage.php'),
         'moodle/site:config'
     );
@@ -38,4 +40,13 @@ if ($hassiteconfig) {
     } else {
         $ADMIN->add('formatsettings', $managepage);
     }
+
+    // Legacy alias for bookmarks or cached navigation.
+    $ADMIN->add('format_vle_category', new admin_externalpage(
+        'format_vle_filters',
+        $strtitle,
+        new moodle_url('/course/format/vle/feature/coursefilters/settings/manage.php'),
+        'moodle/site:config',
+        true
+    ));
 }

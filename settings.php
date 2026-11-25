@@ -69,25 +69,20 @@ if ($hassiteconfig) {
 
         $settings->add($page);
     }
-    $ADMIN->add('format_vle_category', $settings);
+    if (isset($settings) && $settings) {
+        $ADMIN->add('format_vle_category', $settings);
+    }
 
-    $externalpage = new admin_externalpage(
-        'format_vle_massive_section_permissions',
-        get_string('settingpage:massive_section_permissions', 'format_vle'),
-        new moodle_url('/course/format/vle/settings/massive_section_permissions/massive_section_permissions.php'),
-        'moodle/site:config'
-    );
-    $ADMIN->add('format_vle_category', $externalpage);
+    require_once(__DIR__ . '/classes/feature_base.php');
+    require_once(__DIR__ . '/classes/feature_manager.php');
+    \format_vle\feature_manager::register_autoloader();
 
-    $externalpage = new admin_externalpage(
-        'format_vle_course_sections_management',
-        get_string('settingpage:course_sections_management', 'format_vle'),
-        new moodle_url('/course/format/vle/settings/course_sections_management/course_sections_management.php'),
-        'moodle/site:config'
-    );
-    $ADMIN->add('format_vle_category', $externalpage);
-
-
+    foreach (\format_vle\feature_manager::get_feature_list() as $featurename => $featuredir) {
+        $settingsfile = "$featuredir/settings.php";
+        if (file_exists($settingsfile)) {
+            include($settingsfile);
+        }
+    }
 
     $settings = null;
 }

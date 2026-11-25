@@ -1,0 +1,86 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+namespace vlefeature_sectionroles;
+
+use format_vle\feature_base;
+use vlefeature_sectionroles\sectionroles_manager;
+use vlefeature_sectionroles\sectionroles_security;
+use section_info;
+use stdClass;
+use action_menu;
+use core_courseformat\base as course_format;
+use core\output\local\action_menu\subpanel;
+use pix_icon;
+
+defined('MOODLE_INTERNAL') || die();
+
+/**
+ * Main feature class for vlefeature_sectionroles subplugin.
+ *
+ * @package    vlefeature_sectionroles
+ * @copyright  2026 Didactika.org
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class feature extends feature_base {
+
+    /**
+     * Determines whether the user has custom permission on the section.
+     *
+     * @param section_info|stdClass $section The section object.
+     * @param int $userid The user ID being evaluated.
+     * @return bool|null True/False or null to abstain.
+     */
+    public function check_section_permission(section_info|stdClass $section, int $userid): ?bool {
+        return sectionroles_manager::has_custom_permission($section, $userid);
+    }
+
+    /**
+     * Injects the section role editor subpanel into the section control action menu.
+     *
+     * @param action_menu $menu The section action menu.
+     * @param section_info $section The section object.
+     * @param course_format $format The course format instance.
+     */
+    public function extend_section_control_menu(action_menu $menu, section_info $section, course_format $format): void {
+        $context = $format->get_context();
+
+        if (has_capability('vlefeature/sectionroles:edit_selected_sections', $context)
+            || has_capability('format/vle:edit_selected_sections', $context)
+            || is_siteadmin()) {
+
+            $rolesdata = sectionroles_manager::get_section_roles_data($section, $context);
+            $renderable = new \format_vle\output\courseformat\content\section\role_selector_items($rolesdata, $section);
+
+            $rolespanel = new subpanel(
+                get_string('editsectionroles', 'format_vle'),
+                $renderable,
+                ['class' => 'dropdown-item dropdown-toggle'],
+                new pix_icon('i/user', '')
+            );
+
+            $menu->add($rolespanel);
+        }
+    }
+
+    /**
+     * Executes security checks and body classes before HTTP headers are sent.
+     */
+    public function before_http_headers(): void {
+        sectionroles_security::run_all();
+    }
+}

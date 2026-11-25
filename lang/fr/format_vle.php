@@ -136,6 +136,9 @@ $string['course_modules_filters:filtersaved'] = 'Le filtre a été enregistré a
 $string['course_modules_filters:filteradded'] = 'Nouveau filtre ajouté avec succès.';
 $string['course_modules_filters:filterdeleted'] = 'Le filtre a été supprimé avec succès.';
 $string['course_modules_filters:nofilters'] = 'Aucun filtre n\'a encore été configuré. Cliquez sur "Ajouter un nouveau filtre" pour commencer.';
+$string['course_modules_filters:no_file_uploaded'] = 'Aucun fichier n\'a été téléversé.';
+$string['course_modules_filters:invalid_yaml_file'] = 'Le fichier téléversé ne contient pas de données YAML ou JSON valides.';
+$string['course_modules_filters:item_missing_required_fields'] = 'L\'élément #{$a} manque de champs obligatoires (nom, match_pattern ou modèle).';
 
 $string['section_management_roles_selection:back_to_menu'] = 'Retour au menu des sections';
 $string['vle:bulkedit'] = 'Activer les actions groupées sur le format de cours vle';

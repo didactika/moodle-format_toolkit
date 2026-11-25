@@ -35,7 +35,8 @@ defined('MOODLE_INTERNAL') || die();
  * @copyright 2017 Marina Glancy
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class restore_format_vle_plugin extends restore_format_plugin {
+class restore_format_vle_plugin extends restore_format_plugin
+{
 
     /** @var int */
     protected $originalnumsections = 0;
@@ -46,7 +47,8 @@ class restore_format_vle_plugin extends restore_format_plugin {
      *
      * @return bool
      */
-    protected function need_restore_numsections() {
+    protected function need_restore_numsections()
+    {
         $backupinfo = $this->step->get_task()->get_info();
         $backuprelease = $backupinfo->backup_release; // The major version: 2.9, 3.0, 3.10...
         return version_compare($backuprelease, '3.3', '<');
@@ -57,14 +59,15 @@ class restore_format_vle_plugin extends restore_format_plugin {
      *
      * @return restore_path_element[]
      */
-    public function define_course_plugin_structure() {
+    public function define_course_plugin_structure()
+    {
         global $DB;
 
         // Since this method is executed before the restore we can do some pre-checks here.
         // In case of merging backup into existing course find the current number of sections.
         $target = $this->step->get_task()->get_target();
         if (($target == backup::TARGET_CURRENT_ADDING || $target == backup::TARGET_EXISTING_ADDING) &&
-                $this->need_restore_numsections()) {
+            $this->need_restore_numsections()) {
             $maxsection = $DB->get_field_sql(
                 'SELECT max(section) FROM {course_sections} WHERE course = ?',
                 [$this->step->get_task()->get_courseid()]);
@@ -80,7 +83,8 @@ class restore_format_vle_plugin extends restore_format_plugin {
      *
      * @return void
      */
-    public function process_dummy_course() {
+    public function process_dummy_course()
+    {
 
     }
 
@@ -91,7 +95,8 @@ class restore_format_vle_plugin extends restore_format_plugin {
      *
      * @return void
      */
-    public function after_restore_course() {
+    public function after_restore_course()
+    {
         global $DB;
 
         if (!$this->need_restore_numsections()) {

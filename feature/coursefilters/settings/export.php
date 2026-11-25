@@ -16,6 +16,7 @@
 
 require_once(__DIR__ . '/../../../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
+require_once($CFG->dirroot . '/course/format/vle/lib.php');
 
 admin_externalpage_setup('vlefeature_coursefilters');
 require_sesskey();
@@ -39,5 +40,5 @@ if ($id) {
 if ($result) {
     send_temp_file($result['path'], $result['name']);
 } else {
-    redirect(new moodle_url('/course/format/vle/feature/coursefilters/settings/manage.php'), get_string('course_modules_filters:nofilters', 'vlefeature_coursefilters'), null, \core\output\notification::NOTIFY_WARNING);
+    redirect(new moodle_url('/course/format/vle/feature/coursefilters/settings/manage.php'), get_string('course_modules_filters:nofilters', 'format_vle'), null, \core\output\notification::NOTIFY_WARNING);
 }

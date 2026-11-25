@@ -16,7 +16,7 @@
 
 namespace format_vle\output\courseformat;
 
-use stdClass;
+use format_vle\output\courseformat\renderer_base;use stdClass;
 
 /**
  * Base templatable class for courseformat templateables which are typically overridden by course formats.

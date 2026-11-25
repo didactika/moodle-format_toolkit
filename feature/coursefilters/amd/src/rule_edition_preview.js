@@ -26,10 +26,10 @@ export const init = () => {
         }
 
         const stringRequests = [
-            { key: 'course_modules_filters:test_waiting', component: 'vlefeature_coursefilters' },
-            { key: 'course_modules_filters:test_success', component: 'vlefeature_coursefilters' },
-            { key: 'course_modules_filters:test_nomatch', component: 'vlefeature_coursefilters' },
-            { key: 'course_modules_filters:test_error', component: 'vlefeature_coursefilters' }
+            { key: 'course_modules_filters:test_waiting', component: 'format_vle' },
+            { key: 'course_modules_filters:test_success', component: 'format_vle' },
+            { key: 'course_modules_filters:test_nomatch', component: 'format_vle' },
+            { key: 'course_modules_filters:test_error', component: 'format_vle' }
         ];
 
         get_strings(stringRequests).then(([strWaiting, strSuccess, strNomatch, strError]) => {

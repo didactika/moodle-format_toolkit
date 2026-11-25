@@ -16,6 +16,7 @@
 
 namespace format_vle;
 
+use format_vle\feature_base;
 use core_component;
 use stdClass;
 use cm_info;
@@ -44,6 +45,60 @@ class feature_manager {
     }
 
     /**
+     * Registers a PSR-4 autoloader for subplugins (vlefeature_*).
+     */
+    public static function register_autoloader(): void {
+        static $registered = false;
+        if ($registered) {
+            return;
+        }
+        $registered = true;
+
+        spl_autoload_register(function (string $classname): void {
+            if (strpos($classname, 'vlefeature_') !== 0) {
+                return;
+            }
+            global $CFG;
+            $parts = explode('\\', $classname);
+            $component = array_shift($parts);
+            $feature = substr($component, strlen('vlefeature_'));
+            $subpath = implode('/', $parts);
+            $file = $CFG->dirroot . '/course/format/vle/feature/' . $feature . '/classes/' . $subpath . '.php';
+            if (file_exists($file)) {
+                require_once($file);
+            }
+        });
+    }
+
+    /**
+     * Discovers all feature directories under course/format/vle/feature/.
+     *
+     * @return array Array of [feature_name => full_directory_path].
+     */
+    public static function get_feature_list(): array {
+        global $CFG;
+
+        if (class_exists('core_component')) {
+            $plugins = core_component::get_plugin_list('vlefeature');
+            if (!empty($plugins)) {
+                return $plugins;
+            }
+        }
+
+        $featuresdir = $CFG->dirroot . '/course/format/vle/feature';
+        $discovered = [];
+        if (is_dir($featuresdir)) {
+            foreach (scandir($featuresdir) as $item) {
+                if ($item[0] === '.' || !is_dir("$featuresdir/$item")) {
+                    continue;
+                }
+                $discovered[$item] = "$featuresdir/$item";
+            }
+        }
+        return $discovered;
+    }
+
+    /**
      * Discovers and instantiates all installed subplugins of type 'vlefeature'.
      *
      * @return feature_base[] Array of subplugin instances keyed by subplugin name.
@@ -53,10 +108,15 @@ class feature_manager {
             return self::$instances;
         }
 
+        self::register_autoloader();
         self::$instances = [];
-        $plugins = core_component::get_plugin_list('vlefeature');
+        $plugins = self::get_feature_list();
 
         foreach ($plugins as $pluginname => $plugindir) {
+            $featurefile = "$plugindir/classes/feature.php";
+            if (file_exists($featurefile)) {
+                require_once($featurefile);
+            }
             $classname = "\\vlefeature_{$pluginname}\\feature";
             if (class_exists($classname)) {
                 $feature = new $classname();
@@ -107,6 +167,19 @@ class feature_manager {
     public static function extend_content_data(stdClass &$data): void {
         foreach (self::get_all_features() as $feature) {
             $feature->extend_content_data($data);
+        }
+    }
+
+    /**
+     * Notifies all active subplugins to extend the section control menu.
+     *
+     * @param \action_menu $menu The section action menu.
+     * @param section_info $section The section object.
+     * @param \core_courseformat\base $format The course format instance.
+     */
+    public static function extend_section_control_menu(\action_menu $menu, section_info $section, \core_courseformat\base $format): void {
+        foreach (self::get_all_features() as $feature) {
+            $feature->extend_section_control_menu($menu, $section, $format);
         }
     }
 

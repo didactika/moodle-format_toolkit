@@ -17,6 +17,7 @@
 namespace vlefeature_coursefilters;
 
 use format_vle\feature_base;
+use vlefeature_coursefilters\manager;
 use stdClass;
 use cm_info;
 

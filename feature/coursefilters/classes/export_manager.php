@@ -16,6 +16,8 @@
 
 namespace vlefeature_coursefilters;
 
+use vlefeature_coursefilters\manager;
+
 defined('MOODLE_INTERNAL') || die();
 
 /**
