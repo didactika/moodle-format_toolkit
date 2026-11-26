@@ -54,7 +54,11 @@ class groupmode extends groupmode_base {
             return null;
         }
         $usecomponents = $this->format->supports_components();
-        if ($this->format->show_editor() && $usecomponents && !$this->mod->coursegroupmodeforce && (is_siteadmin() || format_vle_has_custom_permission($this->mod->get_section_info()))) {
+        if (!function_exists('format_vle_has_custom_permission')) {
+            global $CFG;
+            require_once($CFG->dirroot . '/course/format/vle/lib.php');
+        }
+        if ($this->format->show_editor() && $usecomponents && !$this->mod->coursegroupmodeforce && (is_siteadmin() || \format_vle_has_custom_permission($this->mod->get_section_info()))) {
             return $this->build_editor_data($output);
         }
         // If the group mode is not editable, the no groups badge is not displayed.

@@ -149,7 +149,6 @@ class sectionroles_security {
 
         if (!has_capability('moodle/course:manageactivities', $coursecontext)
             || has_capability('moodle/course:manageactivities', $systemcontext)
-            || has_capability('vlefeature/sectionroles:bulkedit', $coursecontext)
             || has_capability('format/vle:bulkedit', $coursecontext)) {
             return;
         }

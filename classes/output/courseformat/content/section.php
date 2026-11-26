@@ -28,7 +28,7 @@ use renderer_base;
 use core_courseformat\base as course_format;
 use core_courseformat\output\local\content\section as section_base;
 use stdClass;
-use context_course;use function format_vle\output\courseformat\content\format_vle_has_custom_permission;
+use context_course;
 
 /**
  * Base class to render a course section.
@@ -69,7 +69,12 @@ class section extends section_base {
             $editcaps = ['moodle/course:sectionvisibility'];
         }
 
-        $show_activity_chooser = format_vle_has_custom_permission($this->section);
+        if (!function_exists('format_vle_has_custom_permission')) {
+            global $CFG;
+            require_once($CFG->dirroot . '/course/format/vle/lib.php');
+        }
+
+        $show_activity_chooser = \format_vle_has_custom_permission($this->section);
 
         if (!$this->format->show_editor($editcaps)) {
             return false;

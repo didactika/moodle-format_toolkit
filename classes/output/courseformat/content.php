@@ -66,11 +66,14 @@ class content extends content_base implements format_vle_export_templatable
         if ($PAGE->user_is_editing()) {
             $modinfo = get_fast_modinfo($COURSE);
 
+            if (!function_exists('format_vle_has_custom_permission')) {
+                global $CFG;
+                require_once($CFG->dirroot . '/course/format/vle/lib.php');
+            }
+
             foreach ($modinfo->get_section_info_all() as $section) {
-                if (function_exists('format_vle_has_custom_permission')) {
-                    if (format_vle_has_custom_permission($section) || is_siteadmin()) {
-                        $allowed_section_ids[] = (int)$section->id;
-                    }
+                if (\format_vle_has_custom_permission($section) || is_siteadmin()) {
+                    $allowed_section_ids[] = (int)$section->id;
                 }
             }
         }

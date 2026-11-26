@@ -63,7 +63,12 @@ class title extends title_base {
             $editcaps = ['moodle/course:activityvisibility'];
         }
 
-        if ((is_siteadmin() || (format_vle_has_custom_permission($sectioninfo))) && $this->format->show_editor($editcaps)) {
+        if (!function_exists('format_vle_has_custom_permission')) {
+            global $CFG;
+            require_once($CFG->dirroot . '/course/format/vle/lib.php');
+        }
+
+        if ((is_siteadmin() || (\format_vle_has_custom_permission($sectioninfo))) && $this->format->show_editor($editcaps)) {
             $this->editable = true;
         } else {
             $this->editable = false;

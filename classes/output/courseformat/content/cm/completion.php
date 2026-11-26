@@ -26,7 +26,7 @@ use core\output\local\dropdown\dialog as dropdown_dialog;
 use core_completion\cm_completion_details;
 use core_courseformat\base as course_format;
 use core_courseformat\output\local\courseformat_named_templatable;
-use core_courseformat\output\local\content\cm\completion as completion_base;use function format_vle\output\courseformat\content\cm\format_vle_has_custom_permission;
+use core_courseformat\output\local\content\cm\completion as completion_base;
 
 /**
  * Base class to render course module completion.
@@ -74,7 +74,12 @@ class completion extends completion_base {
         );
         $completioninfo->editurl = $editurl->out(false);
 
-        if ((is_siteadmin() || (format_vle_has_custom_permission($this->mod->get_section_info()))) && $PAGE->user_is_editing()) {
+        if (!function_exists('format_vle_has_custom_permission')) {
+            global $CFG;
+            require_once($CFG->dirroot . '/course/format/vle/lib.php');
+        }
+
+        if ((is_siteadmin() || (\format_vle_has_custom_permission($this->mod->get_section_info()))) && $PAGE->user_is_editing()) {
             $completioninfo->editing = $PAGE->user_is_editing();
         } else {
             $completioninfo->editing = false;

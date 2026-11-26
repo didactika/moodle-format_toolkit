@@ -17,7 +17,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $capabilities = [
-    'vlefeature/sectionroles:bulkedit' => [
+    'format/vle:bulkedit' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_COURSE,
         'archetypes' => [
@@ -26,7 +26,7 @@ $capabilities = [
             'teacher' => CAP_PREVENT,
         ],
     ],
-    'vlefeature/sectionroles:edit_selected_sections' => [
+    'format/vle:edit_selected_sections' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_COURSE,
         'archetypes' => [

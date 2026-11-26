@@ -59,8 +59,7 @@ class feature extends feature_base {
     public function extend_section_control_menu(action_menu $menu, section_info $section, course_format $format): void {
         $context = $format->get_context();
 
-        if (has_capability('vlefeature/sectionroles:edit_selected_sections', $context)
-            || has_capability('format/vle:edit_selected_sections', $context)
+        if (has_capability('format/vle:edit_selected_sections', $context)
             || is_siteadmin()) {
 
             $rolesdata = sectionroles_manager::get_section_roles_data($section, $context);

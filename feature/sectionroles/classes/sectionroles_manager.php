@@ -81,8 +81,7 @@ class sectionroles_manager {
         }
 
         // Exemption capability for bulk editors.
-        if (has_capability('vlefeature/sectionroles:bulkedit', $context, $userid) ||
-            has_capability('format/vle:bulkedit', $context, $userid)) {
+        if (has_capability('format/vle:bulkedit', $context, $userid)) {
             return true;
         }
 
