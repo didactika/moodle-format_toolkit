@@ -20,9 +20,14 @@ require_once($CFG->dirroot . '/course/format/vle/lib.php');
 
 global $DB, $PAGE, $OUTPUT;
 admin_externalpage_setup('vlefeature_sectionroles_management');
+$PAGE->set_pagetype('admin-setting-vlefeature_sectionroles_management');
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('course_sections_management:title', 'format_vle'));
+
+if (!\format_vle\feature_manager::is_feature_enabled('sectionroles')) {
+    echo $OUTPUT->notification(get_string('sectionroles:disabled_warning', 'format_vle'), \core\output\notification::NOTIFY_WARNING);
+}
 
 $sql = "
     SELECT c.id, c.fullname, COUNT(cs.id) AS numsections

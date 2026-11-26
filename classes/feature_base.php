@@ -73,4 +73,31 @@ abstract class feature_base {
      * Allows subplugins to execute logic before HTTP headers are sent (e.g. early redirects, body classes).
      */
     public function before_http_headers(): void {}
+
+    /**
+     * Checks whether this subplugin is currently enabled in site configuration.
+     *
+     * @return bool
+     */
+    public function is_enabled(): bool {
+        $parts = explode('\\', static::class);
+        $component = $parts[0] ?? '';
+        $name = strpos($component, 'vlefeature_') === 0 ? substr($component, strlen('vlefeature_')) : $component;
+
+        // Check format_vle feature setting.
+        $enabled = get_config('format_vle', "enable_feature_{$name}");
+        if ($enabled !== false && $enabled !== null) {
+            return (bool)$enabled;
+        }
+
+        // Backward compatibility for coursefilters.
+        if ($name === 'coursefilters') {
+            $legacy = get_config('format_vle', 'enable_course_filters');
+            if ($legacy !== false && $legacy !== null) {
+                return (bool)$legacy;
+            }
+        }
+
+        return true;
+    }
 }

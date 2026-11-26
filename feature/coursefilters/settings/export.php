@@ -19,6 +19,7 @@ require_once($CFG->libdir . '/adminlib.php');
 require_once($CFG->dirroot . '/course/format/vle/lib.php');
 
 admin_externalpage_setup('vlefeature_coursefilters');
+$PAGE->set_pagetype('admin-setting-vlefeature_coursefilters');
 require_sesskey();
 
 $id = optional_param('id', 0, PARAM_INT);

@@ -19,6 +19,7 @@ require_once($CFG->libdir . '/adminlib.php');
 require_once($CFG->dirroot . '/course/format/vle/lib.php');
 
 admin_externalpage_setup('vlefeature_coursefilters');
+$PAGE->set_pagetype('admin-setting-vlefeature_coursefilters');
 
 $manageurl = new moodle_url('/course/format/vle/feature/coursefilters/settings/manage.php');
 $PAGE->set_url(new moodle_url('/course/format/vle/feature/coursefilters/settings/import.php'));

@@ -147,3 +147,21 @@ $string['vle:allow_group_name_view'] = 'Consente di visualizzare la vista per no
 $string['vle:allow_section_navigation_view'] = 'Consente di visualizzare la vista di navigazione delle sezioni nella pagina del corso.';
 $string['vle:allow_standard_view'] = 'Consente di visualizzare la vista standard nella pagina del corso.';
 
+
+$string['subplugins_overview'] = 'Panoramica dei sotto-plugin';
+$string['subplugins_overview_desc'] = 'Gestisci lo stato di attivazione di ciascun sotto-plugin del formato VLE. Deselezionando la casella si disattiveranno completamente le funzionalità.';
+$string['subplugin_name'] = 'Sotto-plugin';
+$string['subplugin_component'] = 'Componente';
+$string['subplugin_version'] = 'Versione';
+$string['subplugin_description'] = 'Descrizione';
+$string['subplugin_settings'] = 'Impostazioni';
+$string['subplugin_status'] = 'Stato';
+$string['subplugin_enable'] = 'Abilita';
+$string['subplugin_enabled'] = 'Abilitato';
+$string['subplugin_disabled'] = 'Disabilitato';
+$string['feature:coursefilters'] = 'Filtri del corso';
+$string['feature:coursefilters_desc'] = 'Trasforma dinamicamente i contenuti e gli URL dei moduli utilizzando regole di espressioni regolari e template HTML.';
+$string['feature:sectionroles'] = 'Ruoli per sezione';
+$string['feature:sectionroles_desc'] = 'Consente di limitare i permessi di modifica di sezioni specifiche a ruoli e utenti designati.';
+$string['sectionroles:disabled_warning'] = 'Il sotto-plugin per i ruoli di sezione è attualmente disabilitato.';
+$string['changes_saved_success'] = 'Modifiche aggiornate';

@@ -148,3 +148,21 @@ $string['vle:allow_section_navigation_view'] = 'Permitir ver la vista de navegac
 $string['vle:allow_standard_view'] = 'Permitir ver la vista estándar en la página del curso.';
 
 
+
+$string['subplugins_overview'] = 'Vista general de subplugins';
+$string['subplugins_overview_desc'] = 'Gestione el estado de activación de cada subplugin del Formato VLE. Desmarcar la casilla desactivará completamente las funciones del subplugin en todos los cursos.';
+$string['subplugin_name'] = 'Subplugin';
+$string['subplugin_component'] = 'Componente';
+$string['subplugin_version'] = 'Versión';
+$string['subplugin_description'] = 'Descripción';
+$string['subplugin_settings'] = 'Ajustes';
+$string['subplugin_status'] = 'Estado';
+$string['subplugin_enable'] = 'Habilitar';
+$string['subplugin_enabled'] = 'Habilitado';
+$string['subplugin_disabled'] = 'Deshabilitado';
+$string['feature:coursefilters'] = 'Filtros de curso';
+$string['feature:coursefilters_desc'] = 'Transforma contenidos y enlaces de módulos de forma dinámica mediante reglas de expresiones regulares y plantillas HTML.';
+$string['feature:sectionroles'] = 'Roles por sección';
+$string['feature:sectionroles_desc'] = 'Permite restringir los permisos de edición de secciones específicas a roles y usuarios designados.';
+$string['sectionroles:disabled_warning'] = 'El subplugin de roles por sección está actualmente deshabilitado. Las restricciones de sección no se aplicarán en los cursos hasta que vuelva a habilitarse.';
+$string['changes_saved_success'] = 'Cambios actualizados';

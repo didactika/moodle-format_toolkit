@@ -1,0 +1,157 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Management and overview of format_vle subplugins.
+ *
+ * @package    format_vle
+ * @copyright  2026 Didactika.org
+ * @author     Maikol Toyo <maikoladriantoyoroque@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+require_once(__DIR__ . '/../../../../config.php');
+require_once($CFG->libdir . '/adminlib.php');
+require_once($CFG->dirroot . '/course/format/vle/classes/feature_base.php');
+require_once($CFG->dirroot . '/course/format/vle/classes/feature_manager.php');
+
+\format_vle\feature_manager::register_autoloader();
+
+admin_externalpage_setup('format_vle_subplugins');
+$PAGE->set_pagetype('admin-setting-format_vle_subplugins');
+
+$pageurl = new moodle_url('/course/format/vle/settings/subplugins_management.php');
+
+// Handle form submission.
+if ($data = data_submitted() and confirm_sesskey()) {
+    $features = \format_vle\feature_manager::get_feature_list();
+    $subplugins = optional_param_array('subplugins', [], PARAM_INT);
+    $changed = false;
+
+    foreach (array_keys($features) as $name) {
+        $oldval = \format_vle\feature_manager::is_feature_enabled($name) ? 1 : 0;
+        $newval = !empty($subplugins[$name]) ? 1 : 0;
+        if ($oldval !== $newval) {
+            $changed = true;
+        }
+        set_config("enable_feature_{$name}", $newval, 'format_vle');
+        if ($name === 'coursefilters') {
+            set_config('enable_course_filters', $newval, 'format_vle');
+        }
+    }
+
+    \format_vle\feature_manager::reset_cache();
+
+    if ($changed) {
+        redirect(
+            $pageurl,
+            get_string('changes_saved_success', 'format_vle'),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS
+        );
+    } else {
+        redirect($pageurl);
+    }
+}
+
+echo $OUTPUT->header();
+echo $OUTPUT->heading(get_string('subplugins_overview', 'format_vle'));
+echo html_writer::tag('p', get_string('subplugins_overview_desc', 'format_vle'), ['class' => 'text-muted mb-4']);
+
+$features = \format_vle\feature_manager::get_all_features_info();
+
+$table = new html_table();
+$table->head = [
+    get_string('subplugin_name', 'format_vle'),
+    get_string('subplugin_component', 'format_vle'),
+    get_string('subplugin_version', 'format_vle'),
+    get_string('subplugin_description', 'format_vle'),
+    get_string('subplugin_status', 'format_vle'),
+    get_string('subplugin_enable', 'format_vle'),
+];
+$table->align = ['left', 'left', 'center', 'left', 'center', 'center'];
+$table->attributes['class'] = 'generaltable admintable subplugins-overview-table mt-2 mb-4';
+$table->data = [];
+
+foreach ($features as $feature) {
+    $isactive = $feature->enabled;
+    $rowclass = $isactive ? '' : 'dimmed_text';
+
+    // 1. Display name.
+    $nametd = html_writer::tag('strong', html_writer::span($feature->displayname));
+
+    // 2. Component.
+    $componenttd = html_writer::tag('code', $feature->component);
+
+    // 3. Version.
+    $versiontd = html_writer::span($feature->version, 'text-monospace');
+
+    // 4. Description.
+    $desctd = html_writer::span($feature->description, 'text-muted small');
+
+    // 5. Status badge.
+    if ($isactive) {
+        $badgetd = html_writer::span(get_string('subplugin_enabled', 'format_vle'), 'badge badge-success px-2 py-1');
+    } else {
+        $badgetd = html_writer::span(get_string('subplugin_disabled', 'format_vle'), 'badge badge-secondary px-2 py-1');
+    }
+
+    // 6. Checkbox switch.
+    $checkboxid = "subplugin_enable_{$feature->name}";
+    $checkboxattrs = [
+        'type' => 'checkbox',
+        'name' => "subplugins[{$feature->name}]",
+        'value' => '1',
+        'id' => $checkboxid,
+        'class' => 'custom-control-input',
+    ];
+    if ($isactive) {
+        $checkboxattrs['checked'] = 'checked';
+    }
+
+    $checkboxhtml = html_writer::start_div('custom-control custom-switch d-inline-block')
+        . html_writer::empty_tag('input', $checkboxattrs)
+        . html_writer::tag('label', '', ['class' => 'custom-control-label', 'for' => $checkboxid])
+        . html_writer::end_div();
+
+    $row = new html_table_row([
+        $nametd,
+        $componenttd,
+        $versiontd,
+        $desctd,
+        $badgetd,
+        $checkboxhtml,
+    ]);
+    if ($rowclass !== '') {
+        $row->attributes['class'] = $rowclass;
+    }
+    $table->data[] = $row;
+}
+
+$formhtml = html_writer::start_tag('form', ['method' => 'post', 'action' => $pageurl->out(false)]);
+$formhtml .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
+$formhtml .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'subplugins[__sent]', 'value' => '1']);
+$formhtml .= html_writer::table($table);
+
+$savebutton = html_writer::tag('button', get_string('savechanges', 'admin'), [
+    'type' => 'submit',
+    'class' => 'btn btn-primary',
+]);
+$formhtml .= html_writer::div($savebutton, 'text-center my-4');
+$formhtml .= html_writer::end_tag('form');
+
+echo $formhtml;
+echo $OUTPUT->footer();

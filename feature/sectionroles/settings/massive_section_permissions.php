@@ -21,6 +21,7 @@ require_once($CFG->dirroot . '/course/format/vle/lib.php');
 use vlefeature_sectionroles\external\section_role as section_role_ws;
 
 admin_externalpage_setup('vlefeature_sectionroles_massive');
+$PAGE->set_pagetype('admin-setting-vlefeature_sectionroles_massive');
 
 global $DB, $PAGE, $OUTPUT;
 
@@ -121,6 +122,10 @@ if ($data = $mform->get_data()) {
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('massive_section_permissions:title', 'format_vle'));
+
+if (!\format_vle\feature_manager::is_feature_enabled('sectionroles')) {
+    echo $OUTPUT->notification(get_string('sectionroles:disabled_warning', 'format_vle'), \core\output\notification::NOTIFY_WARNING);
+}
 
 $mform->display();
 

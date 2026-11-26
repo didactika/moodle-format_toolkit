@@ -44,6 +44,7 @@ if ($hassiteconfig) {
             $optionsRoles[$role->shortname] = $role->shortname;
         }
 
+        // Tab 1: Configuración general.
         $page = new admin_settingpage('format_vle_general', get_string('settingpage:general', 'format_vle'));
 
         $url = new moodle_url('/admin/course/resetindentation.php', ['format' => 'vle']);
@@ -60,18 +61,19 @@ if ($hassiteconfig) {
         );
 
         $page->add($setting);
-
-        $name = 'format_vle/enable_course_filters';
-        $title = new lang_string('course_modules_filters:enable_course_filters', 'format_vle');
-        $description = new lang_string('course_modules_filters:enable_course_filters_desc', 'format_vle');
-        $setting = new admin_setting_configcheckbox($name, $title, $description, 0);
-        $page->add($setting);
-
         $settings->add($page);
     }
     if (isset($settings) && $settings) {
         $ADMIN->add('format_vle_category', $settings);
     }
+
+    $subpluginspage = new admin_externalpage(
+        'format_vle_subplugins',
+        get_string('subplugins_overview', 'format_vle'),
+        new moodle_url('/course/format/vle/settings/subplugins_management.php'),
+        'moodle/site:config'
+    );
+    $ADMIN->add('format_vle_category', $subpluginspage);
 
     require_once(__DIR__ . '/classes/feature_base.php');
     require_once(__DIR__ . '/classes/feature_manager.php');

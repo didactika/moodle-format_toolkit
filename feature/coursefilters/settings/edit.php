@@ -20,6 +20,7 @@ require_once($CFG->dirroot . '/course/format/vle/lib.php');
 
 $id = optional_param('id', 0, PARAM_INT);
 admin_externalpage_setup('vlefeature_coursefilters');
+$PAGE->set_pagetype('admin-setting-vlefeature_coursefilters');
 
 $editurl = new moodle_url('/course/format/vle/feature/coursefilters/settings/edit.php', ['id' => $id]);
 $PAGE->set_url($editurl);

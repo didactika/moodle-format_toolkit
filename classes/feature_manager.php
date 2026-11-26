@@ -120,13 +120,116 @@ class feature_manager {
             $classname = "\\vlefeature_{$pluginname}\\feature";
             if (class_exists($classname)) {
                 $feature = new $classname();
-                if ($feature instanceof feature_base) {
+                if ($feature instanceof feature_base && $feature->is_enabled()) {
                     self::$instances[$pluginname] = $feature;
                 }
             }
         }
 
         return self::$instances;
+    }
+
+    /**
+     * Checks if a specific feature is enabled.
+     *
+     * @param string $featurename The feature name (e.g. 'coursefilters').
+     * @return bool
+     */
+    public static function is_feature_enabled(string $featurename): bool {
+        $enabled = get_config('format_vle', "enable_feature_{$featurename}");
+        if ($enabled !== false && $enabled !== null) {
+            return (bool)$enabled;
+        }
+        if ($featurename === 'coursefilters') {
+            $legacy = get_config('format_vle', 'enable_course_filters');
+            if ($legacy !== false && $legacy !== null) {
+                return (bool)$legacy;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Retrieves detailed metadata about a feature for admin views.
+     *
+     * @param string $featurename The feature name.
+     * @return stdClass|null
+     */
+    public static function get_feature_info(string $featurename): ?stdClass {
+        global $CFG;
+
+        $features = self::get_feature_list();
+        if (!isset($features[$featurename])) {
+            return null;
+        }
+
+        $plugindir = $features[$featurename];
+        $info = new stdClass();
+        $info->name = $featurename;
+        $info->component = "vlefeature_{$featurename}";
+        $info->dir = $plugindir;
+
+        // Version.
+        $info->version = '—';
+        $versionfile = "$plugindir/version.php";
+        if (file_exists($versionfile)) {
+            $plugin = new stdClass();
+            include($versionfile);
+            if (!empty($plugin->version)) {
+                $info->version = (string)$plugin->version;
+            }
+        }
+
+        // Display name.
+        $strname = "feature:{$featurename}";
+        $info->displayname = get_string_manager()->string_exists($strname, 'format_vle')
+            ? get_string($strname, 'format_vle')
+            : ucfirst($featurename);
+
+        // Description.
+        $strdesc = "feature:{$featurename}_desc";
+        $info->description = get_string_manager()->string_exists($strdesc, 'format_vle')
+            ? get_string($strdesc, 'format_vle')
+            : '';
+
+        // Status.
+        $info->enabled = self::is_feature_enabled($featurename);
+
+        // Settings links.
+        $info->settingslinks = [];
+        if ($featurename === 'coursefilters') {
+            $info->settingslinks[] = [
+                'url' => new \moodle_url('/course/format/vle/feature/coursefilters/settings/manage.php'),
+                'title' => get_string('course_modules_filters:course_filters', 'format_vle'),
+            ];
+        } else if ($featurename === 'sectionroles') {
+            $info->settingslinks[] = [
+                'url' => new \moodle_url('/course/format/vle/feature/sectionroles/settings/course_sections_management.php'),
+                'title' => get_string('settingpage:course_sections_management', 'format_vle'),
+            ];
+            $info->settingslinks[] = [
+                'url' => new \moodle_url('/course/format/vle/feature/sectionroles/settings/massive_section_permissions.php'),
+                'title' => get_string('settingpage:massive_section_permissions', 'format_vle'),
+            ];
+        }
+
+        return $info;
+    }
+
+    /**
+     * Retrieves detailed metadata about all discovered features.
+     *
+     * @return stdClass[] Array of feature info objects keyed by feature name.
+     */
+    public static function get_all_features_info(): array {
+        $list = [];
+        foreach (array_keys(self::get_feature_list()) as $featurename) {
+            $info = self::get_feature_info($featurename);
+            if ($info) {
+                $list[$featurename] = $info;
+            }
+        }
+        return $list;
     }
 
     /**

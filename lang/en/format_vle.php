@@ -147,3 +147,21 @@ $string['vle:allow_group_name_view'] = 'Allow to see the grouped name view on th
 $string['vle:allow_section_navigation_view'] = 'Allow to see the section navigation view on the course page.';
 $string['vle:allow_standard_view'] = 'Allow to see the standard view on the course page.';
 
+
+$string['subplugins_overview'] = 'Subplugins overview';
+$string['subplugins_overview_desc'] = 'Manage the activation status of each VLE format subplugin. Unchecking a box will completely disable the subplugin\'s features across all courses.';
+$string['subplugin_name'] = 'Subplugin';
+$string['subplugin_component'] = 'Component';
+$string['subplugin_version'] = 'Version';
+$string['subplugin_description'] = 'Description';
+$string['subplugin_settings'] = 'Settings';
+$string['subplugin_status'] = 'Status';
+$string['subplugin_enable'] = 'Enable';
+$string['subplugin_enabled'] = 'Enabled';
+$string['subplugin_disabled'] = 'Disabled';
+$string['feature:coursefilters'] = 'Course filters';
+$string['feature:coursefilters_desc'] = 'Transforms module contents and URLs dynamically using regular expression rules and HTML templates.';
+$string['feature:sectionroles'] = 'Section roles';
+$string['feature:sectionroles_desc'] = 'Allows restricting editing permissions of specific sections to designated roles and users.';
+$string['sectionroles:disabled_warning'] = 'The section roles subplugin is currently disabled. Section restrictions will not apply to courses until re-enabled.';
+$string['changes_saved_success'] = 'Changes updated';

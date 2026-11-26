@@ -147,3 +147,21 @@ $string['vle:allow_group_name_view'] = 'Autoriser l\'affichage par nom groupé s
 $string['vle:allow_section_navigation_view'] = 'Autoriser l\'affichage de la navigation par section sur la page du cours.';
 $string['vle:allow_standard_view'] = 'Autoriser l\'affichage standard sur la page du cours.';
 
+
+$string['subplugins_overview'] = 'Vue d\'ensemble des sous-plugins';
+$string['subplugins_overview_desc'] = 'Gérez l\'état d\'activation de chaque sous-plugin du format VLE. Décocher la case désactivera complètement les fonctionnalités du sous-plugin.';
+$string['subplugin_name'] = 'Sous-plugin';
+$string['subplugin_component'] = 'Composant';
+$string['subplugin_version'] = 'Version';
+$string['subplugin_description'] = 'Description';
+$string['subplugin_settings'] = 'Paramètres';
+$string['subplugin_status'] = 'État';
+$string['subplugin_enable'] = 'Activer';
+$string['subplugin_enabled'] = 'Activé';
+$string['subplugin_disabled'] = 'Désactivé';
+$string['feature:coursefilters'] = 'Filtres de cours';
+$string['feature:coursefilters_desc'] = 'Transforme dynamiquement le contenu et les URL des modules à l\'aide de règles d\'expressions régulières et de modèles HTML.';
+$string['feature:sectionroles'] = 'Rôles par section';
+$string['feature:sectionroles_desc'] = 'Permet de restreindre les autorisations d\'édition de sections spécifiques à des rôles et utilisateurs désignés.';
+$string['sectionroles:disabled_warning'] = 'Le sous-plugin de rôles par section est actuellement désactivé.';
+$string['changes_saved_success'] = 'Modifications mises à jour';
