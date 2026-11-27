@@ -82,4 +82,22 @@ class feature extends feature_base {
     public function before_http_headers(): void {
         sectionroles_security::run_all();
     }
+
+    /**
+     * Returns administrative settings links for section roles.
+     *
+     * @return array
+     */
+    public function get_settings_links(): array {
+        return [
+            [
+                'url' => new \moodle_url('/course/format/vle/feature/sectionroles/settings/course_sections_management.php'),
+                'title' => get_string('settingpage:course_sections_management', 'format_vle'),
+            ],
+            [
+                'url' => new \moodle_url('/course/format/vle/feature/sectionroles/settings/massive_section_permissions.php'),
+                'title' => get_string('settingpage:massive_section_permissions', 'format_vle'),
+            ],
+        ];
+    }
 }

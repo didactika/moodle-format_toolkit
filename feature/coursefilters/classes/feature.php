@@ -54,4 +54,18 @@ class feature extends feature_base {
             manager::apply_highest_priority_filter($data, $cm);
         }
     }
+
+    /**
+     * Returns administrative settings links for course filters.
+     *
+     * @return array
+     */
+    public function get_settings_links(): array {
+        return [
+            [
+                'url' => new \moodle_url('/course/format/vle/feature/coursefilters/settings/manage.php'),
+                'title' => get_string('course_modules_filters:course_filters', 'format_vle'),
+            ],
+        ];
+    }
 }

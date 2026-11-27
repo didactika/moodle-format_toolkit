@@ -130,6 +130,68 @@ class feature_manager {
     }
 
     /**
+     * Ensures that any database tables defined in a feature's db/install.xml exist.
+     *
+     * @param string $featurename The feature name (e.g. 'sectionroles').
+     */
+    public static function ensure_feature_tables(string $featurename): void {
+        global $CFG, $DB;
+
+        $featuresdir = $CFG->dirroot . '/course/format/vle/feature/' . $featurename;
+        $xmlfile = "$featuresdir/db/install.xml";
+        if (!file_exists($xmlfile)) {
+            return;
+        }
+
+        $cachedflag = "tables_checked_{$featurename}";
+        if (get_config('format_vle', $cachedflag)) {
+            return;
+        }
+
+        require_once($CFG->libdir . '/ddllib.php');
+
+        $xmldbfile = new \xmldb_file($xmlfile);
+        if (!$xmldbfile->loadXMLStructure()) {
+            return;
+        }
+
+        $structure = $xmldbfile->getStructure();
+        $dbman = $DB->get_manager();
+
+        $legacytablemap = [
+            'vlefeature_sectionroles' => 'format_vle_section_roles',
+            'vlefeature_coursefilters' => 'format_vle_filters',
+        ];
+
+        foreach ($structure->getTables() as $table) {
+            $tablename = $table->getName();
+            if ($dbman->table_exists($tablename)) {
+                continue;
+            }
+            if (isset($legacytablemap[$tablename]) && $dbman->table_exists($legacytablemap[$tablename])) {
+                continue;
+            }
+            $dbman->create_table($table);
+        }
+
+        set_config($cachedflag, 1, 'format_vle');
+    }
+
+    /**
+     * Synchronizes schema (tables and capabilities) for all subplugins.
+     */
+    public static function sync_all_features_schema(): void {
+        $features = self::get_feature_list();
+        foreach (array_keys($features) as $name) {
+            self::ensure_feature_tables($name);
+        }
+
+        if (function_exists('update_capabilities')) {
+            update_capabilities('format_vle');
+        }
+    }
+
+    /**
      * Checks if a specific feature is enabled.
      *
      * @param string $featurename The feature name (e.g. 'coursefilters').
@@ -197,20 +259,30 @@ class feature_manager {
 
         // Settings links.
         $info->settingslinks = [];
-        if ($featurename === 'coursefilters') {
-            $info->settingslinks[] = [
-                'url' => new \moodle_url('/course/format/vle/feature/coursefilters/settings/manage.php'),
-                'title' => get_string('course_modules_filters:course_filters', 'format_vle'),
-            ];
-        } else if ($featurename === 'sectionroles') {
-            $info->settingslinks[] = [
-                'url' => new \moodle_url('/course/format/vle/feature/sectionroles/settings/course_sections_management.php'),
-                'title' => get_string('settingpage:course_sections_management', 'format_vle'),
-            ];
-            $info->settingslinks[] = [
-                'url' => new \moodle_url('/course/format/vle/feature/sectionroles/settings/massive_section_permissions.php'),
-                'title' => get_string('settingpage:massive_section_permissions', 'format_vle'),
-            ];
+        $classname = "\\vlefeature_{$featurename}\\feature";
+        if (class_exists($classname)) {
+            $instance = new $classname();
+            if ($instance instanceof feature_base) {
+                $info->settingslinks = $instance->get_settings_links();
+            }
+        }
+        if (empty($info->settingslinks)) {
+            // Fallback for backward compatibility.
+            if ($featurename === 'coursefilters') {
+                $info->settingslinks[] = [
+                    'url' => new \moodle_url('/course/format/vle/feature/coursefilters/settings/manage.php'),
+                    'title' => get_string('course_modules_filters:course_filters', 'format_vle'),
+                ];
+            } else if ($featurename === 'sectionroles') {
+                $info->settingslinks[] = [
+                    'url' => new \moodle_url('/course/format/vle/feature/sectionroles/settings/course_sections_management.php'),
+                    'title' => get_string('settingpage:course_sections_management', 'format_vle'),
+                ];
+                $info->settingslinks[] = [
+                    'url' => new \moodle_url('/course/format/vle/feature/sectionroles/settings/massive_section_permissions.php'),
+                    'title' => get_string('settingpage:massive_section_permissions', 'format_vle'),
+                ];
+            }
         }
 
         return $info;

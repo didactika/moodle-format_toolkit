@@ -84,13 +84,11 @@ abstract class feature_base {
         $component = $parts[0] ?? '';
         $name = strpos($component, 'vlefeature_') === 0 ? substr($component, strlen('vlefeature_')) : $component;
 
-        // Check format_vle feature setting.
         $enabled = get_config('format_vle', "enable_feature_{$name}");
         if ($enabled !== false && $enabled !== null) {
             return (bool)$enabled;
         }
 
-        // Backward compatibility for coursefilters.
         if ($name === 'coursefilters') {
             $legacy = get_config('format_vle', 'enable_course_filters');
             if ($legacy !== false && $legacy !== null) {
@@ -99,5 +97,14 @@ abstract class feature_base {
         }
 
         return true;
+    }
+
+    /**
+     * Returns administrative settings links for this subplugin.
+     *
+     * @return array Array of ['url' => \moodle_url, 'title' => string].
+     */
+    public function get_settings_links(): array {
+        return [];
     }
 }

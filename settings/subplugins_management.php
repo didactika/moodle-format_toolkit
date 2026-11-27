@@ -33,6 +33,9 @@ require_once($CFG->dirroot . '/course/format/vle/classes/feature_manager.php');
 admin_externalpage_setup('format_vle_subplugins');
 $PAGE->set_pagetype('admin-setting-format_vle_subplugins');
 
+// Automatically ensure schema and capabilities are synchronized for all subplugins.
+\format_vle\feature_manager::sync_all_features_schema();
+
 $pageurl = new moodle_url('/course/format/vle/settings/subplugins_management.php');
 
 // Handle form submission.
@@ -53,6 +56,7 @@ if ($data = data_submitted() and confirm_sesskey()) {
         }
     }
 
+    \format_vle\feature_manager::sync_all_features_schema();
     \format_vle\feature_manager::reset_cache();
 
     if ($changed) {
