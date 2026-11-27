@@ -64,7 +64,11 @@ class manager {
         try {
             return \cache::make('vlefeature_coursefilters', 'coursefilters');
         } catch (\Exception $e) {
-            return \cache::make('format_vle', 'coursefilters');
+            try {
+                return \cache::make('format_vle', 'coursefilters');
+            } catch (\Exception $ex) {
+                return \cache::make_from_params(\cache_store::MODE_APPLICATION, 'vlefeature_coursefilters', 'coursefilters');
+            }
         }
     }
 

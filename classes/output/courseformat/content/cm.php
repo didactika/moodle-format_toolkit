@@ -72,8 +72,6 @@ class cm extends cm_base {
             $data->editing = false;
         }
 
-        $data->modulefilters = new \stdClass();
-
         \format_vle\feature_manager::extend_cm_data($data, $this->mod);
 
         return $data;

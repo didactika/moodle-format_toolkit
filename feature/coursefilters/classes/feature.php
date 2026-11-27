@@ -50,8 +50,28 @@ class feature extends feature_base {
         }
 
         if ($enabled) {
-            manager::apply_highest_priority_filter($data, $cm);
+            $applied = manager::apply_highest_priority_filter($data, $cm);
+            if ($applied && !empty($data->modulefilters) && empty($data->modulefilters->is_replace_name)) {
+                $data->modulefiltershtml = $this->render_template('modulefilters', $data->modulefilters);
+            }
         }
+    }
+
+    /**
+     * Registers require.js paths for coursefilters AMD modules.
+     */
+    public static function register_amd(): void {
+        global $PAGE;
+
+        $amdurl = new \moodle_url('/course/format/vle/feature/coursefilters/amd/build');
+        $PAGE->requires->js_amd_inline("
+            require.config({
+                paths: {
+                    'vlefeature_coursefilters/rule_edition_preview': '{$amdurl->out(false)}/rule_edition_preview.min',
+                    'format_vle/settings/course_modules_filters/rule_edition_preview': '{$amdurl->out(false)}/rule_edition_preview.min'
+                }
+            });
+        ");
     }
 
     /**
