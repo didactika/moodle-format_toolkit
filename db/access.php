@@ -43,24 +43,8 @@ $capabilities = [
     ],
 ];
 
-$featuresdir = __DIR__ . '/../feature';
-if (is_dir($featuresdir)) {
-    $loadsubcaps = function(string $file): array {
-        $capabilities = [];
-        include($file);
-        return is_array($capabilities) ? $capabilities : [];
-    };
-
-    foreach (scandir($featuresdir) as $feature) {
-        if ($feature[0] === '.' || !is_dir("$featuresdir/$feature")) {
-            continue;
-        }
-        $accessfile = "$featuresdir/$feature/db/access.php";
-        if (file_exists($accessfile)) {
-            $subcaps = $loadsubcaps($accessfile);
-            if (!empty($subcaps)) {
-                $capabilities = array_merge($capabilities, $subcaps);
-            }
-        }
-    }
+if (!class_exists('\format_vle\feature_capability_manager')) {
+    require_once(__DIR__ . '/../classes/feature_capability_manager.php');
 }
+
+$capabilities = \format_vle\feature_capability_manager::merge_feature_capabilities($capabilities);

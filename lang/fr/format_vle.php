@@ -147,7 +147,6 @@ $string['vle:allow_group_name_view'] = 'Autoriser l\'affichage par nom groupé s
 $string['vle:allow_section_navigation_view'] = 'Autoriser l\'affichage de la navigation par section sur la page du cours.';
 $string['vle:allow_standard_view'] = 'Autoriser l\'affichage standard sur la page du cours.';
 
-
 $string['subplugins_overview'] = 'Vue d\'ensemble des sous-plugins';
 $string['subplugins_overview_desc'] = 'Gérez l\'état d\'activation de chaque sous-plugin du format VLE. Décocher la case désactivera complètement les fonctionnalités du sous-plugin.';
 $string['subplugin_name'] = 'Sous-plugin';
@@ -165,3 +164,9 @@ $string['feature:sectionroles'] = 'Rôles par section';
 $string['feature:sectionroles_desc'] = 'Permet de restreindre les autorisations d\'édition de sections spécifiques à des rôles et utilisateurs désignés.';
 $string['sectionroles:disabled_warning'] = 'Le sous-plugin de rôles par section est actuellement désactivé.';
 $string['changes_saved_success'] = 'Modifications mises à jour';
+
+if (!class_exists('\format_vle\feature_lang_manager')) {
+    require_once(__DIR__ . '/../../classes/feature_lang_manager.php');
+}
+
+\format_vle\feature_lang_manager::load_feature_strings(basename(__DIR__), $string);

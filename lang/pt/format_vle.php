@@ -92,6 +92,7 @@ $string['vle:allow_standard_view'] = 'Permite visualizar a visualização padrã
 
 
 
+
 $string['course_modules_filters:course_filters'] = 'Gestão de filtros do curso';
 $string['course_modules_filters:enable_course_filters'] = 'Ativar filtros de módulos do curso';
 $string['course_modules_filters:enable_course_filters_desc'] = 'Permite analisar e transformar aspetos específicos dos módulos na visualização do curso com base em filtros dinâmicos.';
@@ -168,3 +169,9 @@ $string['feature:sectionroles'] = 'Papéis por seção';
 $string['feature:sectionroles_desc'] = 'Permite restringir as permissões de edição de seções específicas a papéis e usuários designados.';
 $string['sectionroles:disabled_warning'] = 'O subplugin de papéis por seção está atualmente desabilitado.';
 $string['changes_saved_success'] = 'Alterações atualizadas';
+
+if (!class_exists('\format_vle\feature_lang_manager')) {
+    require_once(__DIR__ . '/../../classes/feature_lang_manager.php');
+}
+
+\format_vle\feature_lang_manager::load_feature_strings(basename(__DIR__), $string);

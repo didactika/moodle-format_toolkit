@@ -243,16 +243,24 @@ class feature_manager {
         }
 
         // Display name.
-        $strname = "feature:{$featurename}";
-        $info->displayname = get_string_manager()->string_exists($strname, 'format_vle')
-            ? get_string($strname, 'format_vle')
-            : ucfirst($featurename);
+        if (get_string_manager()->string_exists('pluginname', $info->component)) {
+            $info->displayname = get_string('pluginname', $info->component);
+        } else if (get_string_manager()->string_exists("feature:{$featurename}", 'format_vle')) {
+            $info->displayname = get_string("feature:{$featurename}", 'format_vle');
+        } else {
+            $info->displayname = ucfirst($featurename);
+        }
 
         // Description.
-        $strdesc = "feature:{$featurename}_desc";
-        $info->description = get_string_manager()->string_exists($strdesc, 'format_vle')
-            ? get_string($strdesc, 'format_vle')
-            : '';
+        if (get_string_manager()->string_exists('plugindescription', $info->component)) {
+            $info->description = get_string('plugindescription', $info->component);
+        } else if (get_string_manager()->string_exists('description', $info->component)) {
+            $info->description = get_string('description', $info->component);
+        } else if (get_string_manager()->string_exists("feature:{$featurename}_desc", 'format_vle')) {
+            $info->description = get_string("feature:{$featurename}_desc", 'format_vle');
+        } else {
+            $info->description = '';
+        }
 
         // Status.
         $info->enabled = self::is_feature_enabled($featurename);
@@ -365,5 +373,25 @@ class feature_manager {
         foreach (self::get_all_features() as $feature) {
             $feature->before_http_headers();
         }
+    }
+
+    /**
+     * Discovers and merges all subplugin language strings for the requested language.
+     *
+     * @param string $lang Current language code.
+     * @param array $string Reference to the format's $string array.
+     */
+    public static function load_feature_strings(string $lang, array &$string): void {
+        feature_lang_manager::load_feature_strings($lang, $string);
+    }
+
+    /**
+     * Discovers and merges all subplugin capabilities into the format capabilities array.
+     *
+     * @param array $capabilities Format base capabilities.
+     * @return array Merged capabilities.
+     */
+    public static function merge_feature_capabilities(array $capabilities = []): array {
+        return feature_capability_manager::merge_feature_capabilities($capabilities);
     }
 }

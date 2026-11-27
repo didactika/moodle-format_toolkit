@@ -165,3 +165,9 @@ $string['feature:sectionroles'] = 'Ruoli per sezione';
 $string['feature:sectionroles_desc'] = 'Consente di limitare i permessi di modifica di sezioni specifiche a ruoli e utenti designati.';
 $string['sectionroles:disabled_warning'] = 'Il sotto-plugin per i ruoli di sezione è attualmente disabilitato.';
 $string['changes_saved_success'] = 'Modifiche aggiornate';
+
+if (!class_exists('\format_vle\feature_lang_manager')) {
+    require_once(__DIR__ . '/../../classes/feature_lang_manager.php');
+}
+
+\format_vle\feature_lang_manager::load_feature_strings(basename(__DIR__), $string);
