@@ -28,7 +28,6 @@ $string['editsection'] = 'Editar sección';
 $string['editsectionname'] = 'Editar nombre de sección';
 $string['deletesection'] = 'Eliminar sección';
 $string['newsectionname'] = 'Nuevo nombre para la sección {$a}';
-$string['editsectionroles'] = 'Seleccionar roles de edición';
 $string['sectionname'] = 'Tema';
 $string['newsection'] = 'Nueva sección';
 $string['pluginname'] = 'Formato VLE';
@@ -51,36 +50,6 @@ $string['setting:indentation'] = 'Permitir sangría en la página del curso';
 $string['setting:indentation_desc'] = 'Permitir que los profesores y otros usuarios con la capacidad de administrar actividades sangren elementos en la página del curso.';
 
 $string['settingpage:general'] = 'Configuración general';
-$string['settingpage:massive_section_permissions'] = 'Permisos por secciones';
-$string['settingpage:course_sections_management'] = 'Gestión de secciones por rol';
-
-$string['massive_section_permissions:title'] = 'Permisos por sección masivos';
-$string['massive_section_permissions:only_vle_courses_apply_info'] = 'Estos cambios se aplicarán exclusivamente a los cursos que utilicen el formato VLE';
-$string['massive_section_permissions:action_on_permission'] = 'Acción sobre los permisos';
-$string['massive_section_permissions:grant_permission'] = 'Otorgar permiso';
-$string['massive_section_permissions:revoke_permission'] = 'Revocar permiso';
-$string['massive_section_permissions:apply_to_all_categories'] = 'Aplicar a todas las categorías';
-$string['massive_section_permissions:specific_categories'] = 'Aplicar a categorías específicas';
-$string['massive_section_permissions:apply_to_all_courses'] = 'Aplicar a todos los cursos';
-$string['massive_section_permissions:specific_courses'] = 'Cursos específicos';
-$string['massive_section_permissions:section_names_to_apply_permissions'] = 'Nombres de las secciones a las que se aplican permisos de edición';
-$string['massive_section_permissions:section_names_to_apply_permissions_help'] = 'Nombres de las secciones separados por comas (",") donde se aplican los permisos para agregar actividades';
-$string['massive_section_permissions:applicable_roles'] = 'Roles aplicables';
-
-$string['course_sections_management:title'] = 'Gestión de secciones por curso (Formato VLE)';
-$string['course_sections_management:courses'] = 'Cursos';
-$string['course_sections_management:selected_course_sections'] = 'Secciones del curso seleccionado';
-$string['course_sections_management:add_remove_sections'] = 'Agregar / eliminar roles permitidos a editar esta sección';
-$string['course_sections_management:select_course_and_section'] = 'Selecciona curso y sección primero';
-
-$string['section_management_roles_selection:title'] = 'Roles permitidos';
-$string['section_management_roles_selection:heading'] = 'Roles permitidos';
-$string['section_management_roles_selection:page_heading'] = 'Roles permitidos para editar la sección: {$a}';
-$string['section_management_roles_selection:roles_with_permission'] = 'Roles con permiso de editar esta sección';
-$string['section_management_roles_selection:roles_without_permission'] = 'Roles con permiso de editar esta sección';
-$string['section_management_roles_selection:add'] = '◄ Agregar';
-$string['section_management_roles_selection:remove'] = 'Quitar ►';
-$string['section_management_roles_selection:back_to_menu'] = 'Volver al menú de secciones';
 
 $string['course_modules_filters:course_filters'] = 'Gestión de filtros del curso';
 $string['course_modules_filters:enable_course_filters'] = 'Habilitar filtros de módulos del curso';
@@ -163,7 +132,6 @@ $string['feature:coursefilters'] = 'Filtros de curso';
 $string['feature:coursefilters_desc'] = 'Transforma contenidos y enlaces de módulos de forma dinámica mediante reglas de expresiones regulares y plantillas HTML.';
 $string['feature:sectionroles'] = 'Roles por sección';
 $string['feature:sectionroles_desc'] = 'Permite restringir los permisos de edición de secciones específicas a roles y usuarios designados.';
-$string['sectionroles:disabled_warning'] = 'El subplugin de roles por sección está actualmente deshabilitado. Las restricciones de sección no se aplicarán en los cursos hasta que vuelva a habilitarse.';
 $string['changes_saved_success'] = 'Cambios actualizados';
 
 if (!class_exists('\format_vle\feature_lang_manager')) {

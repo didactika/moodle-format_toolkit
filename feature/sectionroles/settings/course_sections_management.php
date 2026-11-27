@@ -40,27 +40,60 @@ $sql = "
 
 $courses = $DB->get_records_sql($sql, ['format' => 'vle']);
 
-$data = [
-    'courses' => array_values(array_map(function($c) {
-        return [
-            'id' => $c->id,
-            'name' => format_string($c->fullname),
-            'numsections' => $c->numsections
-        ];
-    }, $courses)),
-    'rolesurl' => (new moodle_url(
-        '/course/format/vle/feature/sectionroles/settings/section_management_roles_selection.php'
-    ))->out(false),
-];
+$rolesurl = (new moodle_url(
+    '/course/format/vle/feature/sectionroles/settings/section_management_roles_selection.php'
+))->out(false);
+
+\vlefeature_sectionroles\feature::register_amd();
 
 $PAGE->requires->js_call_amd(
-    'format_vle/settings/course_sections_management',
+    'vlefeature_sectionroles/course_sections_management',
     'init'
 );
+?>
 
-echo $OUTPUT->render_from_template(
-    'format_vle/settings/course_sections_management/main',
-    $data
-);
+<div class="d-flex gap-4">
+    <div class="w-50 mr-5">
+        <h4><?php echo get_string('course_sections_management:courses', 'format_vle'); ?></h4>
+        <div id="course-selector">
+            <select id="course-list" size="10" class="form-control" style="height:300px">
+                <?php foreach ($courses as $c): ?>
+                    <option value="<?php echo $c->id; ?>">
+                        <?php echo format_string($c->fullname) . ' (' . $c->numsections . ')'; ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
 
+        <div class="mt-3">
+            <input
+                    type="text"
+                    id="course-search"
+                    class="form-control w-50"
+                    placeholder="<?php echo get_string('search', 'core'); ?>"
+                    autocomplete="off"
+            >
+        </div>
+    </div>
+
+    <div class="w-50">
+        <h4><?php echo get_string('course_sections_management:selected_course_sections', 'format_vle'); ?></h4>
+        <div id="section-selector">
+            <select id="section-list" size="10" class="form-control" style="height:300px">
+            </select>
+        </div>
+
+        <button
+                type="button"
+                id="manage-roles"
+                class="btn btn-primary mt-3"
+                data-url="<?php echo $rolesurl; ?>"
+        >
+            <?php echo get_string('course_sections_management:add_remove_sections', 'format_vle'); ?>
+        </button>
+
+    </div>
+</div>
+
+<?php
 echo $OUTPUT->footer();

@@ -18,6 +18,7 @@ namespace vlefeature_sectionroles\output;
 
 use renderable;
 use templatable;
+use core\output\named_templatable;
 use renderer_base;
 use section_info;
 use stdClass;
@@ -32,7 +33,7 @@ defined('MOODLE_INTERNAL') || die();
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class role_selector_items implements renderable, templatable {
+class role_selector_items implements renderable, templatable, named_templatable {
 
     public array $roles;
     protected section_info|stdClass $section;
@@ -48,4 +49,21 @@ class role_selector_items implements renderable, templatable {
             'sectionid' => $this->section->id
         ];
     }
+
+    /**
+     * Returns the template name for Moodle renderer.
+     * Must use format_vle as component because course formats do not support core subplugins.
+     *
+     * @param renderer_base $renderer
+     * @return string
+     */
+    public function get_template_name(renderer_base $renderer): string {
+        return 'format_vle/role_selector_items';
+    }
 }
+
+// Alias to legacy format_vle class name for backward compatibility.
+class_alias(
+    role_selector_items::class,
+    \format_vle\output\courseformat\content\section\role_selector_items::class
+);

@@ -36,26 +36,6 @@ function xmldb_format_vle_upgrade($oldversion) {
 
     $dbman = $DB->get_manager();
 
-    if ($oldversion < 2026011601) {
-
-        $table = new xmldb_table('format_vle_section_roles');
-
-        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
-        $table->add_field('sectionid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
-        $table->add_field('roleid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
-
-
-        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
-        $table->add_key('section_role_unique', XMLDB_KEY_UNIQUE, ['sectionid', 'roleid']);
-
-        if (!$dbman->table_exists($table)) {
-            $dbman->create_table($table);
-        }
-
-
-        upgrade_plugin_savepoint(true, 2026011601, 'format', 'vle');
-    }
-
     if ($oldversion < 2026072700) {
         $table = new xmldb_table('format_vle_filters');
 

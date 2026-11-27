@@ -55,3 +55,4 @@ $string['section_management_roles_selection:roles_without_permission'] = 'Roles 
 $string['section_management_roles_selection:add'] = '◄ Add';
 $string['section_management_roles_selection:remove'] = 'Remove ►';
 $string['section_management_roles_selection:back_to_menu'] = 'Back to the sections menu';
+$string['sectionroles:disabled_warning'] = 'The section roles subplugin is currently disabled. Section restrictions will not apply to courses until re-enabled.';

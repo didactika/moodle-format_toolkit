@@ -28,7 +28,6 @@ $string['editsection'] = 'Modifier la section';
 $string['editsectionname'] = 'Modifier le nom de la section';
 $string['deletesection'] = 'Supprimer la section';
 $string['newsectionname'] = 'Nouveau nom pour la section {$a}';
-$string['editsectionroles'] = 'Sélectionnez les rôles d\'édition';
 $string['sectionname'] = 'Thème';
 $string['newsection'] = 'Nouvelle section';
 $string['pluginname'] = 'Format VLE';
@@ -51,35 +50,6 @@ $string['setting:indentation'] = 'Autoriser l\'indentation sur la page du cours'
 $string['setting:indentation_desc'] = 'Permettre aux enseignants et aux autres utilisateurs disposant de la capacité de gérer les activités d\'indenter des éléments sur la page du cours.';
 
 $string['settingpage:general'] = 'Paramètres généraux';
-$string['settingpage:massive_section_permissions'] = 'Autorisations par section';
-$string['settingpage:course_sections_management'] = 'Gestion des sections par rôle';
-
-$string['massive_section_permissions:title'] = 'Autorisations de section massive';
-$string['massive_section_permissions:only_vle_courses_apply_info'] = 'Ces modifications s\'appliqueront exclusivement aux cours utilisant le format VLE';
-$string['massive_section_permissions:action_on_permission'] = 'Action sur les autorisations';
-$string['massive_section_permissions:grant_permission'] = 'Accorder l\'autorisation';
-$string['massive_section_permissions:revoke_permission'] = 'Révoquer l\'autorisation';
-$string['massive_section_permissions:apply_to_all_categories'] = 'Appliquer à toutes les catégories';
-$string['massive_section_permissions:specific_categories'] = 'Appliquer à des catégories spécifiques';
-$string['massive_section_permissions:apply_to_all_courses'] = 'Appliquer à tous les cours';
-$string['massive_section_permissions:specific_courses'] = 'Cours spécifiques';
-$string['massive_section_permissions:section_names_to_apply_permissions'] = 'Noms des sections auxquelles s\'appliquent les autorisations de modification';
-$string['massive_section_permissions:section_names_to_apply_permissions_help'] = 'Liste des sections, séparées par des virgules, auxquelles s\'appliquent les autorisations d\'ajout d\'activités';
-$string['massive_section_permissions:applicable_roles'] = 'Rôles applicables';
-
-$string['course_sections_management:title'] = 'Gestion des sections de cours (Format VLE)';
-$string['course_sections_management:courses'] = 'Cours';
-$string['course_sections_management:selected_course_sections'] = 'Sections du cours sélectionné';
-$string['course_sections_management:add_remove_sections'] = 'Ajouter/Supprimer les rôles autorisés à modifier cette section';
-$string['course_sections_management:select_course_and_section'] = 'Sélectionnez d\'abord le cours et la section';
-
-$string['section_management_roles_selection:title'] = 'Rôles autorisés';
-$string['section_management_roles_selection:heading'] = 'Rôles autorisés';
-$string['section_management_roles_selection:page_heading'] = 'Rôles autorisés à modifier la section: {$a}';
-$string['section_management_roles_selection:roles_with_permission'] = 'Rôles autorisés à modifier cette section';
-$string['section_management_roles_selection:roles_without_permission'] = 'Rôles autorisés à modifier cette section';
-$string['section_management_roles_selection:add'] = '◄ Ajouter';
-$string['section_management_roles_selection:remove'] = 'Supprimer ►';
 
 $string['course_modules_filters:course_filters'] = 'Gestion des filtres de cours';
 $string['course_modules_filters:enable_course_filters'] = 'Activer les filtres des modules de cours';
@@ -140,7 +110,6 @@ $string['course_modules_filters:no_file_uploaded'] = 'Aucun fichier n\'a été t
 $string['course_modules_filters:invalid_yaml_file'] = 'Le fichier téléversé ne contient pas de données YAML ou JSON valides.';
 $string['course_modules_filters:item_missing_required_fields'] = 'L\'élément #{$a} manque de champs obligatoires (nom, match_pattern ou modèle).';
 
-$string['section_management_roles_selection:back_to_menu'] = 'Retour au menu des sections';
 $string['vle:bulkedit'] = 'Activer les actions groupées sur le format de cours vle';
 $string['vle:edit_selected_sections'] = 'Autoriser l\'ajout ou la modification d\'activités dans les sections indiquées.';
 $string['vle:allow_group_name_view'] = 'Autoriser l\'affichage par nom groupé sur la page du cours.';
@@ -162,7 +131,6 @@ $string['feature:coursefilters'] = 'Filtres de cours';
 $string['feature:coursefilters_desc'] = 'Transforme dynamiquement le contenu et les URL des modules à l\'aide de règles d\'expressions régulières et de modèles HTML.';
 $string['feature:sectionroles'] = 'Rôles par section';
 $string['feature:sectionroles_desc'] = 'Permet de restreindre les autorisations d\'édition de sections spécifiques à des rôles et utilisateurs désignés.';
-$string['sectionroles:disabled_warning'] = 'Le sous-plugin de rôles par section est actuellement désactivé.';
 $string['changes_saved_success'] = 'Modifications mises à jour';
 
 if (!class_exists('\format_vle\feature_lang_manager')) {

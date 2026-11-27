@@ -6,7 +6,6 @@
 
 import Ajax from 'core/ajax';
 import {getString} from 'core/str';
-import Templates from 'core/templates';
 import {exception as displayException} from 'core/notification';
 
 const SELECTORS = {
@@ -49,7 +48,6 @@ const loadCourses = (query) => {
     }])[0]
         .then(renderCourseSelector)
         .catch(() => {
-            // Fallback to legacy function name if needed
             return Ajax.call([{
                 methodname: 'format_vle_get_courses',
                 args: {query},
@@ -59,19 +57,18 @@ const loadCourses = (query) => {
 };
 
 const renderCourseSelector = (courses) => {
-    return Templates.renderForPromise(
-        'vlefeature_sectionroles/course_sections_management/course_selector',
-        {courses}
-    )
-        .then(({html, js}) => {
-            Templates.replaceNodeContents(
-                SELECTORS.courseSelectorWrapper,
-                html,
-                js
-            );
+    const wrapper = document.querySelector(SELECTORS.courseSelectorWrapper);
+    if (!wrapper) {
+        return;
+    }
 
-            courseChange();
-        });
+    let options = '';
+    courses.forEach((c) => {
+        options += `<option value="${c.id}">${c.name} (${c.numsections})</option>`;
+    });
+
+    wrapper.innerHTML = `<select id="course-list" size="10" class="form-control" style="height:300px">${options}</select>`;
+    courseChange();
 };
 
 const courseChange = () => {
@@ -110,24 +107,21 @@ const loadSections = (courseid) => {
 };
 
 const renderSections = (sections) => {
-    return Templates.renderForPromise(
-        'vlefeature_sectionroles/course_sections_management/section_selector',
-        {
-            sections: sections.map((s) => ({
-                id: s.id,
-                name: s.name,
-                editors: s.assignededitors,
-                hidden: !s.visible,
-            })),
-        }
-    )
-        .then(({html, js}) => {
-            Templates.replaceNodeContents(
-                SELECTORS.sectionSelectorWrapper,
-                html,
-                js
-            );
-        });
+    const wrapper = document.querySelector(SELECTORS.sectionSelectorWrapper);
+    if (!wrapper) {
+        return;
+    }
+
+    let options = '';
+    sections.forEach((s) => {
+        const hidden = !s.visible;
+        const style = hidden ? 'style="color: #808080; font-style: italic;"' : '';
+        const icon = hidden ? ' 👁️‍🗨️' : '';
+        const editors = s.assignededitors || 0;
+        options += `<option value="${s.id}" ${style}>${s.name} (${editors})${icon}</option>`;
+    });
+
+    wrapper.innerHTML = `<select id="section-list" size="10" class="form-control" style="height:300px">${options}</select>`;
 };
 
 const manageRolesButton = () => {

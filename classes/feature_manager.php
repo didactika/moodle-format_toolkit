@@ -45,6 +45,53 @@ class feature_manager {
     }
 
     /**
+     * Returns subplugin types defined in db/subplugins.json.
+     *
+     * @return array [plugintype => relative_directory]
+     */
+    public static function get_subplugin_types(): array {
+        global $CFG;
+
+        static $subplugintypes = null;
+        if ($subplugintypes !== null) {
+            return $subplugintypes;
+        }
+
+        $jsonfile = $CFG->dirroot . '/course/format/vle/db/subplugins.json';
+        if (file_exists($jsonfile)) {
+            $data = json_decode(file_get_contents($jsonfile), true);
+            if (!empty($data['plugintypes'])) {
+                $subplugintypes = (array)$data['plugintypes'];
+                return $subplugintypes;
+            }
+        }
+
+        $subplugintypes = ['vlefeature' => 'course/format/vle/feature'];
+        return $subplugintypes;
+    }
+
+    /**
+     * Resolves the full filesystem directory for a subplugin component (e.g. 'vlefeature_sectionroles').
+     *
+     * @param string $component The component name (e.g. 'vlefeature_sectionroles').
+     * @return string|null Full directory path or null if not found.
+     */
+    public static function get_component_directory(string $component): ?string {
+        global $CFG;
+
+        if (strpos($component, 'vlefeature_') !== 0) {
+            return null;
+        }
+
+        $featurename = substr($component, strlen('vlefeature_'));
+        $types = self::get_subplugin_types();
+        $relativedir = $types['vlefeature'] ?? 'course/format/vle/feature';
+
+        $fulldir = $CFG->dirroot . '/' . $relativedir . '/' . $featurename;
+        return is_dir($fulldir) ? $fulldir : null;
+    }
+
+    /**
      * Registers a PSR-4 autoloader for subplugins (vlefeature_*).
      */
     public static function register_autoloader(): void {
@@ -58,20 +105,22 @@ class feature_manager {
             if (strpos($classname, 'vlefeature_') !== 0) {
                 return;
             }
-            global $CFG;
             $parts = explode('\\', $classname);
             $component = array_shift($parts);
-            $feature = substr($component, strlen('vlefeature_'));
-            $subpath = implode('/', $parts);
-            $file = $CFG->dirroot . '/course/format/vle/feature/' . $feature . '/classes/' . $subpath . '.php';
-            if (file_exists($file)) {
-                require_once($file);
+            $dir = self::get_component_directory($component);
+            if ($dir) {
+                $subpath = implode('/', $parts);
+                $file = $dir . '/classes/' . $subpath . '.php';
+                if (file_exists($file)) {
+                    global $CFG, $DB, $PAGE, $OUTPUT, $USER, $SITE;
+                    require_once($file);
+                }
             }
         });
     }
 
     /**
-     * Discovers all feature directories under course/format/vle/feature/.
+     * Discovers all feature directories declared in db/subplugins.json.
      *
      * @return array Array of [feature_name => full_directory_path].
      */
@@ -85,7 +134,10 @@ class feature_manager {
             }
         }
 
-        $featuresdir = $CFG->dirroot . '/course/format/vle/feature';
+        $types = self::get_subplugin_types();
+        $relativedir = $types['vlefeature'] ?? 'course/format/vle/feature';
+        $featuresdir = $CFG->dirroot . '/' . $relativedir;
+
         $discovered = [];
         if (is_dir($featuresdir)) {
             foreach (scandir($featuresdir) as $item) {
@@ -96,6 +148,16 @@ class feature_manager {
             }
         }
         return $discovered;
+    }
+
+    /**
+     * Standard alias to get_feature_list, mirroring core_component::get_plugin_list().
+     *
+     * @param string $type The subplugin type (defaults to 'vlefeature').
+     * @return array
+     */
+    public static function get_plugin_list(string $type = 'vlefeature'): array {
+        return self::get_feature_list();
     }
 
     /**
@@ -313,6 +375,42 @@ class feature_manager {
     }
 
     /**
+     * Standard alias to get_all_features_info, mirroring core_plugin_manager::get_plugins_of_type().
+     *
+     * @param string $type The subplugin type (defaults to 'vlefeature').
+     * @return stdClass[]
+     */
+    public static function get_plugins_of_type(string $type = 'vlefeature'): array {
+        return self::get_all_features_info();
+    }
+
+    /**
+     * Standard alias to get_feature_info, mirroring core_plugin_manager::get_plugin_info().
+     *
+     * @param string $component The component name (e.g. 'vlefeature_sectionroles' or 'sectionroles').
+     * @return stdClass|null
+     */
+    public static function get_plugin_info(string $component): ?stdClass {
+        $featurename = strpos($component, 'vlefeature_') === 0
+            ? substr($component, strlen('vlefeature_'))
+            : $component;
+        return self::get_feature_info($featurename);
+    }
+
+    /**
+     * Standard alias to is_feature_enabled, mirroring core_plugin_manager::is_plugin_enabled().
+     *
+     * @param string $component The component name.
+     * @return bool
+     */
+    public static function is_plugin_enabled(string $component): bool {
+        $featurename = strpos($component, 'vlefeature_') === 0
+            ? substr($component, strlen('vlefeature_'))
+            : $component;
+        return self::is_feature_enabled($featurename);
+    }
+
+    /**
      * Notifies all active subplugins to extend activity (cm) template data.
      *
      * @param stdClass $data Template data passed by reference.
@@ -393,5 +491,27 @@ class feature_manager {
      */
     public static function merge_feature_capabilities(array $capabilities = []): array {
         return feature_capability_manager::merge_feature_capabilities($capabilities);
+    }
+
+    /**
+     * Discovers and merges all subplugin web services into the format services arrays.
+     *
+     * @param array $functions Web service functions array passed by reference.
+     * @param array $services  Web services array passed by reference.
+     */
+    public static function merge_feature_services(array &$functions, array &$services): void {
+        feature_service_manager::merge_feature_services($functions, $services);
+    }
+
+    /**
+     * Renders a Mustache template belonging to a subplugin.
+     *
+     * @param string $featurename The subplugin name (e.g. 'sectionroles').
+     * @param string $templatename The template name inside templates/ (e.g. 'role_selector_items').
+     * @param array|stdClass $context Template context data.
+     * @return string Rendered HTML.
+     */
+    public static function render_feature_template(string $featurename, string $templatename, array|stdClass $context = []): string {
+        return feature_template_manager::render($featurename, $templatename, $context);
     }
 }

@@ -107,6 +107,8 @@ foreach ($roleoptions as $roleid => $rolename) {
     </div>
 
 <?php
+\vlefeature_sectionroles\feature::register_amd();
+
 $PAGE->requires->js_call_amd('format_vle/settings/section_management_roles_selection', 'init', [$sectionid]);
 
 echo $OUTPUT->footer();

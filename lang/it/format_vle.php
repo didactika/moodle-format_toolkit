@@ -28,7 +28,6 @@ $string['editsection'] = 'Modifica sezione';
 $string['editsectionname'] = 'Modifica il nome della sezione';
 $string['deletesection'] = 'Elimina sezione';
 $string['newsectionname'] = 'Nuovo nome per la sezione {$a}';
-$string['editsectionroles'] = 'Seleziona i ruoli di modifica';
 $string['sectionname'] = 'Argomento';
 $string['newsection'] = 'Nuova sezione';
 $string['pluginname'] = 'Formato VLE';
@@ -51,36 +50,6 @@ $string['setting:indentation'] = 'Consenti l\'indentazione nella pagina del cors
 $string['setting:indentation_desc'] = 'Consenti agli insegnanti e ad altri utenti con il permesso di gestire le attività di rientrare gli elementi nella pagina del corso.';
 
 $string['settingpage:general'] = 'Impostazioni generali';
-$string['settingpage:massive_section_permissions'] = 'Permessi per sezione';
-$string['settingpage:course_sections_management'] = 'Gestione delle sezioni per ruolo';
-
-$string['massive_section_permissions:title'] = 'Autorizzazioni Sezione Massive';
-$string['massive_section_permissions:only_vle_courses_apply_info'] = 'Queste modifiche si applicheranno esclusivamente ai corsi che utilizzano il formato VLE';
-$string['massive_section_permissions:action_on_permission'] = 'Azione sulle autorizzazioni';
-$string['massive_section_permissions:grant_permission'] = 'Concedi autorizzazione';
-$string['massive_section_permissions:revoke_permission'] = 'Revoca autorizzazione';
-$string['massive_section_permissions:apply_to_all_categories'] = 'Applica a tutte le categorie';
-$string['massive_section_permissions:specific_categories'] = 'Applica a categorie specifiche';
-$string['massive_section_permissions:apply_to_all_courses'] = 'Applica a tutti i corsi';
-$string['massive_section_permissions:specific_courses'] = 'Corsi specifici';
-$string['massive_section_permissions:section_names_to_apply_permissions'] = 'Nomi delle sezioni a cui si applicano i permessi di modifica';
-$string['massive_section_permissions:section_names_to_apply_permissions_help'] = 'Nomi delle sezioni, separati da virgole, a cui si applicano i permessi per aggiungere attività';
-$string['massive_section_permissions:applicable_roles'] = 'Ruoli applicabili';
-
-$string['course_sections_management:title'] = 'Gestione delle sezioni del corso (Formato VLE)';
-$string['course_sections_management:courses'] = 'Corsi';
-$string['course_sections_management:selected_course_sections'] = 'Sezioni del corso selezionato';
-$string['course_sections_management:add_remove_sections'] = 'Aggiungi/Rimuovi ruoli consentiti per modificare questa sezione';
-$string['course_sections_management:select_course_and_section'] = 'Seleziona prima corso e sezione';
-
-$string['section_management_roles_selection:title'] = 'Ruoli consentiti';
-$string['section_management_roles_selection:heading'] = 'Ruoli consentiti';
-$string['section_management_roles_selection:page_heading'] = 'Ruoli autorizzati a modificare la sezione: {$a}';
-$string['section_management_roles_selection:roles_with_permission'] = 'Ruoli autorizzati a modificare questa sezione';
-$string['section_management_roles_selection:roles_without_permission'] = 'Ruoli autorizzati a modificare questa sezione';
-$string['section_management_roles_selection:add'] = '◄ Aggiungi';
-$string['section_management_roles_selection:remove'] = 'Rimuovi ►';
-$string['section_management_roles_selection:back_to_menu'] = 'Torna al menu delle sezioni';
 
 $string['course_modules_filters:course_filters'] = 'Gestione filtri del corso';
 $string['course_modules_filters:enable_course_filters'] = 'Abilita filtri dei moduli del corso';
@@ -163,7 +132,6 @@ $string['feature:coursefilters'] = 'Filtri del corso';
 $string['feature:coursefilters_desc'] = 'Trasforma dinamicamente i contenuti e gli URL dei moduli utilizzando regole di espressioni regolari e template HTML.';
 $string['feature:sectionroles'] = 'Ruoli per sezione';
 $string['feature:sectionroles_desc'] = 'Consente di limitare i permessi di modifica di sezioni specifiche a ruoli e utenti designati.';
-$string['sectionroles:disabled_warning'] = 'Il sotto-plugin per i ruoli di sezione è attualmente disabilitato.';
 $string['changes_saved_success'] = 'Modifiche aggiornate';
 
 if (!class_exists('\format_vle\feature_lang_manager')) {

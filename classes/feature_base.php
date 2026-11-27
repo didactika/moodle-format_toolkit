@@ -75,14 +75,23 @@ abstract class feature_base {
     public function before_http_headers(): void {}
 
     /**
+     * Returns the short feature name (e.g. 'sectionroles').
+     *
+     * @return string
+     */
+    public function get_feature_name(): string {
+        $parts = explode('\\', static::class);
+        $component = $parts[0] ?? '';
+        return strpos($component, 'vlefeature_') === 0 ? substr($component, strlen('vlefeature_')) : $component;
+    }
+
+    /**
      * Checks whether this subplugin is currently enabled in site configuration.
      *
      * @return bool
      */
     public function is_enabled(): bool {
-        $parts = explode('\\', static::class);
-        $component = $parts[0] ?? '';
-        $name = strpos($component, 'vlefeature_') === 0 ? substr($component, strlen('vlefeature_')) : $component;
+        $name = $this->get_feature_name();
 
         $enabled = get_config('format_vle', "enable_feature_{$name}");
         if ($enabled !== false && $enabled !== null) {
@@ -106,5 +115,16 @@ abstract class feature_base {
      */
     public function get_settings_links(): array {
         return [];
+    }
+
+    /**
+     * Renders a Mustache template belonging to this subplugin.
+     *
+     * @param string $templatename The template name inside templates/ (without .mustache).
+     * @param array|stdClass $context Template context data.
+     * @return string Rendered HTML.
+     */
+    public function render_template(string $templatename, array|stdClass $context = []): string {
+        return feature_template_manager::render($this->get_feature_name(), $templatename, $context);
     }
 }

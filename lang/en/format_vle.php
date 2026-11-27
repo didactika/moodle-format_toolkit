@@ -28,7 +28,6 @@ $string['editsection'] = 'Edit section';
 $string['editsectionname'] = 'Edit section name';
 $string['deletesection'] = 'Delete section';
 $string['newsectionname'] = 'New name for section {$a}';
-$string['editsectionroles'] = 'Select editing roles';
 $string['sectionname'] = 'Topic';
 $string['newsection'] = 'New section';
 $string['pluginname'] = 'VLE format';
@@ -51,36 +50,6 @@ $string['setting:indentation'] = 'Allow indentation on course page';
 $string['setting:indentation_desc'] = 'Allow teachers, and other users with the manage activities capability, to indent items on the course page.';
 
 $string['settingpage:general'] = 'General settings';
-$string['settingpage:massive_section_permissions'] = 'Permissions by section';
-$string['settingpage:course_sections_management'] = 'Section management by role';
-
-$string['massive_section_permissions:title'] = 'Massive section permissions';
-$string['massive_section_permissions:only_vle_courses_apply_info'] = 'These changes will be applied exclusively to courses using the VLE format.';
-$string['massive_section_permissions:action_on_permission'] = 'Action on permissions';
-$string['massive_section_permissions:grant_permission'] = 'Grant permission';
-$string['massive_section_permissions:revoke_permission'] = 'Revoke permission';
-$string['massive_section_permissions:apply_to_all_categories'] = 'Apply to all categories';
-$string['massive_section_permissions:specific_categories'] = 'Apply to specific categories';
-$string['massive_section_permissions:apply_to_all_courses'] = 'Apply to all courses';
-$string['massive_section_permissions:specific_courses'] = 'Specific courses';
-$string['massive_section_permissions:section_names_to_apply_permissions'] = 'Section names to apply permissions to edit';
-$string['massive_section_permissions:section_names_to_apply_permissions_help'] = 'Comma-separated section names (",") where permissions to add activities apply.';
-$string['massive_section_permissions:applicable_roles'] = 'Applicable roles';
-
-$string['course_sections_management:title'] = 'Course Section Management (VLE Format)';
-$string['course_sections_management:courses'] = 'Courses';
-$string['course_sections_management:selected_course_sections'] = 'Sections of the Selected Course';
-$string['course_sections_management:add_remove_sections'] = 'Add/Remove Allowed Roles to Edit This Section';
-$string['course_sections_management:select_course_and_section'] = 'Select Course and Section First';
-
-$string['section_management_roles_selection:title'] = 'Allowed Roles';
-$string['section_management_roles_selection:heading'] = 'Allowed Roles';
-$string['section_management_roles_selection:page_heading'] = 'Roles allowed to edit the section: {$a}';
-$string['section_management_roles_selection:roles_with_permission'] = 'Roles with permission to edit this section';
-$string['section_management_roles_selection:roles_without_permission'] = 'Roles with permission to edit this section';
-$string['section_management_roles_selection:add'] = '◄ Add';
-$string['section_management_roles_selection:remove'] = 'Remove ►';
-$string['section_management_roles_selection:back_to_menu'] = 'Back to the sections menu';
 
 $string['course_modules_filters:course_filters'] = 'Course filter management';
 $string['course_modules_filters:enable_course_filters'] = 'Enable course module filters';
@@ -162,7 +131,6 @@ $string['feature:coursefilters'] = 'Course filters';
 $string['feature:coursefilters_desc'] = 'Transforms module contents and URLs dynamically using regular expression rules and HTML templates.';
 $string['feature:sectionroles'] = 'Section roles';
 $string['feature:sectionroles_desc'] = 'Allows restricting editing permissions of specific sections to designated roles and users.';
-$string['sectionroles:disabled_warning'] = 'The section roles subplugin is currently disabled. Section restrictions will not apply to courses until re-enabled.';
 $string['changes_saved_success'] = 'Changes updated';
 
 if (!class_exists('\format_vle\feature_lang_manager')) {

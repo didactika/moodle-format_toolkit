@@ -61,11 +61,10 @@ class feature extends feature_base {
             || is_siteadmin()) {
 
             $rolesdata = sectionroles_manager::get_section_roles_data($section, $context);
-            $renderable = new \format_vle\output\courseformat\content\section\role_selector_items($rolesdata, $section);
-
-            $rolespanel = new subpanel(
+            $rolespanel = new \vlefeature_sectionroles\output\role_selector_subpanel(
                 get_string('editsectionroles', 'format_vle'),
-                $renderable,
+                $rolesdata,
+                $section,
                 ['class' => 'dropdown-item dropdown-toggle'],
                 new pix_icon('i/user', '')
             );
@@ -75,10 +74,34 @@ class feature extends feature_base {
     }
 
     /**
+     * Registers require.js paths for sectionroles AMD modules.
+     */
+    public static function register_amd(): void {
+        global $PAGE;
+
+        $amdurl = new \moodle_url('/course/format/vle/feature/sectionroles/amd/build');
+        $PAGE->requires->js_amd_inline("
+            require.config({
+                paths: {
+                    'vlefeature_sectionroles/course_section_role_selector': '{$amdurl->out(false)}/course_section_role_selector.min',
+                    'format_vle/course_section_role_selector': '{$amdurl->out(false)}/course_section_role_selector.min',
+                    'vlefeature_sectionroles/course_sections_management': '{$amdurl->out(false)}/course_sections_management.min',
+                    'format_vle/settings/course_sections_management': '{$amdurl->out(false)}/course_sections_management.min',
+                    'vlefeature_sectionroles/section_management_roles_selection': '{$amdurl->out(false)}/section_management_roles_selection.min',
+                    'format_vle/settings/section_management_roles_selection': '{$amdurl->out(false)}/section_management_roles_selection.min',
+                    'vlefeature_sectionroles/section_roles': '{$amdurl->out(false)}/section_roles.min',
+                    'format_vle/section_roles': '{$amdurl->out(false)}/section_roles.min'
+                }
+            });
+        ");
+    }
+
+    /**
      * Executes security checks and body classes before HTTP headers are sent.
      */
     public function before_http_headers(): void {
         sectionroles_security::run_all();
+        self::register_amd();
     }
 
     /**

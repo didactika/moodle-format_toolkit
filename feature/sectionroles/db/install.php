@@ -17,20 +17,19 @@
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * Post-install script to update all courses to use the 'vle' format.
+ * Post-install script for vlefeature_sectionroles.
  *
- * @package    format_vle
+ * @package    vlefeature_sectionroles
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
+ * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
-function xmldb_format_vle_install() {
+function xmldb_vlefeature_sectionroles_install() {
     global $DB;
 
     $dbman = $DB->get_manager();
 
-    $table = new xmldb_table('format_vle_section_roles');
+    $table = new xmldb_table('vlefeature_sectionroles');
 
     $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
     $table->add_field('sectionid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);

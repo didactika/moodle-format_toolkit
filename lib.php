@@ -279,7 +279,7 @@ function format_vle_get_module_info(stdClass $course): ?array {
  * @return bool True if permission is granted, False otherwise.
  */
 function format_vle_has_custom_permission($section) {
-    global $DB, $USER;
+    global $USER;
 
     // Check if any subplugin provides custom permission logic for this section.
     $subdecision = \format_vle\feature_manager::check_section_permission($section, (int)$USER->id);
@@ -288,32 +288,5 @@ function format_vle_has_custom_permission($section) {
     }
 
     $context = context_course::instance($section->course);
-    if (!has_capability('moodle/course:manageactivities', $context)) {
-        return false;
-    }
-
-    $allowed_roles = $DB->get_fieldset_select(
-        'format_vle_section_roles',
-        'roleid',
-        'sectionid = ?',
-        [$section->id]
-    );
-
-    // Users with the capability at system level (e.g. managers) bypass role restrictions.
-    $systemcontext = context_system::instance();
-    if (has_capability('moodle/course:manageactivities', $systemcontext)) {
-        return true;
-    }
-    if(has_capability('format/vle:bulkedit', $context)) {
-        return true;
-    }
-
-    if (empty($allowed_roles)) {
-        return false;
-    }
-
-    $my_assignments = get_user_roles($context, $USER->id, true);
-    $my_role_ids = array_column($my_assignments, 'roleid');
-
-    return !empty(array_intersect($allowed_roles, $my_role_ids));
+    return has_capability('moodle/course:manageactivities', $context);
 }
