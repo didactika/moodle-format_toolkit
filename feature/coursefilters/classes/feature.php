@@ -44,7 +44,6 @@ class feature extends feature_base {
             $data->modulefilters = new stdClass();
         }
 
-        // Check if enabled (subplugin config first, fallback to format_vle config).
         $enabled = get_config('vlefeature_coursefilters', 'enable_course_filters');
         if ($enabled === false) {
             $enabled = get_config('format_vle', 'enable_course_filters');

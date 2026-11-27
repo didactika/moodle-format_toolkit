@@ -17,8 +17,6 @@
 namespace vlefeature_sectionroles;
 
 use format_vle\feature_base;
-use vlefeature_sectionroles\sectionroles_manager;
-use vlefeature_sectionroles\sectionroles_security;
 use section_info;
 use stdClass;
 use action_menu;
