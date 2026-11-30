@@ -60,6 +60,10 @@ $string['vle:allow_standard_view'] = 'Consente di visualizzare la vista standard
 
 $string['subplugins_overview'] = 'Panoramica dei sotto-plugin';
 $string['subplugins_overview_desc'] = 'Gestisci lo stato di attivazione di ciascun sotto-plugin del formato VLE. Deselezionando la casella si disattiveranno completamente le funzionalità.';
+$string['subplugin_type'] = 'Tipo';
+$string['subplugintype_section'] = 'Estensioni di sezione';
+$string['subplugintype_coursefilter'] = 'Filtri dei moduli';
+$string['subplugintype_security'] = 'Sicurezza e conformità';
 $string['subplugin_name'] = 'Sotto-plugin';
 $string['subplugin_component'] = 'Componente';
 $string['subplugin_version'] = 'Versione';

@@ -19,20 +19,25 @@ namespace format_vle;
 use stdClass;
 use cm_info;
 use section_info;
+use action_menu;
+use core_courseformat\base as format_base;
 
 defined('MOODLE_INTERNAL') || die();
 
+require_once(__DIR__ . '/subplugin_base.php');
+
 /**
- * Base abstract class for format_vle subplugins (vlefeature).
+ * Backward-compatibility base class for subplugins.
  *
- * All subplugins under course/format/vle/feature/* should extend this class.
+ * Inherits all common behaviors from subplugin_base and provides stubs for all hooks
+ * so legacy subplugins extending feature_base remain 100% compatible.
  *
  * @package    format_vle
  * @copyright  2026 Didactika.org
  * @author     Maikol Toyo <maikoladriantoyoroque@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-abstract class feature_base {
+abstract class feature_base extends subplugin_base {
 
     /**
      * Allows subplugins to alter or extend the data exported for an activity (cm) template.
@@ -45,7 +50,7 @@ abstract class feature_base {
     /**
      * Allows subplugins to evaluate custom editing or access permissions for a section.
      *
-     * @param section_info|stdClass $section Section object (must have id and course properties).
+     * @param section_info|stdClass $section Section object.
      * @param int $userid The user ID being checked.
      * @return bool|null True if access is explicitly granted, False if explicitly denied, or null to abstain.
      */
@@ -63,68 +68,9 @@ abstract class feature_base {
     /**
      * Allows subplugins to add items or subpanels to the section control menu.
      *
-     * @param \action_menu $menu The section action menu.
+     * @param action_menu $menu The section action menu.
      * @param section_info $section The course section object.
-     * @param \core_courseformat\base $format The course format instance.
+     * @param format_base $format The course format instance.
      */
-    public function extend_section_control_menu(\action_menu $menu, section_info $section, \core_courseformat\base $format): void {}
-
-    /**
-     * Allows subplugins to execute logic before HTTP headers are sent (e.g. early redirects, body classes).
-     */
-    public function before_http_headers(): void {}
-
-    /**
-     * Returns the short feature name (e.g. 'sectionroles').
-     *
-     * @return string
-     */
-    public function get_feature_name(): string {
-        $parts = explode('\\', static::class);
-        $component = $parts[0] ?? '';
-        return strpos($component, 'vlefeature_') === 0 ? substr($component, strlen('vlefeature_')) : $component;
-    }
-
-    /**
-     * Checks whether this subplugin is currently enabled in site configuration.
-     *
-     * @return bool
-     */
-    public function is_enabled(): bool {
-        $name = $this->get_feature_name();
-
-        $enabled = get_config('format_vle', "enable_feature_{$name}");
-        if ($enabled !== false && $enabled !== null) {
-            return (bool)$enabled;
-        }
-
-        if ($name === 'coursefilters') {
-            $legacy = get_config('format_vle', 'enable_course_filters');
-            if ($legacy !== false && $legacy !== null) {
-                return (bool)$legacy;
-            }
-        }
-
-        return true;
-    }
-
-    /**
-     * Returns administrative settings links for this subplugin.
-     *
-     * @return array Array of ['url' => \moodle_url, 'title' => string].
-     */
-    public function get_settings_links(): array {
-        return [];
-    }
-
-    /**
-     * Renders a Mustache template belonging to this subplugin.
-     *
-     * @param string $templatename The template name inside templates/ (without .mustache).
-     * @param array|stdClass $context Template context data.
-     * @return string Rendered HTML.
-     */
-    public function render_template(string $templatename, array|stdClass $context = []): string {
-        return feature_template_manager::render($this->get_feature_name(), $templatename, $context);
-    }
+    public function extend_section_control_menu(action_menu $menu, section_info $section, format_base $format): void {}
 }

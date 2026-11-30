@@ -26,6 +26,7 @@
 defined('MOODLE_INTERNAL') || die();
 require_once($CFG->dirroot . '/course/format/topics/lib.php');
 require_once(__DIR__ . "/constants.php");
+require_once(__DIR__ . "/classes/subplugin_base.php");
 require_once(__DIR__ . "/classes/feature_base.php");
 require_once(__DIR__ . "/classes/feature_manager.php");
 \format_vle\feature_manager::register_autoloader();

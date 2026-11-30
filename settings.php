@@ -75,12 +75,13 @@ if ($hassiteconfig) {
     );
     $ADMIN->add('format_vle_category', $subpluginspage);
 
+    require_once(__DIR__ . '/classes/subplugin_base.php');
     require_once(__DIR__ . '/classes/feature_base.php');
     require_once(__DIR__ . '/classes/feature_manager.php');
     \format_vle\feature_manager::register_autoloader();
 
-    foreach (\format_vle\feature_manager::get_feature_list() as $featurename => $featuredir) {
-        $settingsfile = "$featuredir/settings.php";
+    foreach (\format_vle\feature_manager::get_all_subplugins() as $component => $sub) {
+        $settingsfile = "{$sub->dir}/settings.php";
         if (file_exists($settingsfile)) {
             include($settingsfile);
         }

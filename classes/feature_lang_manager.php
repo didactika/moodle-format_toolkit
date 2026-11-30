@@ -18,6 +18,8 @@ namespace format_vle;
 
 defined('MOODLE_INTERNAL') || die();
 
+require_once(__DIR__ . '/feature_manager.php');
+
 /**
  * Manages discovery, loading, and merging of subplugin language strings for format_vle.
  *
@@ -35,15 +37,7 @@ class feature_lang_manager {
      * @param array $string Reference to the format's $string array.
      */
     public static function load_feature_strings(string $lang, array &$string): void {
-        global $CFG;
-
-        $featuresdir = !empty($CFG->dirroot)
-            ? $CFG->dirroot . '/course/format/vle/feature'
-            : __DIR__ . '/../feature';
-
-        if (!is_dir($featuresdir)) {
-            return;
-        }
+        $subplugins = feature_manager::get_all_subplugins();
 
         $loadstrings = function(string $file): array {
             $string = [];
@@ -51,27 +45,37 @@ class feature_lang_manager {
             return is_array($string) ? $string : [];
         };
 
-        foreach (scandir($featuresdir) as $feature) {
-            if ($feature[0] === '.' || !is_dir("$featuresdir/$feature")) {
-                continue;
-            }
+        foreach ($subplugins as $component => $sub) {
+            $candidates = [
+                "{$sub->dir}/lang/{$lang}/{$sub->component}.php",
+                "{$sub->dir}/lang/{$lang}/vlefeature_{$sub->name}.php",
+            ];
 
-            $langfile = "$featuresdir/$feature/lang/{$lang}/vlefeature_{$feature}.php";
-            if (file_exists($langfile)) {
-                $substrings = $loadstrings($langfile);
+            foreach ($candidates as $langfile) {
+                if (file_exists($langfile)) {
+                    $substrings = $loadstrings($langfile);
 
-                // Map subplugin name and description to format overview keys if not already set.
-                if (!empty($substrings['pluginname']) && empty($string["feature:{$feature}"])) {
-                    $string["feature:{$feature}"] = $substrings['pluginname'];
+                    // Map subplugin name and description to format overview keys if not already set.
+                    if (!empty($substrings['pluginname'])) {
+                        if (empty($string["subplugin:{$sub->component}"])) {
+                            $string["subplugin:{$sub->component}"] = $substrings['pluginname'];
+                        }
+                        if (empty($string["feature:{$sub->name}"])) {
+                            $string["feature:{$sub->name}"] = $substrings['pluginname'];
+                        }
+                    }
+                    if (!empty($substrings['plugindescription'])) {
+                        if (empty($string["feature:{$sub->name}_desc"])) {
+                            $string["feature:{$sub->name}_desc"] = $substrings['plugindescription'];
+                        }
+                    }
+
+                    // Never overwrite the format's own pluginname.
+                    unset($substrings['pluginname']);
+
+                    $string = array_merge($string, $substrings);
+                    break;
                 }
-                if (!empty($substrings['plugindescription']) && empty($string["feature:{$feature}_desc"])) {
-                    $string["feature:{$feature}_desc"] = $substrings['plugindescription'];
-                }
-
-                // Never overwrite the format's own pluginname.
-                unset($substrings['pluginname']);
-
-                $string = array_merge($string, $substrings);
             }
         }
     }

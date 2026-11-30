@@ -18,6 +18,8 @@ namespace format_vle;
 
 defined('MOODLE_INTERNAL') || die();
 
+require_once(__DIR__ . '/feature_manager.php');
+
 /**
  * Manages discovery and merging of subplugin capabilities for format_vle.
  *
@@ -35,15 +37,7 @@ class feature_capability_manager {
      * @return array Merged capabilities.
      */
     public static function merge_feature_capabilities(array $capabilities = []): array {
-        global $CFG;
-
-        $featuresdir = !empty($CFG->dirroot)
-            ? $CFG->dirroot . '/course/format/vle/feature'
-            : __DIR__ . '/../feature';
-
-        if (!is_dir($featuresdir)) {
-            return $capabilities;
-        }
+        $subplugins = feature_manager::get_all_subplugins();
 
         $loadcaps = function(string $file): array {
             $capabilities = [];
@@ -51,12 +45,8 @@ class feature_capability_manager {
             return is_array($capabilities) ? $capabilities : [];
         };
 
-        foreach (scandir($featuresdir) as $feature) {
-            if ($feature[0] === '.' || !is_dir("$featuresdir/$feature")) {
-                continue;
-            }
-
-            $accessfile = "$featuresdir/$feature/db/access.php";
+        foreach ($subplugins as $component => $sub) {
+            $accessfile = "{$sub->dir}/db/access.php";
             if (file_exists($accessfile)) {
                 $subcaps = $loadcaps($accessfile);
                 if (!empty($subcaps)) {

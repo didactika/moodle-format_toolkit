@@ -17,6 +17,9 @@
 /**
  * Definition of subplugin types for format_vle.
  *
+ * Subplugin types are organized by functional domain (section, coursefilter, security)
+ * without any format-specific prefix so they remain portable if the parent format is renamed.
+ *
  * @package    format_vle
  * @copyright  2026 Didactika.org
  * @author     Maikol Toyo <maikoladriantoyoroque@gmail.com>
@@ -26,5 +29,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $subplugins = [
-    'vlefeature' => 'course/format/vle/feature',
+    'section'      => 'course/format/vle/section',
+    'coursefilter' => 'course/format/vle/coursefilter',
+    'security'     => 'course/format/vle/security',
 ];

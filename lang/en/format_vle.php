@@ -59,6 +59,10 @@ $string['vle:allow_standard_view'] = 'Allow to see the standard view on the cour
 
 $string['subplugins_overview'] = 'Subplugins overview';
 $string['subplugins_overview_desc'] = 'Manage the activation status of each VLE format subplugin. Unchecking a box will completely disable the subplugin\'s features across all courses.';
+$string['subplugin_type'] = 'Type';
+$string['subplugintype_section'] = 'Section extensions';
+$string['subplugintype_coursefilter'] = 'Course module filters';
+$string['subplugintype_security'] = 'Security and compliance';
 $string['subplugin_name'] = 'Subplugin';
 $string['subplugin_component'] = 'Component';
 $string['subplugin_version'] = 'Version';

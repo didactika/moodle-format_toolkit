@@ -18,6 +18,8 @@ namespace format_vle;
 
 defined('MOODLE_INTERNAL') || die();
 
+require_once(__DIR__ . '/feature_manager.php');
+
 /**
  * Service manager to dynamically discover and register subplugin web services.
  *
@@ -35,43 +37,36 @@ class feature_service_manager {
      * @param array $services  Web services array passed by reference.
      */
     public static function merge_feature_services(array &$functions, array &$services): void {
-        global $CFG;
+        $subplugins = feature_manager::get_all_subplugins();
 
-        $featuresdir = $CFG->dirroot . '/course/format/vle/feature';
-        if (!is_dir($featuresdir)) {
-            return;
-        }
-
-        $entries = scandir($featuresdir);
-        foreach ($entries as $entry) {
-            if ($entry === '.' || $entry === '..') {
+        foreach ($subplugins as $component => $sub) {
+            $servicesfile = "{$sub->dir}/db/services.php";
+            if (!file_exists($servicesfile)) {
                 continue;
             }
 
-            $featurepath = $featuresdir . '/' . $entry;
-            if (!is_dir($featurepath)) {
-                continue;
+            $subfunctions = [];
+            $subservices = [];
+
+            (function() use ($servicesfile, &$subfunctions, &$subservices) {
+                $functions = [];
+                $services = [];
+                include($servicesfile);
+                $subfunctions = $functions;
+                $subservices = $services;
+            })();
+
+            if (!empty($subfunctions)) {
+                foreach ($subfunctions as $fname => &$finfo) {
+                    if (empty($finfo['classpath'])) {
+                        $finfo['classpath'] = 'course/format/vle/externallib.php';
+                    }
+                }
+                unset($finfo);
+                $functions = array_merge($functions, $subfunctions);
             }
-
-            $servicesfile = $featurepath . '/db/services.php';
-            if (file_exists($servicesfile)) {
-                $featurefunctions = [];
-                $featureservices = [];
-
-                (function() use ($servicesfile, &$featurefunctions, &$featureservices) {
-                    $functions = [];
-                    $services = [];
-                    include($servicesfile);
-                    $featurefunctions = $functions;
-                    $featureservices = $services;
-                })();
-
-                if (!empty($featurefunctions)) {
-                    $functions = array_merge($functions, $featurefunctions);
-                }
-                if (!empty($featureservices)) {
-                    $services = array_merge($services, $featureservices);
-                }
+            if (!empty($subservices)) {
+                $services = array_merge($services, $subservices);
             }
         }
     }

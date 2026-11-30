@@ -22,12 +22,14 @@ use stdClass;
 
 defined('MOODLE_INTERNAL') || die();
 
+require_once(__DIR__ . '/feature_manager.php');
+
 /**
- * Template manager for format_vle subplugins.
+ * Template manager for format subplugins.
  *
- * Enables subplugins under course/format/vle/feature/* to have and render their own
- * self-contained Mustache templates without requiring registration in core_component
- * and without placing templates in the format's root templates directory.
+ * Enables subplugins under any plugintype directory (section/*, coursefilter/*, security/*)
+ * to have and render their own self-contained Mustache templates without requiring registration
+ * in core_component and without placing templates in the format's root templates directory.
  *
  * @package    format_vle
  * @copyright  2026 Didactika.org
@@ -36,23 +38,23 @@ defined('MOODLE_INTERNAL') || die();
  */
 class feature_template_manager {
 
-    /** @var Mustache_Engine[] Cached mustache engines per feature */
+    /** @var Mustache_Engine[] Cached mustache engines per component */
     private static array $engines = [];
 
     /**
      * Renders a template belonging to a subplugin.
      *
-     * @param string $featurename The feature name (e.g. 'sectionroles').
+     * @param string $component The component name (e.g. 'section_roles' or legacy 'sectionroles').
      * @param string $templatename The template name inside templates/ (e.g. 'role_selector_items').
      * @param array|stdClass $context Context data for the template.
      * @return string Rendered HTML.
      */
-    public static function render(string $featurename, string $templatename, array|stdClass $context = []): string {
+    public static function render(string $component, string $templatename, array|stdClass $context = []): string {
         global $CFG, $PAGE, $OUTPUT;
 
-        $dir = feature_manager::get_component_directory('vlefeature_' . $featurename);
+        $dir = feature_manager::get_component_directory($component);
         if (!$dir) {
-            $dir = $CFG->dirroot . '/course/format/vle/feature/' . $featurename;
+            return '';
         }
 
         $templatedir = $dir . '/templates';
@@ -60,7 +62,9 @@ class feature_template_manager {
             return '';
         }
 
-        if (!isset(self::$engines[$featurename])) {
+        $canonical = feature_manager::normalize_component($component);
+
+        if (!isset(self::$engines[$canonical])) {
             require_once($CFG->libdir . '/mustache/src/Mustache/Autoloader.php');
             \Mustache_Autoloader::register();
 
@@ -100,7 +104,7 @@ class feature_template_manager {
 
             $cachedir = null;
             if (function_exists('make_localcache_directory')) {
-                $cachedir = make_localcache_directory("mustache_features/{$featurename}");
+                $cachedir = make_localcache_directory("mustache_subplugins/{$canonical}");
             }
 
             $options = [
@@ -116,9 +120,9 @@ class feature_template_manager {
                 $options['helpers'] = $helpers;
             }
 
-            self::$engines[$featurename] = new Mustache_Engine($options);
+            self::$engines[$canonical] = new Mustache_Engine($options);
         }
 
-        return self::$engines[$featurename]->render($templatename, $context);
+        return self::$engines[$canonical]->render($templatename, $context);
     }
 }

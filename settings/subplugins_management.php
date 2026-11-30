@@ -25,6 +25,7 @@
 
 require_once(__DIR__ . '/../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
+require_once($CFG->dirroot . '/course/format/vle/classes/subplugin_base.php');
 require_once($CFG->dirroot . '/course/format/vle/classes/feature_base.php');
 require_once($CFG->dirroot . '/course/format/vle/classes/feature_manager.php');
 
@@ -40,19 +41,24 @@ $pageurl = new moodle_url('/course/format/vle/settings/subplugins_management.php
 
 // Handle form submission.
 if ($data = data_submitted() and confirm_sesskey()) {
-    $features = \format_vle\feature_manager::get_feature_list();
+    $allsubs = \format_vle\feature_manager::get_all_subplugins();
     $subplugins = optional_param_array('subplugins', [], PARAM_INT);
     $changed = false;
 
-    foreach (array_keys($features) as $name) {
-        $oldval = \format_vle\feature_manager::is_feature_enabled($name) ? 1 : 0;
-        $newval = !empty($subplugins[$name]) ? 1 : 0;
+    foreach ($allsubs as $component => $sub) {
+        $oldval = \format_vle\feature_manager::is_feature_enabled($component) ? 1 : 0;
+        $newval = !empty($subplugins[$component]) ? 1 : 0;
         if ($oldval !== $newval) {
             $changed = true;
         }
-        set_config("enable_feature_{$name}", $newval, 'format_vle');
-        if ($name === 'coursefilters') {
+        set_config("enable_subplugin_{$component}", $newval, 'format_vle');
+        set_config("enable_feature_{$sub->name}", $newval, 'format_vle');
+        if ($sub->name === 'modules' || $sub->name === 'coursefilters') {
             set_config('enable_course_filters', $newval, 'format_vle');
+            set_config('enable_feature_coursefilters', $newval, 'format_vle');
+        }
+        if ($sub->name === 'roles' || $sub->name === 'sectionroles') {
+            set_config('enable_feature_sectionroles', $newval, 'format_vle');
         }
     }
 
@@ -79,6 +85,7 @@ $features = \format_vle\feature_manager::get_all_features_info();
 
 $table = new html_table();
 $table->head = [
+    get_string('subplugin_type', 'format_vle'),
     get_string('subplugin_name', 'format_vle'),
     get_string('subplugin_component', 'format_vle'),
     get_string('subplugin_version', 'format_vle'),
@@ -86,13 +93,20 @@ $table->head = [
     get_string('subplugin_status', 'format_vle'),
     get_string('subplugin_enable', 'format_vle'),
 ];
-$table->align = ['left', 'left', 'center', 'left', 'center', 'center'];
+$table->align = ['left', 'left', 'left', 'center', 'left', 'center', 'center'];
 $table->attributes['class'] = 'generaltable admintable subplugins-overview-table mt-2 mb-4';
 $table->data = [];
 
 foreach ($features as $feature) {
     $isactive = $feature->enabled;
     $rowclass = $isactive ? '' : 'dimmed_text';
+
+    // 0. Plugintype badge.
+    $typekey = "subplugintype_{$feature->type}";
+    $typedisplay = get_string_manager()->string_exists($typekey, 'format_vle')
+        ? get_string($typekey, 'format_vle')
+        : ucfirst($feature->type);
+    $typetd = html_writer::span($typedisplay, 'badge badge-info px-2 py-1 text-white');
 
     // 1. Display name.
     $nametd = html_writer::tag('strong', html_writer::span($feature->displayname));
@@ -114,10 +128,10 @@ foreach ($features as $feature) {
     }
 
     // 6. Checkbox switch.
-    $checkboxid = "subplugin_enable_{$feature->name}";
+    $checkboxid = "subplugin_enable_{$feature->component}";
     $checkboxattrs = [
         'type' => 'checkbox',
-        'name' => "subplugins[{$feature->name}]",
+        'name' => "subplugins[{$feature->component}]",
         'value' => '1',
         'id' => $checkboxid,
         'class' => 'custom-control-input',
@@ -132,6 +146,7 @@ foreach ($features as $feature) {
         . html_writer::end_div();
 
     $row = new html_table_row([
+        $typetd,
         $nametd,
         $componenttd,
         $versiontd,
