@@ -1,12 +1,12 @@
 /**
  * Course & section selector with search.
  *
- * @module vlefeature_sectionroles/course_sections_management
+ * @module tool_sectionroles/course_sections_management
  */
 
 import Ajax from 'core/ajax';
 import {getString} from 'core/str';
-import {exception as displayException} from 'core/notification';
+import {addNotification, exception as displayException} from 'core/notification';
 
 const SELECTORS = {
     courseSelectorWrapper: '#course-selector',
@@ -158,7 +158,20 @@ const manageRolesButton = () => {
             getString(
                 'course_sections_management:select_course_and_section',
                 'format_vle'
-            ).then((msg) => alert(msg));
+            ).then((msg) => {
+                const region = document.getElementById('user-notifications');
+                if (region) {
+                    region.querySelectorAll('.alert-warning').forEach((el) => {
+                        if (el.textContent.includes(msg)) {
+                            el.remove();
+                        }
+                    });
+                }
+                return addNotification({
+                    message: msg,
+                    type: 'warning',
+                });
+            }).catch(displayException);
             return;
         }
 
