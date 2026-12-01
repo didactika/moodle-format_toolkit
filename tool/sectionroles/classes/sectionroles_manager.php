@@ -46,14 +46,26 @@ class sectionroles_manager {
         }
 
         $dbman = $DB->get_manager();
+        $candidates = ['tool_sectionroles', 'section_roles', 'vlefeature_sectionroles', 'format_vle_section_roles'];
+        foreach ($candidates as $candidate) {
+            if ($dbman->table_exists($candidate)) {
+                self::$tablename = $candidate;
+                return self::$tablename;
+            }
+        }
+
+        // Self-heal if none of the tables exist yet (e.g. non-native subplugin on fresh install).
+        if (!class_exists(\format_vle\features\feature_manager::class)) {
+            require_once(__DIR__ . '/../../../classes/features/feature_manager.php');
+        }
+        \format_vle\features\feature_manager::ensure_feature_tables('tool_sectionroles', true);
+
         if ($dbman->table_exists('tool_sectionroles')) {
             self::$tablename = 'tool_sectionroles';
-        } else if ($dbman->table_exists('section_roles')) {
-            self::$tablename = 'section_roles';
-        } else if ($dbman->table_exists('vlefeature_sectionroles')) {
-            self::$tablename = 'vlefeature_sectionroles';
-        } else {
+        } else if ($dbman->table_exists('format_vle_section_roles')) {
             self::$tablename = 'format_vle_section_roles';
+        } else {
+            self::$tablename = 'tool_sectionroles';
         }
 
         return self::$tablename;

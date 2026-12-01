@@ -32,12 +32,18 @@ defined('MOODLE_INTERNAL') || die();
  * @return bool True on success.
  */
 function xmldb_format_vle_upgrade($oldversion) {
-    global $DB;
+    global $CFG, $DB;
 
     $dbman = $DB->get_manager();
 
     if ($oldversion < 2026072700) {
         upgrade_plugin_savepoint(true, 2026072700, 'format', 'vle');
+    }
+
+    if ($oldversion < 2026120100) {
+        require_once(__DIR__ . '/../classes/features/feature_manager.php');
+        \format_vle\features\feature_manager::install_all_features();
+        upgrade_plugin_savepoint(true, 2026120100, 'format', 'vle');
     }
 
     return true;

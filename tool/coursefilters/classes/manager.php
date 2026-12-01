@@ -48,14 +48,26 @@ class manager {
         }
 
         $dbman = $DB->get_manager();
+        $candidates = ['tool_coursefilters', 'coursefilter_modules', 'vlefeature_coursefilters', 'format_vle_filters'];
+        foreach ($candidates as $candidate) {
+            if ($dbman->table_exists($candidate)) {
+                self::$tablename = $candidate;
+                return self::$tablename;
+            }
+        }
+
+        // Self-heal if none of the tables exist yet (e.g. non-native subplugin on fresh install).
+        if (!class_exists(\format_vle\features\feature_manager::class)) {
+            require_once(__DIR__ . '/../../../classes/features/feature_manager.php');
+        }
+        \format_vle\features\feature_manager::ensure_feature_tables('tool_coursefilters', true);
+
         if ($dbman->table_exists('tool_coursefilters')) {
             self::$tablename = 'tool_coursefilters';
-        } else if ($dbman->table_exists('coursefilter_modules')) {
-            self::$tablename = 'coursefilter_modules';
-        } else if ($dbman->table_exists('vlefeature_coursefilters')) {
-            self::$tablename = 'vlefeature_coursefilters';
-        } else {
+        } else if ($dbman->table_exists('format_vle_filters')) {
             self::$tablename = 'format_vle_filters';
+        } else {
+            self::$tablename = 'tool_coursefilters';
         }
 
         return self::$tablename;

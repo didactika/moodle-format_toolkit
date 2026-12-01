@@ -159,7 +159,6 @@ class feature_manager {
             return $subplugins[$canonical]->dir;
         }
 
-        // Try parsing type_name directly from declared types.
         $parts = explode('_', $canonical, 2);
         if (count($parts) === 2) {
             [$type, $name] = $parts;
@@ -186,7 +185,6 @@ class feature_manager {
         $registered = true;
 
         spl_autoload_register(function (string $classname): void {
-            // Handle format_vle classes directly in case Moodle core classmap cache is stale.
             if (strpos($classname, 'format_vle\\') === 0) {
                 $subpath = str_replace('\\', '/', substr($classname, strlen('format_vle\\')));
                 $file = dirname(__DIR__) . '/' . $subpath . '.php';
@@ -200,7 +198,6 @@ class feature_manager {
             $parts = explode('\\', $classname);
             $component = array_shift($parts);
 
-            // Handle legacy namespaces by aliasing to canonical component.
             if (isset(self::LEGACY_MAP[$component])) {
                 $canonical = self::LEGACY_MAP[$component];
                 $canonicalclass = '\\' . $canonical . '\\' . implode('\\', $parts);
@@ -218,7 +215,6 @@ class feature_manager {
                     global $CFG, $DB, $PAGE, $OUTPUT, $USER, $SITE;
                     require_once($file);
 
-                    // If a legacy class was requested, create the alias.
                     if (isset(self::LEGACY_MAP[$component])) {
                         $canonical = self::LEGACY_MAP[$component];
                         $canonicalclass = '\\' . $canonical . '\\' . implode('\\', $parts);
@@ -278,7 +274,6 @@ class feature_manager {
         self::$instances = [];
 
         foreach (self::get_all_subplugins() as $component => $sub) {
-            // Check candidate class names: \component\feature, \component\subplugin, \component\type.
             $candidates = [
                 "\\{$component}\\feature",
                 "\\{$component}\\subplugin",
@@ -314,7 +309,6 @@ class feature_manager {
             return $instances[$canonical]->is_enabled();
         }
 
-        // Check config flags.
         $enabled = get_config('format_vle', "enable_subplugin_{$canonical}");
         if ($enabled !== false && $enabled !== null) {
             return (bool)$enabled;
@@ -351,8 +345,9 @@ class feature_manager {
      * Ensures that any database tables defined in a feature's db/install.xml exist.
      *
      * @param string $component The component name.
+     * @param bool $force Bypass the cached tables_checked flag and re-verify DB tables.
      */
-    public static function ensure_feature_tables(string $component): void {
+    public static function ensure_feature_tables(string $component, bool $force = false): void {
         global $CFG, $DB;
 
         $dir = self::get_component_directory($component);
@@ -367,7 +362,7 @@ class feature_manager {
 
         $canonical = self::normalize_component($component);
         $cachedflag = "tables_checked_{$canonical}";
-        if (get_config('format_vle', $cachedflag)) {
+        if (!$force && get_config('format_vle', $cachedflag)) {
             return;
         }
 
@@ -394,7 +389,6 @@ class feature_manager {
                 continue;
             }
 
-            // Check if any legacy table exists.
             $foundlegacy = false;
             if (isset($legacytablemap[$tablename])) {
                 foreach ($legacytablemap[$tablename] as $legacytable) {
@@ -415,11 +409,72 @@ class feature_manager {
     }
 
     /**
-     * Synchronizes schema (tables, capabilities, services) for all features.
+     * Runs install hooks and ensures database tables exist for all discovered subplugins.
      */
-    public static function sync_all_features_schema(): void {
+    public static function install_all_features(): void {
+        global $CFG;
+
+        require_once($CFG->libdir . '/ddllib.php');
+
+        foreach (self::get_all_subplugins() as $component => $sub) {
+            $installphp = "{$sub->dir}/db/install.php";
+            if (file_exists($installphp)) {
+                require_once($installphp);
+                $installfn = "xmldb_{$component}_install";
+                if (function_exists($installfn)) {
+                    $installfn();
+                }
+            }
+
+            self::ensure_feature_tables($component, true);
+        }
+    }
+
+    /**
+     * Runs uninstall hooks and drops database tables declared by all discovered subplugins.
+     *
+     * @return bool True on completion.
+     */
+    public static function uninstall_all_features(): bool {
+        global $CFG, $DB;
+
+        require_once($CFG->libdir . '/ddllib.php');
+        $dbman = $DB->get_manager();
+
+        foreach (self::get_all_subplugins() as $component => $sub) {
+            $uninstallphp = "{$sub->dir}/db/uninstall.php";
+            if (file_exists($uninstallphp)) {
+                require_once($uninstallphp);
+                $uninstallfn = "xmldb_{$component}_uninstall";
+                if (function_exists($uninstallfn)) {
+                    $uninstallfn();
+                }
+            }
+
+            $xmlfile = "{$sub->dir}/db/install.xml";
+            if (file_exists($xmlfile)) {
+                $xmldbfile = new \xmldb_file($xmlfile);
+                if ($xmldbfile->loadXMLStructure()) {
+                    foreach ($xmldbfile->getStructure()->getTables() as $table) {
+                        if ($dbman->table_exists($table)) {
+                            $dbman->drop_table($table);
+                        }
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Synchronizes schema (tables, capabilities, services) for all features.
+     *
+     * @param bool $force Force re-check of database tables ignoring cache flags.
+     */
+    public static function sync_all_features_schema(bool $force = false): void {
         foreach (array_keys(self::get_all_subplugins()) as $component) {
-            self::ensure_feature_tables($component);
+            self::ensure_feature_tables($component, $force);
         }
 
         if (function_exists('update_capabilities')) {
@@ -701,13 +756,11 @@ class feature_manager {
         $canonical = self::normalize_component($component);
         $info = self::get_feature_info($canonical);
 
-        // Case 1: Feature is not installed.
         if (!$info) {
             self::render_status_notice($title, $adminpagekey, 'not_installed', $title, false);
             return false;
         }
 
-        // Case 2: Feature is installed, but disabled.
         if (empty($info->enabled)) {
             self::render_status_notice($title, $adminpagekey, 'disabled', $info->displayname ?: $title, true);
             return false;
@@ -729,13 +782,11 @@ class feature_manager {
         $plugins = self::get_plugins_of_type($type);
         $typename = self::get_subplugin_type_display_name($type);
 
-        // Case 1: No features of this type are installed.
         if (empty($plugins)) {
             self::render_status_notice($title, $adminpagekey, 'type_not_installed', $typename, false);
             return false;
         }
 
-        // Case 2: Features are installed, but all are disabled.
         $hasenabled = false;
         foreach ($plugins as $plugin) {
             if (!empty($plugin->enabled)) {
