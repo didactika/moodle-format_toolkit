@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="course/format/vle/db" VERSION="20260721" COMMENT="XMLDB file for Moodle course/format/vle"
-       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-       xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd"
->
-    <TABLES>
-    </TABLES>
-</XMLDB>

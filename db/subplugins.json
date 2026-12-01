@@ -1,7 +1,6 @@
 {
     "plugintypes": {
-        "section": "course\/format\/vle\/section",
-        "coursefilter": "course\/format\/vle\/coursefilter",
-        "security": "course\/format\/vle\/security"
+        "tool": "course\/format\/vle\/tool",
+        "layout": "course\/format\/vle\/layout"
     }
 }

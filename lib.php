@@ -26,10 +26,9 @@
 defined('MOODLE_INTERNAL') || die();
 require_once($CFG->dirroot . '/course/format/topics/lib.php');
 require_once(__DIR__ . "/constants.php");
-require_once(__DIR__ . "/classes/subplugin_base.php");
-require_once(__DIR__ . "/classes/feature_base.php");
-require_once(__DIR__ . "/classes/feature_manager.php");
-\format_vle\feature_manager::register_autoloader();
+require_once(__DIR__ . "/classes/features/feature_base.php");
+require_once(__DIR__ . "/classes/features/feature_manager.php");
+\format_vle\features\feature_manager::register_autoloader();
 
 use format_vle\CONSTANTS;
 /**
@@ -282,8 +281,8 @@ function format_vle_get_module_info(stdClass $course): ?array {
 function format_vle_has_custom_permission($section) {
     global $USER;
 
-    // Check if any subplugin provides custom permission logic for this section.
-    $subdecision = \format_vle\feature_manager::check_section_permission($section, (int)$USER->id);
+    // Check if any feature provides custom permission logic for this section.
+    $subdecision = \format_vle\features\feature_manager::check_section_permission($section, (int)$USER->id);
     if ($subdecision !== null) {
         return $subdecision;
     }

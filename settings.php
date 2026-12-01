@@ -44,7 +44,6 @@ if ($hassiteconfig) {
             $optionsRoles[$role->shortname] = $role->shortname;
         }
 
-        // Tab 1: Configuración general.
         $page = new admin_settingpage('format_vle_general', get_string('settingpage:general', 'format_vle'));
 
         $url = new moodle_url('/admin/course/resetindentation.php', ['format' => 'vle']);
@@ -75,12 +74,106 @@ if ($hassiteconfig) {
     );
     $ADMIN->add('format_vle_category', $subpluginspage);
 
-    require_once(__DIR__ . '/classes/subplugin_base.php');
-    require_once(__DIR__ . '/classes/feature_base.php');
-    require_once(__DIR__ . '/classes/feature_manager.php');
-    \format_vle\feature_manager::register_autoloader();
+    $strcoursefilters = get_string('feature:coursefilters', 'format_vle');
+    $coursefilterpage = new admin_externalpage(
+        'tool_coursefilters',
+        $strcoursefilters,
+        new moodle_url('/course/format/vle/settings/coursefilters.php'),
+        'moodle/site:config'
+    );
+    $ADMIN->add('format_vle_category', $coursefilterpage);
+    $ADMIN->add('format_vle_category', new admin_externalpage(
+        'coursefilter_manage',
+        $strcoursefilters,
+        new moodle_url('/course/format/vle/settings/coursefilters.php'),
+        'moodle/site:config',
+        true
+    ));
+    $ADMIN->add('format_vle_category', new admin_externalpage(
+        'coursefilter_modules',
+        $strcoursefilters,
+        new moodle_url('/course/format/vle/settings/coursefilters.php'),
+        'moodle/site:config',
+        true
+    ));
+    $ADMIN->add('format_vle_category', new admin_externalpage(
+        'vlefeature_coursefilters',
+        $strcoursefilters,
+        new moodle_url('/course/format/vle/settings/coursefilters.php'),
+        'moodle/site:config',
+        true
+    ));
+    $ADMIN->add('format_vle_category', new admin_externalpage(
+        'format_vle_filters',
+        $strcoursefilters,
+        new moodle_url('/course/format/vle/settings/coursefilters.php'),
+        'moodle/site:config',
+        true
+    ));
 
-    foreach (\format_vle\feature_manager::get_all_subplugins() as $component => $sub) {
+    $strmassive = get_string('settingpage:massive_section_permissions', 'format_vle');
+    $strmanagement = get_string('settingpage:course_sections_management', 'format_vle');
+
+    $ADMIN->add('format_vle_category', new admin_externalpage(
+        'tool_sectionroles_massive',
+        $strmassive,
+        new moodle_url('/course/format/vle/settings/massive_section_permissions.php'),
+        'moodle/site:config'
+    ));
+    $ADMIN->add('format_vle_category', new admin_externalpage(
+        'tool_sectionroles_management',
+        $strmanagement,
+        new moodle_url('/course/format/vle/settings/course_sections_management.php'),
+        'moodle/site:config'
+    ));
+    $ADMIN->add('format_vle_category', new admin_externalpage(
+        'section_roles_massive',
+        $strmassive,
+        new moodle_url('/course/format/vle/settings/massive_section_permissions.php'),
+        'moodle/site:config',
+        true
+    ));
+    $ADMIN->add('format_vle_category', new admin_externalpage(
+        'section_roles_management',
+        $strmanagement,
+        new moodle_url('/course/format/vle/settings/course_sections_management.php'),
+        'moodle/site:config',
+        true
+    ));
+    $ADMIN->add('format_vle_category', new admin_externalpage(
+        'vlefeature_sectionroles_massive',
+        $strmassive,
+        new moodle_url('/course/format/vle/settings/massive_section_permissions.php'),
+        'moodle/site:config',
+        true
+    ));
+    $ADMIN->add('format_vle_category', new admin_externalpage(
+        'vlefeature_sectionroles_management',
+        $strmanagement,
+        new moodle_url('/course/format/vle/settings/course_sections_management.php'),
+        'moodle/site:config',
+        true
+    ));
+    $ADMIN->add('format_vle_category', new admin_externalpage(
+        'format_vle_massive_section_permissions',
+        $strmassive,
+        new moodle_url('/course/format/vle/settings/massive_section_permissions.php'),
+        'moodle/site:config',
+        true
+    ));
+    $ADMIN->add('format_vle_category', new admin_externalpage(
+        'format_vle_course_sections_management',
+        $strmanagement,
+        new moodle_url('/course/format/vle/settings/course_sections_management.php'),
+        'moodle/site:config',
+        true
+    ));
+
+    require_once(__DIR__ . '/classes/features/feature_base.php');
+    require_once(__DIR__ . '/classes/features/feature_manager.php');
+    \format_vle\features\feature_manager::register_autoloader();
+
+    foreach (\format_vle\features\feature_manager::get_all_subplugins() as $component => $sub) {
         $settingsfile = "{$sub->dir}/settings.php";
         if (file_exists($settingsfile)) {
             include($settingsfile);

@@ -104,7 +104,7 @@ class cm extends cm_base {
 
         $data->allowstealth = !empty($CFG->allowstealth) && $format->allow_stealth_module_visibility($cm, $section);
 
-        \format_vle\feature_manager::extend_cm_data($data, $cm);
+        \format_vle\features\feature_manager::extend_cm_data($data, $cm);
 
         return $data;
     }

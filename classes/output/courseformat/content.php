@@ -97,7 +97,7 @@ class content extends content_base implements format_vle_export_templatable
             }
         }
 
-        \format_vle\feature_manager::extend_content_data($data);
+        \format_vle\features\feature_manager::extend_content_data($data);
 
         return $data;
     }

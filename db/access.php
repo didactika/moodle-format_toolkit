@@ -43,8 +43,8 @@ $capabilities = [
     ],
 ];
 
-if (!class_exists('\format_vle\feature_capability_manager')) {
-    require_once(__DIR__ . '/../classes/feature_capability_manager.php');
+if (!class_exists('\format_vle\features\capability_manager')) {
+    require_once(__DIR__ . '/../classes/features/capability_manager.php');
 }
 
-$capabilities = \format_vle\feature_capability_manager::merge_feature_capabilities($capabilities);
+$capabilities = \format_vle\features\capability_manager::merge_feature_capabilities($capabilities);

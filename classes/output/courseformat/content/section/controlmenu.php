@@ -73,7 +73,7 @@ class controlmenu extends controlmenu_base {
             return null;
         }
 
-        \format_vle\feature_manager::extend_section_control_menu($menu, $this->section, $this->format);
+        \format_vle\features\feature_manager::extend_section_control_menu($menu, $this->section, $this->format);
 
         return $menu;
     }

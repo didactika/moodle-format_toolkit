@@ -25,45 +25,44 @@
 
 require_once(__DIR__ . '/../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
-require_once($CFG->dirroot . '/course/format/vle/classes/subplugin_base.php');
-require_once($CFG->dirroot . '/course/format/vle/classes/feature_base.php');
-require_once($CFG->dirroot . '/course/format/vle/classes/feature_manager.php');
+require_once($CFG->dirroot . '/course/format/vle/classes/features/feature_base.php');
+require_once($CFG->dirroot . '/course/format/vle/classes/features/feature_manager.php');
 
-\format_vle\feature_manager::register_autoloader();
+\format_vle\features\feature_manager::register_autoloader();
 
 admin_externalpage_setup('format_vle_subplugins');
 $PAGE->set_pagetype('admin-setting-format_vle_subplugins');
 
-// Automatically ensure schema and capabilities are synchronized for all subplugins.
-\format_vle\feature_manager::sync_all_features_schema();
+\format_vle\features\feature_manager::sync_all_features_schema();
 
 $pageurl = new moodle_url('/course/format/vle/settings/subplugins_management.php');
 
-// Handle form submission.
 if ($data = data_submitted() and confirm_sesskey()) {
-    $allsubs = \format_vle\feature_manager::get_all_subplugins();
+    $allsubs = \format_vle\features\feature_manager::get_all_subplugins();
     $subplugins = optional_param_array('subplugins', [], PARAM_INT);
     $changed = false;
 
     foreach ($allsubs as $component => $sub) {
-        $oldval = \format_vle\feature_manager::is_feature_enabled($component) ? 1 : 0;
+        $oldval = \format_vle\features\feature_manager::is_feature_enabled($component) ? 1 : 0;
         $newval = !empty($subplugins[$component]) ? 1 : 0;
         if ($oldval !== $newval) {
             $changed = true;
         }
         set_config("enable_subplugin_{$component}", $newval, 'format_vle');
         set_config("enable_feature_{$sub->name}", $newval, 'format_vle');
-        if ($sub->name === 'modules' || $sub->name === 'coursefilters') {
+        if ($sub->name === 'coursefilters' || $sub->name === 'modules') {
             set_config('enable_course_filters', $newval, 'format_vle');
             set_config('enable_feature_coursefilters', $newval, 'format_vle');
+            set_config('enable_subplugin_coursefilter_modules', $newval, 'format_vle');
         }
-        if ($sub->name === 'roles' || $sub->name === 'sectionroles') {
+        if ($sub->name === 'sectionroles' || $sub->name === 'roles') {
             set_config('enable_feature_sectionroles', $newval, 'format_vle');
+            set_config('enable_subplugin_section_roles', $newval, 'format_vle');
         }
     }
 
-    \format_vle\feature_manager::sync_all_features_schema();
-    \format_vle\feature_manager::reset_cache();
+    \format_vle\features\feature_manager::sync_all_features_schema();
+    \format_vle\features\feature_manager::reset_cache();
 
     if ($changed) {
         redirect(
@@ -81,7 +80,7 @@ echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('subplugins_overview', 'format_vle'));
 echo html_writer::tag('p', get_string('subplugins_overview_desc', 'format_vle'), ['class' => 'text-muted mb-4']);
 
-$features = \format_vle\feature_manager::get_all_features_info();
+$features = \format_vle\features\feature_manager::get_all_features_info();
 
 $table = new html_table();
 $table->head = [
@@ -101,33 +100,26 @@ foreach ($features as $feature) {
     $isactive = $feature->enabled;
     $rowclass = $isactive ? '' : 'dimmed_text';
 
-    // 0. Plugintype badge.
     $typekey = "subplugintype_{$feature->type}";
     $typedisplay = get_string_manager()->string_exists($typekey, 'format_vle')
         ? get_string($typekey, 'format_vle')
         : ucfirst($feature->type);
     $typetd = html_writer::span($typedisplay, 'badge badge-info px-2 py-1 text-white');
 
-    // 1. Display name.
     $nametd = html_writer::tag('strong', html_writer::span($feature->displayname));
 
-    // 2. Component.
     $componenttd = html_writer::tag('code', $feature->component);
 
-    // 3. Version.
     $versiontd = html_writer::span($feature->version, 'text-monospace');
 
-    // 4. Description.
     $desctd = html_writer::span($feature->description, 'text-muted small');
 
-    // 5. Status badge.
     if ($isactive) {
         $badgetd = html_writer::span(get_string('subplugin_enabled', 'format_vle'), 'badge badge-success px-2 py-1');
     } else {
         $badgetd = html_writer::span(get_string('subplugin_disabled', 'format_vle'), 'badge badge-secondary px-2 py-1');
     }
 
-    // 6. Checkbox switch.
     $checkboxid = "subplugin_enable_{$feature->component}";
     $checkboxattrs = [
         'type' => 'checkbox',

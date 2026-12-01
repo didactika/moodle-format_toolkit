@@ -76,6 +76,6 @@ final class before_http_headers {
      * @param before_http_headers_hook $hook The hook context object.
      */
     public static function execute_subplugins(before_http_headers_hook $hook): void {
-        \format_vle\feature_manager::execute_before_http_headers();
+        \format_vle\features\feature_manager::execute_before_http_headers();
     }
 }

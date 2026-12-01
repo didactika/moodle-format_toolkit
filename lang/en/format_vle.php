@@ -60,9 +60,8 @@ $string['vle:allow_standard_view'] = 'Allow to see the standard view on the cour
 $string['subplugins_overview'] = 'Subplugins overview';
 $string['subplugins_overview_desc'] = 'Manage the activation status of each VLE format subplugin. Unchecking a box will completely disable the subplugin\'s features across all courses.';
 $string['subplugin_type'] = 'Type';
-$string['subplugintype_section'] = 'Section extensions';
-$string['subplugintype_coursefilter'] = 'Course module filters';
-$string['subplugintype_security'] = 'Security and compliance';
+$string['subplugintype_tool'] = 'Tools';
+$string['subplugintype_layout'] = 'Layout';
 $string['subplugin_name'] = 'Subplugin';
 $string['subplugin_component'] = 'Component';
 $string['subplugin_version'] = 'Version';
@@ -76,10 +75,17 @@ $string['feature:coursefilters'] = 'Course filters';
 $string['feature:coursefilters_desc'] = 'Transforms module contents and URLs dynamically using regular expression rules and HTML templates.';
 $string['feature:sectionroles'] = 'Section roles';
 $string['feature:sectionroles_desc'] = 'Allows restricting editing permissions of specific sections to designated roles and users.';
+$string['settingpage:massive_section_permissions'] = 'Permissions by section';
+$string['settingpage:course_sections_management'] = 'Section management by role';
+$string['subplugintype_not_installed'] = 'No subplugins of type "{$a}" are currently installed in the system.';
+$string['subplugintype_all_disabled'] = 'All subplugins of type "{$a}" are currently disabled.';
+$string['feature_not_installed'] = 'The feature "{$a}" is not currently installed in the system.';
+$string['feature_disabled'] = 'The feature "{$a}" is currently disabled.';
+$string['goto_subplugins_management'] = 'Go to subplugins management';
 $string['changes_saved_success'] = 'Changes updated';
 
-if (!class_exists('\format_vle\feature_lang_manager')) {
-    require_once(__DIR__ . '/../../classes/feature_lang_manager.php');
+if (!class_exists('\format_vle\features\lang_manager')) {
+    require_once(__DIR__ . '/../../classes/features/lang_manager.php');
 }
 
-\format_vle\feature_lang_manager::load_feature_strings(basename(__DIR__), $string);
+\format_vle\features\lang_manager::load_feature_strings(basename(__DIR__), $string);

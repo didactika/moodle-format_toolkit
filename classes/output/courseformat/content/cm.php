@@ -72,7 +72,7 @@ class cm extends cm_base {
             $data->editing = false;
         }
 
-        \format_vle\feature_manager::extend_cm_data($data, $this->mod);
+        \format_vle\features\feature_manager::extend_cm_data($data, $this->mod);
 
         return $data;
     }
