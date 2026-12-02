@@ -85,7 +85,7 @@ class get_course_sections extends external_api {
             $result[] = [
                 'id' => (int)$record->id,
                 'section' => (int)$record->section,
-                'name' => format_string($name),
+                'name' => format_string($name, true, ['context' => $context]),
                 'visible' => (bool)$record->visible,
                 'assignededitors' => (int)$record->assignededitors,
             ];

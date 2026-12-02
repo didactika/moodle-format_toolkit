@@ -43,34 +43,39 @@ class get_courses extends external_api {
 
     public static function get($query = '') {
         global $DB;
+
+        $params = self::validate_parameters(self::get_parameters(), ['query' => $query]);
+        $query = $params['query'];
+
         $context = context_system::instance();
+        self::validate_context($context);
+        require_capability('moodle/site:config', $context);
 
-        self::validate_parameters(self::get_parameters(), ['query' => $query]);
-
-        $querylike = '%' . $DB->sql_like_escape($query) . '%';
+        $sqlparams = ['format' => 'vle'];
+        $wherequery = '';
+        if ($query !== '') {
+            $wherequery = ' AND ' . $DB->sql_like('c.fullname', ':querylike', false);
+            $sqlparams['querylike'] = '%' . $DB->sql_like_escape($query) . '%';
+        }
 
         $sql = "
             SELECT c.id, c.fullname, COUNT(cs.id) AS numsections
               FROM {course} c
          LEFT JOIN {course_sections} cs ON cs.course = c.id
              WHERE c.format = :format
-               AND (:query = '' OR c.fullname LIKE :querylike)
+                   {$wherequery}
           GROUP BY c.id, c.fullname
           ORDER BY c.fullname
-          LIMIT 50
         ";
 
-        $courses = $DB->get_records_sql($sql, [
-            'format' => 'vle',
-            'query' => $query,
-            'querylike' => $querylike
-        ]);
+        $courses = $DB->get_records_sql($sql, $sqlparams, 0, 50);
 
         $result = [];
         foreach ($courses as $course) {
+            $coursecontext = \context_course::instance($course->id);
             $result[] = [
                 'id' => $course->id,
-                'name' => format_string($course->fullname),
+                'name' => format_string($course->fullname, true, ['context' => $coursecontext]),
                 'numsections' => (int)$course->numsections
             ];
         }

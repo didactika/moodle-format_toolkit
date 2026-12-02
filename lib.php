@@ -259,7 +259,6 @@ function format_vle_get_module_info(stdClass $course): ?array {
 function format_vle_has_custom_permission($section) {
     global $USER;
 
-    // Check if any feature provides custom permission logic for this section.
     $subdecision = \format_vle\features\feature_manager::check_section_permission($section, (int)$USER->id);
     if ($subdecision !== null) {
         return $subdecision;
