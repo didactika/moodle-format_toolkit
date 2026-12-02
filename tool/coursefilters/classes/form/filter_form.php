@@ -190,6 +190,3 @@ class filter_form extends \moodleform {
         return $data;
     }
 }
-
-// Backward compatibility class alias.
-class_alias(filter_form::class, 'vlefeature_coursefilters\form\filter_form');

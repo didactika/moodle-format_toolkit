@@ -106,7 +106,3 @@ class get_course_sections extends external_api {
         );
     }
 }
-
-// Backward compatibility class aliases.
-class_alias(get_course_sections::class, \section_roles\external\get_course_sections::class);
-class_alias(get_course_sections::class, \vlefeature_sectionroles\external\get_course_sections::class);

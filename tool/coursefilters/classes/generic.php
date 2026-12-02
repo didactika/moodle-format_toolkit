@@ -126,6 +126,3 @@ class generic {
         }
     }
 }
-
-// Backward compatibility class alias.
-class_alias(generic::class, 'vlefeature_coursefilters\generic');

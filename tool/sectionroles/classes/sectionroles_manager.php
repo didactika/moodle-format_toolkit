@@ -37,7 +37,7 @@ class sectionroles_manager {
     protected static ?string $tablename = null;
 
     /**
-     * Resolves the table name, supporting tool_sectionroles, section_roles, vlefeature_sectionroles and format_vle_section_roles.
+     * Resolves the table name, supporting tool_sectionroles and legacy format_vle_section_roles.
      */
     public static function get_table_name(): string {
         global $DB;
@@ -46,7 +46,7 @@ class sectionroles_manager {
         }
 
         $dbman = $DB->get_manager();
-        $candidates = ['tool_sectionroles', 'section_roles', 'vlefeature_sectionroles', 'format_vle_section_roles'];
+        $candidates = ['tool_sectionroles', 'format_vle_section_roles'];
         foreach ($candidates as $candidate) {
             if ($dbman->table_exists($candidate)) {
                 self::$tablename = $candidate;
@@ -159,7 +159,3 @@ class sectionroles_manager {
         return $rolesoptions;
     }
 }
-
-// Backward compatibility class aliases.
-class_alias(sectionroles_manager::class, \section_roles\sectionroles_manager::class);
-class_alias(sectionroles_manager::class, \vlefeature_sectionroles\sectionroles_manager::class);

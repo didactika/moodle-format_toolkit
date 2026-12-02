@@ -128,7 +128,3 @@ class section_role extends external_api {
         );
     }
 }
-
-// Backward compatibility class aliases.
-class_alias(section_role::class, \section_roles\external\section_role::class);
-class_alias(section_role::class, \vlefeature_sectionroles\external\section_role::class);

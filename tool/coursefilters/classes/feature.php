@@ -74,8 +74,6 @@ class feature extends tool_base {
             require.config({
                 paths: {
                     'tool_coursefilters/rule_edition_preview': '{$amdurl->out(false)}/rule_edition_preview.min',
-                    'coursefilter_modules/rule_edition_preview': '{$amdurl->out(false)}/rule_edition_preview.min',
-                    'vlefeature_coursefilters/rule_edition_preview': '{$amdurl->out(false)}/rule_edition_preview.min',
                     'format_vle/settings/course_modules_filters/rule_edition_preview': '{$amdurl->out(false)}/rule_edition_preview.min'
                 }
             });
@@ -96,7 +94,3 @@ class feature extends tool_base {
         ];
     }
 }
-
-// Backward-compatibility class aliases.
-class_alias(feature::class, \coursefilter_modules\feature::class);
-class_alias(feature::class, 'vlefeature_coursefilters\feature');

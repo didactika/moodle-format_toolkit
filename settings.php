@@ -83,27 +83,6 @@ if ($hassiteconfig) {
     );
     $ADMIN->add('format_vle_category', $coursefilterpage);
     $ADMIN->add('format_vle_category', new admin_externalpage(
-        'coursefilter_manage',
-        $strcoursefilters,
-        new moodle_url('/course/format/vle/settings/coursefilters.php'),
-        'moodle/site:config',
-        true
-    ));
-    $ADMIN->add('format_vle_category', new admin_externalpage(
-        'coursefilter_modules',
-        $strcoursefilters,
-        new moodle_url('/course/format/vle/settings/coursefilters.php'),
-        'moodle/site:config',
-        true
-    ));
-    $ADMIN->add('format_vle_category', new admin_externalpage(
-        'vlefeature_coursefilters',
-        $strcoursefilters,
-        new moodle_url('/course/format/vle/settings/coursefilters.php'),
-        'moodle/site:config',
-        true
-    ));
-    $ADMIN->add('format_vle_category', new admin_externalpage(
         'format_vle_filters',
         $strcoursefilters,
         new moodle_url('/course/format/vle/settings/coursefilters.php'),
@@ -125,34 +104,6 @@ if ($hassiteconfig) {
         $strmanagement,
         new moodle_url('/course/format/vle/settings/course_sections_management.php'),
         'moodle/site:config'
-    ));
-    $ADMIN->add('format_vle_category', new admin_externalpage(
-        'section_roles_massive',
-        $strmassive,
-        new moodle_url('/course/format/vle/settings/massive_section_permissions.php'),
-        'moodle/site:config',
-        true
-    ));
-    $ADMIN->add('format_vle_category', new admin_externalpage(
-        'section_roles_management',
-        $strmanagement,
-        new moodle_url('/course/format/vle/settings/course_sections_management.php'),
-        'moodle/site:config',
-        true
-    ));
-    $ADMIN->add('format_vle_category', new admin_externalpage(
-        'vlefeature_sectionroles_massive',
-        $strmassive,
-        new moodle_url('/course/format/vle/settings/massive_section_permissions.php'),
-        'moodle/site:config',
-        true
-    ));
-    $ADMIN->add('format_vle_category', new admin_externalpage(
-        'vlefeature_sectionroles_management',
-        $strmanagement,
-        new moodle_url('/course/format/vle/settings/course_sections_management.php'),
-        'moodle/site:config',
-        true
     ));
     $ADMIN->add('format_vle_category', new admin_externalpage(
         'format_vle_massive_section_permissions',

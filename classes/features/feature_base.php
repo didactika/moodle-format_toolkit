@@ -119,18 +119,8 @@ abstract class feature_base {
             return (bool)$enabled;
         }
 
-        if ($name === 'sectionroles' || $name === 'roles') {
-            $legacy = get_config('format_vle', 'enable_subplugin_section_roles');
-            if ($legacy !== false && $legacy !== null) {
-                return (bool)$legacy;
-            }
-        }
-        if ($name === 'coursefilters' || $name === 'modules') {
+        if ($name === 'coursefilters') {
             $legacy = get_config('format_vle', 'enable_course_filters');
-            if ($legacy !== false && $legacy !== null) {
-                return (bool)$legacy;
-            }
-            $legacy = get_config('format_vle', 'enable_subplugin_coursefilter_modules');
             if ($legacy !== false && $legacy !== null) {
                 return (bool)$legacy;
             }

@@ -93,7 +93,3 @@ class get_courses extends external_api {
         );
     }
 }
-
-// Backward compatibility class aliases.
-class_alias(get_courses::class, \section_roles\external\get_courses::class);
-class_alias(get_courses::class, \vlefeature_sectionroles\external\get_courses::class);

@@ -44,14 +44,10 @@ class feature_manager {
     /** @var feature_base[]|null Cached feature instances */
     private static ?array $instances = null;
 
-    /** @var array Map of legacy components to canonical frankenstyle components */
+    /** @var array Map of shortnames to canonical frankenstyle components */
     private const LEGACY_MAP = [
-        'section_roles'            => 'tool_sectionroles',
-        'coursefilter_modules'     => 'tool_coursefilters',
-        'vlefeature_sectionroles'  => 'tool_sectionroles',
-        'vlefeature_coursefilters' => 'tool_coursefilters',
-        'sectionroles'             => 'tool_sectionroles',
-        'coursefilters'            => 'tool_coursefilters',
+        'sectionroles'  => 'tool_sectionroles',
+        'coursefilters' => 'tool_coursefilters',
     ];
 
     /**
@@ -145,7 +141,7 @@ class feature_manager {
     /**
      * Resolves the full filesystem directory for a feature component.
      *
-     * @param string $component The component name (e.g. 'tool_sectionroles' or legacy 'section_roles').
+     * @param string $component The component name (e.g. 'tool_sectionroles').
      * @return string|null Full directory path or null if not found.
      */
     public static function get_component_directory(string $component): ?string {
@@ -287,18 +283,8 @@ class feature_manager {
             return (bool)$enabled;
         }
 
-        if ($shortname === 'coursefilters' || $shortname === 'modules') {
+        if ($shortname === 'coursefilters') {
             $legacy = get_config('format_vle', 'enable_course_filters');
-            if ($legacy !== false && $legacy !== null) {
-                return (bool)$legacy;
-            }
-            $legacy = get_config('format_vle', 'enable_subplugin_coursefilter_modules');
-            if ($legacy !== false && $legacy !== null) {
-                return (bool)$legacy;
-            }
-        }
-        if ($shortname === 'sectionroles' || $shortname === 'roles') {
-            $legacy = get_config('format_vle', 'enable_subplugin_section_roles');
             if ($legacy !== false && $legacy !== null) {
                 return (bool)$legacy;
             }
@@ -360,10 +346,8 @@ class feature_manager {
         $dbman = $DB->get_manager();
 
         $legacytablemap = [
-            'tool_sectionroles'        => ['section_roles', 'vlefeature_sectionroles', 'format_vle_section_roles'],
-            'tool_coursefilters'       => ['coursefilter_modules', 'vlefeature_coursefilters', 'format_vle_filters'],
-            'section_roles'            => ['vlefeature_sectionroles', 'format_vle_section_roles'],
-            'coursefilter_modules'     => ['vlefeature_coursefilters', 'format_vle_filters'],
+            'tool_sectionroles'  => ['format_vle_section_roles'],
+            'tool_coursefilters' => ['format_vle_filters'],
         ];
 
         foreach ($structure->getTables() as $table) {
@@ -483,7 +467,7 @@ class feature_manager {
             return;
         }
 
-        $cachedflag = 'subplugins_services_synced_v8';
+        $cachedflag = 'subplugins_services_synced_v9';
         if (!$force && get_config('format_vle', $cachedflag)) {
             return;
         }

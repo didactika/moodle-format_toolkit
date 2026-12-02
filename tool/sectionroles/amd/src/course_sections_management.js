@@ -43,16 +43,10 @@ const courseSearch = () => {
 
 const loadCourses = (query) => {
     Ajax.call([{
-        methodname: 'section_roles_get_courses',
+        methodname: 'tool_sectionroles_get_courses',
         args: {query},
     }])[0]
         .then(renderCourseSelector)
-        .catch(() => {
-            return Ajax.call([{
-                methodname: 'vlefeature_sectionroles_get_courses',
-                args: {query},
-            }])[0].then(renderCourseSelector);
-        })
         .catch(() => {
             return Ajax.call([{
                 methodname: 'format_vle_get_courses',
@@ -99,16 +93,10 @@ const courseChange = () => {
 
 const loadSections = (courseid) => {
     Ajax.call([{
-        methodname: 'section_roles_get_course_sections',
+        methodname: 'tool_sectionroles_get_course_sections',
         args: {courseid},
     }])[0]
         .then(renderSections)
-        .catch(() => {
-            return Ajax.call([{
-                methodname: 'vlefeature_sectionroles_get_course_sections',
-                args: {courseid},
-            }])[0].then(renderSections);
-        })
         .catch(() => {
             return Ajax.call([{
                 methodname: 'format_vle_get_course_sections',

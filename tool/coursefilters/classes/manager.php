@@ -39,7 +39,7 @@ class manager {
     protected static $tablename = null;
 
     /**
-     * Resolves the table name, supporting tool_coursefilters, coursefilter_modules, vlefeature_coursefilters and format_vle_filters.
+     * Resolves the table name, supporting tool_coursefilters and legacy format_vle_filters.
      */
     public static function get_table_name(): string {
         global $DB;
@@ -48,7 +48,7 @@ class manager {
         }
 
         $dbman = $DB->get_manager();
-        $candidates = ['tool_coursefilters', 'coursefilter_modules', 'vlefeature_coursefilters', 'format_vle_filters'];
+        $candidates = ['tool_coursefilters', 'format_vle_filters'];
         foreach ($candidates as $candidate) {
             if ($dbman->table_exists($candidate)) {
                 self::$tablename = $candidate;
@@ -80,11 +80,7 @@ class manager {
         try {
             return \cache::make('tool_coursefilters', 'coursefilters');
         } catch (\Exception $e) {
-            try {
-                return \cache::make('coursefilter_modules', 'coursefilters');
-            } catch (\Exception $ex) {
-                return \cache::make_from_params(\cache_store::MODE_APPLICATION, 'tool_coursefilters', 'coursefilters');
-            }
+            return \cache::make_from_params(\cache_store::MODE_APPLICATION, 'tool_coursefilters', 'coursefilters');
         }
     }
 
@@ -324,6 +320,3 @@ class manager {
         }
     }
 }
-
-// Backward compatibility class alias.
-class_alias(manager::class, 'vlefeature_coursefilters\manager');

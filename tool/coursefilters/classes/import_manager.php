@@ -223,6 +223,3 @@ class import_manager {
         return $newname;
     }
 }
-
-// Backward compatibility class alias.
-class_alias(import_manager::class, 'vlefeature_coursefilters\import_manager');

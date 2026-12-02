@@ -171,7 +171,3 @@ class sectionroles_security {
         $PAGE->add_body_class('vle-section-restricted');
     }
 }
-
-// Backward compatibility class aliases.
-class_alias(sectionroles_security::class, \section_roles\sectionroles_security::class);
-class_alias(sectionroles_security::class, \vlefeature_sectionroles\sectionroles_security::class);

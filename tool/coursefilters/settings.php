@@ -44,27 +44,6 @@ if ($hassiteconfig) {
 
         // Legacy aliases for bookmarks or cached navigation.
         $ADMIN->add('format_vle_category', new admin_externalpage(
-            'coursefilter_manage',
-            $strtitle,
-            new moodle_url('/course/format/vle/settings/coursefilters.php'),
-            'moodle/site:config',
-            true
-        ));
-        $ADMIN->add('format_vle_category', new admin_externalpage(
-            'coursefilter_modules',
-            $strtitle,
-            new moodle_url('/course/format/vle/settings/coursefilters.php'),
-            'moodle/site:config',
-            true
-        ));
-        $ADMIN->add('format_vle_category', new admin_externalpage(
-            'vlefeature_coursefilters',
-            $strtitle,
-            new moodle_url('/course/format/vle/settings/coursefilters.php'),
-            'moodle/site:config',
-            true
-        ));
-        $ADMIN->add('format_vle_category', new admin_externalpage(
             'format_vle_filters',
             $strtitle,
             new moodle_url('/course/format/vle/settings/coursefilters.php'),

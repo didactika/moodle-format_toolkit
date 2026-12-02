@@ -52,6 +52,3 @@ class import_filters_form extends \moodleform {
         $this->add_action_buttons(true, get_string('import'));
     }
 }
-
-// Backward compatibility class alias.
-class_alias(import_filters_form::class, 'vlefeature_coursefilters\form\import_filters_form');

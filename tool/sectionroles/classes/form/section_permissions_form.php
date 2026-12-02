@@ -108,7 +108,3 @@ class section_permissions_form extends \moodleform {
         $this->add_action_buttons(true, get_string('savechanges'));
     }
 }
-
-// Backward compatibility class aliases.
-class_alias(section_permissions_form::class, \section_roles\form\section_permissions_form::class);
-class_alias(section_permissions_form::class, \vlefeature_sectionroles\form\section_permissions_form::class);

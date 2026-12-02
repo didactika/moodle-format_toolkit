@@ -143,6 +143,3 @@ class export_manager {
         return $val;
     }
 }
-
-// Backward compatibility class alias.
-class_alias(export_manager::class, 'vlefeature_coursefilters\export_manager');

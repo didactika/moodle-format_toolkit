@@ -179,6 +179,3 @@ class mod_url extends base_filter {
         return false;
     }
 }
-
-// Backward compatibility class alias.
-class_alias(mod_url::class, 'vlefeature_coursefilters\mod_url');

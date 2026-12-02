@@ -95,7 +95,3 @@ class role_selector_subpanel extends subpanel {
         return template_manager::render('tool_sectionroles', 'role_selector_items', $context);
     }
 }
-
-// Backward compatibility class aliases.
-class_alias(role_selector_subpanel::class, \section_roles\output\role_selector_subpanel::class);
-class_alias(role_selector_subpanel::class, \vlefeature_sectionroles\output\role_selector_subpanel::class);

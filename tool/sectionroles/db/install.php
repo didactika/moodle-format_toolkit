@@ -38,13 +38,7 @@ function xmldb_tool_sectionroles_install() {
     $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
     $table->add_key('section_role_unique', XMLDB_KEY_UNIQUE, ['sectionid', 'roleid']);
 
-    if ($dbman->table_exists('section_roles') && !$dbman->table_exists($table)) {
-        $oldtable = new xmldb_table('section_roles');
-        $dbman->rename_table($oldtable, 'tool_sectionroles');
-    } else if ($dbman->table_exists('vlefeature_sectionroles') && !$dbman->table_exists($table)) {
-        $oldtable = new xmldb_table('vlefeature_sectionroles');
-        $dbman->rename_table($oldtable, 'tool_sectionroles');
-    } else if ($dbman->table_exists('format_vle_section_roles') && !$dbman->table_exists($table)) {
+    if ($dbman->table_exists('format_vle_section_roles') && !$dbman->table_exists($table)) {
         $oldtable = new xmldb_table('format_vle_section_roles');
         $dbman->rename_table($oldtable, 'tool_sectionroles');
     } else if (!$dbman->table_exists($table)) {

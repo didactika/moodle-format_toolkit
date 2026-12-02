@@ -46,34 +46,28 @@ class lang_manager {
         };
 
         foreach ($subplugins as $component => $sub) {
-            $candidates = [
-                "{$sub->dir}/lang/{$lang}/{$sub->component}.php",
-                "{$sub->dir}/lang/{$lang}/vlefeature_{$sub->name}.php",
-            ];
+            $langfile = "{$sub->dir}/lang/{$lang}/{$sub->component}.php";
 
-            foreach ($candidates as $langfile) {
-                if (file_exists($langfile)) {
-                    $substrings = $loadstrings($langfile);
+            if (file_exists($langfile)) {
+                $substrings = $loadstrings($langfile);
 
-                    if (!empty($substrings['pluginname'])) {
-                        if (empty($string["subplugin:{$sub->component}"])) {
-                            $string["subplugin:{$sub->component}"] = $substrings['pluginname'];
-                        }
-                        if (empty($string["feature:{$sub->name}"])) {
-                            $string["feature:{$sub->name}"] = $substrings['pluginname'];
-                        }
+                if (!empty($substrings['pluginname'])) {
+                    if (empty($string["subplugin:{$sub->component}"])) {
+                        $string["subplugin:{$sub->component}"] = $substrings['pluginname'];
                     }
-                    if (!empty($substrings['plugindescription'])) {
-                        if (empty($string["feature:{$sub->name}_desc"])) {
-                            $string["feature:{$sub->name}_desc"] = $substrings['plugindescription'];
-                        }
+                    if (empty($string["feature:{$sub->name}"])) {
+                        $string["feature:{$sub->name}"] = $substrings['pluginname'];
                     }
-
-                    unset($substrings['pluginname']);
-
-                    $string = array_merge($string, $substrings);
-                    break;
                 }
+                if (!empty($substrings['plugindescription'])) {
+                    if (empty($string["feature:{$sub->name}_desc"])) {
+                        $string["feature:{$sub->name}_desc"] = $substrings['plugindescription'];
+                    }
+                }
+
+                unset($substrings['pluginname']);
+
+                $string = array_merge($string, $substrings);
             }
         }
     }

@@ -54,34 +54,6 @@ if ($hassiteconfig) {
 
         // Legacy aliases for bookmarks or cached navigation.
         $ADMIN->add('format_vle_category', new admin_externalpage(
-            'section_roles_massive',
-            $strmassive,
-            new moodle_url('/course/format/vle/settings/massive_section_permissions.php'),
-            'moodle/site:config',
-            true
-        ));
-        $ADMIN->add('format_vle_category', new admin_externalpage(
-            'section_roles_management',
-            $strmanagement,
-            new moodle_url('/course/format/vle/settings/course_sections_management.php'),
-            'moodle/site:config',
-            true
-        ));
-        $ADMIN->add('format_vle_category', new admin_externalpage(
-            'vlefeature_sectionroles_massive',
-            $strmassive,
-            new moodle_url('/course/format/vle/settings/massive_section_permissions.php'),
-            'moodle/site:config',
-            true
-        ));
-        $ADMIN->add('format_vle_category', new admin_externalpage(
-            'vlefeature_sectionroles_management',
-            $strmanagement,
-            new moodle_url('/course/format/vle/settings/course_sections_management.php'),
-            'moodle/site:config',
-            true
-        ));
-        $ADMIN->add('format_vle_category', new admin_externalpage(
             'format_vle_massive_section_permissions',
             $strmassive,
             new moodle_url('/course/format/vle/settings/massive_section_permissions.php'),

@@ -48,13 +48,7 @@ function xmldb_tool_coursefilters_upgrade($oldversion) {
 
     $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
 
-    if ($dbman->table_exists('coursefilter_modules') && !$dbman->table_exists($table)) {
-        $oldtable = new xmldb_table('coursefilter_modules');
-        $dbman->rename_table($oldtable, 'tool_coursefilters');
-    } else if ($dbman->table_exists('vlefeature_coursefilters') && !$dbman->table_exists($table)) {
-        $oldtable = new xmldb_table('vlefeature_coursefilters');
-        $dbman->rename_table($oldtable, 'tool_coursefilters');
-    } else if ($dbman->table_exists('format_vle_filters') && !$dbman->table_exists($table)) {
+    if ($dbman->table_exists('format_vle_filters') && !$dbman->table_exists($table)) {
         $oldtable = new xmldb_table('format_vle_filters');
         $dbman->rename_table($oldtable, 'tool_coursefilters');
     } else if (!$dbman->table_exists($table)) {

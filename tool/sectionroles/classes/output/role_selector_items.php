@@ -55,7 +55,5 @@ class role_selector_items implements renderable, templatable, named_templatable 
     }
 }
 
-// Aliases for backward compatibility.
-class_alias(role_selector_items::class, \section_roles\output\role_selector_items::class);
-class_alias(role_selector_items::class, \vlefeature_sectionroles\output\role_selector_items::class);
+// Alias for backward compatibility with develop layout.
 class_alias(role_selector_items::class, \format_vle\output\courseformat\content\section\role_selector_items::class);

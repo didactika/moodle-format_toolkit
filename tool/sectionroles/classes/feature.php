@@ -100,18 +100,10 @@ class feature extends tool_base {
                     'tool_sectionroles/course_sections_management': '{$amdurl->out(false)}/course_sections_management.min',
                     'tool_sectionroles/section_management_roles_selection': '{$amdurl->out(false)}/section_management_roles_selection.min',
                     'tool_sectionroles/section_roles': '{$amdurl->out(false)}/section_roles.min',
-                    'section_roles/course_section_role_selector': '{$amdurl->out(false)}/course_section_role_selector.min',
-                    'section_roles/course_sections_management': '{$amdurl->out(false)}/course_sections_management.min',
-                    'section_roles/section_management_roles_selection': '{$amdurl->out(false)}/section_management_roles_selection.min',
-                    'section_roles/section_roles': '{$amdurl->out(false)}/section_roles.min',
-                    'vlefeature_sectionroles/course_section_role_selector': '{$amdurl->out(false)}/course_section_role_selector.min',
                     'format_vle/course_section_role_selector': '{$amdurl->out(false)}/course_section_role_selector.min',
                     'format_vle/role_selector': '{$amdurl->out(false)}/course_section_role_selector.min',
-                    'vlefeature_sectionroles/course_sections_management': '{$amdurl->out(false)}/course_sections_management.min',
                     'format_vle/settings/course_sections_management': '{$amdurl->out(false)}/course_sections_management.min',
-                    'vlefeature_sectionroles/section_management_roles_selection': '{$amdurl->out(false)}/section_management_roles_selection.min',
                     'format_vle/settings/section_management_roles_selection': '{$amdurl->out(false)}/section_management_roles_selection.min',
-                    'vlefeature_sectionroles/section_roles': '{$amdurl->out(false)}/section_roles.min',
                     'format_vle/section_roles': '{$amdurl->out(false)}/section_roles.min'
                 }
             });
@@ -144,7 +136,3 @@ class feature extends tool_base {
         ];
     }
 }
-
-// Backward-compatibility class aliases.
-class_alias(feature::class, \section_roles\feature::class);
-class_alias(feature::class, \vlefeature_sectionroles\feature::class);

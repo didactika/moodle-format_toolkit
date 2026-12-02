@@ -50,14 +50,12 @@ if ($data = data_submitted() and confirm_sesskey()) {
         }
         set_config("enable_subplugin_{$component}", $newval, 'format_vle');
         set_config("enable_feature_{$sub->name}", $newval, 'format_vle');
-        if ($sub->name === 'coursefilters' || $sub->name === 'modules') {
+        if ($sub->name === 'coursefilters') {
             set_config('enable_course_filters', $newval, 'format_vle');
             set_config('enable_feature_coursefilters', $newval, 'format_vle');
-            set_config('enable_subplugin_coursefilter_modules', $newval, 'format_vle');
         }
-        if ($sub->name === 'sectionroles' || $sub->name === 'roles') {
+        if ($sub->name === 'sectionroles') {
             set_config('enable_feature_sectionroles', $newval, 'format_vle');
-            set_config('enable_subplugin_section_roles', $newval, 'format_vle');
         }
     }
 

@@ -42,6 +42,3 @@ abstract class base_filter {
     abstract public static function prepare_data_for_db(\stdClass $data, array &$displayoptions): void;
     abstract public static function apply_rule(\stdClass $data, \cm_info $mod, \stdClass $rule): bool;
 }
-
-// Backward compatibility class alias.
-class_alias(base_filter::class, 'vlefeature_coursefilters\base_filter');
