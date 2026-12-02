@@ -14,9 +14,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Format vle section extra logic component.
+ * Format toolkit section extra logic component.
  *
- * @module     format_vle/section
+ * @module     format_toolkit/section
  * @copyright  2022 Ferran Recio <ferran@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -32,7 +32,7 @@ class HighlightSection extends BaseComponent {
      */
     create() {
         // Optional component name for debugging.
-        this.name = 'format_vle_section';
+        this.name = 'format_toolkit_section';
         // Default query selectors.
         this.selectors = {
             SETMARKER: `[data-action="sectionHighlight"]`,
@@ -44,7 +44,7 @@ class HighlightSection extends BaseComponent {
         this.classes = {
             HIDE: 'd-none',
         };
-        // The vle format section specific actions.
+        // The toolkit format section specific actions.
         this.formatActions = {
             HIGHLIGHT: 'sectionHighlight',
             UNHIGHLIGHT: 'sectionUnhighlight',

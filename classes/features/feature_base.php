@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_vle\features;
+namespace format_toolkit\features;
 
 use moodle_url;
 use stdClass;
@@ -29,7 +29,7 @@ require_once(__DIR__ . '/feature_manager.php');
  * Designed to be agnostic to the parent format name so that when the format is renamed,
  * all features and their base types remain valid and operational.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Maikol Toyo <maikoladriantoyoroque@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -37,7 +37,7 @@ require_once(__DIR__ . '/feature_manager.php');
 abstract class feature_base {
 
     /**
-     * Returns the full frankenstyle component name (e.g. 'tool_sectionroles', 'tool_coursefilters').
+     * Returns the full frankenstyle component name (e.g. 'tool_example', 'layout_example').
      *
      * @return string
      */
@@ -58,7 +58,7 @@ abstract class feature_base {
     }
 
     /**
-     * Returns the short feature name (e.g. 'sectionroles', 'coursefilters').
+     * Returns the short feature name (e.g. 'example').
      *
      * @return string
      */
@@ -97,7 +97,7 @@ abstract class feature_base {
 
         $type = $this->get_plugin_type();
         $name = $this->get_plugin_name();
-        return new moodle_url("/course/format/vle/{$type}/{$name}/" . ltrim($relativepath, '/'), $params);
+        return new moodle_url("/course/format/toolkit/{$type}/{$name}/" . ltrim($relativepath, '/'), $params);
     }
 
     /**
@@ -109,21 +109,14 @@ abstract class feature_base {
         $component = $this->get_component();
         $name = $this->get_plugin_name();
 
-        $enabled = get_config('format_vle', "enable_subplugin_{$component}");
+        $enabled = get_config('format_toolkit', "enable_subplugin_{$component}");
         if ($enabled !== false && $enabled !== null) {
             return (bool)$enabled;
         }
 
-        $enabled = get_config('format_vle', "enable_feature_{$name}");
+        $enabled = get_config('format_toolkit', "enable_feature_{$name}");
         if ($enabled !== false && $enabled !== null) {
             return (bool)$enabled;
-        }
-
-        if ($name === 'coursefilters') {
-            $legacy = get_config('format_vle', 'enable_course_filters');
-            if ($legacy !== false && $legacy !== null) {
-                return (bool)$legacy;
-            }
         }
 
         return true;

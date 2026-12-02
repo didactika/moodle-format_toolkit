@@ -15,12 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Definition of subplugin types for format_vle.
+ * Definition of subplugin types for format_toolkit.
  *
  * Subplugin types are organized at the format root (tool, layout)
  * without any format-specific prefix so they remain portable if the parent format is renamed.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Maikol Toyo <maikoladriantoyoroque@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -29,6 +29,6 @@
 defined('MOODLE_INTERNAL') || die();
 
 $subplugins = [
-    'tool'   => 'course/format/vle/tool',
-    'layout' => 'course/format/vle/layout',
+    'tool'   => 'course/format/toolkit/tool',
+    'layout' => 'course/format/toolkit/layout',
 ];

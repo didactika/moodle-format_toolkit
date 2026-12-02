@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_vle\output\courseformat\content\cm;
+namespace format_toolkit\output\courseformat\content\cm;
 
 use cm_info;
 use core_course\output\activity_completion;
@@ -31,7 +31,7 @@ use core_courseformat\output\local\content\cm\completion as completion_base;
 /**
  * Base class to render course module completion.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -74,12 +74,12 @@ class completion extends completion_base {
         );
         $completioninfo->editurl = $editurl->out(false);
 
-        if (!function_exists('format_vle_has_custom_permission')) {
+        if (!function_exists('format_toolkit_has_custom_permission')) {
             global $CFG;
-            require_once($CFG->dirroot . '/course/format/vle/lib.php');
+            require_once($CFG->dirroot . '/course/format/toolkit/lib.php');
         }
 
-        if ((is_siteadmin() || (\format_vle_has_custom_permission($this->mod->get_section_info()))) && $PAGE->user_is_editing()) {
+        if ((is_siteadmin() || (\format_toolkit_has_custom_permission($this->mod->get_section_info()))) && $PAGE->user_is_editing()) {
             $completioninfo->editing = $PAGE->user_is_editing();
         } else {
             $completioninfo->editing = false;

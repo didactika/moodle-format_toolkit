@@ -24,15 +24,15 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace format_vle\output\courseformat\content\cm;
+namespace format_toolkit\output\courseformat\content\cm;
 
 use core_courseformat\output\local\content\cm\title as title_base;
 use context_course;
 
 /**
- * format_vle class to render a course module title.
+ * format_toolkit class to render a course module title.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -63,12 +63,12 @@ class title extends title_base {
             $editcaps = ['moodle/course:activityvisibility'];
         }
 
-        if (!function_exists('format_vle_has_custom_permission')) {
+        if (!function_exists('format_toolkit_has_custom_permission')) {
             global $CFG;
-            require_once($CFG->dirroot . '/course/format/vle/lib.php');
+            require_once($CFG->dirroot . '/course/format/toolkit/lib.php');
         }
 
-        if ((is_siteadmin() || (\format_vle_has_custom_permission($sectioninfo))) && $this->format->show_editor($editcaps)) {
+        if ((is_siteadmin() || (\format_toolkit_has_custom_permission($sectioninfo))) && $this->format->show_editor($editcaps)) {
             $this->editable = true;
         } else {
             $this->editable = false;

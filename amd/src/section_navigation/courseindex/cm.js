@@ -30,7 +30,7 @@ import Prefetch from "core/prefetch";
 import Config from "core/config";
 
 // Prefetch the completion icons template.
-const completionTemplate = "format_vle/section_navigation/courseindex/cmcompletion";
+const completionTemplate = "format_toolkit/section_navigation/courseindex/cmcompletion";
 Prefetch.prefetchTemplate(completionTemplate);
 
 export default class Component extends DndCmItem {

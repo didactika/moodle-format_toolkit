@@ -21,4 +21,4 @@ require_once(__DIR__ . '/../classes/features/service_manager.php');
 $functions = [];
 $services = [];
 
-\format_vle\features\service_manager::merge_feature_services($functions, $services);
+\format_toolkit\features\service_manager::merge_feature_services($functions, $services);

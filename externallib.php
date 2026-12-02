@@ -15,12 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * External functions entry point for format_vle.
+ * External functions entry point for format_toolkit.
  *
  * Automatically registers the autoloader for subplugins so external functions
  * defined across subplugin types can be discovered and executed via /lib/ajax/service.php.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Maikol Toyo <maikoladriantoyoroque@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -29,4 +29,4 @@
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/classes/features/feature_manager.php');
-\format_vle\features\feature_manager::register_autoloader();
+\format_toolkit\features\feature_manager::register_autoloader();

@@ -1,11 +1,11 @@
 <?php
-namespace format_vle\hook\output;
+namespace format_toolkit\hook\output;
 
 use core\hook\output\before_http_headers as before_http_headers_hook;
 use moodle_url;
-require_once($CFG->dirroot.'/course/format/vle/constants.php');
+require_once($CFG->dirroot.'/course/format/toolkit/constants.php');
 
-use format_vle\CONSTANTS;
+use format_toolkit\CONSTANTS;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -15,7 +15,7 @@ defined('MOODLE_INTERNAL') || die();
 final class before_http_headers {
 
     /**
-     * Returns whether format_vle is installed and not running during initial site install.
+     * Returns whether format_toolkit is installed and not running during initial site install.
      *
      * @return bool
      */
@@ -23,13 +23,13 @@ final class before_http_headers {
         if (function_exists('during_initial_install') && during_initial_install()) {
             return false;
         }
-        return !empty(get_config('format_vle', 'version'));
+        return !empty(get_config('format_toolkit', 'version'));
     }
 
     /**
      * Executed just before the HTTP headers are sent.
      *
-     * Redirects to the main course view if on a section view page for the 'vle' format
+     * Redirects to the main course view if on a section view page for the 'toolkit' format
      * and the 'section_navigation_view' body class is not present.
      *
      * @param before_http_headers_hook $hook The hook context object.
@@ -41,8 +41,8 @@ final class before_http_headers {
             return;
         }
 
-        if ($PAGE->pagetype === 'course-view-section-vle'
-            && $COURSE->format === 'vle'
+        if ($PAGE->pagetype === 'course-view-section-toolkit'
+            && $COURSE->format === 'toolkit'
             && (is_string($PAGE->bodyclasses)
                 ? strpos($PAGE->bodyclasses, 'section_navigation_view') === false
                 : !in_array('section_navigation_view', $PAGE->bodyclasses, true))
@@ -54,7 +54,7 @@ final class before_http_headers {
     /**
      * Executed just before the HTTP headers are sent.
      *
-     * This method checks if the current page is a course view using the 'vle' format,
+     * This method checks if the current page is a course view using the 'toolkit' format,
      * and if so, redirects the user to a specific course section.
      *
      * @param before_http_headers_hook $hook The hook context object.
@@ -66,10 +66,10 @@ final class before_http_headers {
             return;
         }
 
-        if ($PAGE->pagetype === 'course-view-vle' && $COURSE->format === 'vle') {
+        if ($PAGE->pagetype === 'course-view-toolkit' && $COURSE->format === 'toolkit') {
             $format = course_get_format($COURSE);
             if ($format->get_active_view() == CONSTANTS::VIEW_SECTION_NAVIGATION) {
-                $firstsectionid = format_vle_get_first_visible_section_id($COURSE);
+                $firstsectionid = format_toolkit_get_first_visible_section_id($COURSE);
 
                 if ($firstsectionid) {
                     redirect(new \moodle_url('/course/section.php', ['id' => $firstsectionid]));
@@ -87,7 +87,7 @@ final class before_http_headers {
             return;
         }
 
-        if($COURSE->format === 'vle'){
+        if($COURSE->format === 'toolkit'){
             $format = course_get_format($PAGE->course);
             $activeview = $format->get_active_view();
             $PAGE->add_body_class(strtolower($activeview) . '_view');
@@ -104,6 +104,6 @@ final class before_http_headers {
             return;
         }
 
-        \format_vle\features\feature_manager::execute_before_http_headers();
+        \format_toolkit\features\feature_manager::execute_before_http_headers();
     }
 }

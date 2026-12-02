@@ -14,14 +14,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Format vle mutations.
+ * Format toolkit mutations.
  *
  * An instance of this class will be used to add custom mutations to the course editor.
  * To make sure the addMutations method find the proper functions, all functions must
  * be declared as class attributes, not a simple methods. The reason is because many
  * plugins can add extra mutations to the course editor.
  *
- * @module     format_vle/mutations
+ * @module     format_toolkit/mutations
  * @copyright  2026 Didactika.org
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -33,7 +33,7 @@ import CourseActions from 'core_courseformat/local/content/actions';
 import Notification from 'core/notification';
 import {get_string as getString} from 'core/str';
 
-class VleMutations extends DefaultMutations {
+class ToolkitMutations extends DefaultMutations {
 
     /**
      * Constructor for the custom mutations.
@@ -59,7 +59,7 @@ class VleMutations extends DefaultMutations {
             stateManager,
             'section_highlight',
             sectionIds,
-            {component: 'format_vle'}
+            {component: 'format_toolkit'}
         );
         const course = stateManager.get('course');
         this.sectionLock(stateManager, sectionIds, true);
@@ -84,7 +84,7 @@ class VleMutations extends DefaultMutations {
             stateManager,
             'section_unhighlight',
             sectionIds,
-            {component: 'format_vle'}
+            {component: 'format_toolkit'}
         );
         const course = stateManager.get('course');
         this.sectionLock(stateManager, sectionIds, true);
@@ -134,8 +134,8 @@ class VleMutations extends DefaultMutations {
 
                 Notification.alert(
                     getString('error', 'core'),
-                    getString('movecm_error_permission_source', 'format_vle'),
-                    getString('movecm_error_btn_ok', 'format_vle')
+                    getString('movecm_error_permission_source', 'format_toolkit'),
+                    getString('movecm_error_btn_ok', 'format_toolkit')
                 );
 
                 return;
@@ -147,8 +147,8 @@ class VleMutations extends DefaultMutations {
 
                     Notification.alert(
                         getString('error', 'core'),
-                        getString('movecm_error_permission_target', 'format_vle'),
-                        getString('movecm_error_btn_ok', 'format_vle')
+                        getString('movecm_error_permission_target', 'format_toolkit'),
+                        getString('movecm_error_btn_ok', 'format_toolkit')
                     );
 
                     return;
@@ -169,7 +169,7 @@ export const init = (allowedSections) => {
     const courseEditor = getCurrentCourseEditor();
     // Some plugin (activity or block) may have their own mutations already registered.
     // This is why we use addMutations instead of setMutations here.
-    courseEditor.setMutations(new VleMutations(allowedSections));
+    courseEditor.setMutations(new ToolkitMutations(allowedSections));
     // Add direct mutation content actions.
     CourseActions.addActions({
         sectionHighlight: 'sectionHighlight',

@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_vle\features;
+namespace format_toolkit\features;
 
 use stdClass;
 use cm_info;
@@ -34,7 +34,7 @@ require_once(__DIR__ . '/layout_base.php');
  * Discovers, coordinates, and manages features declared in db/subplugins.json.
  * Agnostic to parent format renaming: features do not use format-specific prefixes.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Maikol Toyo <maikoladriantoyoroque@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -63,10 +63,7 @@ class feature_manager {
     private static ?array $versioncache = null;
 
     /** @var array Map of shortnames to canonical frankenstyle components */
-    private const LEGACY_MAP = [
-        'sectionroles'  => 'tool_sectionroles',
-        'coursefilters' => 'tool_coursefilters',
-    ];
+    private const LEGACY_MAP = [];
 
     /**
      * Clears cached feature instances and version metadata.
@@ -80,7 +77,7 @@ class feature_manager {
      * Normalizes any component or legacy name to the canonical frankenstyle component.
      *
      * @param string $name Component or legacy name.
-     * @return string Canonical component name (e.g. 'tool_sectionroles').
+     * @return string Canonical component name (e.g. 'tool_example').
      */
     public static function normalize_component(string $name): string {
         return self::LEGACY_MAP[$name] ?? $name;
@@ -99,7 +96,7 @@ class feature_manager {
             return $subplugintypes;
         }
 
-        $jsonfile = $CFG->dirroot . '/course/format/vle/db/subplugins.json';
+        $jsonfile = $CFG->dirroot . '/course/format/toolkit/db/subplugins.json';
         if (file_exists($jsonfile)) {
             $data = json_decode(file_get_contents($jsonfile), true);
             if (!empty($data['plugintypes'])) {
@@ -109,8 +106,8 @@ class feature_manager {
         }
 
         $subplugintypes = [
-            'tool'   => 'course/format/vle/tool',
-            'layout' => 'course/format/vle/layout',
+            'tool'   => 'course/format/toolkit/tool',
+            'layout' => 'course/format/toolkit/layout',
         ];
         return $subplugintypes;
     }
@@ -160,7 +157,7 @@ class feature_manager {
     /**
      * Resolves the full filesystem directory for a feature component.
      *
-     * @param string $component The component name (e.g. 'tool_sectionroles').
+     * @param string $component The component name (e.g. 'tool_example').
      * @return string|null Full directory path or null if not found.
      */
     public static function get_component_directory(string $component): ?string {
@@ -189,7 +186,7 @@ class feature_manager {
     }
 
     /**
-     * Registers a PSR-4 autoloader for format_vle\features, all features, and legacy aliases.
+     * Registers a PSR-4 autoloader for format_toolkit\features, all features, and legacy aliases.
      */
     public static function register_autoloader(): void {
         static $registered = false;
@@ -199,8 +196,8 @@ class feature_manager {
         $registered = true;
 
         spl_autoload_register(function (string $classname): void {
-            if (strpos($classname, 'format_vle\\') === 0) {
-                $subpath = str_replace('\\', '/', substr($classname, strlen('format_vle\\')));
+            if (strpos($classname, 'format_toolkit\\') === 0) {
+                $subpath = str_replace('\\', '/', substr($classname, strlen('format_toolkit\\')));
                 $file = dirname(__DIR__) . '/' . $subpath . '.php';
                 if (file_exists($file)) {
                     global $CFG, $DB, $PAGE, $OUTPUT, $USER, $SITE;
@@ -294,23 +291,16 @@ class feature_manager {
             return $instances[$canonical]->is_enabled();
         }
 
-        $enabled = get_config('format_vle', "enable_subplugin_{$canonical}");
+        $enabled = get_config('format_toolkit', "enable_subplugin_{$canonical}");
         if ($enabled !== false && $enabled !== null) {
             return (bool)$enabled;
         }
 
         $parts = explode('_', $canonical, 2);
         $shortname = $parts[1] ?? $canonical;
-        $enabled = get_config('format_vle', "enable_feature_{$shortname}");
+        $enabled = get_config('format_toolkit', "enable_feature_{$shortname}");
         if ($enabled !== false && $enabled !== null) {
             return (bool)$enabled;
-        }
-
-        if ($shortname === 'coursefilters') {
-            $legacy = get_config('format_vle', 'enable_course_filters');
-            if ($legacy !== false && $legacy !== null) {
-                return (bool)$legacy;
-            }
         }
 
         return true;
@@ -319,7 +309,7 @@ class feature_manager {
     /**
      * Formats a version validation message using lang strings when available.
      *
-     * @param string $key Language string key under format_vle.
+     * @param string $key Language string key under format_toolkit.
      * @param string $fallback Fallback English message template.
      * @param mixed $a Placeholder value(s).
      * @return string
@@ -327,9 +317,9 @@ class feature_manager {
     private static function format_version_error(string $key, string $fallback, mixed $a = null): string {
         if (function_exists('get_string')
             && function_exists('get_string_manager')
-            && get_string_manager()->string_exists($key, 'format_vle')
+            && get_string_manager()->string_exists($key, 'format_toolkit')
         ) {
-            return get_string($key, 'format_vle', $a);
+            return get_string($key, 'format_toolkit', $a);
         }
 
         if (is_array($a)) {
@@ -351,7 +341,7 @@ class feature_manager {
      */
     public static function get_installed_version(string $component): ?int {
         $canonical = self::normalize_component($component);
-        $val = get_config('format_vle', "subplugin_version_{$canonical}");
+        $val = get_config('format_toolkit', "subplugin_version_{$canonical}");
         if ($val === false || $val === null || !is_numeric($val) || (int)$val <= 0) {
             return null;
         }
@@ -444,8 +434,8 @@ class feature_manager {
             $depfailed = false;
             foreach ($info->dependencies as $dep => $reqver) {
                 $depver = null;
-                if ($dep === 'format_vle') {
-                    $depver = get_config('format_vle', 'version');
+                if ($dep === 'format_toolkit') {
+                    $depver = get_config('format_toolkit', 'version');
                 } else if (isset($subplugins[self::normalize_component($dep)])) {
                     $depver = self::get_installed_version($dep);
                 } else {
@@ -503,16 +493,16 @@ class feature_manager {
     }
 
     /**
-     * Checks whether format_vle is currently installed in Moodle's database.
+     * Checks whether format_toolkit is currently installed in Moodle's database.
      *
      * Prevents hooks or runtime sync helpers from recreating config, tables, or
      * external service records after uninstall while the folder is still on disk,
      * or before installation completes.
      *
-     * @return bool True if format_vle has an installed version record.
+     * @return bool True if format_toolkit has an installed version record.
      */
     public static function is_format_installed(): bool {
-        return !empty(get_config('format_vle', 'version'));
+        return !empty(get_config('format_toolkit', 'version'));
     }
 
     /**
@@ -540,7 +530,7 @@ class feature_manager {
 
         $canonical = self::normalize_component($component);
         $cachedflag = "tables_checked_{$canonical}";
-        if (!$force && get_config('format_vle', $cachedflag)) {
+        if (!$force && get_config('format_toolkit', $cachedflag)) {
             return;
         }
 
@@ -554,34 +544,16 @@ class feature_manager {
         $structure = $xmldbfile->getStructure();
         $dbman = $DB->get_manager();
 
-        $legacytablemap = [
-            'tool_sectionroles'  => ['format_vle_section_roles'],
-            'tool_coursefilters' => ['format_vle_filters'],
-        ];
-
         foreach ($structure->getTables() as $table) {
             $tablename = $table->getName();
             if ($dbman->table_exists($tablename)) {
                 continue;
             }
 
-            $foundlegacy = false;
-            if (isset($legacytablemap[$tablename])) {
-                foreach ($legacytablemap[$tablename] as $legacytable) {
-                    if ($dbman->table_exists($legacytable)) {
-                        $foundlegacy = true;
-                        break;
-                    }
-                }
-            }
-            if ($foundlegacy) {
-                continue;
-            }
-
             $dbman->create_table($table);
         }
 
-        set_config($cachedflag, 1, 'format_vle');
+        set_config($cachedflag, 1, 'format_toolkit');
     }
 
     /**
@@ -644,7 +616,7 @@ class feature_manager {
             }
 
             self::ensure_feature_tables($canonical, true);
-            set_config("subplugin_version_{$canonical}", $vinfo->version, 'format_vle');
+            set_config("subplugin_version_{$canonical}", $vinfo->version, 'format_toolkit');
             self::reset_cache();
             $result['action'] = 'installed';
             return $result;
@@ -666,7 +638,7 @@ class feature_manager {
             }
 
             self::ensure_feature_tables($canonical, true);
-            set_config("subplugin_version_{$canonical}", $vinfo->version, 'format_vle');
+            set_config("subplugin_version_{$canonical}", $vinfo->version, 'format_toolkit');
             self::reset_cache();
             $result['action'] = 'upgraded';
             return $result;
@@ -709,7 +681,7 @@ class feature_manager {
 
         if ($updated > 0) {
             if (function_exists('update_capabilities')) {
-                update_capabilities('format_vle');
+                update_capabilities('format_toolkit');
             }
             self::ensure_feature_services(true);
             self::reset_cache();
@@ -779,7 +751,7 @@ class feature_manager {
         }
 
         if (function_exists('update_capabilities')) {
-            update_capabilities('format_vle');
+            update_capabilities('format_toolkit');
         }
 
         self::ensure_feature_services(true);
@@ -798,18 +770,18 @@ class feature_manager {
         }
 
         $cachedflag = 'subplugins_services_synced_v9';
-        if (!$force && get_config('format_vle', $cachedflag)) {
+        if (!$force && get_config('format_toolkit', $cachedflag)) {
             return;
         }
 
-        if (file_exists($CFG->dirroot . '/course/format/vle/db/services.php')) {
+        if (file_exists($CFG->dirroot . '/course/format/toolkit/db/services.php')) {
             require_once($CFG->libdir . '/upgradelib.php');
             if (function_exists('external_update_descriptions')) {
-                external_update_descriptions('format_vle');
+                external_update_descriptions('format_toolkit');
             }
         }
 
-        set_config($cachedflag, 1, 'format_vle');
+        set_config($cachedflag, 1, 'format_toolkit');
     }
 
     /**
@@ -846,10 +818,10 @@ class feature_manager {
         $strman = get_string_manager();
         if ($strman->string_exists('pluginname', $info->component)) {
             $info->displayname = get_string('pluginname', $info->component);
-        } else if ($strman->string_exists("subplugin:{$info->component}", 'format_vle')) {
-            $info->displayname = get_string("subplugin:{$info->component}", 'format_vle');
-        } else if ($strman->string_exists("feature:{$sub->name}", 'format_vle')) {
-            $info->displayname = get_string("feature:{$sub->name}", 'format_vle');
+        } else if ($strman->string_exists("subplugin:{$info->component}", 'format_toolkit')) {
+            $info->displayname = get_string("subplugin:{$info->component}", 'format_toolkit');
+        } else if ($strman->string_exists("feature:{$sub->name}", 'format_toolkit')) {
+            $info->displayname = get_string("feature:{$sub->name}", 'format_toolkit');
         } else {
             $info->displayname = ucfirst($sub->name);
         }
@@ -858,8 +830,8 @@ class feature_manager {
             $info->description = get_string('plugindescription', $info->component);
         } else if ($strman->string_exists('description', $info->component)) {
             $info->description = get_string('description', $info->component);
-        } else if ($strman->string_exists("feature:{$sub->name}_desc", 'format_vle')) {
-            $info->description = get_string("feature:{$sub->name}_desc", 'format_vle');
+        } else if ($strman->string_exists("feature:{$sub->name}_desc", 'format_toolkit')) {
+            $info->description = get_string("feature:{$sub->name}_desc", 'format_toolkit');
         } else {
             $info->description = '';
         }
@@ -973,7 +945,7 @@ class feature_manager {
      * If not installed, renders a warning with a Back button (no management link).
      * If installed but disabled, renders an info notice with Management + Back buttons.
      *
-     * @param string $component Canonical or legacy component name (e.g. 'tool_coursefilters', 'tool_sectionroles').
+     * @param string $component Canonical or legacy component name (e.g. 'tool_example', 'layout_example').
      * @param string $title Page heading title.
      * @param string $adminpagekey Optional admin externalpage key for setup.
      * @return bool True if installed and enabled; false if handled (and output rendered).
@@ -1053,20 +1025,20 @@ class feature_manager {
         ];
 
         [$strkey, $notifytype] = $stringmap[$mode];
-        $msg = get_string($strkey, 'format_vle', $label);
+        $msg = get_string($strkey, 'format_toolkit', $label);
         echo $OUTPUT->notification($msg, $notifytype);
 
         $buttons = '';
         if ($showmanagebtn) {
-            $manageurl = new \moodle_url('/course/format/vle/settings/subplugins_management.php');
+            $manageurl = new \moodle_url('/course/format/toolkit/settings/subplugins_management.php');
             $buttons .= \html_writer::link(
                 $manageurl,
-                get_string('goto_subplugins_management', 'format_vle'),
+                get_string('goto_subplugins_management', 'format_toolkit'),
                 ['class' => 'btn btn-primary mr-2 mt-2']
             );
         }
 
-        $backurl = new \moodle_url('/admin/settings.php?section=formatsettingvle');
+        $backurl = new \moodle_url('/admin/settings.php?section=formatsettingtoolkit');
         if (function_exists('get_local_referer') && ($ref = get_local_referer(false))) {
             $backurl = new \moodle_url($ref);
         }

@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_vle/standard/courseindex/section
+    @template format_toolkit/standard/courseindex/section
 
     Displays a course index section entry.
 
@@ -102,7 +102,7 @@
         <span class="current-badge badge bg-primary text-white ms-2 px-2 rounded-pill">
             {{highlighted}}
         </span>
-        <span class="courseindex-locked ms-1" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}} restricted, format_vle {{/str}}'>
+        <span class="courseindex-locked ms-1" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}} restricted, format_toolkit {{/str}}'>
             {{#pix}} t/locked, core {{/pix}}
         </span>
 
@@ -118,7 +118,7 @@
     >
         <ul class="courseindex-sectioncontent unlist" data-for="cmlist" data-id="{{id}}" role="group">
             {{#cms}}
-            {{> format_vle/standard/courseindex/cm }}
+            {{> format_toolkit/standard/courseindex/cm }}
             {{/cms}}
         </ul>
     </div>

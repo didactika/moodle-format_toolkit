@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_vle/section_navigation/courseindex/cm
+    @template format_toolkit/section_navigation/courseindex/cm
 
     Displays a course index course-module entry.
 
@@ -70,13 +70,13 @@
 
     {{#hasdelegatedsection}}
         {{#sectioninfo}}
-            {{> format_vle/section_navigation/courseindex/section }}
+            {{> format_toolkit/section_navigation/courseindex/section }}
         {{/sectioninfo}}
     {{/hasdelegatedsection}}
 </li>
 
 {{#js}}
-require(['format_vle/section_navigation/courseindex/cm'], function(component) {
+require(['format_toolkit/section_navigation/courseindex/cm'], function(component) {
     component.init('{{uniqid}}-course-index-cm-{{id}}');
 });
 {{/js}}

@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_vle\features;
+namespace format_toolkit\features;
 
 use stdClass;
 use cm_info;
@@ -29,9 +29,9 @@ require_once(__DIR__ . '/feature_base.php');
 /**
  * Base abstract class for tool features (plugintype: tool).
  *
- * Covers functional course tools such as section roles and course filters.
+ * Covers functional course tools extending course modules, permissions, and section menus.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Maikol Toyo <maikoladriantoyoroque@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

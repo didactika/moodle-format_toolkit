@@ -17,27 +17,27 @@
 /**
  * Contains the default section navigation output class.
  *
- * @package   format_vle
+ * @package   format_toolkit
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace format_vle\output\courseformat\content;
+namespace format_toolkit\output\courseformat\content;
 
-use format_vle\output\courseformat\format_vle_named_templatable;
-use format_vle\output\interfaces\format_vle_export_templatable;
+use format_toolkit\output\courseformat\format_toolkit_named_templatable;
+use format_toolkit\output\interfaces\format_toolkit_export_templatable;
 use \core_courseformat\output\local\content\sectionnavigation as sectionnavigation_base;
 
 /**
  * Base class to render a course add section navigation.
  *
- * @package   format_vle
+ * @package   format_toolkit
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class sectionnavigation extends sectionnavigation_base implements format_vle_export_templatable
+class sectionnavigation extends sectionnavigation_base implements format_toolkit_export_templatable
 {
-    use format_vle_named_templatable;
+    use format_toolkit_named_templatable;
 
     /**
      * @var \stdClass|null Cached exported data to avoid recalculation.

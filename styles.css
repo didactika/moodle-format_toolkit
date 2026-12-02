@@ -1,4 +1,4 @@
-.format-vle{
+.format-toolkit{
   .activity-altcontent {
     p{
       margin-bottom: 0px;
@@ -316,13 +316,13 @@ border-radius: 0px 0px 10px 10px;
 }
 }
 
-.format-vle.single-section-page {
+.format-toolkit.single-section-page {
     .courseindex-item.courseindex-section-title{
       padding: 10px 10px !important;
     }
 }
 
-#page-course-view-vle {
+#page-course-view-toolkit {
   .courseindex-item {
     padding: 10px 0px !important;
     align-items: center;
@@ -331,7 +331,7 @@ border-radius: 0px 0px 10px 10px;
 
   #topofscroll {
     .course-content {
-      ul.vle {
+      ul.toolkit {
         li.section {
           padding-top: 0px;
         }
@@ -380,12 +380,12 @@ border-radius: 0px 0px 10px 10px;
 }
 
 
-.format-vle {
+.format-toolkit {
   .to-drawer-header-title{
     display: none;
   }
 
-  .vle{
+  .toolkit{
     padding-left: 0px;
   }
 
@@ -422,29 +422,29 @@ border-radius: 0px 0px 10px 10px;
   }
 }
 
-body#page-mod-quiz-report.format_vle {
+body#page-mod-quiz-report.format_toolkit {
   #topofscroll {
     max-width: 100% !important;
   }
 }
 
-body#page-mod-assign-grading.format_vle {
+body#page-mod-assign-grading.format_toolkit {
   #topofscroll {
     max-width: 100% !important;
   }
 }
 
-body#page-mod-forum-view.format_vle {
+body#page-mod-forum-view.format_toolkit {
   #region-main {
     padding-bottom: 1rem;
   }
 }
 
-body#page-mod-quiz-comment.format_vle{
+body#page-mod-quiz-comment.format_toolkit{
   overflow: auto!important;
 }
 
-body#page-mod-folder-view.format-vle{
+body#page-mod-folder-view.format-toolkit{
   .navitem{
     margin-right: 1rem;
   }
@@ -454,14 +454,14 @@ body#page-mod-folder-view.format-vle{
 }
 
 /* Hide the Settings tab on activity pages for users without section-level permission. */
-body.vle-hide-module-settings .secondary-navigation li[data-key="modedit"] {
+body.toolkit-hide-module-settings .secondary-navigation li[data-key="modedit"] {
     display: none !important;
 }
 
 /* Hide course-level management tabs for section-restricted users.
    These tabs link to pages that expose all activities across all sections. */
-body.vle-section-restricted .secondary-navigation li:has(a[href*="/course/completion"]),
-body.vle-section-restricted .secondary-navigation li:has([data-key="coursecompletion"]) {
+body.toolkit-section-restricted .secondary-navigation li:has(a[href*="/course/completion"]),
+body.toolkit-section-restricted .secondary-navigation li:has([data-key="coursecompletion"]) {
     display: none !important;
 }
 
@@ -638,7 +638,7 @@ body.vle-section-restricted .secondary-navigation li:has([data-key="coursecomple
   }
 
   .course-content {
-    ul.vle {
+    ul.toolkit {
       padding-left: 0px;
     }
   }
@@ -737,7 +737,7 @@ body.section_navigation_view.path-course{
   }
 }
 
-format-vle body.single-section-page{
+format-toolkit body.single-section-page{
   .course-section {
       margin-top: 0rem;
   }

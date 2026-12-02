@@ -28,18 +28,18 @@ require_once($CFG->dirroot . '/course/format/topics/lib.php');
 require_once(__DIR__ . "/constants.php");
 require_once(__DIR__ . "/classes/features/feature_base.php");
 require_once(__DIR__ . "/classes/features/feature_manager.php");
-\format_vle\features\feature_manager::register_autoloader();
+\format_toolkit\features\feature_manager::register_autoloader();
 
-use format_vle\CONSTANTS;
+use format_toolkit\CONSTANTS;
 /**
- * Main class for the vle course format.
+ * Main class for the toolkit course format.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class format_vle extends format_topics {
+class format_toolkit extends format_topics {
 
     protected $active_view;
 
@@ -48,7 +48,7 @@ class format_vle extends format_topics {
     }
 
     public function uses_indentation(): bool {
-        return (get_config('format_vle', 'indentation')) ? true : false;
+        return (get_config('format_toolkit', 'indentation')) ? true : false;
     }
 
     public function get_active_view() {
@@ -59,20 +59,20 @@ class format_vle extends format_topics {
     }
 
     protected function get_initial_active_view() {
-        if (format_vle_is_allow_standard_view()) {
+        if (format_toolkit_is_allow_standard_view()) {
             return CONSTANTS::VIEW_STANDARD;
         }
-        if (format_vle_is_allow_section_navigation_view()) {
+        if (format_toolkit_is_allow_section_navigation_view()) {
             return CONSTANTS::VIEW_SECTION_NAVIGATION;
         }
-        if(format_vle_is_allow_group_name_view()) {
+        if(format_toolkit_is_allow_group_name_view()) {
             return CONSTANTS::VIEW_GROUP_VIEW;
         }
         return CONSTANTS::VIEW_STANDARD;
     }
 
     /**
-     * Returns the default section name for the vle course format.
+     * Returns the default section name for the toolkit course format.
      *
      * If the section number is 0, it will use the string with key = section0name from the course format's lang file.
      * If the section number is not 0, it will consistently return the name 'newsection', disregarding the specific section number.
@@ -83,16 +83,16 @@ class format_vle extends format_topics {
     public function get_default_section_name($section) {
         $section = $this->get_section($section);
         if ($section->sectionnum == 0) {
-            return get_string('section0name', 'format_vle');
+            return get_string('section0name', 'format_toolkit');
         }
 
-        return get_string('newsection', 'format_vle');
+        return get_string('newsection', 'format_toolkit');
     }
 
     /**
      * Definitions of the additional options that this course format uses for course.
      *
-     * VLE format uses the following options:
+     * Toolkit format uses the following options:
      * - coursedisplay
      * - hiddensections
      *
@@ -139,13 +139,13 @@ class format_vle extends format_topics {
  * @param mixed $newvalue
  * @return inplace_editable
  */
-function format_vle_inplace_editable($itemtype, $itemid, $newvalue) {
+function format_toolkit_inplace_editable($itemtype, $itemid, $newvalue) {
     global $DB, $CFG;
     require_once($CFG->dirroot . '/course/lib.php');
     if ($itemtype === 'sectionname' || $itemtype === 'sectionnamenl') {
         $section = $DB->get_record_sql(
             'SELECT s.* FROM {course_sections} s JOIN {course} c ON s.course = c.id WHERE s.id = ? AND c.format = ?',
-            [$itemid, 'vle'], MUST_EXIST);
+            [$itemid, 'toolkit'], MUST_EXIST);
         return course_get_format($section->course)->inplace_editable_update_section_name($section, $itemtype, $newvalue);
     }
 }
@@ -154,35 +154,35 @@ function format_vle_inplace_editable($itemtype, $itemid, $newvalue) {
  * Checks if the user can view group names in the course.
  * @return bool True if allowed, false otherwise.
  */
-function format_vle_is_allow_group_name_view() {
+function format_toolkit_is_allow_group_name_view() {
     global $PAGE, $COURSE;
 
     $context = context_course::instance($COURSE->id);
 
-    return has_capability('format/vle:allow_group_name_view', $context) && !$PAGE->user_is_editing();
+    return has_capability('format/toolkit:allow_group_name_view', $context) && !$PAGE->user_is_editing();
 }
 
 /**
  * Checks if the user can have standard view access in the course.
  * @return bool True if allowed, false otherwise.
  */
-function format_vle_is_allow_standard_view() {
+function format_toolkit_is_allow_standard_view() {
     global $COURSE;
 
     $context = context_course::instance($COURSE->id);
 
-    return has_capability('format/vle:allow_standard_view', $context);
+    return has_capability('format/toolkit:allow_standard_view', $context);
 }
 
-function format_vle_is_allow_section_navigation_view() {
+function format_toolkit_is_allow_section_navigation_view() {
     global $COURSE;
 
     $context = context_course::instance($COURSE->id);
 
-    return has_capability('format/vle:allow_section_navigation_view', $context);
+    return has_capability('format/toolkit:allow_section_navigation_view', $context);
 }
 
-function format_vle_get_current_theme() {
+function format_toolkit_get_current_theme() {
     global $PAGE;
 
     if (isset($PAGE) && $PAGE->theme) {
@@ -198,7 +198,7 @@ function format_vle_get_current_theme() {
  * @param stdClass $course The course object.
  * @return int|null The ID of the first visible section, or null if none found.
  */
-function format_vle_get_first_visible_section_id(stdClass $course): ?int {
+function format_toolkit_get_first_visible_section_id(stdClass $course): ?int {
     global $DB;
 
     $sections = $DB->get_records('course_sections', ['course' => $course->id], 'section ASC');
@@ -214,7 +214,7 @@ function format_vle_get_first_visible_section_id(stdClass $course): ?int {
     return null;
 }
 
-function format_vle_get_module_info(stdClass $course): ?array {
+function format_toolkit_get_module_info(stdClass $course): ?array {
     global $PAGE, $OUTPUT;
 
     $path = $PAGE->url->get_path();
@@ -256,10 +256,10 @@ function format_vle_get_module_info(stdClass $course): ?array {
  * @param stdClass $section Section object (must have id and course).
  * @return bool True if permission is granted, False otherwise.
  */
-function format_vle_has_custom_permission($section) {
+function format_toolkit_has_custom_permission($section) {
     global $USER;
 
-    $subdecision = \format_vle\features\feature_manager::check_section_permission($section, (int)$USER->id);
+    $subdecision = \format_toolkit\features\feature_manager::check_section_permission($section, (int)$USER->id);
     if ($subdecision !== null) {
         return $subdecision;
     }

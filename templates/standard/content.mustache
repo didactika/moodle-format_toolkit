@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_vle/standard/content
+    @template format_toolkit/standard/content
 
     Displays the complete course format.
 
@@ -163,14 +163,14 @@
     {{{completionhelp}}}
     <ul class="{{format}}" data-for="course_sectionlist">
         {{#initialsection}}
-            {{$ format_vle/standard/content/section }}
-                {{> format_vle/standard/content/section }}
-            {{/ format_vle/standard/content/section }}
+            {{$ format_toolkit/standard/content/section }}
+                {{> format_toolkit/standard/content/section }}
+            {{/ format_toolkit/standard/content/section }}
         {{/initialsection}}
         {{#sections}}
-            {{$ format_vle/standard/content/section }}
-                {{> format_vle/standard/content/section }}
-            {{/ format_vle/standard/content/section }}
+            {{$ format_toolkit/standard/content/section }}
+                {{> format_toolkit/standard/content/section }}
+            {{/ format_toolkit/standard/content/section }}
         {{/sections}}
     </ul>
     {{#hasnavigation}}

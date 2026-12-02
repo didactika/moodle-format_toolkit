@@ -17,28 +17,28 @@
 /**
  * Contains the default delegated section course format output class.
  *
- * @package   format_vle
+ * @package   format_toolkit
  * @copyright 2024 Mikel Martín <mikel@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
- namespace format_vle\output\courseformat\content;
+ namespace format_toolkit\output\courseformat\content;
 
- require_once(__DIR__ . "/../format_vle_named_templatable.php");
-require_once(__DIR__ . "/../../interfaces/format_vle_export_templatable.php");
+ require_once(__DIR__ . "/../format_toolkit_named_templatable.php");
+require_once(__DIR__ . "/../../interfaces/format_toolkit_export_templatable.php");
 
-use format_vle\output\courseformat\format_vle_named_templatable;
-use format_vle\output\interfaces\format_vle_export_templatable;
+use format_toolkit\output\courseformat\format_toolkit_named_templatable;
+use format_toolkit\output\interfaces\format_toolkit_export_templatable;
 
  use core_courseformat\output\local\content\delegatedsection as delegatedsection_base;
  
  /**
   * Base class to render a delegated section.
   *
-  * @package   format_vle
+  * @package   format_toolkit
   * @copyright 2020 Ferran Recio <ferran@moodle.com>
   * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
   */
- class delegatedsection extends delegatedsection_base implements format_vle_export_templatable{
-    use format_vle_named_templatable;
+ class delegatedsection extends delegatedsection_base implements format_toolkit_export_templatable{
+    use format_toolkit_named_templatable;
  }

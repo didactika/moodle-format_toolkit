@@ -17,34 +17,34 @@
 /**
  * Contains the default content output class.
  *
- * @package   format_vle
+ * @package   format_toolkit
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace format_vle\output\courseformat;
-require_once(__DIR__ . "/format_vle_named_templatable.php");
-require_once(__DIR__ . "/../interfaces/format_vle_export_templatable.php");
+namespace format_toolkit\output\courseformat;
+require_once(__DIR__ . "/format_toolkit_named_templatable.php");
+require_once(__DIR__ . "/../interfaces/format_toolkit_export_templatable.php");
 
-use format_vle\output\courseformat\format_vle_named_templatable;
-use format_vle\output\interfaces\format_vle_export_templatable;
+use format_toolkit\output\courseformat\format_toolkit_named_templatable;
+use format_toolkit\output\interfaces\format_toolkit_export_templatable;
 use stdClass;
 use core_courseformat\output\local\content as content_base;
 use renderer_base;
-require_once($CFG->dirroot.'/course/format/vle/constants.php');
+require_once($CFG->dirroot.'/course/format/toolkit/constants.php');
 
-use format_vle\CONSTANTS;
+use format_toolkit\CONSTANTS;
 
 /**
  * Base class to render a course content.
  *
- * @package   format_vle
+ * @package   format_toolkit
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class content extends content_base implements format_vle_export_templatable
+class content extends content_base implements format_toolkit_export_templatable
 {
-    use format_vle_named_templatable;
+    use format_toolkit_named_templatable;
 
     /**
      * @var bool Topic format has also add section after each topic.
@@ -66,20 +66,20 @@ class content extends content_base implements format_vle_export_templatable
         if ($PAGE->user_is_editing()) {
             $modinfo = get_fast_modinfo($COURSE);
 
-            if (!function_exists('format_vle_has_custom_permission')) {
+            if (!function_exists('format_toolkit_has_custom_permission')) {
                 global $CFG;
-                require_once($CFG->dirroot . '/course/format/vle/lib.php');
+                require_once($CFG->dirroot . '/course/format/toolkit/lib.php');
             }
 
             foreach ($modinfo->get_section_info_all() as $section) {
-                if (\format_vle_has_custom_permission($section) || is_siteadmin()) {
+                if (\format_toolkit_has_custom_permission($section) || is_siteadmin()) {
                     $allowed_section_ids[] = (int)$section->id;
                 }
             }
         }
-        $PAGE->requires->js_call_amd('format_vle/mutations', 'init', [$allowed_section_ids]);
+        $PAGE->requires->js_call_amd('format_toolkit/mutations', 'init', [$allowed_section_ids]);
 
-        $PAGE->requires->js_call_amd('format_vle/section', 'init');
+        $PAGE->requires->js_call_amd('format_toolkit/section', 'init');
         $data = parent::export_for_template($output);
 
         $format = course_get_format($COURSE);
@@ -97,7 +97,7 @@ class content extends content_base implements format_vle_export_templatable
             }
         }
 
-        \format_vle\features\feature_manager::extend_content_data($data);
+        \format_toolkit\features\feature_manager::extend_content_data($data);
 
         return $data;
     }

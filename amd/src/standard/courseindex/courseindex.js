@@ -16,8 +16,8 @@
 /**
  * Course index main component.
  *
- * @module     format_vle/standard/courseindex/courseindex
- * @class     format_vle/standard/courseindex/courseindex
+ * @module     format_toolkit/standard/courseindex/courseindex
+ * @class     format_toolkit/standard/courseindex/courseindex
  * @copyright  2021 Ferran Recio <ferran@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -264,7 +264,7 @@ export default class Component extends BaseComponent {
         const exporter = this.reactive.getExporter();
         const data = exporter.cm(state, element);
         // Create the new content.
-        const newcomponent = await this.renderComponent(fakeelement, 'format_vle/standard/courseindex/cm', data);
+        const newcomponent = await this.renderComponent(fakeelement, 'format_toolkit/standard/courseindex/cm', data);
         // Replace the fake node with the real content.
         const newelement = newcomponent.getElement();
         this.cms[element.id] = newelement;
@@ -293,7 +293,7 @@ export default class Component extends BaseComponent {
         const exporter = this.reactive.getExporter();
         const data = exporter.section(state, element);
         // Create the new content.
-        const newcomponent = await this.renderComponent(fakeelement, 'format_vle/standard/courseindex/section', data);
+        const newcomponent = await this.renderComponent(fakeelement, 'format_toolkit/standard/courseindex/section', data);
         // Replace the fake node with the real content.
         const newelement = newcomponent.getElement();
         this.sections[element.id] = newelement;

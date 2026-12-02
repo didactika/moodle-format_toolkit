@@ -17,12 +17,12 @@
 /**
  * Privacy Subsystem implementation for Topics course format.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2018 Carlos Escobedo <carlos@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace format_vle\privacy;
+namespace format_toolkit\privacy;
 
 defined('MOODLE_INTERNAL') || die();
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace format_vle;
+namespace format_toolkit;
 
 defined('MOODLE_INTERNAL') || die();
 

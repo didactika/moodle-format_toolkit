@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_vle/section_navigation/content
+    @template format_toolkit/section_navigation/content
 
     Displays the complete course format.
 
@@ -171,28 +171,28 @@
     {{{completionhelp}}}
     <ul class="{{format}}" data-for="course_sectionlist">
         {{#initialsection}}
-            {{$ format_vle/section_navigation/content/section }}
-                {{> format_vle/section_navigation/content/section }}
-            {{/ format_vle/section_navigation/content/section }}
+            {{$ format_toolkit/section_navigation/content/section }}
+                {{> format_toolkit/section_navigation/content/section }}
+            {{/ format_toolkit/section_navigation/content/section }}
         {{/initialsection}}
         {{#sections}}
-            {{$ format_vle/section_navigation/content/section }}
-                {{> format_vle/section_navigation/content/section }}
-            {{/ format_vle/section_navigation/content/section }}
+            {{$ format_toolkit/section_navigation/content/section }}
+                {{> format_toolkit/section_navigation/content/section }}
+            {{/ format_toolkit/section_navigation/content/section }}
         {{/sections}}
     </ul>
     {{#hasnavigation}}
     <div class="single-section">
         {{#sectionnavigation}}
-            {{$ format_vle/section_navigation/content/sectionnavigation }}
-                {{> format_vle/section_navigation/content/sectionnavigation }}
-            {{/ format_vle/section_navigation/content/sectionnavigation }}
+            {{$ format_toolkit/section_navigation/content/sectionnavigation }}
+                {{> format_toolkit/section_navigation/content/sectionnavigation }}
+            {{/ format_toolkit/section_navigation/content/sectionnavigation }}
         {{/sectionnavigation}}
         <ul class="{{format}}">
         {{#singlesection}}
-            {{$ format_vle/section_navigation/content/section }}
-                {{> format_vle/section_navigation/content/section }}
-            {{/ format_vle/section_navigation/content/section }}
+            {{$ format_toolkit/section_navigation/content/section }}
+                {{> format_toolkit/section_navigation/content/section }}
+            {{/ format_toolkit/section_navigation/content/section }}
         {{/singlesection}}
         </ul>
     </div>

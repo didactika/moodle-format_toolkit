@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Upgrade script for the format_vle plugin.
+ * Upgrade script for the format_toolkit plugin.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -31,25 +31,25 @@ defined('MOODLE_INTERNAL') || die();
  * @param int $oldversion The version we are upgrading from.
  * @return bool True on success.
  */
-function xmldb_format_vle_upgrade($oldversion) {
+function xmldb_format_toolkit_upgrade($oldversion) {
     global $CFG, $DB;
 
     $dbman = $DB->get_manager();
 
     if ($oldversion < 2026072700) {
-        upgrade_plugin_savepoint(true, 2026072700, 'format', 'vle');
+        upgrade_plugin_savepoint(true, 2026072700, 'format', 'toolkit');
     }
 
     if ($oldversion < 2026120100) {
         require_once(__DIR__ . '/../classes/features/feature_manager.php');
-        \format_vle\features\feature_manager::install_all_features();
-        upgrade_plugin_savepoint(true, 2026120100, 'format', 'vle');
+        \format_toolkit\features\feature_manager::install_all_features();
+        upgrade_plugin_savepoint(true, 2026120100, 'format', 'toolkit');
     }
 
     if ($oldversion < 2026120200) {
         require_once(__DIR__ . '/../classes/features/feature_manager.php');
-        \format_vle\features\feature_manager::install_all_features();
-        upgrade_plugin_savepoint(true, 2026120200, 'format', 'vle');
+        \format_toolkit\features\feature_manager::install_all_features();
+        upgrade_plugin_savepoint(true, 2026120200, 'format', 'toolkit');
     }
 
     return true;

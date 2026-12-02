@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_vle\output\courseformat\content\cm;
+namespace format_toolkit\output\courseformat\content\cm;
 
 use cm_info;
 use core_courseformat\base as course_format;
@@ -31,7 +31,7 @@ use core_courseformat\output\local\content\cm\groupmode as groupmode_base;
 /**
  * Base class to render course module completion.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -54,11 +54,11 @@ class groupmode extends groupmode_base {
             return null;
         }
         $usecomponents = $this->format->supports_components();
-        if (!function_exists('format_vle_has_custom_permission')) {
+        if (!function_exists('format_toolkit_has_custom_permission')) {
             global $CFG;
-            require_once($CFG->dirroot . '/course/format/vle/lib.php');
+            require_once($CFG->dirroot . '/course/format/toolkit/lib.php');
         }
-        if ($this->format->show_editor() && $usecomponents && !$this->mod->coursegroupmodeforce && (is_siteadmin() || \format_vle_has_custom_permission($this->mod->get_section_info()))) {
+        if ($this->format->show_editor() && $usecomponents && !$this->mod->coursegroupmodeforce && (is_siteadmin() || \format_toolkit_has_custom_permission($this->mod->get_section_info()))) {
             return $this->build_editor_data($output);
         }
         // If the group mode is not editable, the no groups badge is not displayed.

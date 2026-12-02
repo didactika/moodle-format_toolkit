@@ -17,13 +17,13 @@
 /**
  * Contains the default activity list from a section.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace format_vle\output\courseformat\content;
+namespace format_toolkit\output\courseformat\content;
 use renderer_base;
 use core_courseformat\base as course_format;
 use core_courseformat\output\local\content\cm as cm_base;
@@ -33,7 +33,7 @@ use context_course;
 /**
  * Base class to render a course module inside a course format.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -61,18 +61,18 @@ class cm extends cm_base {
             $editcaps = ['moodle/course:activityvisibility'];
         }
 
-        if (!function_exists('format_vle_has_custom_permission')) {
+        if (!function_exists('format_toolkit_has_custom_permission')) {
             global $CFG;
-            require_once($CFG->dirroot . '/course/format/vle/lib.php');
+            require_once($CFG->dirroot . '/course/format/toolkit/lib.php');
         }
 
-        if ((is_siteadmin() || (\format_vle_has_custom_permission($sectioninfo))) && $this->format->show_editor($editcaps)) {
+        if ((is_siteadmin() || (\format_toolkit_has_custom_permission($sectioninfo))) && $this->format->show_editor($editcaps)) {
             $data->editing = true;
         } else {
             $data->editing = false;
         }
 
-        \format_vle\features\feature_manager::extend_cm_data($data, $this->mod);
+        \format_toolkit\features\feature_manager::extend_cm_data($data, $this->mod);
 
         return $data;
     }
@@ -93,11 +93,11 @@ class cm extends cm_base {
         if (has_capability('moodle/course:activityvisibility', $coursecontext)) {
             $editcaps = ['moodle/course:activityvisibility'];
         }
-        if (!function_exists('format_vle_has_custom_permission')) {
+        if (!function_exists('format_toolkit_has_custom_permission')) {
             global $CFG;
-            require_once($CFG->dirroot . '/course/format/vle/lib.php');
+            require_once($CFG->dirroot . '/course/format/toolkit/lib.php');
         }
-        if ((!is_siteadmin() && (!\format_vle_has_custom_permission($sectioninfo))) || !$this->format->show_editor($editcaps)) {
+        if ((!is_siteadmin() && (!\format_toolkit_has_custom_permission($sectioninfo))) || !$this->format->show_editor($editcaps)) {
             return false;
         }
         $returnsection = $this->format->get_sectionnum();

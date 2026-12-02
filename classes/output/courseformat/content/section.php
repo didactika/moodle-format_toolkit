@@ -17,13 +17,13 @@
 /**
  * Contains the default section controls output class.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace format_vle\output\courseformat\content;
+namespace format_toolkit\output\courseformat\content;
 use renderer_base;
 use core_courseformat\base as course_format;
 use core_courseformat\output\local\content\section as section_base;
@@ -33,7 +33,7 @@ use context_course;
 /**
  * Base class to render a course section.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -69,12 +69,12 @@ class section extends section_base {
             $editcaps = ['moodle/course:sectionvisibility'];
         }
 
-        if (!function_exists('format_vle_has_custom_permission')) {
+        if (!function_exists('format_toolkit_has_custom_permission')) {
             global $CFG;
-            require_once($CFG->dirroot . '/course/format/vle/lib.php');
+            require_once($CFG->dirroot . '/course/format/toolkit/lib.php');
         }
 
-        $show_activity_chooser = \format_vle_has_custom_permission($this->section);
+        $show_activity_chooser = \format_toolkit_has_custom_permission($this->section);
 
         if (!$this->format->show_editor($editcaps)) {
             return false;

@@ -15,11 +15,11 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Uninstall script for the format_vle plugin.
+ * Uninstall script for the format_toolkit plugin.
  *
- * Drops tables created by format_vle subplugins when uninstalling the format.
+ * Drops tables created by format_toolkit subplugins when uninstalling the format.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Maikol Toyo <maikoladriantoyoroque@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -28,12 +28,12 @@
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * Pre-uninstall hook for format_vle.
+ * Pre-uninstall hook for format_toolkit.
  *
  * @return bool True on success.
  */
-function xmldb_format_vle_uninstall(): bool {
+function xmldb_format_toolkit_uninstall(): bool {
     require_once(__DIR__ . '/../classes/features/feature_manager.php');
 
-    return \format_vle\features\feature_manager::uninstall_all_features();
+    return \format_toolkit\features\feature_manager::uninstall_all_features();
 }

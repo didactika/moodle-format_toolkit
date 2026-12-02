@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_vle/section_navigation/content/section/cmlist
+    @template format_toolkit/section_navigation/content/section/cmlist
 
     Displays the course module list inside a course section.
 
@@ -64,9 +64,9 @@
             </li>
         {{/showmovehere}}
         {{#cmitem}}
-            {{$ format_vle/section_navigation/content/section/cmitem}}
-                {{> format_vle/section_navigation/content/section/cmitem}}
-            {{/ format_vle/section_navigation/content/section/cmitem}}
+            {{$ format_toolkit/section_navigation/content/section/cmitem}}
+                {{> format_toolkit/section_navigation/content/section/cmitem}}
+            {{/ format_toolkit/section_navigation/content/section/cmitem}}
         {{/cmitem}}
     {{/cms}}
     {{#showmovehere}}

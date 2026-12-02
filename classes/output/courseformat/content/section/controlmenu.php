@@ -17,13 +17,13 @@
 /**
  * Contains the default section controls output class.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace format_vle\output\courseformat\content\section;
+namespace format_toolkit\output\courseformat\content\section;
 
 use core_courseformat\output\local\content\section\controlmenu as controlmenu_base;
 use core\output\action_menu\subpanel as subpanel;
@@ -38,7 +38,7 @@ use renderer_base;
 /**
  * Base class to render a course section menu.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -73,7 +73,7 @@ class controlmenu extends controlmenu_base {
             return null;
         }
 
-        \format_vle\features\feature_manager::extend_section_control_menu($menu, $this->section, $this->format);
+        \format_toolkit\features\feature_manager::extend_section_control_menu($menu, $this->section, $this->format);
 
         return $menu;
     }

@@ -18,7 +18,7 @@
  * Legacy file to aviod exceptions when formats require it.
  *
  * @deprecated since Moodle 4.0 MDL-72656
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2021 Ferran Recio <ferran@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -32,10 +32,10 @@ global $PAGE, $COURSE, $USER, $DB;
 
 $courseformat = course_get_format($COURSE);
 
-$modinfo = format_vle_get_module_info($COURSE);
+$modinfo = format_toolkit_get_module_info($COURSE);
 
 $activeview = $courseformat->get_active_view();
-if ($activeview === \format_vle\CONSTANTS::VIEW_SECTION_NAVIGATION) {
+if ($activeview === \format_toolkit\CONSTANTS::VIEW_SECTION_NAVIGATION) {
     $PAGE->requires->js_init_code("document.addEventListener('DOMContentLoaded', function() {
             var nav = document.querySelector('.secondary-navigation');
             if (nav) {
@@ -45,7 +45,7 @@ if ($activeview === \format_vle\CONSTANTS::VIEW_SECTION_NAVIGATION) {
 }
 
 if (
-    format_vle_is_allow_section_navigation_view()
+    format_toolkit_is_allow_section_navigation_view()
     && !has_capability('moodle/course:manageactivities', $PAGE->context)
 ) {
     if (!empty($PAGE->cm->instance) && $PAGE->cm->modname === 'url') {

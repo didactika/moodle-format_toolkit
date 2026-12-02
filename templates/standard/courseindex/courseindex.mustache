@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_vle/standard/courseindex/courseindex
+    @template format_toolkit/standard/courseindex/courseindex
 
     Displays the course index.
 
@@ -101,11 +101,11 @@
 }}
 <div id="{{uniqid}}-course-index" class="courseindex {{#editmode}} editing {{/editmode}} chopper" role="tree">
     {{#sections}}
-    {{> format_vle/standard/courseindex/section }}
+    {{> format_toolkit/standard/courseindex/section }}
     {{/sections}}
 </div> 
 {{#js}}
-require(['format_vle/standard/courseindex/courseindex'], function(component) {
+require(['format_toolkit/standard/courseindex/courseindex'], function(component) {
     component.init('{{uniqid}}-course-index');
 });
 

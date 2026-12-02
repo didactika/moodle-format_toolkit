@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_vle/group_name/content/cm/activity_info
+    @template format_toolkit/group_name/content/cm/activity_info
 
     Container to display activity information on the course page such as:
       - Activity completion requirements (automatic completion)
@@ -46,9 +46,9 @@
                 {{#isautomatic}}
                     <div class="automatic-completion-conditions d-flex flex-row" data-region ="completionrequirements" role="list" aria-label="{{#str}}completionrequirements, core_course, {{activityname}}{{/str}}">
                         {{#completiondetails}}
-                            {{$ format_vle/group_name/course/completion_automatic }}
-                                {{> format_vle/group_name/course/completion_automatic }}
-                            {{/ format_vle/group_name/course/completion_automatic }}
+                            {{$ format_toolkit/group_name/course/completion_automatic }}
+                                {{> format_toolkit/group_name/course/completion_automatic }}
+                            {{/ format_toolkit/group_name/course/completion_automatic }}
                         {{/completiondetails}}
                     </div>
                 {{/isautomatic}}

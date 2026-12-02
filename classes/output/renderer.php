@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_vle\output;
+namespace format_toolkit\output;
 
 use core_courseformat\output\section_renderer;
 use core_courseformat\base as course_format;
@@ -22,9 +22,9 @@ use moodle_page;
 use context_course;
 
 /**
- * Basic renderer for vle format.
+ * Basic renderer for toolkit format.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -42,7 +42,7 @@ class renderer extends section_renderer
     {
         parent::__construct($page, $target);
 
-        // Since format_vle_renderer::section_edit_control_items() only displays the 'Highlight' control
+        // Since format_toolkit_renderer::section_edit_control_items() only displays the 'Highlight' control
         // when editing mode is on we need to be sure that the link 'Turn editing mode on' is available for a user
         // who does not have any other managing capability.
         $page->set_other_editing_capability('moodle/course:setcurrentsection');
@@ -90,7 +90,7 @@ class renderer extends section_renderer
         }
         include_course_editor($format);
         $view = strtolower($format->get_active_view());
-        $template = "format_vle/{$view}/courseindex/drawer";
+        $template = "format_toolkit/{$view}/courseindex/drawer";
         return $this->render_from_template($template, []);
     }
 
@@ -107,7 +107,7 @@ class renderer extends section_renderer
         $course = $format->get_course();
         $context = context_course::instance($course->id);
 
-        if (!has_capability('format/vle:bulkedit', $context)) {
+        if (!has_capability('format/toolkit:bulkedit', $context)) {
             return null;
         }
 

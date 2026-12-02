@@ -1,6 +1,6 @@
 {
     "plugintypes": {
-        "tool": "course\/format\/vle\/tool",
-        "layout": "course\/format\/vle\/layout"
+        "tool": "course\/format\/toolkit\/tool",
+        "layout": "course\/format\/toolkit\/layout"
     }
 }

@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_vle/standard/courseindex/cm
+    @template format_toolkit/standard/courseindex/cm
 
     Displays a course index course-module entry.
 
@@ -76,7 +76,7 @@
 
         <div class="courseindex-extra-information-icons d-flex ml-auto">
 
-            <span class="courseindex-locked ml-auto" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}} restricted, format_vle {{/str}}'>
+            <span class="courseindex-locked ml-auto" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}} restricted, format_toolkit {{/str}}'>
                 {{#pix}} t/locked, core {{/pix}}
             </span>
 
@@ -87,7 +87,7 @@
             {{/visible}}
 
             {{#visible}}
-                <span class="courseindex-visible ml-auto" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}} visibletostudents, format_vle {{/str}}'>
+                <span class="courseindex-visible ml-auto" data-for="cm_name" data-toggle="tooltip" data-placement="bottom" data-original-title='{{#str}} visibletostudents, format_toolkit {{/str}}'>
                     {{#pix}} t/hide, core {{/pix}}
                 </span>
             {{/visible}}
@@ -98,13 +98,13 @@
 
     {{#hasdelegatedsection}}
         {{#sectioninfo}}
-            {{> format_vle/standard/courseindex/section }}
+            {{> format_toolkit/standard/courseindex/section }}
         {{/sectioninfo}}
     {{/hasdelegatedsection}}
 </li>
 
 {{#js}}
-require(['format_vle/standard/courseindex/cm'], function(component) {
+require(['format_toolkit/standard/courseindex/cm'], function(component) {
     component.init('{{uniqid}}-course-index-cm-{{id}}');
 });
 {{/js}}

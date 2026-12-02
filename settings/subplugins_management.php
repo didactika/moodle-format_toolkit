@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Management and overview of format_vle subplugins.
+ * Management and overview of format_toolkit subplugins.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Maikol Toyo <maikoladriantoyoroque@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -25,21 +25,21 @@
 
 require_once(__DIR__ . '/../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
-require_once($CFG->dirroot . '/course/format/vle/classes/features/feature_base.php');
-require_once($CFG->dirroot . '/course/format/vle/classes/features/feature_manager.php');
+require_once($CFG->dirroot . '/course/format/toolkit/classes/features/feature_base.php');
+require_once($CFG->dirroot . '/course/format/toolkit/classes/features/feature_manager.php');
 
-\format_vle\features\feature_manager::register_autoloader();
+\format_toolkit\features\feature_manager::register_autoloader();
 
-admin_externalpage_setup('format_vle_subplugins');
-$PAGE->set_pagetype('admin-setting-format_vle_subplugins');
+admin_externalpage_setup('format_toolkit_subplugins');
+$PAGE->set_pagetype('admin-setting-format_toolkit_subplugins');
 
-$pageurl = new moodle_url('/course/format/vle/settings/subplugins_management.php');
+$pageurl = new moodle_url('/course/format/toolkit/settings/subplugins_management.php');
 
 if ($data = data_submitted() and confirm_sesskey()) {
     $action = optional_param('action', '', PARAM_ALPHAEXT);
 
     if ($action === 'upgrade_subplugins') {
-        $summary = \format_vle\features\feature_manager::apply_pending_upgrades();
+        $summary = \format_toolkit\features\feature_manager::apply_pending_upgrades();
         if (!empty($summary['errors'])) {
             redirect(
                 $pageurl,
@@ -50,48 +50,41 @@ if ($data = data_submitted() and confirm_sesskey()) {
         }
         redirect(
             $pageurl,
-            get_string('subplugins_upgrades_applied', 'format_vle', $summary['updated']),
+            get_string('subplugins_upgrades_applied', 'format_toolkit', $summary['updated']),
             null,
             \core\output\notification::NOTIFY_SUCCESS
         );
     }
 
-    $allsubs = \format_vle\features\feature_manager::get_all_subplugins();
+    $allsubs = \format_toolkit\features\feature_manager::get_all_subplugins();
     $subplugins = optional_param_array('subplugins', [], PARAM_INT);
     $changed = false;
 
     foreach ($allsubs as $component => $sub) {
-        $vinfo = \format_vle\features\feature_manager::get_version_info($component);
+        $vinfo = \format_toolkit\features\feature_manager::get_version_info($component);
         if (in_array($vinfo->versionstatus, [
-            \format_vle\features\feature_manager::VERSION_STATUS_DOWNGRADE,
-            \format_vle\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
+            \format_toolkit\features\feature_manager::VERSION_STATUS_DOWNGRADE,
+            \format_toolkit\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
         ], true)) {
             continue;
         }
 
-        $oldval = \format_vle\features\feature_manager::is_feature_enabled($component) ? 1 : 0;
+        $oldval = \format_toolkit\features\feature_manager::is_feature_enabled($component) ? 1 : 0;
         $newval = !empty($subplugins[$component]) ? 1 : 0;
         if ($oldval !== $newval) {
             $changed = true;
         }
-        set_config("enable_subplugin_{$component}", $newval, 'format_vle');
-        set_config("enable_feature_{$sub->name}", $newval, 'format_vle');
-        if ($sub->name === 'coursefilters') {
-            set_config('enable_course_filters', $newval, 'format_vle');
-            set_config('enable_feature_coursefilters', $newval, 'format_vle');
-        }
-        if ($sub->name === 'sectionroles') {
-            set_config('enable_feature_sectionroles', $newval, 'format_vle');
-        }
+        set_config("enable_subplugin_{$component}", $newval, 'format_toolkit');
+        set_config("enable_feature_{$sub->name}", $newval, 'format_toolkit');
     }
 
-    \format_vle\features\feature_manager::sync_all_features_schema(false);
-    \format_vle\features\feature_manager::reset_cache();
+    \format_toolkit\features\feature_manager::sync_all_features_schema(false);
+    \format_toolkit\features\feature_manager::reset_cache();
 
     if ($changed) {
         redirect(
             $pageurl,
-            get_string('changes_saved_success', 'format_vle'),
+            get_string('changes_saved_success', 'format_toolkit'),
             null,
             \core\output\notification::NOTIFY_SUCCESS
         );
@@ -101,37 +94,43 @@ if ($data = data_submitted() and confirm_sesskey()) {
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('subplugins_overview', 'format_vle'));
-echo html_writer::tag('p', get_string('subplugins_overview_desc', 'format_vle'), ['class' => 'text-muted mb-4']);
+echo $OUTPUT->heading(get_string('subplugins_overview', 'format_toolkit'));
+echo html_writer::tag('p', get_string('subplugins_overview_desc', 'format_toolkit'), ['class' => 'text-muted mb-4']);
 
-$features = \format_vle\features\feature_manager::get_all_features_info();
+$features = \format_toolkit\features\feature_manager::get_all_features_info();
+
+if (empty($features)) {
+    echo $OUTPUT->notification(get_string('subplugins_none_installed', 'format_toolkit'), \core\output\notification::NOTIFY_INFO);
+    echo $OUTPUT->footer();
+    exit;
+}
 
 $haspending = false;
 $hasblocked = false;
 foreach ($features as $feature) {
     if (in_array($feature->versionstatus, [
-        \format_vle\features\feature_manager::VERSION_STATUS_NEW,
-        \format_vle\features\feature_manager::VERSION_STATUS_UPGRADE,
+        \format_toolkit\features\feature_manager::VERSION_STATUS_NEW,
+        \format_toolkit\features\feature_manager::VERSION_STATUS_UPGRADE,
     ], true)) {
         $haspending = true;
     } else if (in_array($feature->versionstatus, [
-        \format_vle\features\feature_manager::VERSION_STATUS_DOWNGRADE,
-        \format_vle\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
+        \format_toolkit\features\feature_manager::VERSION_STATUS_DOWNGRADE,
+        \format_toolkit\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
     ], true)) {
         $hasblocked = true;
     }
 }
 
 if ($hasblocked) {
-    echo $OUTPUT->notification(get_string('subplugins_blocked_notice', 'format_vle'), \core\output\notification::NOTIFY_ERROR);
+    echo $OUTPUT->notification(get_string('subplugins_blocked_notice', 'format_toolkit'), \core\output\notification::NOTIFY_ERROR);
 }
 
 if ($haspending) {
-    echo $OUTPUT->notification(get_string('subplugins_pending_changes_notice', 'format_vle'), \core\output\notification::NOTIFY_WARNING);
+    echo $OUTPUT->notification(get_string('subplugins_pending_changes_notice', 'format_toolkit'), \core\output\notification::NOTIFY_WARNING);
     $upgradeform = html_writer::start_tag('form', ['method' => 'post', 'action' => $pageurl->out(false), 'class' => 'mb-3']);
     $upgradeform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
     $upgradeform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'action', 'value' => 'upgrade_subplugins']);
-    $upgradeform .= html_writer::tag('button', get_string('subplugins_apply_upgrades', 'format_vle'), [
+    $upgradeform .= html_writer::tag('button', get_string('subplugins_apply_upgrades', 'format_toolkit'), [
         'type' => 'submit',
         'class' => 'btn btn-info font-weight-bold',
     ]);
@@ -141,13 +140,13 @@ if ($haspending) {
 
 $table = new html_table();
 $table->head = [
-    get_string('subplugin_type', 'format_vle'),
-    get_string('subplugin_name', 'format_vle'),
-    get_string('subplugin_component', 'format_vle'),
-    get_string('subplugin_version', 'format_vle'),
-    get_string('subplugin_description', 'format_vle'),
-    get_string('subplugin_status', 'format_vle'),
-    get_string('subplugin_enable', 'format_vle'),
+    get_string('subplugin_type', 'format_toolkit'),
+    get_string('subplugin_name', 'format_toolkit'),
+    get_string('subplugin_component', 'format_toolkit'),
+    get_string('subplugin_version', 'format_toolkit'),
+    get_string('subplugin_description', 'format_toolkit'),
+    get_string('subplugin_status', 'format_toolkit'),
+    get_string('subplugin_enable', 'format_toolkit'),
 ];
 $table->align = ['left', 'left', 'left', 'center', 'left', 'center', 'center'];
 $table->attributes['class'] = 'generaltable admintable subplugins-overview-table mt-2 mb-4';
@@ -156,15 +155,15 @@ $table->data = [];
 foreach ($features as $feature) {
     $vstatus = $feature->versionstatus;
     $isblocked = in_array($vstatus, [
-        \format_vle\features\feature_manager::VERSION_STATUS_DOWNGRADE,
-        \format_vle\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
+        \format_toolkit\features\feature_manager::VERSION_STATUS_DOWNGRADE,
+        \format_toolkit\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
     ], true);
     $isactive = $feature->enabled && !$isblocked;
-    $rowclass = ($isactive && $vstatus === \format_vle\features\feature_manager::VERSION_STATUS_UPTODATE) ? '' : 'dimmed_text';
+    $rowclass = ($isactive && $vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_UPTODATE) ? '' : 'dimmed_text';
 
     $typekey = "subplugintype_{$feature->type}";
-    $typedisplay = get_string_manager()->string_exists($typekey, 'format_vle')
-        ? get_string($typekey, 'format_vle')
+    $typedisplay = get_string_manager()->string_exists($typekey, 'format_toolkit')
+        ? get_string($typekey, 'format_toolkit')
         : ucfirst($feature->type);
     $typetd = html_writer::span($typedisplay, 'badge badge-primary px-2 py-1 text-white');
 
@@ -173,24 +172,24 @@ foreach ($features as $feature) {
     $componenttd = html_writer::tag('code', $feature->component);
 
     $versiontd = html_writer::span($feature->version, 'text-monospace');
-    if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_NEW) {
+    if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_NEW) {
         $versiontd .= html_writer::empty_tag('br')
-            . html_writer::span(get_string('subplugin_status_new', 'format_vle'), 'badge badge-info mt-1');
-    } else if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_UPGRADE) {
+            . html_writer::span(get_string('subplugin_status_new', 'format_toolkit'), 'badge badge-info mt-1');
+    } else if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_UPGRADE) {
         $versiontd = html_writer::span("{$feature->installedversion} &rarr; {$feature->version}", 'text-monospace')
             . html_writer::empty_tag('br')
-            . html_writer::span(get_string('subplugin_status_upgrade', 'format_vle'), 'badge badge-info mt-1');
-    } else if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_DOWNGRADE) {
-        $detail = get_string('subplugin_version_downgrade_detail', 'format_vle', (object)[
+            . html_writer::span(get_string('subplugin_status_upgrade', 'format_toolkit'), 'badge badge-info mt-1');
+    } else if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_DOWNGRADE) {
+        $detail = get_string('subplugin_version_downgrade_detail', 'format_toolkit', (object)[
             'installed' => $feature->installedversion,
             'disk' => $feature->version,
         ]);
         $versiontd = html_writer::span($detail, 'text-monospace text-danger')
             . html_writer::empty_tag('br')
-            . html_writer::span(get_string('subplugin_status_downgrade', 'format_vle'), 'badge badge-danger mt-1');
-    } else if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_INCOMPATIBLE) {
+            . html_writer::span(get_string('subplugin_status_downgrade', 'format_toolkit'), 'badge badge-danger mt-1');
+    } else if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_INCOMPATIBLE) {
         $versiontd .= html_writer::empty_tag('br')
-            . html_writer::span(get_string('subplugin_status_incompatible', 'format_vle'), 'badge badge-danger mt-1');
+            . html_writer::span(get_string('subplugin_status_incompatible', 'format_toolkit'), 'badge badge-danger mt-1');
         if (!empty($feature->versionerror)) {
             $versiontd .= html_writer::div(s($feature->versionerror), 'small text-danger mt-1');
         }
@@ -198,18 +197,18 @@ foreach ($features as $feature) {
 
     $desctd = html_writer::span($feature->description, 'text-muted small');
 
-    if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_DOWNGRADE) {
-        $badgetd = html_writer::span(get_string('subplugin_status_downgrade', 'format_vle'), 'badge badge-danger px-2 py-1');
-    } else if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_INCOMPATIBLE) {
-        $badgetd = html_writer::span(get_string('subplugin_status_incompatible', 'format_vle'), 'badge badge-danger px-2 py-1');
-    } else if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_NEW) {
-        $badgetd = html_writer::span(get_string('subplugin_status_new', 'format_vle'), 'badge badge-info px-2 py-1');
-    } else if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_UPGRADE) {
-        $badgetd = html_writer::span(get_string('subplugin_status_upgrade', 'format_vle'), 'badge badge-info px-2 py-1');
+    if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_DOWNGRADE) {
+        $badgetd = html_writer::span(get_string('subplugin_status_downgrade', 'format_toolkit'), 'badge badge-danger px-2 py-1');
+    } else if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_INCOMPATIBLE) {
+        $badgetd = html_writer::span(get_string('subplugin_status_incompatible', 'format_toolkit'), 'badge badge-danger px-2 py-1');
+    } else if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_NEW) {
+        $badgetd = html_writer::span(get_string('subplugin_status_new', 'format_toolkit'), 'badge badge-info px-2 py-1');
+    } else if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_UPGRADE) {
+        $badgetd = html_writer::span(get_string('subplugin_status_upgrade', 'format_toolkit'), 'badge badge-info px-2 py-1');
     } else if ($isactive) {
-        $badgetd = html_writer::span(get_string('subplugin_enabled', 'format_vle'), 'badge badge-success px-2 py-1');
+        $badgetd = html_writer::span(get_string('subplugin_enabled', 'format_toolkit'), 'badge badge-success px-2 py-1');
     } else {
-        $badgetd = html_writer::span(get_string('subplugin_disabled', 'format_vle'), 'badge badge-secondary px-2 py-1');
+        $badgetd = html_writer::span(get_string('subplugin_disabled', 'format_toolkit'), 'badge badge-secondary px-2 py-1');
     }
 
     $checkboxid = "subplugin_enable_{$feature->component}";

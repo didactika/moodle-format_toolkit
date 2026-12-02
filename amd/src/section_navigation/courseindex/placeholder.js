@@ -16,7 +16,7 @@
 /**
  * Course index placeholder replacer.
  *
- * @module     format_vle/standard/courseindex/placeholder
+ * @module     format_toolkit/standard/courseindex/placeholder
  * @class      core_courseformat/local/courseindex/placeholder
  * @copyright  2021 Ferran Recio <ferran@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -48,7 +48,7 @@ export default class Component extends BaseComponent {
    */
   create() {
     // Add a pending operation waiting for the initial content.
-    this.pendingContent = new Pending(`format_vle/placeholder:loadcourseindex`);
+    this.pendingContent = new Pending(`format_toolkit/placeholder:loadcourseindex`);
   }
 
   /**
@@ -93,7 +93,7 @@ export default class Component extends BaseComponent {
     try {
       // To render an HTML into our component we just use the regular Templates module.
       const { html, js } = await Templates.renderForPromise(
-        "format_vle/section_navigation/courseindex/courseindex",
+        "format_toolkit/section_navigation/courseindex/courseindex",
         data
       );
       Templates.replaceNode(this.element, html, js);

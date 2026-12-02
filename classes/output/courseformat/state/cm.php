@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_vle\output\courseformat\state;
+namespace format_toolkit\output\courseformat\state;
 
 use core_courseformat\base as course_format;
 use completion_info;
@@ -51,7 +51,7 @@ class cm extends cm_base {
         $cm = $this->cm;
         $course = $format->get_course();
         $delegatedsectioninfo = $cm->get_delegated_section_info();
-        $theme = format_vle_get_current_theme();
+        $theme = format_toolkit_get_current_theme();
 
         $data = (object)[
             'id' => $cm->id,
@@ -104,7 +104,7 @@ class cm extends cm_base {
 
         $data->allowstealth = !empty($CFG->allowstealth) && $format->allow_stealth_module_visibility($cm, $section);
 
-        \format_vle\features\feature_manager::extend_cm_data($data, $cm);
+        \format_toolkit\features\feature_manager::extend_cm_data($data, $cm);
 
         return $data;
     }

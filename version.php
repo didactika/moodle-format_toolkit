@@ -17,7 +17,7 @@
 /**
  * Version details.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  1999 onwards Martin Dougiamas (http://dougiamas.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,4 +26,4 @@ defined('MOODLE_INTERNAL') || die();
 
 $plugin->version = 2026120200;        // The current plugin version (Date: YYYYMMDDXX).
 $plugin->requires = 2024100700;        // Requires this Moodle version.
-$plugin->component = 'format_vle';    // Full name of the plugin (used for diagnostics).
+$plugin->component = 'format_toolkit';    // Full name of the plugin (used for diagnostics).

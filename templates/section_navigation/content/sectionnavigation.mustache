@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_vle/section_navigation/content/sectionnavigation
+    @template format_toolkit/section_navigation/content/sectionnavigation
 
     Displays the course section navigation.
 
@@ -47,7 +47,7 @@
 {{/issubsection}}
 
 {{#js}}
-    require(['format_vle/section_navigation/movenavigation'], function(movenavgation) {
+    require(['format_toolkit/section_navigation/movenavigation'], function(movenavgation) {
     movenavgation.init();
     });
 {{/js}}

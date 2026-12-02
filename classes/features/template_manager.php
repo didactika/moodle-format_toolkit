@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_vle\features;
+namespace format_toolkit\features;
 
 use Mustache_Engine;
 use Mustache_Loader_FilesystemLoader;
@@ -31,7 +31,7 @@ require_once(__DIR__ . '/feature_manager.php');
  * to have and render their own self-contained Mustache templates without requiring registration
  * in core_component and without placing templates in the format's root templates directory.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2026 Didactika.org
  * @author     Maikol Toyo <maikoladriantoyoroque@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -44,8 +44,8 @@ class template_manager {
     /**
      * Renders a template belonging to a feature.
      *
-     * @param string $component The component name (e.g. 'tool_sectionroles').
-     * @param string $templatename The template name inside templates/ (e.g. 'role_selector_items').
+     * @param string $component The component name (e.g. 'tool_example').
+     * @param string $templatename The template name inside templates/ (e.g. 'my_template').
      * @param array|stdClass $context Context data for the template.
      * @return string Rendered HTML.
      */

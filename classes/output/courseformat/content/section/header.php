@@ -15,24 +15,24 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Section header renderer for the VLE course format.
+ * Section header renderer for the Toolkit course format.
  *
  * This class extends the core section header output class and
  * delegates all data preparation to the parent implementation.
  *
- * @package    format_vle
+ * @package    format_toolkit
  * @copyright  2020 Ferran Recio <ferran@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace format_vle\output\courseformat\content\section;
+namespace format_toolkit\output\courseformat\content\section;
 
 use core_courseformat\output\local\content\section\header as core_header;
 use renderer_base;
 use stdClass;
 
 /**
- * VLE-specific section header.
+ * Toolkit-specific section header.
  *
  * Inherits all behavior from the core header class and
  * only overrides export_for_template to call the parent.
