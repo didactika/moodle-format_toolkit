@@ -46,5 +46,11 @@ function xmldb_format_vle_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026120100, 'format', 'vle');
     }
 
+    if ($oldversion < 2026120200) {
+        require_once(__DIR__ . '/../classes/features/feature_manager.php');
+        \format_vle\features\feature_manager::install_all_features();
+        upgrade_plugin_savepoint(true, 2026120200, 'format', 'vle');
+    }
+
     return true;
 }

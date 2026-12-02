@@ -41,8 +41,26 @@ require_once(__DIR__ . '/layout_base.php');
  */
 class feature_manager {
 
+    /** @var string Subplugin version matches disk version and meets all requirements. */
+    public const VERSION_STATUS_UPTODATE = 'uptodate';
+
+    /** @var string Subplugin has not been installed yet in configuration. */
+    public const VERSION_STATUS_NEW = 'new';
+
+    /** @var string Subplugin on disk has a higher version than installed version. */
+    public const VERSION_STATUS_UPGRADE = 'upgrade';
+
+    /** @var string Subplugin on disk has a lower version than installed version (blocked). */
+    public const VERSION_STATUS_DOWNGRADE = 'downgrade';
+
+    /** @var string Subplugin metadata or requirements are invalid/incompatible (blocked). */
+    public const VERSION_STATUS_INCOMPATIBLE = 'incompatible';
+
     /** @var feature_base[]|null Cached feature instances */
     private static ?array $instances = null;
+
+    /** @var stdClass[]|null Cached subplugin version info keyed by canonical component */
+    private static ?array $versioncache = null;
 
     /** @var array Map of shortnames to canonical frankenstyle components */
     private const LEGACY_MAP = [
@@ -51,10 +69,11 @@ class feature_manager {
     ];
 
     /**
-     * Clears cached feature instances.
+     * Clears cached feature instances and version metadata.
      */
     public static function reset_cache(): void {
         self::$instances = null;
+        self::$versioncache = null;
     }
 
     /**
@@ -236,6 +255,10 @@ class feature_manager {
         self::$instances = [];
 
         foreach (self::get_all_subplugins() as $component => $sub) {
+            if (!self::is_feature_runnable($component)) {
+                continue;
+            }
+
             $candidates = [
                 "\\{$component}\\feature",
                 "\\{$component}\\subplugin",
@@ -291,6 +314,192 @@ class feature_manager {
         }
 
         return true;
+    }
+
+    /**
+     * Formats a version validation message using lang strings when available.
+     *
+     * @param string $key Language string key under format_vle.
+     * @param string $fallback Fallback English message template.
+     * @param mixed $a Placeholder value(s).
+     * @return string
+     */
+    private static function format_version_error(string $key, string $fallback, mixed $a = null): string {
+        if (function_exists('get_string')
+            && function_exists('get_string_manager')
+            && get_string_manager()->string_exists($key, 'format_vle')
+        ) {
+            return get_string($key, 'format_vle', $a);
+        }
+
+        if (is_array($a)) {
+            foreach ($a as $k => $v) {
+                $fallback = str_replace('{$a->' . $k . '}', (string)$v, $fallback);
+            }
+        } else if ($a !== null) {
+            $fallback = str_replace('{$a}', (string)$a, $fallback);
+        }
+
+        return $fallback;
+    }
+
+    /**
+     * Returns the stored installed version for a subplugin component.
+     *
+     * @param string $component Component or legacy shortname.
+     * @return int|null Stored version integer or null if not installed yet.
+     */
+    public static function get_installed_version(string $component): ?int {
+        $canonical = self::normalize_component($component);
+        $val = get_config('format_vle', "subplugin_version_{$canonical}");
+        if ($val === false || $val === null || !is_numeric($val) || (int)$val <= 0) {
+            return null;
+        }
+        return (int)$val;
+    }
+
+    /**
+     * Reads and validates version metadata and requirements for a subplugin.
+     *
+     * Validation order mirrors Moodle's core_plugin_manager / upgradelib:
+     * missing version -> component mismatch -> Moodle $CFG->version requires ->
+     * $plugin->dependencies -> disk vs installed version comparison.
+     *
+     * @param string $component Component or shortname.
+     * @param bool $usecache Whether to use per-request cache.
+     * @return stdClass Version info object.
+     */
+    public static function get_version_info(string $component, bool $usecache = true): stdClass {
+        global $CFG;
+
+        $canonical = self::normalize_component($component);
+        if ($usecache && self::$versioncache !== null && isset(self::$versioncache[$canonical])) {
+            return self::$versioncache[$canonical];
+        }
+
+        $info = new stdClass();
+        $info->component = $canonical;
+        $info->version = null;
+        $info->installedversion = self::get_installed_version($canonical);
+        $info->requires = null;
+        $info->declaredcomponent = null;
+        $info->dependencies = [];
+        $info->maturity = null;
+        $info->release = null;
+        $info->versionstatus = self::VERSION_STATUS_UPTODATE;
+        $info->versionerror = '';
+
+        $dir = self::get_component_directory($canonical);
+        $versionfile = $dir ? "{$dir}/version.php" : '';
+        if ($versionfile !== '' && file_exists($versionfile)) {
+            $plugin = new stdClass();
+            include($versionfile);
+
+            if (isset($plugin->version) && is_numeric($plugin->version) && (int)$plugin->version > 0) {
+                $info->version = (int)$plugin->version;
+            }
+            if (isset($plugin->requires) && is_numeric($plugin->requires)) {
+                $info->requires = (int)$plugin->requires;
+            }
+            if (isset($plugin->component) && is_string($plugin->component)) {
+                $info->declaredcomponent = $plugin->component;
+            }
+            if (isset($plugin->dependencies) && is_array($plugin->dependencies)) {
+                $info->dependencies = $plugin->dependencies;
+            }
+            if (isset($plugin->maturity)) {
+                $info->maturity = $plugin->maturity;
+            }
+            if (isset($plugin->release)) {
+                $info->release = $plugin->release;
+            }
+        }
+
+        // 1. Missing or invalid $plugin->version.
+        if ($info->version === null) {
+            $info->versionstatus = self::VERSION_STATUS_INCOMPATIBLE;
+            $info->versionerror = self::format_version_error(
+                'subplugin_error_missing_version',
+                'Missing or invalid version.php definition.'
+            );
+        } else if ($info->declaredcomponent !== null && $info->declaredcomponent !== $canonical) {
+            // 2. Component name mismatch.
+            $info->versionstatus = self::VERSION_STATUS_INCOMPATIBLE;
+            $info->versionerror = self::format_version_error(
+                'subplugin_error_component_mismatch',
+                'Component mismatch: expected {$a->expected}, found {$a->found}.',
+                ['expected' => $canonical, 'found' => $info->declaredcomponent]
+            );
+        } else if ($info->requires !== null && !empty($CFG->version) && (float)$CFG->version < (float)$info->requires) {
+            // 3. Moodle core version requirement.
+            $info->versionstatus = self::VERSION_STATUS_INCOMPATIBLE;
+            $info->versionerror = self::format_version_error(
+                'subplugin_error_requires_moodle',
+                'Requires Moodle version {$a->required} (current: {$a->current}).',
+                ['required' => $info->requires, 'current' => $CFG->version]
+            );
+        } else {
+            // 4. Declared plugin/subplugin dependencies.
+            $subplugins = self::get_all_subplugins();
+            $depfailed = false;
+            foreach ($info->dependencies as $dep => $reqver) {
+                $depver = null;
+                if ($dep === 'format_vle') {
+                    $depver = get_config('format_vle', 'version');
+                } else if (isset($subplugins[self::normalize_component($dep)])) {
+                    $depver = self::get_installed_version($dep);
+                } else {
+                    $depver = get_config($dep, 'version');
+                }
+
+                $anyver = defined('ANY_VERSION') && $reqver === ANY_VERSION;
+                if (empty($depver) || (!$anyver && (int)$depver < (int)$reqver)) {
+                    $info->versionstatus = self::VERSION_STATUS_INCOMPATIBLE;
+                    $info->versionerror = self::format_version_error(
+                        'subplugin_error_missing_dependency',
+                        'Missing or outdated dependency: {$a->dependency} (requires {$a->required}).',
+                        ['dependency' => $dep, 'required' => $reqver]
+                    );
+                    $depfailed = true;
+                    break;
+                }
+            }
+
+            // 5. Disk version vs installed version comparison.
+            if (!$depfailed) {
+                if ($info->installedversion === null) {
+                    $info->versionstatus = self::VERSION_STATUS_NEW;
+                } else if ($info->version < $info->installedversion) {
+                    $info->versionstatus = self::VERSION_STATUS_DOWNGRADE;
+                    $info->versionerror = self::format_version_error(
+                        'subplugin_error_downgrade',
+                        'Cannot downgrade from installed version {$a->installed} to {$a->disk}.',
+                        ['installed' => $info->installedversion, 'disk' => $info->version]
+                    );
+                } else if ($info->version > $info->installedversion) {
+                    $info->versionstatus = self::VERSION_STATUS_UPGRADE;
+                } else {
+                    $info->versionstatus = self::VERSION_STATUS_UPTODATE;
+                }
+            }
+        }
+
+        if (self::$versioncache === null) {
+            self::$versioncache = [];
+        }
+        self::$versioncache[$canonical] = $info;
+
+        return $info;
+    }
+
+    /**
+     * Checks whether a subplugin passes version validation and is up-to-date.
+     *
+     * @param string $component Component or shortname.
+     * @return bool
+     */
+    public static function is_feature_runnable(string $component): bool {
+        return self::get_version_info($component)->versionstatus === self::VERSION_STATUS_UPTODATE;
     }
 
     /**
@@ -376,25 +585,141 @@ class feature_manager {
     }
 
     /**
-     * Runs install hooks and ensures database tables exist for all discovered subplugins.
+     * Installs or upgrades a single subplugin based on version validation.
+     *
+     * @param string $component Component or shortname.
+     * @return array Result descriptor with keys component, action, oldversion, newversion, error.
      */
-    public static function install_all_features(): void {
+    public static function install_or_upgrade_feature(string $component): array {
         global $CFG;
+
+        $canonical = self::normalize_component($component);
+        $result = [
+            'component'  => $canonical,
+            'action'     => 'none',
+            'oldversion' => null,
+            'newversion' => null,
+            'error'      => '',
+        ];
+
+        if (!self::is_format_installed()) {
+            return $result;
+        }
+
+        $subplugins = self::get_all_subplugins();
+        if (!isset($subplugins[$canonical])) {
+            $result['action'] = 'error';
+            $result['error'] = "Unknown subplugin component: {$canonical}";
+            return $result;
+        }
+
+        $sub = $subplugins[$canonical];
+        $vinfo = self::get_version_info($canonical, false);
+        $result['oldversion'] = $vinfo->installedversion;
+        $result['newversion'] = $vinfo->version;
+
+        if ($vinfo->versionstatus === self::VERSION_STATUS_INCOMPATIBLE
+            || $vinfo->versionstatus === self::VERSION_STATUS_DOWNGRADE
+        ) {
+            $result['action'] = 'error';
+            $result['error'] = $vinfo->versionerror;
+            return $result;
+        }
+
+        if ($vinfo->versionstatus === self::VERSION_STATUS_UPTODATE) {
+            self::ensure_feature_tables($canonical, false);
+            return $result;
+        }
 
         require_once($CFG->libdir . '/ddllib.php');
 
-        foreach (self::get_all_subplugins() as $component => $sub) {
+        if ($vinfo->versionstatus === self::VERSION_STATUS_NEW) {
             $installphp = "{$sub->dir}/db/install.php";
             if (file_exists($installphp)) {
                 require_once($installphp);
-                $installfn = "xmldb_{$component}_install";
+                $installfn = "xmldb_{$canonical}_install";
                 if (function_exists($installfn)) {
                     $installfn();
                 }
             }
 
-            self::ensure_feature_tables($component, true);
+            self::ensure_feature_tables($canonical, true);
+            set_config("subplugin_version_{$canonical}", $vinfo->version, 'format_vle');
+            self::reset_cache();
+            $result['action'] = 'installed';
+            return $result;
         }
+
+        if ($vinfo->versionstatus === self::VERSION_STATUS_UPGRADE) {
+            $upgradephp = "{$sub->dir}/db/upgrade.php";
+            if (file_exists($upgradephp)) {
+                require_once($upgradephp);
+                $upgradefn = "xmldb_{$canonical}_upgrade";
+                if (function_exists($upgradefn)) {
+                    $ok = $upgradefn($vinfo->installedversion);
+                    if ($ok === false) {
+                        $result['action'] = 'error';
+                        $result['error'] = "Upgrade script failed for {$canonical}.";
+                        return $result;
+                    }
+                }
+            }
+
+            self::ensure_feature_tables($canonical, true);
+            set_config("subplugin_version_{$canonical}", $vinfo->version, 'format_vle');
+            self::reset_cache();
+            $result['action'] = 'upgraded';
+            return $result;
+        }
+
+        return $result;
+    }
+
+    /**
+     * Runs install or upgrade hooks for all discovered subplugins.
+     *
+     * @return array Array of install_or_upgrade_feature() results.
+     */
+    public static function install_all_features(): array {
+        $results = [];
+        foreach (array_keys(self::get_all_subplugins()) as $component) {
+            $results[$component] = self::install_or_upgrade_feature($component);
+        }
+        self::reset_cache();
+        return $results;
+    }
+
+    /**
+     * Applies all pending subplugin installs/upgrades and refreshes capabilities and services.
+     *
+     * @return array Summary with keys updated (int), errors (string[]), results (array).
+     */
+    public static function apply_pending_upgrades(): array {
+        $results = self::install_all_features();
+        $updated = 0;
+        $errors = [];
+
+        foreach ($results as $component => $res) {
+            if ($res['action'] === 'installed' || $res['action'] === 'upgraded') {
+                $updated++;
+            } else if ($res['action'] === 'error' && $res['error'] !== '') {
+                $errors[$component] = "{$component}: {$res['error']}";
+            }
+        }
+
+        if ($updated > 0) {
+            if (function_exists('update_capabilities')) {
+                update_capabilities('format_vle');
+            }
+            self::ensure_feature_services(true);
+            self::reset_cache();
+        }
+
+        return [
+            'updated' => $updated,
+            'errors'  => $errors,
+            'results' => $results,
+        ];
     }
 
     /**
@@ -435,7 +760,10 @@ class feature_manager {
     }
 
     /**
-     * Synchronizes schema (tables, capabilities, services) for all features.
+     * Synchronizes schema (tables, capabilities, services) for up-to-date features.
+     *
+     * Pending installs/upgrades are intentionally not applied silently here; use
+     * apply_pending_upgrades() or install_all_features() for explicit version transitions.
      *
      * @param bool $force Force re-check of database tables ignoring cache flags.
      */
@@ -445,7 +773,9 @@ class feature_manager {
         }
 
         foreach (array_keys(self::get_all_subplugins()) as $component) {
-            self::ensure_feature_tables($component, $force);
+            if (self::is_feature_runnable($component)) {
+                self::ensure_feature_tables($component, $force);
+            }
         }
 
         if (function_exists('update_capabilities')) {
@@ -504,15 +834,14 @@ class feature_manager {
         $info->component = $sub->component;
         $info->dir = $plugindir;
 
-        $info->version = '—';
-        $versionfile = "{$plugindir}/version.php";
-        if (file_exists($versionfile)) {
-            $plugin = new stdClass();
-            include($versionfile);
-            if (!empty($plugin->version)) {
-                $info->version = (string)$plugin->version;
-            }
-        }
+        $vinfo = self::get_version_info($canonical);
+        $info->version = $vinfo->version !== null ? (string)$vinfo->version : '—';
+        $info->diskversion = $vinfo->version;
+        $info->installedversion = $vinfo->installedversion;
+        $info->requires = $vinfo->requires;
+        $info->versionstatus = $vinfo->versionstatus;
+        $info->versionerror = $vinfo->versionerror;
+        $info->runnable = ($vinfo->versionstatus === self::VERSION_STATUS_UPTODATE);
 
         $strman = get_string_manager();
         if ($strman->string_exists('pluginname', $info->component)) {
@@ -658,6 +987,25 @@ class feature_manager {
             return false;
         }
 
+        if (in_array($info->versionstatus, [self::VERSION_STATUS_NEW, self::VERSION_STATUS_UPGRADE], true)) {
+            self::render_status_notice($title, $adminpagekey, 'pending_upgrade', $info->displayname ?: $title, true);
+            return false;
+        }
+
+        if (in_array($info->versionstatus, [self::VERSION_STATUS_DOWNGRADE, self::VERSION_STATUS_INCOMPATIBLE], true)) {
+            self::render_status_notice(
+                $title,
+                $adminpagekey,
+                'version_blocked',
+                (object)[
+                    'name' => $info->displayname ?: $title,
+                    'error' => $info->versionerror,
+                ],
+                true
+            );
+            return false;
+        }
+
         if (empty($info->enabled)) {
             self::render_status_notice($title, $adminpagekey, 'disabled', $info->displayname ?: $title, true);
             return false;
@@ -671,15 +1019,15 @@ class feature_manager {
      *
      * @param string $title Page heading.
      * @param string $adminpagekey Admin external page key.
-     * @param string $mode One of 'not_installed' or 'disabled'.
-     * @param string $label Display name of the feature.
+     * @param string $mode One of 'not_installed', 'disabled', 'pending_upgrade', or 'version_blocked'.
+     * @param string|stdClass $label Display name or placeholder object of the feature.
      * @param bool $showmanagebtn Whether to include the link to subplugins management.
      */
     protected static function render_status_notice(
         string $title,
         string $adminpagekey,
         string $mode,
-        string $label,
+        string|stdClass $label,
         bool $showmanagebtn
     ): void {
         global $OUTPUT, $PAGE;
@@ -698,8 +1046,10 @@ class feature_manager {
         echo $OUTPUT->heading($title);
 
         $stringmap = [
-            'not_installed' => ['feature_not_installed', \core\output\notification::NOTIFY_WARNING],
-            'disabled'      => ['feature_disabled', \core\output\notification::NOTIFY_INFO],
+            'not_installed'   => ['feature_not_installed', \core\output\notification::NOTIFY_WARNING],
+            'disabled'        => ['feature_disabled', \core\output\notification::NOTIFY_INFO],
+            'pending_upgrade' => ['feature_pending_upgrade', \core\output\notification::NOTIFY_WARNING],
+            'version_blocked' => ['feature_version_blocked', \core\output\notification::NOTIFY_ERROR],
         ];
 
         [$strkey, $notifytype] = $stringmap[$mode];

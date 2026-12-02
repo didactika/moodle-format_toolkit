@@ -89,6 +89,22 @@ $string['feature_not_installed'] = 'O recurso "{$a}" não está instalado atualm
 $string['feature_disabled'] = 'O recurso "{$a}" está desativado atualmente.';
 $string['goto_subplugins_management'] = 'Ir para o gerenciamento de subplugins';
 $string['changes_saved_success'] = 'Alterações atualizadas';
+$string['subplugin_error_missing_version'] = 'Definição version.php ausente ou inválida.';
+$string['subplugin_error_component_mismatch'] = 'Incompatibilidade de componente: esperado "{$a->expected}", encontrado "{$a->found}".';
+$string['subplugin_error_requires_moodle'] = 'Requer a versão do Moodle {$a->required} (atual: {$a->current}).';
+$string['subplugin_error_missing_dependency'] = 'Dependência ausente ou desatualizada: "{$a->dependency}" (requer {$a->required}).';
+$string['subplugin_error_downgrade'] = 'Não é possível fazer downgrade da versão instalada {$a->installed} para {$a->disk}.';
+$string['subplugin_status_new'] = 'A instalar';
+$string['subplugin_status_upgrade'] = 'Atualização pendente';
+$string['subplugin_status_downgrade'] = 'Downgrade bloqueado';
+$string['subplugin_status_incompatible'] = 'Incompatível';
+$string['subplugin_version_downgrade_detail'] = 'Instalada: {$a->installed} > Disco: {$a->disk}';
+$string['subplugins_pending_changes_notice'] = 'Existem subplugins pendentes de instalação ou atualização. Eles permanecerão inativos até que o banco de dados seja atualizado.';
+$string['subplugins_blocked_notice'] = 'Um ou mais subplugins apresentam conflitos de versão (downgrade ou requisitos não atendidos) e tiveram sua execução bloqueada.';
+$string['subplugins_apply_upgrades'] = 'Atualizar banco de dados de subplugins agora';
+$string['subplugins_upgrades_applied'] = 'Subplugins atualizados com sucesso ({$a} processado(s)).';
+$string['feature_pending_upgrade'] = 'O recurso "{$a}" possui uma instalação ou atualização pendente e precisa ser atualizado antes do uso.';
+$string['feature_version_blocked'] = 'O recurso "{$a->name}" está bloqueado devido a um problema de versão: {$a->error}';
 
 if (!class_exists('\format_vle\features\lang_manager')) {
     require_once(__DIR__ . '/../../classes/features/lang_manager.php');

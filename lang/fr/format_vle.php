@@ -83,6 +83,22 @@ $string['feature_not_installed'] = 'La fonctionnalité "{$a}" n\'est pas install
 $string['feature_disabled'] = 'La fonctionnalité "{$a}" est actuellement désactivée.';
 $string['goto_subplugins_management'] = 'Aller à la gestion des sous-plugins';
 $string['changes_saved_success'] = 'Modifications mises à jour';
+$string['subplugin_error_missing_version'] = 'Définition version.php manquante ou invalide.';
+$string['subplugin_error_component_mismatch'] = 'Incohérence de composant : "{$a->expected}" attendu, "{$a->found}" trouvé.';
+$string['subplugin_error_requires_moodle'] = 'Nécessite la version de Moodle {$a->required} (actuelle : {$a->current}).';
+$string['subplugin_error_missing_dependency'] = 'Dépendance manquante ou obsolète : "{$a->dependency}" (requiert {$a->required}).';
+$string['subplugin_error_downgrade'] = 'Impossible de rétrograder de la version installée {$a->installed} vers {$a->disk}.';
+$string['subplugin_status_new'] = 'À installer';
+$string['subplugin_status_upgrade'] = 'Mise à jour requise';
+$string['subplugin_status_downgrade'] = 'Rétrogradation bloquée';
+$string['subplugin_status_incompatible'] = 'Incompatible';
+$string['subplugin_version_downgrade_detail'] = 'Installée : {$a->installed} > Disque : {$a->disk}';
+$string['subplugins_pending_changes_notice'] = 'Des sous-plugins sont en attente d\'installation ou de mise à jour. Ils resteront inactifs jusqu\'à la mise à jour de leur base de données.';
+$string['subplugins_blocked_notice'] = 'Un ou plusieurs sous-plugins présentent des conflits de version (rétrogradation ou prérequis non satisfaits) et ont été bloqués.';
+$string['subplugins_apply_upgrades'] = 'Mettre à jour les sous-plugins maintenant';
+$string['subplugins_upgrades_applied'] = 'Sous-plugins mis à jour avec succès ({$a} traité(s)).';
+$string['feature_pending_upgrade'] = 'La fonctionnalité "{$a}" a une installation ou mise à jour en attente et doit être mise à jour avant utilisation.';
+$string['feature_version_blocked'] = 'La fonctionnalité "{$a->name}" est bloquée en raison d\'un problème de version : {$a->error}';
 
 if (!class_exists('\format_vle\features\lang_manager')) {
     require_once(__DIR__ . '/../../classes/features/lang_manager.php');

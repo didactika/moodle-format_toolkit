@@ -33,16 +33,42 @@ require_once($CFG->dirroot . '/course/format/vle/classes/features/feature_manage
 admin_externalpage_setup('format_vle_subplugins');
 $PAGE->set_pagetype('admin-setting-format_vle_subplugins');
 
-\format_vle\features\feature_manager::sync_all_features_schema(true);
-
 $pageurl = new moodle_url('/course/format/vle/settings/subplugins_management.php');
 
 if ($data = data_submitted() and confirm_sesskey()) {
+    $action = optional_param('action', '', PARAM_ALPHAEXT);
+
+    if ($action === 'upgrade_subplugins') {
+        $summary = \format_vle\features\feature_manager::apply_pending_upgrades();
+        if (!empty($summary['errors'])) {
+            redirect(
+                $pageurl,
+                implode("\n", $summary['errors']),
+                null,
+                \core\output\notification::NOTIFY_ERROR
+            );
+        }
+        redirect(
+            $pageurl,
+            get_string('subplugins_upgrades_applied', 'format_vle', $summary['updated']),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS
+        );
+    }
+
     $allsubs = \format_vle\features\feature_manager::get_all_subplugins();
     $subplugins = optional_param_array('subplugins', [], PARAM_INT);
     $changed = false;
 
     foreach ($allsubs as $component => $sub) {
+        $vinfo = \format_vle\features\feature_manager::get_version_info($component);
+        if (in_array($vinfo->versionstatus, [
+            \format_vle\features\feature_manager::VERSION_STATUS_DOWNGRADE,
+            \format_vle\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
+        ], true)) {
+            continue;
+        }
+
         $oldval = \format_vle\features\feature_manager::is_feature_enabled($component) ? 1 : 0;
         $newval = !empty($subplugins[$component]) ? 1 : 0;
         if ($oldval !== $newval) {
@@ -59,7 +85,7 @@ if ($data = data_submitted() and confirm_sesskey()) {
         }
     }
 
-    \format_vle\features\feature_manager::sync_all_features_schema(true);
+    \format_vle\features\feature_manager::sync_all_features_schema(false);
     \format_vle\features\feature_manager::reset_cache();
 
     if ($changed) {
@@ -80,6 +106,39 @@ echo html_writer::tag('p', get_string('subplugins_overview_desc', 'format_vle'),
 
 $features = \format_vle\features\feature_manager::get_all_features_info();
 
+$haspending = false;
+$hasblocked = false;
+foreach ($features as $feature) {
+    if (in_array($feature->versionstatus, [
+        \format_vle\features\feature_manager::VERSION_STATUS_NEW,
+        \format_vle\features\feature_manager::VERSION_STATUS_UPGRADE,
+    ], true)) {
+        $haspending = true;
+    } else if (in_array($feature->versionstatus, [
+        \format_vle\features\feature_manager::VERSION_STATUS_DOWNGRADE,
+        \format_vle\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
+    ], true)) {
+        $hasblocked = true;
+    }
+}
+
+if ($hasblocked) {
+    echo $OUTPUT->notification(get_string('subplugins_blocked_notice', 'format_vle'), \core\output\notification::NOTIFY_ERROR);
+}
+
+if ($haspending) {
+    echo $OUTPUT->notification(get_string('subplugins_pending_changes_notice', 'format_vle'), \core\output\notification::NOTIFY_WARNING);
+    $upgradeform = html_writer::start_tag('form', ['method' => 'post', 'action' => $pageurl->out(false), 'class' => 'mb-3']);
+    $upgradeform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
+    $upgradeform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'action', 'value' => 'upgrade_subplugins']);
+    $upgradeform .= html_writer::tag('button', get_string('subplugins_apply_upgrades', 'format_vle'), [
+        'type' => 'submit',
+        'class' => 'btn btn-info font-weight-bold',
+    ]);
+    $upgradeform .= html_writer::end_tag('form');
+    echo $upgradeform;
+}
+
 $table = new html_table();
 $table->head = [
     get_string('subplugin_type', 'format_vle'),
@@ -95,24 +154,59 @@ $table->attributes['class'] = 'generaltable admintable subplugins-overview-table
 $table->data = [];
 
 foreach ($features as $feature) {
-    $isactive = $feature->enabled;
-    $rowclass = $isactive ? '' : 'dimmed_text';
+    $vstatus = $feature->versionstatus;
+    $isblocked = in_array($vstatus, [
+        \format_vle\features\feature_manager::VERSION_STATUS_DOWNGRADE,
+        \format_vle\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
+    ], true);
+    $isactive = $feature->enabled && !$isblocked;
+    $rowclass = ($isactive && $vstatus === \format_vle\features\feature_manager::VERSION_STATUS_UPTODATE) ? '' : 'dimmed_text';
 
     $typekey = "subplugintype_{$feature->type}";
     $typedisplay = get_string_manager()->string_exists($typekey, 'format_vle')
         ? get_string($typekey, 'format_vle')
         : ucfirst($feature->type);
-    $typetd = html_writer::span($typedisplay, 'badge badge-info px-2 py-1 text-white');
+    $typetd = html_writer::span($typedisplay, 'badge badge-primary px-2 py-1 text-white');
 
     $nametd = html_writer::tag('strong', html_writer::span($feature->displayname));
 
     $componenttd = html_writer::tag('code', $feature->component);
 
     $versiontd = html_writer::span($feature->version, 'text-monospace');
+    if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_NEW) {
+        $versiontd .= html_writer::empty_tag('br')
+            . html_writer::span(get_string('subplugin_status_new', 'format_vle'), 'badge badge-info mt-1');
+    } else if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_UPGRADE) {
+        $versiontd = html_writer::span("{$feature->installedversion} &rarr; {$feature->version}", 'text-monospace')
+            . html_writer::empty_tag('br')
+            . html_writer::span(get_string('subplugin_status_upgrade', 'format_vle'), 'badge badge-info mt-1');
+    } else if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_DOWNGRADE) {
+        $detail = get_string('subplugin_version_downgrade_detail', 'format_vle', (object)[
+            'installed' => $feature->installedversion,
+            'disk' => $feature->version,
+        ]);
+        $versiontd = html_writer::span($detail, 'text-monospace text-danger')
+            . html_writer::empty_tag('br')
+            . html_writer::span(get_string('subplugin_status_downgrade', 'format_vle'), 'badge badge-danger mt-1');
+    } else if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_INCOMPATIBLE) {
+        $versiontd .= html_writer::empty_tag('br')
+            . html_writer::span(get_string('subplugin_status_incompatible', 'format_vle'), 'badge badge-danger mt-1');
+        if (!empty($feature->versionerror)) {
+            $versiontd .= html_writer::div(s($feature->versionerror), 'small text-danger mt-1');
+        }
+    }
 
     $desctd = html_writer::span($feature->description, 'text-muted small');
 
-    if ($isactive) {
+    if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_DOWNGRADE) {
+        $badgetd = html_writer::span(get_string('subplugin_status_downgrade', 'format_vle'), 'badge badge-danger px-2 py-1');
+    } else if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_INCOMPATIBLE) {
+        $badgetd = html_writer::span(get_string('subplugin_status_incompatible', 'format_vle'), 'badge badge-danger px-2 py-1');
+    } else if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_NEW) {
+        $badgetd = html_writer::span(get_string('subplugin_status_new', 'format_vle'), 'badge badge-info px-2 py-1');
+    } else if ($vstatus === \format_vle\features\feature_manager::VERSION_STATUS_UPGRADE) {
+        $badgetd = html_writer::span(get_string('subplugin_status_upgrade', 'format_vle'), 'badge badge-info px-2 py-1');
+    } else if ($isactive) {
         $badgetd = html_writer::span(get_string('subplugin_enabled', 'format_vle'), 'badge badge-success px-2 py-1');
     } else {
         $badgetd = html_writer::span(get_string('subplugin_disabled', 'format_vle'), 'badge badge-secondary px-2 py-1');
@@ -128,6 +222,9 @@ foreach ($features as $feature) {
     ];
     if ($isactive) {
         $checkboxattrs['checked'] = 'checked';
+    }
+    if ($isblocked) {
+        $checkboxattrs['disabled'] = 'disabled';
     }
 
     $checkboxhtml = html_writer::start_div('custom-control custom-switch d-inline-block')

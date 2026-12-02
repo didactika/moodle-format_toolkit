@@ -83,6 +83,22 @@ $string['feature_not_installed'] = 'The feature "{$a}" is not currently installe
 $string['feature_disabled'] = 'The feature "{$a}" is currently disabled.';
 $string['goto_subplugins_management'] = 'Go to subplugins management';
 $string['changes_saved_success'] = 'Changes updated';
+$string['subplugin_error_missing_version'] = 'Missing or invalid version.php definition.';
+$string['subplugin_error_component_mismatch'] = 'Component mismatch: expected "{$a->expected}", found "{$a->found}".';
+$string['subplugin_error_requires_moodle'] = 'Requires Moodle version {$a->required} (current: {$a->current}).';
+$string['subplugin_error_missing_dependency'] = 'Missing or outdated dependency "{$a->dependency}" (requires {$a->required}).';
+$string['subplugin_error_downgrade'] = 'Cannot downgrade from installed version {$a->installed} to {$a->disk}.';
+$string['subplugin_status_new'] = 'To be installed';
+$string['subplugin_status_upgrade'] = 'To be upgraded';
+$string['subplugin_status_downgrade'] = 'Downgrade blocked';
+$string['subplugin_status_incompatible'] = 'Incompatible';
+$string['subplugin_version_downgrade_detail'] = 'Installed: {$a->installed} > Disk: {$a->disk}';
+$string['subplugins_pending_changes_notice'] = 'There are subplugins pending installation or upgrade. They will remain inactive until the database is updated.';
+$string['subplugins_blocked_notice'] = 'One or more subplugins have version conflicts (downgrade or unmet requirements) and have been blocked from executing.';
+$string['subplugins_apply_upgrades'] = 'Upgrade subplugins database now';
+$string['subplugins_upgrades_applied'] = 'Subplugins updated successfully ({$a} processed).';
+$string['feature_pending_upgrade'] = 'The feature "{$a}" has a pending installation or upgrade and must be updated before use.';
+$string['feature_version_blocked'] = 'The feature "{$a->name}" is blocked due to a version issue: {$a->error}';
 
 if (!class_exists('\format_vle\features\lang_manager')) {
     require_once(__DIR__ . '/../../classes/features/lang_manager.php');

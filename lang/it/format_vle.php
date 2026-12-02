@@ -84,6 +84,22 @@ $string['feature_not_installed'] = 'La funzionalità "{$a}" non è attualmente i
 $string['feature_disabled'] = 'La funzionalità "{$a}" è attualmente disabilitata.';
 $string['goto_subplugins_management'] = 'Vai alla gestione dei sotto-plugin';
 $string['changes_saved_success'] = 'Modifiche aggiornate';
+$string['subplugin_error_missing_version'] = 'Definizione version.php mancante o non valida.';
+$string['subplugin_error_component_mismatch'] = 'Componente non corrispondente: atteso "{$a->expected}", trovato "{$a->found}".';
+$string['subplugin_error_requires_moodle'] = 'Richiede la versione di Moodle {$a->required} (attuale: {$a->current}).';
+$string['subplugin_error_missing_dependency'] = 'Dipendenza mancante o obsoleta: "{$a->dependency}" (richiede {$a->required}).';
+$string['subplugin_error_downgrade'] = 'Impossibile eseguire il downgrade dalla versione installata {$a->installed} alla {$a->disk}.';
+$string['subplugin_status_new'] = 'Da installare';
+$string['subplugin_status_upgrade'] = 'Da aggiornare';
+$string['subplugin_status_downgrade'] = 'Downgrade bloccato';
+$string['subplugin_status_incompatible'] = 'Incompatibile';
+$string['subplugin_version_downgrade_detail'] = 'Installata: {$a->installed} > Disco: {$a->disk}';
+$string['subplugins_pending_changes_notice'] = 'Ci sono sotto-plugin in attesa di installazione o aggiornamento. Resteranno inattivi fino all\'aggiornamento del database.';
+$string['subplugins_blocked_notice'] = 'Uno o più sotto-plugin presentano conflitti di versione (downgrade o requisiti non soddisfatti) e sono stati bloccati.';
+$string['subplugins_apply_upgrades'] = 'Aggiorna il database dei sotto-plugin ora';
+$string['subplugins_upgrades_applied'] = 'Sotto-plugin aggiornati correttamente ({$a} elaborato/i).';
+$string['feature_pending_upgrade'] = 'La funzionalità "{$a}" ha un\'installazione o un aggiornamento in sospeso e deve essere aggiornata prima dell\'uso.';
+$string['feature_version_blocked'] = 'La funzionalità "{$a->name}" è bloccata a causa di un problema di versione: {$a->error}';
 
 if (!class_exists('\format_vle\features\lang_manager')) {
     require_once(__DIR__ . '/../../classes/features/lang_manager.php');
