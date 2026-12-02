@@ -30,23 +30,6 @@ defined('MOODLE_INTERNAL') || die();
  */
 class import_manager {
 
-    public function process_import(int $draftitemid, string $conflictaction): array {
-        global $USER;
-
-        $results = ['imported' => 0, 'skipped' => 0, 'errors' => []];
-        $fs = get_file_storage();
-        $context = \context_user::instance($USER->id);
-        $files = $fs->get_area_files($context->id, 'user', 'draft', $draftitemid, '', false);
-
-        if (empty($files)) {
-            $results['errors'][] = get_string('course_modules_filters:no_file_uploaded', 'format_vle');
-            return $results;
-        }
-
-        $file = reset($files);
-        return $this->import_from_yaml($file->get_content(), $conflictaction);
-    }
-
     protected function fallback_parse(string $content): array {
         $lines = explode("\n", $content);
         $result = [];

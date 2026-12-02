@@ -34,10 +34,6 @@ class mod_url extends base_filter {
     /** @var array Cache to store the URLs of loaded courses and avoid duplicate queries */
     private static $urlcache = [];
 
-    public static function get_module_name(): string {
-        return 'url';
-    }
-
     public static function add_form_fields(\MoodleQuickForm $mform): void {
         $mform->addElement('header', 'url_options', get_string('course_modules_filters:url_options', 'format_vle'));
 

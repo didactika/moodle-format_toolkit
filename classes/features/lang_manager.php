@@ -55,7 +55,6 @@ class lang_manager {
                 if (file_exists($langfile)) {
                     $substrings = $loadstrings($langfile);
 
-                    // Map feature name and description to format overview keys if not already set.
                     if (!empty($substrings['pluginname'])) {
                         if (empty($string["subplugin:{$sub->component}"])) {
                             $string["subplugin:{$sub->component}"] = $substrings['pluginname'];
@@ -70,7 +69,6 @@ class lang_manager {
                         }
                     }
 
-                    // Never overwrite the format's own pluginname.
                     unset($substrings['pluginname']);
 
                     $string = array_merge($string, $substrings);

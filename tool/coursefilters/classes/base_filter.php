@@ -38,7 +38,6 @@ abstract class base_filter {
         ];
     }
 
-    abstract public static function get_module_name(): string;
     abstract public static function add_form_fields(\MoodleQuickForm $mform): void;
     abstract public static function prepare_data_for_db(\stdClass $data, array &$displayoptions): void;
     abstract public static function apply_rule(\stdClass $data, \cm_info $mod, \stdClass $rule): bool;

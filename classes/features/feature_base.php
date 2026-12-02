@@ -69,15 +69,6 @@ abstract class feature_base {
     }
 
     /**
-     * Returns the short feature name.
-     *
-     * @return string
-     */
-    public function get_feature_name(): string {
-        return $this->get_plugin_name();
-    }
-
-    /**
      * Returns the filesystem directory of the feature.
      *
      * @return string|null
@@ -104,7 +95,6 @@ abstract class feature_base {
             return new moodle_url($fullrelative, $params);
         }
 
-        // Fallback using format root directory.
         $type = $this->get_plugin_type();
         $name = $this->get_plugin_name();
         return new moodle_url("/course/format/vle/{$type}/{$name}/" . ltrim($relativepath, '/'), $params);
@@ -119,19 +109,16 @@ abstract class feature_base {
         $component = $this->get_component();
         $name = $this->get_plugin_name();
 
-        // 1. Check specific component setting (e.g. enable_subplugin_tool_sectionroles).
         $enabled = get_config('format_vle', "enable_subplugin_{$component}");
         if ($enabled !== false && $enabled !== null) {
             return (bool)$enabled;
         }
 
-        // 2. Check feature-style setting (e.g. enable_feature_sectionroles).
         $enabled = get_config('format_vle', "enable_feature_{$name}");
         if ($enabled !== false && $enabled !== null) {
             return (bool)$enabled;
         }
 
-        // 3. Check legacy aliases.
         if ($name === 'sectionroles' || $name === 'roles') {
             $legacy = get_config('format_vle', 'enable_subplugin_section_roles');
             if ($legacy !== false && $legacy !== null) {

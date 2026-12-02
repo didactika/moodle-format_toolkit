@@ -58,10 +58,6 @@ class format_vle extends format_topics {
         return $this->active_view;
     }
 
-    public function set_active_view($new_active_view) {
-        return $this->active_view;
-    }
-
     protected function get_initial_active_view() {
         if (format_vle_is_allow_standard_view()) {
             return CONSTANTS::VIEW_STANDARD;
@@ -73,24 +69,6 @@ class format_vle extends format_topics {
             return CONSTANTS::VIEW_GROUP_VIEW;
         }
         return CONSTANTS::VIEW_STANDARD;
-    }
-
-    public function get_allowed_views(): ?array {
-        $views = [];
-
-        if (format_vle_is_allow_standard_view()) {
-            $views[] = CONSTANTS::VIEW_STANDARD;
-        }
-
-        if (format_vle_is_allow_section_navigation_view()) {
-            $views[] = CONSTANTS::VIEW_SECTION_NAVIGATION;
-        }
-
-        if (format_vle_is_allow_group_name_view()) {
-            $views[] = CONSTANTS::VIEW_GROUP_VIEW;
-        }
-
-        return empty($views) ? null : $views;
     }
 
     /**

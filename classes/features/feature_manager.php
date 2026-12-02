@@ -93,7 +93,6 @@ class feature_manager {
             }
         }
 
-        // Fallback default types.
         $subplugintypes = [
             'tool'   => 'course/format/vle/tool',
             'layout' => 'course/format/vle/layout',
@@ -228,39 +227,6 @@ class feature_manager {
     }
 
     /**
-     * Returns list of all feature directories keyed by component.
-     *
-     * @return array Array of [component => full_directory_path].
-     */
-    public static function get_feature_list(): array {
-        $list = [];
-        foreach (self::get_all_subplugins() as $component => $sub) {
-            $list[$component] = $sub->dir;
-        }
-        return $list;
-    }
-
-    /**
-     * Standard alias to get_feature_list, mirroring core_component::get_plugin_list().
-     *
-     * @param string $type The feature type (optional).
-     * @return array
-     */
-    public static function get_plugin_list(string $type = ''): array {
-        if ($type === '' || $type === 'vlefeature') {
-            return self::get_feature_list();
-        }
-
-        $list = [];
-        foreach (self::get_all_subplugins() as $component => $sub) {
-            if ($sub->type === $type) {
-                $list[$sub->name] = $sub->dir;
-            }
-        }
-        return $list;
-    }
-
-    /**
      * Discovers and instantiates all enabled features across all types.
      *
      * @return feature_base[] Array of feature instances keyed by component name.
@@ -342,6 +308,19 @@ class feature_manager {
     }
 
     /**
+     * Checks whether format_vle is currently installed in Moodle's database.
+     *
+     * Prevents hooks or runtime sync helpers from recreating config, tables, or
+     * external service records after uninstall while the folder is still on disk,
+     * or before installation completes.
+     *
+     * @return bool True if format_vle has an installed version record.
+     */
+    public static function is_format_installed(): bool {
+        return !empty(get_config('format_vle', 'version'));
+    }
+
+    /**
      * Ensures that any database tables defined in a feature's db/install.xml exist.
      *
      * @param string $component The component name.
@@ -349,6 +328,10 @@ class feature_manager {
      */
     public static function ensure_feature_tables(string $component, bool $force = false): void {
         global $CFG, $DB;
+
+        if (!self::is_format_installed()) {
+            return;
+        }
 
         $dir = self::get_component_directory($component);
         if (!$dir) {
@@ -473,6 +456,10 @@ class feature_manager {
      * @param bool $force Force re-check of database tables ignoring cache flags.
      */
     public static function sync_all_features_schema(bool $force = false): void {
+        if (!self::is_format_installed()) {
+            return;
+        }
+
         foreach (array_keys(self::get_all_subplugins()) as $component) {
             self::ensure_feature_tables($component, $force);
         }
@@ -491,6 +478,10 @@ class feature_manager {
      */
     public static function ensure_feature_services(bool $force = false): void {
         global $CFG;
+
+        if ((function_exists('during_initial_install') && during_initial_install()) || !self::is_format_installed()) {
+            return;
+        }
 
         $cachedflag = 'subplugins_services_synced_v8';
         if (!$force && get_config('format_vle', $cachedflag)) {
@@ -588,46 +579,6 @@ class feature_manager {
     }
 
     /**
-     * Standard alias to get_all_features_info, mirroring core_plugin_manager::get_plugins_of_type().
-     *
-     * @param string $type The feature type.
-     * @return stdClass[]
-     */
-    public static function get_plugins_of_type(string $type = ''): array {
-        if ($type === '' || $type === 'vlefeature') {
-            return self::get_all_features_info();
-        }
-
-        $list = [];
-        foreach (self::get_all_features_info() as $comp => $info) {
-            if ($info->type === $type) {
-                $list[$comp] = $info;
-            }
-        }
-        return $list;
-    }
-
-    /**
-     * Standard alias to get_feature_info, mirroring core_plugin_manager::get_plugin_info().
-     *
-     * @param string $component The component name.
-     * @return stdClass|null
-     */
-    public static function get_plugin_info(string $component): ?stdClass {
-        return self::get_feature_info($component);
-    }
-
-    /**
-     * Standard alias to is_feature_enabled, mirroring core_plugin_manager::is_plugin_enabled().
-     *
-     * @param string $component The component name.
-     * @return bool
-     */
-    public static function is_plugin_enabled(string $component): bool {
-        return self::is_feature_enabled($component);
-    }
-
-    /**
      * Notifies all active features to extend activity (cm) template data.
      *
      * @param stdClass $data Template data passed by reference.
@@ -692,54 +643,16 @@ class feature_manager {
      * Executes before_http_headers across all active features.
      */
     public static function execute_before_http_headers(): void {
+        if ((function_exists('during_initial_install') && during_initial_install()) || !self::is_format_installed()) {
+            return;
+        }
+
         self::ensure_feature_services();
         foreach (self::get_all_features() as $feature) {
             if (method_exists($feature, 'before_http_headers')) {
                 $feature->before_http_headers();
             }
         }
-    }
-
-    /**
-     * Discovers and merges all feature language strings for the requested language.
-     *
-     * @param string $lang Current language code.
-     * @param array $string Reference to the format's $string array.
-     */
-    public static function load_feature_strings(string $lang, array &$string): void {
-        lang_manager::load_feature_strings($lang, $string);
-    }
-
-    /**
-     * Discovers and merges all feature capabilities into the format capabilities array.
-     *
-     * @param array $capabilities Format base capabilities.
-     * @return array Merged capabilities.
-     */
-    public static function merge_feature_capabilities(array $capabilities = []): array {
-        return capability_manager::merge_feature_capabilities($capabilities);
-    }
-
-    /**
-     * Discovers and merges all feature web services into the format services arrays.
-     *
-     * @param array $functions Web service functions array passed by reference.
-     * @param array $services  Web services array passed by reference.
-     */
-    public static function merge_feature_services(array &$functions, array &$services): void {
-        service_manager::merge_feature_services($functions, $services);
-    }
-
-    /**
-     * Renders a Mustache template belonging to a feature.
-     *
-     * @param string $component The component name (e.g. 'tool_sectionroles').
-     * @param string $templatename The template name inside templates/ (e.g. 'role_selector_items').
-     * @param array|stdClass $context Template context data.
-     * @return string Rendered HTML.
-     */
-    public static function render_feature_template(string $component, string $templatename, array|stdClass $context = []): string {
-        return template_manager::render($component, $templatename, $context);
     }
 
     /**
@@ -770,46 +683,12 @@ class feature_manager {
     }
 
     /**
-     * Checks if features of a given type are installed and enabled.
-     * If none are installed, or all are disabled, renders an appropriate notice page and returns false.
-     *
-     * @param string $type Feature type (e.g. 'tool', 'layout').
-     * @param string $title Page heading title.
-     * @param string $adminpagekey Optional admin externalpage key for setup.
-     * @return bool True if at least one feature of this type is enabled; false if handled (and output rendered).
-     */
-    public static function handle_subplugin_type_status(string $type, string $title, string $adminpagekey = ''): bool {
-        $plugins = self::get_plugins_of_type($type);
-        $typename = self::get_subplugin_type_display_name($type);
-
-        if (empty($plugins)) {
-            self::render_status_notice($title, $adminpagekey, 'type_not_installed', $typename, false);
-            return false;
-        }
-
-        $hasenabled = false;
-        foreach ($plugins as $plugin) {
-            if (!empty($plugin->enabled)) {
-                $hasenabled = true;
-                break;
-            }
-        }
-
-        if (!$hasenabled) {
-            self::render_status_notice($title, $adminpagekey, 'type_all_disabled', $typename, true);
-            return false;
-        }
-
-        return true;
-    }
-
-    /**
      * Renders a standardized status notice page with optional management button and Back button.
      *
      * @param string $title Page heading.
      * @param string $adminpagekey Admin external page key.
-     * @param string $mode One of 'not_installed', 'disabled', 'type_not_installed', 'type_all_disabled'.
-     * @param string $label Display name of the feature or type.
+     * @param string $mode One of 'not_installed' or 'disabled'.
+     * @param string $label Display name of the feature.
      * @param bool $showmanagebtn Whether to include the link to subplugins management.
      */
     protected static function render_status_notice(
@@ -835,10 +714,8 @@ class feature_manager {
         echo $OUTPUT->heading($title);
 
         $stringmap = [
-            'not_installed'      => ['feature_not_installed', \core\output\notification::NOTIFY_WARNING],
-            'disabled'           => ['feature_disabled', \core\output\notification::NOTIFY_INFO],
-            'type_not_installed' => ['subplugintype_not_installed', \core\output\notification::NOTIFY_WARNING],
-            'type_all_disabled'  => ['subplugintype_all_disabled', \core\output\notification::NOTIFY_INFO],
+            'not_installed' => ['feature_not_installed', \core\output\notification::NOTIFY_WARNING],
+            'disabled'      => ['feature_disabled', \core\output\notification::NOTIFY_INFO],
         ];
 
         [$strkey, $notifytype] = $stringmap[$mode];
@@ -870,19 +747,5 @@ class feature_manager {
 
         echo \html_writer::div($buttons, 'mt-3 mb-4');
         echo $OUTPUT->footer();
-    }
-
-    /**
-     * Helper to get the translated display name for a feature type.
-     *
-     * @param string $type
-     * @return string
-     */
-    public static function get_subplugin_type_display_name(string $type): string {
-        $typekey = "subplugintype_{$type}";
-        if (function_exists('get_string_manager') && get_string_manager()->string_exists($typekey, 'format_vle')) {
-            return get_string($typekey, 'format_vle');
-        }
-        return ucfirst($type);
     }
 }
