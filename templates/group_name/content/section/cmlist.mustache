@@ -1,0 +1,105 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template format_toolkit/group_name/content/section/cmlist
+
+    Displays the course module list inside a course section.
+
+    Example context (json):
+    {
+    "cms": [
+        {
+        "groupname": "Announcements",
+        "items": [
+            {
+            "cmitem": {
+                "id": "3",
+                "anchor": "module-3",
+                "module": "forum",
+                "extraclasses": "newmessages",
+                "cmformat": {
+                "modname": "Forum",
+                "activityname": "Forum example",
+                "hasname": true
+                },
+                "hasurl": true
+            },
+            "moveurl": "#",
+            "modgroup": "General"
+            }
+        ]
+        },
+        {
+        "groupname": "Practice activity",
+        "items": [
+            {
+            "cmitem": {
+                "id": "4",
+                "anchor": "module-4",
+                "module": "assign",
+                "extraclasses": "",
+                "cmformat": {
+                "modname": "Assignment",
+                "activityname": "Assign example",
+                "hasname": true
+                },
+                "hasurl": true
+            },
+            "moveurl": "#",
+            "modgroup": "General"
+            }
+        ]
+        }
+    ],
+    "hascms": true,
+    "showmovehere": true,
+    "strmovefull": "Move 'folder example' to this location",
+    "movetosectionurl": "#",
+    "movingstr": "Moving this activity: folder example",
+    "cancelcopyurl": "#"
+    }
+}}
+{{#showmovehere}}
+<p>{{movingstr}} (<a href="{{{cancelcopyurl}}}">{{#str}} cancel {{/str}}</a>)</p>
+{{/showmovehere}}
+
+    <ul class="section m-0 p-0 img-text d-block" data-for="cmlist">
+        {{#cms}}
+
+            <div class="mod-group border rounded my-3 py-3">
+                <div class="mod-group-title mx-4 mt-3 mb-2">{{groupname}}</div>
+                <div class="mod-group-items">
+                    {{#items}}
+                        <div class="mod-item">
+                            {{#cmitem}}
+                                {{$ format_toolkit/group_name/content/section/cmitem }}
+                                    {{> format_toolkit/group_name/content/section/cmitem }}
+                                {{/ format_toolkit/group_name/content/section/cmitem }}
+                            {{/cmitem}}
+                        </div>
+                    {{/items}}
+                </div>
+            </div>
+
+        {{/cms}}
+
+        {{#showmovehere}}
+        <li class="movehere">
+            <a href="{{{movetosectionurl}}}" title="{{strmovefull}}" class="movehere"></a>
+        </li>
+        {{/showmovehere}}
+    </ul>

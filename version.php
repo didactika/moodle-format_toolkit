@@ -15,35 +15,18 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Version information for PLUGINTYPE_PLUGINNAME -- MOODLE_405_STABLE line.
+ * Version details.
  *
- * VERIFY: replace PLUGINTYPE_PLUGINNAME below (and in @package) with the
- * real component, e.g. local_servicemanager, and fill in @author. See the
- * version.php on `main` for a field-by-field explanation of every field --
- * this file only documents what is specific to being a stable branch.
- *
- * @package    PLUGINTYPE_PLUGINNAME
- * @copyright  YEAR YOUR ORGANISATION
+ * @package    format_toolkit
+ * @copyright  1999 onwards Martin Dougiamas (http://dougiamas.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->component = 'PLUGINTYPE_PLUGINNAME'; // VERIFY: replace before first commit.
-$plugin->version = 2000010100; // VERIFY: replace before first commit.
-
-// Pinned to Moodle 4.5.0's own GA version.php build number (verified against
-// https://moodledev.io/general/releases/4.5 on 2026-08-09, using Moodle's own
-// YYYYMMDDXX convention for the release date). Raising this only makes sense
-// if this branch later needs a floor somewhere inside the 4.5.x line --
-// point releases never change this number.
-$plugin->requires = 2024100700;
-
-$plugin->maturity = MATURITY_ALPHA; // VERIFY: raise as the plugin stabilises.
-$plugin->release = '0.1.0'; // VERIFY: this branch's own release line, independent of main.
-
-// A stable branch tests against exactly the one Moodle version it is named
-// after, not a range -- unlike `main`, which may support several at once.
-// Keep this a single-element list; if this plugin needs to widen a stable
-// branch's support, that is a sign the fix belongs on `main` instead.
+$plugin->version = 2026120200;        // The current plugin version (Date: YYYYMMDDXX).
+$plugin->requires = 2024100700;        // Requires this Moodle version.
+$plugin->component = 'format_toolkit';    // Full name of the plugin (used for diagnostics).
 $plugin->supported = [405];
+$plugin->maturity;
+$plugin->release;

@@ -1,0 +1,6 @@
+{
+    "plugintypes": {
+        "tool": "course\/format\/toolkit\/tool",
+        "layout": "course\/format\/toolkit\/layout"
+    }
+}
