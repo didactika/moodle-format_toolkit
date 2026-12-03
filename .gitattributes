@@ -1,3 +1,6 @@
+# Enforce LF line endings across all environments (prevents CRLF issues in CI/linters).
+* text=auto eol=lf
+
 # Files excluded from `git archive` output (the release package built by
 # .github/workflows/release.yml). These are development/CI/VCS-only files
 # that should not ship inside the installable plugin zip.
