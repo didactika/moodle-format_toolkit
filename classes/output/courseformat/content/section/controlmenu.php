@@ -38,23 +38,11 @@ use renderer_base;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class controlmenu extends controlmenu_base {
-
     /** @var \core_courseformat\base the course format class */
     protected $format;
 
     /** @var \section_info the course section class */
     protected $section;
-
-    /**
-     * Generate the edit control items of a section.
-     *
-     * This method must remain public until the final deprecation of section_edit_control_items.
-     *
-     * @return array of edit control items
-     */
-    public function section_control_items() {
-        return parent::section_control_items();
-    }
 
     /**
      * We override this method to allow subplugins to inject controls

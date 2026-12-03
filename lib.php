@@ -41,19 +41,8 @@ use format_toolkit\constants;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class format_toolkit extends format_topics {
-
     /** @var string Active view identifier. */
     protected $activeview;
-
-    /**
-     * Class constructor.
-     *
-     * @param string $format Format name.
-     * @param int $courseid Course ID.
-     */
-    public function __construct($format, $courseid) {
-        parent::__construct($format, $courseid);
-    }
 
     /**
      * Whether this course format allows activity indentation.
@@ -168,7 +157,9 @@ function format_toolkit_inplace_editable($itemtype, $itemid, $newvalue) {
     if ($itemtype === 'sectionname' || $itemtype === 'sectionnamenl') {
         $section = $DB->get_record_sql(
             'SELECT s.* FROM {course_sections} s JOIN {course} c ON s.course = c.id WHERE s.id = ? AND c.format = ?',
-            [$itemid, 'toolkit'], MUST_EXIST);
+            [$itemid, 'toolkit'],
+            MUST_EXIST
+        );
         return course_get_format($section->course)->inplace_editable_update_section_name($section, $itemtype, $newvalue);
     }
 }

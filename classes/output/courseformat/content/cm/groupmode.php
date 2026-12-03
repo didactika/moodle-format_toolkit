@@ -30,7 +30,6 @@ use core_courseformat\output\local\content\cm\groupmode as groupmode_base;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class groupmode extends groupmode_base {
-
     use courseformat_named_templatable;
 
     /** @var course_format the course format */

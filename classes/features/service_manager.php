@@ -29,7 +29,6 @@ require_once(__DIR__ . '/feature_manager.php');
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class service_manager {
-
     /**
      * Merges web service functions and services from all available features into the provided arrays.
      *

@@ -40,7 +40,6 @@ require_once(__DIR__ . '/../../../constants.php');
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class before_http_headers {
-
     /**
      * Returns whether format_toolkit is installed and not running during initial site install.
      *
@@ -68,7 +67,8 @@ final class before_http_headers {
             return;
         }
 
-        if ($PAGE->pagetype === 'course-view-section-toolkit'
+        if (
+            $PAGE->pagetype === 'course-view-section-toolkit'
             && $COURSE->format === 'toolkit'
             && (is_string($PAGE->bodyclasses)
                 ? strpos($PAGE->bodyclasses, 'section_navigation_view') === false

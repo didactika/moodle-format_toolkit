@@ -32,10 +32,16 @@ namespace format_toolkit;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class constants {
+    /** @var string Standard course view identifier. */
     public const VIEW_STANDARD = 'STANDARD';
+
+    /** @var string Section navigation view identifier. */
     public const VIEW_SECTION_NAVIGATION = 'SECTION_NAVIGATION';
+
+    /** @var string Group name view identifier. */
     public const VIEW_GROUP_VIEW = 'GROUP_NAME';
 
+    /** @var array Map of allowed view identifiers. */
     public const ALLOWED_VIEWS = [
         self::VIEW_STANDARD => self::VIEW_STANDARD,
         self::VIEW_SECTION_NAVIGATION => self::VIEW_SECTION_NAVIGATION,

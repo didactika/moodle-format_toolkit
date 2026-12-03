@@ -61,12 +61,14 @@ if ($data && confirm_sesskey()) {
     $subplugins = optional_param_array('subplugins', [], PARAM_INT);
     $changed = false;
 
+    $blockedstatuses = [
+        \format_toolkit\features\feature_manager::VERSION_STATUS_DOWNGRADE,
+        \format_toolkit\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
+    ];
+
     foreach ($allsubs as $component => $sub) {
         $vinfo = \format_toolkit\features\feature_manager::get_version_info($component);
-        if (in_array($vinfo->versionstatus, [
-            \format_toolkit\features\feature_manager::VERSION_STATUS_DOWNGRADE,
-            \format_toolkit\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
-        ], true)) {
+        if (in_array($vinfo->versionstatus, $blockedstatuses, true)) {
             continue;
         }
 
@@ -108,16 +110,18 @@ if (empty($features)) {
 
 $haspending = false;
 $hasblocked = false;
+$pendingstatuses = [
+    \format_toolkit\features\feature_manager::VERSION_STATUS_NEW,
+    \format_toolkit\features\feature_manager::VERSION_STATUS_UPGRADE,
+];
+$blockedstatuses = [
+    \format_toolkit\features\feature_manager::VERSION_STATUS_DOWNGRADE,
+    \format_toolkit\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
+];
 foreach ($features as $feature) {
-    if (in_array($feature->versionstatus, [
-        \format_toolkit\features\feature_manager::VERSION_STATUS_NEW,
-        \format_toolkit\features\feature_manager::VERSION_STATUS_UPGRADE,
-    ], true)) {
+    if (in_array($feature->versionstatus, $pendingstatuses, true)) {
         $haspending = true;
-    } else if (in_array($feature->versionstatus, [
-        \format_toolkit\features\feature_manager::VERSION_STATUS_DOWNGRADE,
-        \format_toolkit\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
-    ], true)) {
+    } else if (in_array($feature->versionstatus, $blockedstatuses, true)) {
         $hasblocked = true;
     }
 }

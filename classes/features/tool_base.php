@@ -37,7 +37,6 @@ require_once(__DIR__ . '/feature_base.php');
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class tool_base extends feature_base {
-
     /**
      * Alters or extends data exported for an activity (cm) template.
      *

@@ -35,7 +35,6 @@ use renderable;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class cmname extends \core_courseformat\output\local\content\cm\cmname implements named_templatable, renderable {
-
     /**
      * Export this data so it can be used as the context for a mustache template.
      *

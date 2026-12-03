@@ -36,7 +36,6 @@ require_once(__DIR__ . '/lang_manager.php');
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class feature_base {
-
     /**
      * Returns the full frankenstyle component name (e.g. 'tool_example', 'layout_example').
      *

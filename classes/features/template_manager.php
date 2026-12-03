@@ -37,7 +37,6 @@ require_once(__DIR__ . '/feature_manager.php');
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class template_manager {
-
     /** @var Mustache_Engine[] Cached mustache engines per component */
     private static array $engines = [];
 

@@ -36,12 +36,13 @@ $modinfo = format_toolkit_get_module_info($COURSE);
 
 $activeview = $courseformat->get_active_view();
 if ($activeview === \format_toolkit\constants::VIEW_SECTION_NAVIGATION) {
-    $PAGE->requires->js_init_code("document.addEventListener('DOMContentLoaded', function () {
+    $jscode = "document.addEventListener('DOMContentLoaded', function () {
             var nav = document.querySelector('.secondary-navigation');
             if (nav) {
                 nav.remove();
             }
-        });");
+        });";
+    $PAGE->requires->js_init_code($jscode);
 }
 
 if (

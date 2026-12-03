@@ -41,7 +41,6 @@ require_once(__DIR__ . '/lang_manager.php');
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class feature_manager {
-
     /** @var string Subplugin version matches disk version and meets all requirements. */
     public const VERSION_STATUS_UPTODATE = 'uptodate';
 
@@ -317,7 +316,8 @@ class feature_manager {
      * @return string
      */
     private static function format_version_error(string $key, string $fallback, mixed $a = null): string {
-        if (function_exists('get_string')
+        if (
+            function_exists('get_string')
             && function_exists('get_string_manager')
             && get_string_manager()->string_exists($key, 'format_toolkit')
         ) {
@@ -592,7 +592,8 @@ class feature_manager {
         $result['oldversion'] = $vinfo->installedversion;
         $result['newversion'] = $vinfo->version;
 
-        if ($vinfo->versionstatus === self::VERSION_STATUS_INCOMPATIBLE
+        if (
+            $vinfo->versionstatus === self::VERSION_STATUS_INCOMPATIBLE
             || $vinfo->versionstatus === self::VERSION_STATUS_DOWNGRADE
         ) {
             $result['action'] = 'error';

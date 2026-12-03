@@ -29,7 +29,6 @@ require_once(__DIR__ . '/feature_manager.php');
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class lang_manager {
-
     /** @var array Static cache of loaded strings keyed by "component:lang". */
     private static array $cache = [];
 

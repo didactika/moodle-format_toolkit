@@ -45,7 +45,6 @@ require_once(__DIR__ . '/../../../interfaces/format_toolkit_export_templatable.p
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class cmlist extends cmlist_base implements format_toolkit_export_templatable {
-
     use format_toolkit_named_templatable;
 
     /** @var course_format the course format class */

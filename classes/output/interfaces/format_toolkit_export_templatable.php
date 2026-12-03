@@ -32,7 +32,6 @@ namespace format_toolkit\output\interfaces;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 interface format_toolkit_export_templatable {
-
     /**
      * Exports data for the group name view template.
      *
