@@ -83,9 +83,33 @@ class renderer extends section_renderer {
             return '';
         }
         include_course_editor($format);
-        $view = strtolower($format->get_active_view());
-        $template = "format_toolkit/{$view}/courseindex/drawer";
-        return $this->render_from_template($template, []);
+
+        $activeview = \format_toolkit\features\view_manager::get_active_view_instance($format);
+        if ($activeview !== null) {
+            $rendered = $activeview->render_course_index($format, $this);
+            if ($rendered !== null) {
+                return $rendered;
+            }
+        }
+
+        return $this->render_from_template('format_toolkit/standard/courseindex/drawer', []);
+    }
+
+    /**
+     * Renders a template from either a toolkit subplugin component or Moodle's standard template finder.
+     *
+     * @param string $templatename Template name in component/path format.
+     * @param array|\stdClass $context Context data passed to the template.
+     * @return string Rendered HTML.
+     */
+    public function render_from_template($templatename, $context) {
+        if (is_string($templatename) && strpos($templatename, '/') !== false) {
+            [$component, $relative] = explode('/', $templatename, 2);
+            if (\format_toolkit\features\feature_manager::get_component_directory($component) !== null) {
+                return trim(\format_toolkit\features\template_manager::render($component, $relative, $context));
+            }
+        }
+        return parent::render_from_template($templatename, $context);
     }
 
     /**

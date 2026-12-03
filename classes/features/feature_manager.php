@@ -27,7 +27,10 @@ defined('MOODLE_INTERNAL') || die();
 require_once(__DIR__ . '/feature_base.php');
 require_once(__DIR__ . '/tool_base.php');
 require_once(__DIR__ . '/layout_base.php');
+require_once(__DIR__ . '/view_base.php');
+require_once(__DIR__ . '/view_manager.php');
 require_once(__DIR__ . '/lang_manager.php');
+require_once(__DIR__ . '/template_manager.php');
 
 /**
  * Universal manager for format features (subplugins) grouped by types (tool, layout).
@@ -72,6 +75,8 @@ class feature_manager {
         self::$instances = null;
         self::$versioncache = null;
         lang_manager::reset_cache();
+        view_manager::reset_cache();
+        template_manager::reset_cache();
     }
 
     /**
@@ -841,10 +846,25 @@ class feature_manager {
 
         $info->enabled = self::is_feature_enabled($canonical);
 
+        $info->iscourseview = false;
         $info->settingslinks = [];
         $instances = self::get_all_features();
         if (isset($instances[$canonical])) {
             $info->settingslinks = $instances[$canonical]->get_settings_links();
+            $info->iscourseview = ($instances[$canonical] instanceof view_base);
+        } else if ($sub->type === 'layout') {
+            self::register_autoloader();
+            $candidates = [
+                "\\{$canonical}\\feature",
+                "\\{$canonical}\\subplugin",
+                "\\{$canonical}\\{$sub->type}",
+            ];
+            foreach ($candidates as $candidate) {
+                if (class_exists($candidate)) {
+                    $info->iscourseview = is_subclass_of($candidate, view_base::class);
+                    break;
+                }
+            }
         }
 
         return $info;
@@ -900,12 +920,52 @@ class feature_manager {
     }
 
     /**
+     * Resolves the active course view ID for the current $COURSE if it uses the toolkit format.
+     *
+     * @return string|null Active view ID, or null if not in a toolkit course context.
+     */
+    private static function get_current_course_view_id(): ?string {
+        global $COURSE;
+
+        if (!empty($COURSE->id) && !empty($COURSE->format) && $COURSE->format === 'toolkit') {
+            return view_manager::resolve_active_view(course_get_format($COURSE));
+        }
+
+        return null;
+    }
+
+    /**
+     * Checks whether a general hook should invoke the given feature for the active course view.
+     *
+     * Exclusive course views (view_base) are handled separately by view_manager and never
+     * run alongside another active view. Compatible layout extensions run only when
+     * compatible with the active view.
+     *
+     * @param feature_base $feature Feature instance.
+     * @param string|null $activeviewid Active view ID, or null outside toolkit courses.
+     * @return bool
+     */
+    private static function is_feature_active_for_course_view(feature_base $feature, ?string $activeviewid): bool {
+        if ($feature instanceof view_base) {
+            return false;
+        }
+        if ($feature instanceof layout_base && $activeviewid !== null) {
+            return $feature->is_compatible_with_view($activeviewid);
+        }
+        return true;
+    }
+
+    /**
      * Notifies all active features to extend course content template data.
      *
      * @param stdClass $data Template data passed by reference.
      */
     public static function extend_content_data(stdClass &$data): void {
+        $activeviewid = self::get_current_course_view_id();
         foreach (self::get_all_features() as $feature) {
+            if (!self::is_feature_active_for_course_view($feature, $activeviewid)) {
+                continue;
+            }
             if (method_exists($feature, 'extend_content_data')) {
                 $feature->extend_content_data($data);
             }
@@ -928,15 +988,26 @@ class feature_manager {
     }
 
     /**
-     * Executes before_http_headers across all active features.
+     * Executes before_http_headers across the active course view and compatible features.
      */
     public static function execute_before_http_headers(): void {
+        global $COURSE;
+
         if ((function_exists('during_initial_install') && during_initial_install()) || !self::is_format_installed()) {
             return;
         }
 
         self::ensure_feature_services();
+
+        $activeviewid = null;
+        if (!empty($COURSE->id) && !empty($COURSE->format) && $COURSE->format === 'toolkit') {
+            $activeviewid = view_manager::execute_active_view_before_http_headers($COURSE);
+        }
+
         foreach (self::get_all_features() as $feature) {
+            if (!self::is_feature_active_for_course_view($feature, $activeviewid)) {
+                continue;
+            }
             if (method_exists($feature, 'before_http_headers')) {
                 $feature->before_http_headers();
             }

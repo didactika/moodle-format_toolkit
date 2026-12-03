@@ -30,7 +30,8 @@ require_once(__DIR__ . '/classes/features/feature_base.php');
 require_once(__DIR__ . '/classes/features/feature_manager.php');
 \format_toolkit\features\feature_manager::register_autoloader();
 
-use format_toolkit\constants;
+use format_toolkit\features\view_base;
+use format_toolkit\features\view_manager;
 
 /**
  * Main class for the toolkit course format.
@@ -41,9 +42,6 @@ use format_toolkit\constants;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class format_toolkit extends format_topics {
-    /** @var string Active view identifier. */
-    protected $activeview;
-
     /**
      * Whether this course format allows activity indentation.
      *
@@ -54,33 +52,21 @@ class format_toolkit extends format_topics {
     }
 
     /**
-     * Returns the active view mode for the current user and course.
+     * Returns the active view identifier for the current user and course.
      *
-     * @return string Active view constant.
+     * @return string Active view ID ('standard' or view component name).
      */
-    public function get_active_view() {
-        if (!isset($this->activeview)) {
-            $this->activeview = $this->get_initial_active_view();
-        }
-        return $this->activeview;
+    public function get_active_view(): string {
+        return view_manager::resolve_active_view($this);
     }
 
     /**
-     * Determines the initial active view based on user capabilities.
+     * Returns the active view subplugin instance, or null when standard view is active.
      *
-     * @return string View constant.
+     * @return view_base|null
      */
-    protected function get_initial_active_view() {
-        if (format_toolkit_is_allow_standard_view()) {
-            return constants::VIEW_STANDARD;
-        }
-        if (format_toolkit_is_allow_section_navigation_view()) {
-            return constants::VIEW_SECTION_NAVIGATION;
-        }
-        if (format_toolkit_is_allow_group_name_view()) {
-            return constants::VIEW_GROUP_VIEW;
-        }
-        return constants::VIEW_STANDARD;
+    public function get_active_view_instance(): ?view_base {
+        return view_manager::get_active_view_instance($this);
     }
 
     /**
@@ -105,24 +91,35 @@ class format_toolkit extends format_topics {
      * Definitions of the additional options that this course format uses for course.
      *
      * Toolkit format uses the following options:
-     * - coursedisplay
      * - hiddensections
+     * - defaultlayout
+     * - rolelayout_{roleid} (for each visible role configured by administrators)
      *
-     * @param bool $foreditform
+     * @param bool $foreditform True when returning form definitions for edit course settings.
      * @return array of options
      */
     public function course_format_options($foreditform = false) {
-        static $courseformatoptions = false;
-        if ($courseformatoptions === false) {
-            $courseconfig = get_config('moodlecourse');
-            $courseformatoptions = [
-                'hiddensections' => [
-                    'default' => 1,
-                    'type' => PARAM_INT,
-                ],
+        $visibleroleids = view_manager::get_visible_role_ids();
+        $courseformatoptions = [
+            'hiddensections' => [
+                'default' => 1,
+                'type' => PARAM_INT,
+            ],
+            'defaultlayout' => [
+                'default' => view_manager::VIEW_STANDARD,
+                'type' => PARAM_ALPHANUMEXT,
+            ],
+        ];
+
+        foreach ($visibleroleids as $roleid) {
+            $courseformatoptions["rolelayout_{$roleid}"] = [
+                'default' => '',
+                'type' => PARAM_ALPHANUMEXT,
             ];
         }
-        if ($foreditform && !isset($courseformatoptions['hiddensections']['label'])) {
+
+        if ($foreditform) {
+            $context = $this->resolve_format_context();
             $courseformatoptionsedit = [
                 'hiddensections' => [
                     'label' => new lang_string('hiddensections'),
@@ -137,9 +134,106 @@ class format_toolkit extends format_topics {
                     ],
                 ],
             ];
+
+            if (has_capability('format/toolkit:selectlayout', $context)) {
+                $selectableviews = view_manager::get_selectable_views($context);
+                $courseformatoptionsedit['defaultlayout'] = [
+                    'label' => new lang_string('courseoption:defaultlayout', 'format_toolkit'),
+                    'help' => 'courseoption:defaultlayout',
+                    'help_component' => 'format_toolkit',
+                    'element_type' => 'select',
+                    'element_attributes' => [$selectableviews],
+                ];
+
+                $roles = view_manager::get_assignable_course_roles();
+                $inheritlabel = get_string('view_inherit_default', 'format_toolkit');
+                $rolechoices = ['' => $inheritlabel] + $selectableviews;
+
+                foreach ($visibleroleids as $roleid) {
+                    if (!isset($roles[$roleid])) {
+                        unset($courseformatoptions["rolelayout_{$roleid}"]);
+                        continue;
+                    }
+                    $rolelabel = $roles[$roleid]->localname;
+                    $courseformatoptionsedit["rolelayout_{$roleid}"] = [
+                        'label' => get_string('courseoption:rolelayout', 'format_toolkit', $rolelabel),
+                        'help' => 'courseoption:rolelayout',
+                        'help_component' => 'format_toolkit',
+                        'element_type' => 'select',
+                        'element_attributes' => [$rolechoices],
+                    ];
+                }
+            } else {
+                unset($courseformatoptions['defaultlayout']);
+                foreach ($visibleroleids as $roleid) {
+                    unset($courseformatoptions["rolelayout_{$roleid}"]);
+                }
+            }
+
             $courseformatoptions = array_merge_recursive($courseformatoptions, $courseformatoptionsedit);
         }
+
         return $courseformatoptions;
+    }
+
+    /**
+     * Resolves the context used to evaluate layout selection permissions.
+     *
+     * @return context
+     */
+    private function resolve_format_context(): context {
+        global $PAGE;
+
+        if (!empty($this->courseid)) {
+            $coursecontext = context_course::instance($this->courseid, IGNORE_MISSING);
+            if ($coursecontext) {
+                return $coursecontext;
+            }
+        }
+        if (isset($PAGE) && !empty($PAGE->context)) {
+            return $PAGE->context;
+        }
+        return context_system::instance();
+    }
+
+    /**
+     * Updates course format options with server-side capability and view validation.
+     *
+     * @param stdClass|array $data Form or course update data.
+     * @param stdClass|null $oldcourse Previous course record if updating.
+     * @return bool True if any format option values changed.
+     */
+    public function update_course_format_options($data, $oldcourse = null) {
+        $data = (array)$data;
+        $context = $this->resolve_format_context();
+
+        if (!has_capability('format/toolkit:selectlayout', $context)) {
+            unset($data['defaultlayout']);
+            foreach (array_keys($data) as $key) {
+                if (strpos($key, 'rolelayout_') === 0) {
+                    unset($data[$key]);
+                }
+            }
+        } else {
+            if (array_key_exists('defaultlayout', $data)) {
+                $val = (string)$data['defaultlayout'];
+                if (!view_manager::can_user_select_view($val, $context)) {
+                    unset($data['defaultlayout']);
+                }
+            }
+            foreach ($data as $key => $val) {
+                if (strpos($key, 'rolelayout_') === 0) {
+                    $strval = (string)$val;
+                    if ($strval !== '' && !view_manager::can_user_select_view($strval, $context)) {
+                        unset($data[$key]);
+                    }
+                }
+            }
+        }
+
+        $changed = parent::update_course_format_options($data, $oldcourse);
+        view_manager::reset_cache();
+        return $changed;
     }
 }
 
@@ -165,45 +259,6 @@ function format_toolkit_inplace_editable($itemtype, $itemid, $newvalue) {
 }
 
 /**
- * Checks if the user can view group names in the course.
- *
- * @return bool True if allowed, false otherwise.
- */
-function format_toolkit_is_allow_group_name_view() {
-    global $PAGE, $COURSE;
-
-    $context = context_course::instance($COURSE->id);
-
-    return has_capability('format/toolkit:allow_group_name_view', $context) && !$PAGE->user_is_editing();
-}
-
-/**
- * Checks if the user can have standard view access in the course.
- *
- * @return bool True if allowed, false otherwise.
- */
-function format_toolkit_is_allow_standard_view() {
-    global $COURSE;
-
-    $context = context_course::instance($COURSE->id);
-
-    return has_capability('format/toolkit:allow_standard_view', $context);
-}
-
-/**
- * Checks if the user can access the section navigation view in the course.
- *
- * @return bool True if allowed, false otherwise.
- */
-function format_toolkit_is_allow_section_navigation_view() {
-    global $COURSE;
-
-    $context = context_course::instance($COURSE->id);
-
-    return has_capability('format/toolkit:allow_section_navigation_view', $context);
-}
-
-/**
  * Returns the active theme name for the current page or site fallback.
  *
  * @return string|false Active theme name or false if unset.
@@ -216,74 +271,6 @@ function format_toolkit_get_current_theme() {
     }
 
     return get_config('core', 'theme');
-}
-
-/**
- * Returns the section ID of the first visible (non-zero) section of the course.
- *
- * @param stdClass $course The course object.
- * @return int|null The ID of the first visible section, or null if none found.
- */
-function format_toolkit_get_first_visible_section_id(stdClass $course): ?int {
-    global $DB;
-
-    $sections = $DB->get_records('course_sections', ['course' => $course->id], 'section ASC');
-
-    foreach ($sections as $section) {
-        if (!$section->visible) {
-            continue;
-        }
-
-        return $section->id;
-    }
-
-    return null;
-}
-
-/**
- * Returns module name and icon link for module view/edit pages.
- *
- * @param stdClass $course The course object.
- * @return array|null Associative array with 'name' and 'iconhtml', or null.
- */
-function format_toolkit_get_module_info(stdClass $course): ?array {
-    global $PAGE, $OUTPUT;
-
-    $path = $PAGE->url->get_path();
-    if (!preg_match('#^/mod/[^/]+/view\.php$|^/course/modedit\.php$#', $path)) {
-        return null;
-    }
-
-    $cmid = optional_param('id', 0, PARAM_INT);
-    if (!$cmid) {
-        return null;
-    }
-
-    try {
-        $cm = get_fast_modinfo($course)->get_cm($cmid);
-        if (!$cm->uservisible) {
-            return null;
-        }
-
-        $iconurl = $cm->get_icon_url();
-        $iconhtml = \html_writer::empty_tag('img', [
-            'src' => $iconurl,
-            'alt' => get_string('modulename', $cm->modname),
-            'class' => 'activityicon',
-        ]);
-
-        $iconlink = \html_writer::link(
-            new \moodle_url('/mod/' . $cm->modname . '/view.php', ['id' => $cmid]),
-            $iconhtml
-        );
-
-        return [
-            'name' => $cm->get_formatted_name(),
-            'iconhtml' => $iconlink,
-        ];
-    } catch (Exception $e) {
-        return null;
-    }
 }
 
 /**

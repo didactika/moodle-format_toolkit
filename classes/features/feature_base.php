@@ -101,6 +101,41 @@ abstract class feature_base {
     }
 
     /**
+     * Registers require.js module path mappings for AMD modules bundled inside this feature.
+     *
+     * @param string[] $modules Relative AMD module names inside amd/build (without .min.js).
+     */
+    public function register_amd_modules(array $modules): void {
+        global $PAGE;
+        static $registered = [];
+
+        if (empty($modules) || empty($PAGE) || empty($PAGE->requires)) {
+            return;
+        }
+
+        $component = $this->get_component();
+        $amdurl = $this->get_url('amd/build')->out(false);
+        $paths = [];
+
+        foreach ($modules as $mod) {
+            $cleanmod = ltrim((string)$mod, '/');
+            if ($cleanmod === '') {
+                continue;
+            }
+            $fullname = "{$component}/{$cleanmod}";
+            if (!isset($registered[$fullname])) {
+                $paths[$fullname] = "{$amdurl}/{$cleanmod}.min";
+                $registered[$fullname] = true;
+            }
+        }
+
+        if (!empty($paths)) {
+            $pathsjson = json_encode($paths, JSON_UNESCAPED_SLASHES);
+            $PAGE->requires->js_amd_inline("require.config({paths: {$pathsjson}});");
+        }
+    }
+
+    /**
      * Checks whether this feature is enabled in site configuration.
      *
      * @return bool

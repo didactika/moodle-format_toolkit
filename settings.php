@@ -36,13 +36,6 @@ if ($hassiteconfig) {
             get_string('pluginname', 'format_toolkit')
         );
 
-        $roles = array_values(get_all_roles());
-        $optionsroles = [];
-
-        foreach ($roles as $role) {
-            $optionsroles[$role->shortname] = $role->shortname;
-        }
-
         $page = new admin_settingpage('format_toolkit_general', get_string('settingpage:general', 'format_toolkit'));
 
         $url = new moodle_url('/admin/course/resetindentation.php', ['format' => 'toolkit']);
@@ -72,6 +65,14 @@ if ($hassiteconfig) {
         'moodle/site:config'
     );
     $ADMIN->add('format_toolkit_category', $subpluginspage);
+
+    $roleviewspage = new admin_externalpage(
+        'format_toolkit_role_views',
+        get_string('role_views_settings', 'format_toolkit'),
+        new moodle_url('/course/format/toolkit/settings/role_views_settings.php'),
+        'moodle/site:config'
+    );
+    $ADMIN->add('format_toolkit_category', $roleviewspage);
 
     require_once(__DIR__ . '/classes/features/feature_base.php');
     require_once(__DIR__ . '/classes/features/feature_manager.php');

@@ -169,11 +169,19 @@ foreach ($features as $feature) {
     $isactive = $feature->enabled && !$isblocked;
     $rowclass = ($isactive && $vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_UPTODATE) ? '' : 'dimmed_text';
 
-    $typekey = "subplugintype_{$feature->type}";
-    $typedisplay = get_string_manager()->string_exists($typekey, 'format_toolkit')
-        ? get_string($typekey, 'format_toolkit')
-        : ucfirst($feature->type);
-    $typetd = html_writer::span($typedisplay, 'badge badge-primary px-2 py-1 text-white');
+    if ($feature->type === 'layout' && !empty($feature->iscourseview)) {
+        $typedisplay = get_string('subplugintype_layout_view', 'format_toolkit');
+        $typetd = html_writer::span($typedisplay, 'badge badge-info px-2 py-1 text-white');
+    } else if ($feature->type === 'layout') {
+        $typedisplay = get_string('subplugintype_layout_extension', 'format_toolkit');
+        $typetd = html_writer::span($typedisplay, 'badge badge-primary px-2 py-1 text-white');
+    } else {
+        $typekey = "subplugintype_{$feature->type}";
+        $typedisplay = get_string_manager()->string_exists($typekey, 'format_toolkit')
+            ? get_string($typekey, 'format_toolkit')
+            : ucfirst($feature->type);
+        $typetd = html_writer::span($typedisplay, 'badge badge-primary px-2 py-1 text-white');
+    }
 
     $nametd = html_writer::tag('strong', html_writer::span($feature->displayname));
 

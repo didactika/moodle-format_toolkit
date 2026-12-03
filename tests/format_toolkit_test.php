@@ -275,4 +275,82 @@ final class format_toolkit_test extends \advanced_testcase {
         $this->assertStringContainsString('course/section.php', $format->get_view_url(0, ['sr' => 0]));
         $this->assertStringContainsString('course/section.php', $format->get_view_url(1, ['sr' => 0]));
     }
+
+    /**
+     * Test that the default active view resolves to standard when no subplugin views are configured.
+     *
+     * @return void
+     */
+    public function test_default_active_view_is_standard(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        \format_toolkit\features\view_manager::reset_cache();
+
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course(['format' => 'toolkit']);
+        $student = $generator->create_user();
+        $studentrole = $DB->get_record('role', ['shortname' => 'student']);
+        $generator->enrol_user($student->id, $course->id, $studentrole->id);
+
+        $this->setUser($student);
+        $format = course_get_format($course);
+        $this->assertEquals(
+            \format_toolkit\features\view_manager::VIEW_STANDARD,
+            $format->get_active_view()
+        );
+        $this->assertNull($format->get_active_view_instance());
+    }
+
+    /**
+     * Test persisting and resetting role priority and visibility configuration.
+     *
+     * @return void
+     */
+    public function test_role_views_settings_persistence(): void {
+        $this->resetAfterTest();
+        \format_toolkit\features\view_manager::reset_cache();
+
+        $defaultorder = \format_toolkit\features\view_manager::get_role_priority_order();
+        $this->assertNotEmpty($defaultorder);
+
+        $reversed = array_reverse($defaultorder);
+        $subset = array_slice($reversed, 0, min(2, count($reversed)));
+        \format_toolkit\features\view_manager::save_role_settings($reversed, $subset);
+
+        $this->assertEquals($reversed, \format_toolkit\features\view_manager::get_role_priority_order());
+        $this->assertEquals($subset, \format_toolkit\features\view_manager::get_visible_role_ids());
+
+        \format_toolkit\features\view_manager::reset_role_settings();
+        $this->assertEquals($defaultorder, \format_toolkit\features\view_manager::get_role_priority_order());
+        $this->assertEquals($defaultorder, \format_toolkit\features\view_manager::get_visible_role_ids());
+    }
+
+    /**
+     * Test that layout selection course options are gated by the format/toolkit:selectlayout capability.
+     *
+     * @return void
+     */
+    public function test_course_format_options_selectlayout_permission(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        \format_toolkit\features\view_manager::reset_cache();
+
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course(['format' => 'toolkit']);
+        $student = $generator->create_user();
+        $studentrole = $DB->get_record('role', ['shortname' => 'student']);
+        $generator->enrol_user($student->id, $course->id, $studentrole->id);
+
+        $this->setUser($student);
+        $format = course_get_format($course);
+        $studentoptions = $format->course_format_options(true);
+        $this->assertArrayNotHasKey('defaultlayout', $studentoptions);
+
+        $this->setAdminUser();
+        $adminoptions = $format->course_format_options(true);
+        $this->assertArrayHasKey('defaultlayout', $adminoptions);
+        $this->assertArrayHasKey('standard', $adminoptions['defaultlayout']['element_attributes'][0]);
+    }
 }

@@ -25,17 +25,15 @@
 namespace format_toolkit\output\courseformat;
 
 use core_courseformat\output\local\content as content_base;
-use format_toolkit\constants;
+use format_toolkit\features\feature_manager;
+use format_toolkit\features\view_manager;
 use format_toolkit\output\courseformat\format_toolkit_named_templatable;
-use format_toolkit\output\interfaces\format_toolkit_export_templatable;
 use renderer_base;
 use stdClass;
 
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/format_toolkit_named_templatable.php');
-require_once(__DIR__ . '/../interfaces/format_toolkit_export_templatable.php');
-require_once(__DIR__ . '/../../../constants.php');
 
 /**
  * Base class to render a course content.
@@ -44,7 +42,7 @@ require_once(__DIR__ . '/../../../constants.php');
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class content extends content_base implements format_toolkit_export_templatable {
+class content extends content_base {
     use format_toolkit_named_templatable;
 
     /**
@@ -84,20 +82,12 @@ class content extends content_base implements format_toolkit_export_templatable 
 
         $format = course_get_format($COURSE);
 
-        // Add section navigation to singles section view.
-        if ($format->get_active_view() == constants::VIEW_SECTION_NAVIGATION) {
-            if ($this->format->get_sectionid()) {
-                $singlesectionnum = $this->format->get_sectionnum();
-
-                $sectionnavigation = new $this->sectionnavigationclass($format, $singlesectionnum);
-                $data->sectionnavigation = $sectionnavigation->export_for_template($output);
-
-                $sectionselector = new $this->sectionselectorclass($format, $sectionnavigation);
-                $data->sectionselector = $sectionselector->export_for_template($output);
-            }
+        $activeview = view_manager::get_active_view_instance($format);
+        if ($activeview !== null) {
+            $activeview->export_content_data($data, $output, $format);
         }
 
-        \format_toolkit\features\feature_manager::extend_content_data($data);
+        feature_manager::extend_content_data($data);
 
         return $data;
     }

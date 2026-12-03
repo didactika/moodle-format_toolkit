@@ -17,12 +17,13 @@
 namespace format_toolkit\features;
 
 use Mustache_Engine;
-use Mustache_Loader_FilesystemLoader;
 use stdClass;
 
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/feature_manager.php');
+require_once(__DIR__ . '/lang_manager.php');
+require_once(__DIR__ . '/subplugin_mustache_loader.php');
 
 /**
  * Template manager for format features.
@@ -39,6 +40,17 @@ require_once(__DIR__ . '/feature_manager.php');
 class template_manager {
     /** @var Mustache_Engine[] Cached mustache engines per component */
     private static array $engines = [];
+
+    /** @var array<string, bool> Tracks templates already pushed into client-side JS cache */
+    private static array $registeredtemplates = [];
+
+    /**
+     * Clears cached Mustache engines and client-side registration tracking.
+     */
+    public static function reset_cache(): void {
+        self::$engines = [];
+        self::$registeredtemplates = [];
+    }
 
     /**
      * Renders a template belonging to a feature.
@@ -71,7 +83,29 @@ class template_manager {
 
             if (class_exists('\\core\\output\\mustache_string_helper')) {
                 $stringhelper = new \core\output\mustache_string_helper();
-                $helpers['str'] = [$stringhelper, 'str'];
+                $helpers['str'] = function ($text, $lambdahelper) use ($stringhelper) {
+                    $parts = explode(',', (string)$text, 3);
+                    $key = trim($parts[0] ?? '');
+                    $comp = isset($parts[1]) ? trim($parts[1]) : '';
+                    if (
+                        $key !== ''
+                        && $comp !== ''
+                        && feature_manager::get_component_directory($comp) !== null
+                        && lang_manager::string_exists($comp, $key)
+                    ) {
+                        $next = isset($parts[2]) ? trim($parts[2]) : '';
+                        $a = null;
+                        if ($next !== '') {
+                            if (strpos($next, '{') === 0 && strpos($next, '{{') !== 0) {
+                                $a = json_decode($lambdahelper->render($next));
+                            } else {
+                                $a = $lambdahelper->render($next);
+                            }
+                        }
+                        return lang_manager::get_string($comp, $key, $a);
+                    }
+                    return $stringhelper->str($text, $lambdahelper);
+                };
             }
             if (class_exists('\\core\\output\\mustache_clean_string_helper')) {
                 $cleanstringhelper = new \core\output\mustache_clean_string_helper();
@@ -106,9 +140,10 @@ class template_manager {
                 $cachedir = make_localcache_directory("mustache_features/{$canonical}");
             }
 
+            $loader = new subplugin_mustache_loader($canonical, $templatedir);
             $options = [
-                'loader' => new Mustache_Loader_FilesystemLoader($templatedir),
-                'partials_loader' => new Mustache_Loader_FilesystemLoader($templatedir),
+                'loader' => $loader,
+                'partials_loader' => $loader,
                 'escape' => function_exists('s') ? 's' : 'htmlspecialchars',
             ];
 
@@ -122,6 +157,73 @@ class template_manager {
             self::$engines[$canonical] = new Mustache_Engine($options);
         }
 
-        return self::$engines[$canonical]->render($templatename, $context);
+        $engine = self::$engines[$canonical];
+        $prevuniqid = $engine->hasHelper('uniqid') ? $engine->getHelper('uniqid') : null;
+        if (class_exists('\\core\\output\\mustache_uniqid_helper')) {
+            $engine->addHelper('uniqid', new \core\output\mustache_uniqid_helper());
+        }
+
+        $rendered = $engine->render($templatename, $context);
+
+        if ($prevuniqid !== null) {
+            $engine->addHelper('uniqid', $prevuniqid);
+        }
+
+        return $rendered;
+    }
+
+    /**
+     * Preloads subplugin Mustache templates into Moodle's client-side core/templates cache.
+     *
+     * Because Moodle's core_component does not register subplugins under course formats,
+     * AJAX external_get_fragment/output_load_template calls cannot locate them directly.
+     *
+     * @param string $component Subplugin frankenstyle component (e.g. 'layout_sectionnavigation').
+     * @param string[] $templatenames Template paths relative to templates/ (without .mustache).
+     */
+    public static function register_js_templates(string $component, array $templatenames): void {
+        global $PAGE;
+
+        if (empty($templatenames) || empty($PAGE) || empty($PAGE->requires)) {
+            return;
+        }
+
+        $canonical = feature_manager::normalize_component($component);
+        $dir = feature_manager::get_component_directory($canonical);
+        if (!$dir) {
+            return;
+        }
+
+        $topush = [];
+        foreach ($templatenames as $name) {
+            $clean = ltrim((string)$name, '/');
+            if ($clean === '') {
+                continue;
+            }
+            $fullname = "{$canonical}/{$clean}";
+            if (!empty(self::$registeredtemplates[$fullname])) {
+                continue;
+            }
+            $file = "{$dir}/templates/{$clean}.mustache";
+            if (file_exists($file)) {
+                $topush[$fullname] = (string)file_get_contents($file);
+                self::$registeredtemplates[$fullname] = true;
+            }
+        }
+
+        if (empty($topush)) {
+            return;
+        }
+
+        $entriesjs = json_encode($topush, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $PAGE->requires->js_amd_inline(
+            "require(['core/local/templates/loader', 'core/config'], function(Loader, Config) {"
+            . "var t = {$entriesjs};"
+            . "Object.keys(t).forEach(function(k) {"
+            . "var key = Loader.getSearchKey(Config.theme, k);"
+            . "Loader.setTemplateInCache(key, t[k]);"
+            . "});"
+            . "});"
+        );
     }
 }

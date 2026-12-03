@@ -34,6 +34,41 @@ require_once(__DIR__ . '/feature_base.php');
  */
 abstract class layout_base extends feature_base {
     /**
+     * Whether this layout subplugin acts as an exclusive course view.
+     *
+     * Exclusive course views (view_base) are selectable per course/role and only one can
+     * be active at a time. Compatible layout extensions return false.
+     *
+     * @return bool
+     */
+    public function is_course_view(): bool {
+        return false;
+    }
+
+    /**
+     * Returns the list of view IDs this layout extension supports, or null for all views.
+     *
+     * @return string[]|null Array of view component names or 'standard', or null if universally compatible.
+     */
+    public function get_supported_views(): ?array {
+        return null;
+    }
+
+    /**
+     * Checks whether this layout extension is compatible with the given active view.
+     *
+     * @param string $viewid Active view identifier (e.g. 'standard' or 'layout_sectionnavigation').
+     * @return bool
+     */
+    public function is_compatible_with_view(string $viewid): bool {
+        $supported = $this->get_supported_views();
+        if ($supported === null) {
+            return true;
+        }
+        return in_array($viewid, $supported, true);
+    }
+
+    /**
      * Executes layout adjustments or scripts before HTTP headers are sent.
      */
     public function before_http_headers(): void {

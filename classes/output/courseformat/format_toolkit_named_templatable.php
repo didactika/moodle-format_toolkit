@@ -16,11 +16,11 @@
 
 namespace format_toolkit\output\courseformat;
 
+use format_toolkit\features\view_manager;
 use renderer_base;
-use stdClass;
 
 /**
- * Base templatable class for courseformat templateables which are typically overridden by course formats.
+ * Base templatable trait for courseformat templateables supporting active view overrides.
  *
  * @package   format_toolkit
  * @copyright 2022 Andrew Lyons <andrew@nicols.co.uk>
@@ -33,7 +33,10 @@ trait format_toolkit_named_templatable {
     /**
      * Get the name of the template to use for this templatable.
      *
-     * @param renderer_base $renderer The renderer requesting the template name
+     * Delegates to the active course view subplugin when it provides an override for
+     * the requested template path; otherwise falls back to format_toolkit/standard/.
+     *
+     * @param renderer_base $renderer The renderer requesting the template name.
      * @return string
      */
     public function get_template_name(renderer_base $renderer): string {
@@ -43,59 +46,14 @@ trait format_toolkit_named_templatable {
         $matches = null;
 
         if (preg_match($specialrenderers, $fullpath, $matches)) {
-            $templatebase = 'format_toolkit/' . strtolower($this->format->get_active_view()) . '/';
-
-            return "{$templatebase}{$matches['template']}";
+            $relative = $matches['template'];
+            $activeview = view_manager::get_active_view_instance($this->format);
+            if ($activeview !== null && $activeview->has_template($relative)) {
+                return "{$activeview->get_component()}/{$relative}";
+            }
+            return "format_toolkit/standard/{$relative}";
         }
 
         throw new \coding_exception('Unable to determine template name for class ' . get_class($this));
-    }
-
-    /**
-     * Exports data for the standard view template.
-     *
-     * @param renderer_base $output The renderer instance.
-     * @return stdClass The exported data.
-     */
-    public function export_for_standard_view_template(renderer_base $output): stdClass {
-        return parent::export_for_template($output);
-    }
-
-    /**
-     * Exports data for the group name view template.
-     *
-     * @param renderer_base $output The renderer instance.
-     * @return stdClass The exported data.
-     */
-    public function export_for_group_name_view_template(renderer_base $output): stdClass {
-        return parent::export_for_template($output);
-    }
-
-    /**
-     * Exports data for the section navigation view template.
-     *
-     * @param renderer_base $output The renderer instance.
-     * @return stdClass The exported data.
-     */
-    public function export_for_section_navigation_view_template(renderer_base $output): stdClass {
-        return parent::export_for_template($output);
-    }
-
-    /**
-     * Export this data so it can be used as the context for a mustache template.
-     *
-     * @param renderer_base $output typically, the renderer that's calling this function
-     * @return stdClass data context for a mustache template
-     */
-    public function export_for_template(renderer_base $output): stdClass {
-        $activeview = strtolower($this->format->get_active_view());
-
-        $methodname = "export_for_{$activeview}_view_template";
-
-        if (method_exists($this, $methodname)) {
-            return $this->$methodname($output);
-        }
-
-        return new stdClass();
     }
 }
