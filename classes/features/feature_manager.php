@@ -27,6 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 require_once(__DIR__ . '/feature_base.php');
 require_once(__DIR__ . '/tool_base.php');
 require_once(__DIR__ . '/layout_base.php');
+require_once(__DIR__ . '/lang_manager.php');
 
 /**
  * Universal manager for format features (subplugins) grouped by types (tool, layout).
@@ -71,6 +72,7 @@ class feature_manager {
     public static function reset_cache(): void {
         self::$instances = null;
         self::$versioncache = null;
+        lang_manager::reset_cache();
     }
 
     /**
@@ -816,22 +818,22 @@ class feature_manager {
         $info->runnable = ($vinfo->versionstatus === self::VERSION_STATUS_UPTODATE);
 
         $strman = get_string_manager();
-        if ($strman->string_exists('pluginname', $info->component)) {
+        if (lang_manager::string_exists($info->component, 'pluginname')) {
+            $info->displayname = lang_manager::get_string($info->component, 'pluginname');
+        } else if ($strman->string_exists('pluginname', $info->component)) {
             $info->displayname = get_string('pluginname', $info->component);
-        } else if ($strman->string_exists("subplugin:{$info->component}", 'format_toolkit')) {
-            $info->displayname = get_string("subplugin:{$info->component}", 'format_toolkit');
-        } else if ($strman->string_exists("feature:{$sub->name}", 'format_toolkit')) {
-            $info->displayname = get_string("feature:{$sub->name}", 'format_toolkit');
         } else {
             $info->displayname = ucfirst($sub->name);
         }
 
-        if ($strman->string_exists('plugindescription', $info->component)) {
+        if (lang_manager::string_exists($info->component, 'plugindescription')) {
+            $info->description = lang_manager::get_string($info->component, 'plugindescription');
+        } else if (lang_manager::string_exists($info->component, 'description')) {
+            $info->description = lang_manager::get_string($info->component, 'description');
+        } else if ($strman->string_exists('plugindescription', $info->component)) {
             $info->description = get_string('plugindescription', $info->component);
         } else if ($strman->string_exists('description', $info->component)) {
             $info->description = get_string('description', $info->component);
-        } else if ($strman->string_exists("feature:{$sub->name}_desc", 'format_toolkit')) {
-            $info->description = get_string("feature:{$sub->name}_desc", 'format_toolkit');
         } else {
             $info->description = '';
         }

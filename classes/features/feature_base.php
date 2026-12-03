@@ -22,6 +22,7 @@ use stdClass;
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/feature_manager.php');
+require_once(__DIR__ . '/lang_manager.php');
 
 /**
  * Universal base class for format features (subplugins).
@@ -146,4 +147,27 @@ abstract class feature_base {
      * Hook called before HTTP headers are sent.
      */
     public function before_http_headers(): void {}
+
+    /**
+     * Resolves a localized string for this feature component.
+     *
+     * @param string $identifier String identifier key.
+     * @param mixed $a Optional placeholder replacement.
+     * @param string|null $lang Optional language code.
+     * @return string
+     */
+    public function get_string(string $identifier, mixed $a = null, ?string $lang = null): string {
+        return lang_manager::get_string($this->get_component(), $identifier, $a, $lang);
+    }
+
+    /**
+     * Resolves multiple localized strings for this feature component.
+     *
+     * @param string[] $identifiers List of string identifier keys.
+     * @param string|null $lang Optional language code.
+     * @return array<string, string>
+     */
+    public function get_strings(array $identifiers, ?string $lang = null): array {
+        return lang_manager::get_strings($this->get_component(), $identifiers, $lang);
+    }
 }

@@ -22,6 +22,8 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+defined('MOODLE_INTERNAL') || die();
+
 $string['addsections'] = 'Adicionar seção';
 $string['currentsection'] = 'Esta seção';
 $string['editsection'] = 'Editar seção';
@@ -68,6 +70,8 @@ $string['subplugins_overview_desc'] = 'Gerencie o status de ativação de cada s
 $string['subplugin_type'] = 'Tipo';
 $string['subplugintype_tool'] = 'Ferramentas';
 $string['subplugintype_layout'] = 'Layout';
+$string['subplugintype_tool_plural'] = 'Ferramentas';
+$string['subplugintype_layout_plural'] = 'Layouts';
 $string['subplugin_name'] = 'Subplugin';
 $string['subplugin_component'] = 'Componente';
 $string['subplugin_version'] = 'Versão';
@@ -100,9 +104,3 @@ $string['subplugins_apply_upgrades'] = 'Atualizar banco de dados de subplugins a
 $string['subplugins_upgrades_applied'] = 'Subplugins atualizados com sucesso ({$a} processado(s)).';
 $string['feature_pending_upgrade'] = 'O recurso "{$a}" possui uma instalação ou atualização pendente e precisa ser atualizado antes do uso.';
 $string['feature_version_blocked'] = 'O recurso "{$a->name}" está bloqueado devido a um problema de versão: {$a->error}';
-
-if (!class_exists('\format_toolkit\features\lang_manager')) {
-    require_once(__DIR__ . '/../../classes/features/lang_manager.php');
-}
-
-\format_toolkit\features\lang_manager::load_feature_strings(basename(__DIR__), $string);
