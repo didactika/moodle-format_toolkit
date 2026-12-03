@@ -1,0 +1,13 @@
+filter:
+  notPaths:
+    - templates/group_name/course/completion_automatic.mustache
+    - templates/group_name/content/section.mustache
+    - templates/group_name/content/section/cmitem.mustache
+    - templates/section_navigation/content/section.mustache
+    - templates/section_navigation/content/section/cmitem.mustache
+    - templates/section_navigation/courseindex/section.mustache
+    - templates/section_navigation/courseindex/cm.mustache
+    - templates/standard/content/section.mustache
+    - templates/standard/content/section/cmitem.mustache
+    - templates/standard/courseindex/section.mustache
+    - templates/standard/courseindex/cm.mustache
