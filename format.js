@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 // Javascript functions for Topics course format.
 
 M.course = M.course || {};

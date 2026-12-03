@@ -209,10 +209,6 @@ export default class Component extends BaseComponent {
      * @param {Object} details.element the course state data.
      */
     _refreshPageItem({element, state}) {
-        // if (!element?.pageItem?.isStatic || element.pageItem.type != 'cm') {
-        //     return;
-        // }
-
         if (!element?.pageItem || !element.pageItem.sectionId || !element.pageItem.id) {
             return;
         }

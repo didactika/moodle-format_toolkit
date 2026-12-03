@@ -22,9 +22,9 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import { BaseComponent } from "core/reactive";
+import {BaseComponent} from "core/reactive";
 import Templates from "core/templates";
-import { getCurrentCourseEditor } from "core_courseformat/courseeditor";
+import {getCurrentCourseEditor} from "core_courseformat/courseeditor";
 import Pending from "core/pending";
 
 export default class Component extends BaseComponent {
@@ -92,7 +92,7 @@ export default class Component extends BaseComponent {
     const data = exporter.course(state);
     try {
       // To render an HTML into our component we just use the regular Templates module.
-      const { html, js } = await Templates.renderForPromise(
+      const {html, js} = await Templates.renderForPromise(
         "format_toolkit/section_navigation/courseindex/courseindex",
         data
       );
@@ -100,7 +100,7 @@ export default class Component extends BaseComponent {
       this.pendingContent.resolve();
 
       // Save the rendered template into the session cache.
-      this.reactive.setStorageValue(`courseIndex`, { html, js });
+      this.reactive.setStorageValue(`courseIndex`, {html, js});
     } catch (error) {
       this.pendingContent.resolve(error);
       throw error;

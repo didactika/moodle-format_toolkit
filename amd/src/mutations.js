@@ -156,7 +156,7 @@ class ToolkitMutations extends DefaultMutations {
             }
         }
 
-        return super.cmMove(stateManager, cmids, targetSectionId, targetCmId);
+        await super.cmMove(stateManager, cmids, targetSectionId, targetCmId);
     }
 }
 
