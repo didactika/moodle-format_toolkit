@@ -23,17 +23,19 @@
  */
 
 namespace format_toolkit\output\courseformat;
-require_once(__DIR__ . "/format_toolkit_named_templatable.php");
-require_once(__DIR__ . "/../interfaces/format_toolkit_export_templatable.php");
 
+use core_courseformat\output\local\content as content_base;
+use format_toolkit\constants;
 use format_toolkit\output\courseformat\format_toolkit_named_templatable;
 use format_toolkit\output\interfaces\format_toolkit_export_templatable;
-use stdClass;
-use core_courseformat\output\local\content as content_base;
 use renderer_base;
-require_once($CFG->dirroot.'/course/format/toolkit/constants.php');
+use stdClass;
 
-use format_toolkit\CONSTANTS;
+defined('MOODLE_INTERNAL') || die();
+
+require_once(__DIR__ . '/format_toolkit_named_templatable.php');
+require_once(__DIR__ . '/../interfaces/format_toolkit_export_templatable.php');
+require_once(__DIR__ . '/../../../constants.php');
 
 /**
  * Base class to render a course content.
@@ -42,8 +44,7 @@ use format_toolkit\CONSTANTS;
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class content extends content_base implements format_toolkit_export_templatable
-{
+class content extends content_base implements format_toolkit_export_templatable {
     use format_toolkit_named_templatable;
 
     /**
@@ -57,11 +58,10 @@ class content extends content_base implements format_toolkit_export_templatable
      * @param renderer_base $output typically, the renderer that's calling this function
      * @return stdClass data context for a mustache template
      */
-    public function export_for_template(renderer_base $output)
-    {
+    public function export_for_template(renderer_base $output) {
         global $PAGE, $COURSE;
 
-        $allowed_section_ids = [];
+        $allowedsectionids = [];
 
         if ($PAGE->user_is_editing()) {
             $modinfo = get_fast_modinfo($COURSE);
@@ -73,19 +73,19 @@ class content extends content_base implements format_toolkit_export_templatable
 
             foreach ($modinfo->get_section_info_all() as $section) {
                 if (\format_toolkit_has_custom_permission($section) || is_siteadmin()) {
-                    $allowed_section_ids[] = (int)$section->id;
+                    $allowedsectionids[] = (int)$section->id;
                 }
             }
         }
-        $PAGE->requires->js_call_amd('format_toolkit/mutations', 'init', [$allowed_section_ids]);
+        $PAGE->requires->js_call_amd('format_toolkit/mutations', 'init', [$allowedsectionids]);
 
         $PAGE->requires->js_call_amd('format_toolkit/section', 'init');
         $data = parent::export_for_template($output);
 
         $format = course_get_format($COURSE);
 
-        // Add section navigation to singles section view
-        if($format->get_active_view() == CONSTANTS::VIEW_SECTION_NAVIGATION){
+        // Add section navigation to singles section view.
+        if ($format->get_active_view() == constants::VIEW_SECTION_NAVIGATION) {
             if ($this->format->get_sectionid()) {
                 $singlesectionnum = $this->format->get_sectionnum();
 
@@ -101,5 +101,4 @@ class content extends content_base implements format_toolkit_export_templatable
 
         return $data;
     }
-
 }

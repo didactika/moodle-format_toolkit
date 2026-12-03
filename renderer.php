@@ -25,7 +25,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once(__DIR__ . "/constants.php");
+require_once(__DIR__ . '/constants.php');
 require_once($CFG->dirroot . '/mod/url/locallib.php');
 
 global $PAGE, $COURSE, $USER, $DB;
@@ -35,8 +35,8 @@ $courseformat = course_get_format($COURSE);
 $modinfo = format_toolkit_get_module_info($COURSE);
 
 $activeview = $courseformat->get_active_view();
-if ($activeview === \format_toolkit\CONSTANTS::VIEW_SECTION_NAVIGATION) {
-    $PAGE->requires->js_init_code("document.addEventListener('DOMContentLoaded', function() {
+if ($activeview === \format_toolkit\constants::VIEW_SECTION_NAVIGATION) {
+    $PAGE->requires->js_init_code("document.addEventListener('DOMContentLoaded', function () {
             var nav = document.querySelector('.secondary-navigation');
             if (nav) {
                 nav.remove();
@@ -49,10 +49,10 @@ if (
     && !has_capability('moodle/course:manageactivities', $PAGE->context)
 ) {
     if (!empty($PAGE->cm->instance) && $PAGE->cm->modname === 'url') {
-        $urlRecord = $DB->get_record('url', ['id' => $PAGE->cm->instance], '*', IGNORE_MISSING);
+        $urlrecord = $DB->get_record('url', ['id' => $PAGE->cm->instance], '*', IGNORE_MISSING);
 
-        if ($urlRecord) {
-            $fullurl = str_replace('&amp;', '&', url_get_full_url($urlRecord, $PAGE->cm, $COURSE));
+        if ($urlrecord) {
+            $fullurl = str_replace('&amp;', '&', url_get_full_url($urlrecord, $PAGE->cm, $COURSE));
             redirect($fullurl);
         }
     }

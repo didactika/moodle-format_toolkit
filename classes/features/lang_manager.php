@@ -30,7 +30,7 @@ require_once(__DIR__ . '/feature_manager.php');
  */
 class lang_manager {
 
-    /** @var array<string, array<string, string>> Static cache of loaded strings keyed by "component:lang". */
+    /** @var array Static cache of loaded strings keyed by "component:lang". */
     private static array $cache = [];
 
     /**
@@ -45,7 +45,7 @@ class lang_manager {
      *
      * @param string $component Canonical or legacy subplugin component name (e.g. 'tool_example').
      * @param string|null $lang Optional language code; defaults to current language.
-     * @return array<string, string> Resolved associative array of language strings.
+     * @return string[] Resolved associative array of language strings.
      */
     public static function load_component_strings(string $component, ?string $lang = null): array {
         if ($lang === null || $lang === '') {
@@ -65,7 +65,7 @@ class lang_manager {
             return [];
         }
 
-        $loadfile = static function(string $file): array {
+        $loadfile = static function (string $file): array {
             $string = [];
             include($file);
             return is_array($string) ? $string : [];
@@ -152,7 +152,7 @@ class lang_manager {
      * @param string $component Subplugin component name.
      * @param string[] $identifiers List of string identifier keys.
      * @param string|null $lang Optional language code.
-     * @return array<string, string> Map of identifier => resolved string.
+     * @return string[] Map of identifier => resolved string.
      */
     public static function get_strings(string $component, array $identifiers, ?string $lang = null): array {
         $result = [];

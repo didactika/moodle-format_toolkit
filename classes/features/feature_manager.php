@@ -108,7 +108,7 @@ class feature_manager {
         }
 
         $subplugintypes = [
-            'tool'   => 'course/format/toolkit/tool',
+            'tool' => 'course/format/toolkit/tool',
             'layout' => 'course/format/toolkit/layout',
         ];
         return $subplugintypes;
@@ -569,11 +569,11 @@ class feature_manager {
 
         $canonical = self::normalize_component($component);
         $result = [
-            'component'  => $canonical,
-            'action'     => 'none',
+            'component' => $canonical,
+            'action' => 'none',
             'oldversion' => null,
             'newversion' => null,
-            'error'      => '',
+            'error' => '',
         ];
 
         if (!self::is_format_installed()) {
@@ -691,7 +691,7 @@ class feature_manager {
 
         return [
             'updated' => $updated,
-            'errors'  => $errors,
+            'errors' => $errors,
             'results' => $results,
         ];
     }
@@ -1020,8 +1020,8 @@ class feature_manager {
         echo $OUTPUT->heading($title);
 
         $stringmap = [
-            'not_installed'   => ['feature_not_installed', \core\output\notification::NOTIFY_WARNING],
-            'disabled'        => ['feature_disabled', \core\output\notification::NOTIFY_INFO],
+            'not_installed' => ['feature_not_installed', \core\output\notification::NOTIFY_WARNING],
+            'disabled' => ['feature_disabled', \core\output\notification::NOTIFY_INFO],
             'pending_upgrade' => ['feature_pending_upgrade', \core\output\notification::NOTIFY_WARNING],
             'version_blocked' => ['feature_version_blocked', \core\output\notification::NOTIFY_ERROR],
         ];
@@ -1041,7 +1041,8 @@ class feature_manager {
         }
 
         $backurl = new \moodle_url('/admin/settings.php?section=formatsettingtoolkit');
-        if (function_exists('get_local_referer') && ($ref = get_local_referer(false))) {
+        $ref = function_exists('get_local_referer') ? get_local_referer(false) : '';
+        if ($ref) {
             $backurl = new \moodle_url($ref);
         }
         $buttons .= \html_writer::link(

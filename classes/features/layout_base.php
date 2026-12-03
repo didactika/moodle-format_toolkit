@@ -37,12 +37,14 @@ abstract class layout_base extends feature_base {
     /**
      * Executes layout adjustments or scripts before HTTP headers are sent.
      */
-    public function before_http_headers(): void {}
+    public function before_http_headers(): void {
+    }
 
     /**
      * Alters or extends data exported for the course content template.
      *
      * @param stdClass $data Template data passed by reference.
      */
-    public function extend_content_data(stdClass &$data): void {}
+    public function extend_content_data(stdClass &$data): void {
+    }
 }

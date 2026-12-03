@@ -16,15 +16,19 @@
 
 namespace format_toolkit\output\courseformat\state;
 
-require_once($CFG->libdir . '/completionlib.php');
 use stdClass;
 use completion_info;
-use \core_courseformat\output\local\state\section as section_base;
+use core_courseformat\output\local\state\section as section_base;
+
+defined('MOODLE_INTERNAL') || die();
+
+global $CFG;
+require_once($CFG->libdir . '/completionlib.php');
 
 /**
  * Contains the ajax update section structure.
  *
- * @package   core_course
+ * @package   format_toolkit
  * @copyright 2021 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -48,18 +52,17 @@ class section extends section_base {
      * Only considers modules visible to the user,
      * ignoring 'label' and those without completion conditions.
      *
-     * @param int|null $userid If null, uses the global $USER
      * @return int
-     * @throws\coding_exception
+     * @throws \coding_exception
      */
     protected function count_pending_activities(): int {
         global $USER;
-        $userid     = $USER->id;
-        $course     = $this->format->get_course();
-        $modinfo    = $this->format->get_modinfo();
-        $sectionno  = $this->section->section;
+        $userid = $USER->id;
+        $course = $this->format->get_course();
+        $modinfo = $this->format->get_modinfo();
+        $sectionno = $this->section->section;
         $completion = new completion_info($course);
-        $pending    = 0;
+        $pending = 0;
 
         $seen = [];
 

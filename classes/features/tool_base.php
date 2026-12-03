@@ -44,7 +44,8 @@ abstract class tool_base extends feature_base {
      * @param stdClass $data Template data passed by reference.
      * @param cm_info $cm Current course module object.
      */
-    public function extend_cm_data(stdClass &$data, cm_info $cm): void {}
+    public function extend_cm_data(stdClass &$data, cm_info $cm): void {
+    }
 
     /**
      * Evaluates custom editing or access permissions for a section.
@@ -64,12 +65,14 @@ abstract class tool_base extends feature_base {
      * @param section_info $section The course section object.
      * @param format_base $format The course format instance.
      */
-    public function extend_section_control_menu(action_menu $menu, section_info $section, format_base $format): void {}
+    public function extend_section_control_menu(action_menu $menu, section_info $section, format_base $format): void {
+    }
 
     /**
      * Alters or extends data exported for the course content template.
      *
      * @param stdClass $data Template data passed by reference.
      */
-    public function extend_content_data(stdClass &$data): void {}
+    public function extend_content_data(stdClass &$data): void {
+    }
 }

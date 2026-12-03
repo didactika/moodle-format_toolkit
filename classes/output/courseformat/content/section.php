@@ -24,6 +24,7 @@
  */
 
 namespace format_toolkit\output\courseformat\content;
+
 use renderer_base;
 use core_courseformat\base as course_format;
 use core_courseformat\output\local\content\section as section_base;
@@ -43,7 +44,13 @@ class section extends section_base {
     /** @var course_format the course format */
     protected $format;
 
-    public function export_for_template(\renderer_base $output): stdClass {
+    /**
+     * Export this data so it can be used as the context for a mustache template.
+     *
+     * @param renderer_base $output typically, the renderer that's calling this function
+     * @return stdClass data context for a mustache template
+     */
+    public function export_for_template(renderer_base $output): stdClass {
         $format = $this->format;
 
         $data = parent::export_for_template($output);
@@ -58,11 +65,18 @@ class section extends section_base {
         return $data;
     }
 
-    protected function add_editor_data(stdClass &$data, \renderer_base $output): bool {
+    /**
+     * Add course editor attributes to the data structure.
+     *
+     * @param stdClass $data the current section data reference
+     * @param renderer_base $output typically, the renderer that's calling this function
+     * @return bool if the section has editor data
+     */
+    protected function add_editor_data(stdClass &$data, renderer_base $output): bool {
         global $PAGE;
 
         $course = $this->format->get_course();
-        $coursecontext = \context_course::instance($course->id);
+        $coursecontext = context_course::instance($course->id);
 
         $editcaps = [];
         if (has_capability('moodle/course:sectionvisibility', $coursecontext)) {
@@ -74,7 +88,7 @@ class section extends section_base {
             require_once($CFG->dirroot . '/course/format/toolkit/lib.php');
         }
 
-        $show_activity_chooser = \format_toolkit_has_custom_permission($this->section);
+        $showactivitychooser = \format_toolkit_has_custom_permission($this->section);
 
         if (!$this->format->show_editor($editcaps)) {
             return false;
@@ -85,7 +99,7 @@ class section extends section_base {
             $data->controlmenu = $controlmenu->export_for_template($output);
         }
 
-        if (($show_activity_chooser || is_siteadmin()) && $this->format->show_editor($editcaps)) {
+        if (($showactivitychooser || is_siteadmin()) && $this->format->show_editor($editcaps)) {
             if (!$this->isstealth) {
                 $corerenderer = $PAGE->get_renderer('core', 'course');
                 $modinfo = get_fast_modinfo($course);

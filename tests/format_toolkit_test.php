@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_toolkit\tests;
+namespace format_toolkit;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -27,15 +27,16 @@ require_once($CFG->dirroot . '/course/lib.php');
  * @package    format_toolkit
  * @copyright  2015 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \format_toolkit
  */
-class format_toolkit_test extends \advanced_testcase {
+final class format_toolkit_test extends \advanced_testcase {
 
     /**
      * Tests for format_toolkit::get_section_name method with default section names.
      *
      * @return void
      */
-    public function test_get_section_name() {
+    public function test_get_section_name(): void {
         global $DB;
         $this->resetAfterTest(true);
 
@@ -61,7 +62,7 @@ class format_toolkit_test extends \advanced_testcase {
      *
      * @return void
      */
-    public function test_get_section_name_customised() {
+    public function test_get_section_name_customised(): void {
         global $DB;
         $this->resetAfterTest(true);
 
@@ -75,7 +76,7 @@ class format_toolkit_test extends \advanced_testcase {
         $coursesections = $DB->get_records('course_sections', ['course' => $course->id]);
 
         // Modify section names.
-        $customname = "Custom Section";
+        $customname = 'Custom Section';
         foreach ($coursesections as $section) {
             $section->name = "$customname $section->section";
             $DB->update_record('course_sections', $section);
@@ -95,7 +96,7 @@ class format_toolkit_test extends \advanced_testcase {
      *
      * @return void
      */
-    public function test_get_default_section_name() {
+    public function test_get_default_section_name(): void {
         global $DB;
         $this->resetAfterTest(true);
 
@@ -126,7 +127,7 @@ class format_toolkit_test extends \advanced_testcase {
      *
      * @return void
      */
-    public function test_update_inplace_editable() {
+    public function test_update_inplace_editable(): void {
         global $CFG, $DB, $PAGE;
         require_once($CFG->dirroot . '/lib/external/externallib.php');
 
@@ -142,8 +143,10 @@ class format_toolkit_test extends \advanced_testcase {
             \core_external::update_inplace_editable('format_toolkit', 'sectionname', $section->id, 'New section name');
             $this->fail('Exception expected');
         } catch (\moodle_exception $e) {
-            $this->assertEquals('Course or activity not accessible. (Not enrolled)',
-                    $e->getMessage());
+            $this->assertEquals(
+                'Course or activity not accessible. (Not enrolled)',
+                $e->getMessage()
+            );
         }
 
         // Change to teacher and make sure that section name can be updated using web service update_inplace_editable().
@@ -161,7 +164,7 @@ class format_toolkit_test extends \advanced_testcase {
      *
      * @return void
      */
-    public function test_inplace_editable() {
+    public function test_inplace_editable(): void {
         global $DB, $PAGE;
 
         $this->resetAfterTest();
@@ -195,7 +198,7 @@ class format_toolkit_test extends \advanced_testcase {
      *
      * @return void
      */
-    public function test_default_course_enddate() {
+    public function test_default_course_enddate(): void {
         global $CFG, $DB;
 
         $this->resetAfterTest(true);
@@ -213,7 +216,7 @@ class format_toolkit_test extends \advanced_testcase {
             'category' => $category,
             'editoroptions' => [
                 'context' => \context_course::instance($course->id),
-                'subdirs' => 0
+                'subdirs' => 0,
             ],
             'returnto' => new \moodle_url('/'),
             'returnurl' => new \moodle_url('/'),
@@ -226,7 +229,6 @@ class format_toolkit_test extends \advanced_testcase {
 
         $weeksformat = course_get_format($course->id);
         $this->assertEquals($enddate, $weeksformat->get_default_course_enddate($courseform->get_quick_form()));
-
     }
 
     /**
@@ -234,7 +236,7 @@ class format_toolkit_test extends \advanced_testcase {
      *
      * @return void
      */
-    public function test_get_view_url() {
+    public function test_get_view_url(): void {
         global $CFG;
         $this->resetAfterTest();
 

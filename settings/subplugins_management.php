@@ -35,7 +35,8 @@ $PAGE->set_pagetype('admin-setting-format_toolkit_subplugins');
 
 $pageurl = new moodle_url('/course/format/toolkit/settings/subplugins_management.php');
 
-if ($data = data_submitted() and confirm_sesskey()) {
+$data = data_submitted();
+if ($data && confirm_sesskey()) {
     $action = optional_param('action', '', PARAM_ALPHAEXT);
 
     if ($action === 'upgrade_subplugins') {
@@ -126,7 +127,10 @@ if ($hasblocked) {
 }
 
 if ($haspending) {
-    echo $OUTPUT->notification(get_string('subplugins_pending_changes_notice', 'format_toolkit'), \core\output\notification::NOTIFY_WARNING);
+    echo $OUTPUT->notification(
+        get_string('subplugins_pending_changes_notice', 'format_toolkit'),
+        \core\output\notification::NOTIFY_WARNING
+    );
     $upgradeform = html_writer::start_tag('form', ['method' => 'post', 'action' => $pageurl->out(false), 'class' => 'mb-3']);
     $upgradeform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
     $upgradeform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'action', 'value' => 'upgrade_subplugins']);

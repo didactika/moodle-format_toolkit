@@ -39,7 +39,7 @@ class capability_manager {
     public static function merge_feature_capabilities(array $capabilities = []): array {
         $subplugins = feature_manager::get_all_subplugins();
 
-        $loadcaps = function(string $file): array {
+        $loadcaps = function (string $file): array {
             $capabilities = [];
             include($file);
             return is_array($capabilities) ? $capabilities : [];

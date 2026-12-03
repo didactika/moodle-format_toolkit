@@ -146,7 +146,8 @@ abstract class feature_base {
     /**
      * Hook called before HTTP headers are sent.
      */
-    public function before_http_headers(): void {}
+    public function before_http_headers(): void {
+    }
 
     /**
      * Resolves a localized string for this feature component.
@@ -165,7 +166,7 @@ abstract class feature_base {
      *
      * @param string[] $identifiers List of string identifier keys.
      * @param string|null $lang Optional language code.
-     * @return array<string, string>
+     * @return string[]
      */
     public function get_strings(array $identifiers, ?string $lang = null): array {
         return lang_manager::get_strings($this->get_component(), $identifiers, $lang);

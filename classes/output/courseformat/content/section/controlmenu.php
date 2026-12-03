@@ -26,13 +26,7 @@
 namespace format_toolkit\output\courseformat\content\section;
 
 use core_courseformat\output\local\content\section\controlmenu as controlmenu_base;
-use core\output\action_menu\subpanel as subpanel;
-use core\output\pix_icon;
 use action_menu;
-use action_menu_link_secondary;
-use moodle_url;
-use renderable;
-use templatable;
 use renderer_base;
 
 /**
@@ -65,8 +59,11 @@ class controlmenu extends controlmenu_base {
     /**
      * We override this method to allow subplugins to inject controls
      * after the core has processed the standard controls.
+     *
+     * @param renderer_base $output The renderer instance.
+     * @return action_menu|null The section action menu or null.
      */
-    public function get_action_menu(\renderer_base $output): ?action_menu {
+    public function get_action_menu(renderer_base $output): ?action_menu {
         $menu = parent::get_action_menu($output);
 
         if (!$menu) {

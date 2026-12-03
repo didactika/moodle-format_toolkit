@@ -24,6 +24,7 @@
  */
 
 namespace format_toolkit\output\courseformat\content;
+
 use renderer_base;
 use core_courseformat\base as course_format;
 use core_courseformat\output\local\content\cm as cm_base;
@@ -46,10 +47,10 @@ class cm extends cm_base {
     /**
      * Exports the data required for the activity container's Mustache template.
      *
-     * @param \renderer_base $output The Moodle renderer.
-     * @return \stdClass Object containing the data formatted for the template.
+     * @param renderer_base $output The Moodle renderer.
+     * @return stdClass Object containing the data formatted for the template.
      */
-    public function export_for_template(\renderer_base $output): \stdClass {
+    public function export_for_template(renderer_base $output): stdClass {
         $data = parent::export_for_template($output);
 
         $course = $this->format->get_course();
@@ -84,7 +85,7 @@ class cm extends cm_base {
      * @param renderer_base $output typically, the renderer that's calling this function
      * @return bool if the cm has editor data
      */
-    protected function add_editor_data(stdClass &$data, \renderer_base $output): bool {
+    protected function add_editor_data(stdClass &$data, renderer_base $output): bool {
         $course = $this->format->get_course();
         $coursecontext = context_course::instance($course->id);
         $sectioninfo = $this->mod->get_section_info();

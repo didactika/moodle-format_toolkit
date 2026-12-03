@@ -29,8 +29,7 @@ use context_course;
  * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class renderer extends section_renderer
-{
+class renderer extends section_renderer {
 
     /**
      * Constructor method, calls the parent constructor.
@@ -38,8 +37,7 @@ class renderer extends section_renderer
      * @param moodle_page $page
      * @param string $target one of rendering target constants
      */
-    public function __construct(moodle_page $page, $target)
-    {
+    public function __construct(moodle_page $page, $target) {
         parent::__construct($page, $target);
 
         // Since format_toolkit_renderer::section_edit_control_items() only displays the 'Highlight' control
@@ -55,8 +53,7 @@ class renderer extends section_renderer
      * @param stdClass $course The course entry from DB
      * @return string HTML to output.
      */
-    public function section_title($section, $course)
-    {
+    public function section_title($section, $course) {
         return $this->render(course_get_format($course)->inplace_editable_render_section_name($section));
     }
 
@@ -67,8 +64,7 @@ class renderer extends section_renderer
      * @param int|stdClass $course The course entry from DB
      * @return string HTML to output.
      */
-    public function section_title_without_link($section, $course)
-    {
+    public function section_title_without_link($section, $course) {
         return $this->render(course_get_format($course)->inplace_editable_render_section_name($section, false));
     }
 
@@ -81,10 +77,9 @@ class renderer extends section_renderer
      * If the format is not compatible with the course index, this method will return an empty string.
      *
      * @param course_format $format the course format
-     * @return String the course index HTML.
+     * @return string|null the course index HTML.
      */
-    public function course_index_drawer(course_format $format): ?string
-    {
+    public function course_index_drawer(course_format $format): ?string {
         if (!$format->uses_course_index()) {
             return '';
         }
@@ -96,6 +91,7 @@ class renderer extends section_renderer
 
     /**
      * Render the enable bulk editing button.
+     *
      * @param course_format $format the course format
      * @return string|null the enable bulk button HTML (or null if no bulk available).
      */

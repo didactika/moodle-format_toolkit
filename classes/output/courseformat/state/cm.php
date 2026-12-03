@@ -16,23 +16,21 @@
 
 namespace format_toolkit\output\courseformat\state;
 
-use core_courseformat\base as course_format;
 use completion_info;
 use renderer_base;
-use section_info;
-use cm_info;
 use stdClass;
 use core_availability\info_module;
-use \core_courseformat\output\local\state\cm as cm_base;
+use core_courseformat\output\local\state\cm as cm_base;
 
 defined('MOODLE_INTERNAL') || die();
 
+global $CFG;
 require_once($CFG->libdir . '/completionlib.php');
 
 /**
  * Contains the ajax update course module structure.
  *
- * @package   core_courseformat
+ * @package   format_toolkit
  * @copyright 2021 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -114,30 +112,30 @@ class cm extends cm_base {
      *
      * @return array List of language codes in uppercase.
      */
-    private function get_langs(){
-      global $DB;
-      $langs = [];
-      $cm = $this->cm;
+    private function get_langs() {
+        global $DB;
+        $langs = [];
+        $cm = $this->cm;
 
-      if (!empty ($cm->availability)) {
-        $availability = json_decode($cm->availability);
-        foreach ($availability->c as $condition) {
-          // Check if the condition type is 'group'
-          if ($condition->type == 'group') {
-            // Get the group name from the database.
-            $group = $DB->get_record('groups', array('id' => $condition->id), 'name');
-            if ($group) {
-              // Split the group name and take the part after the dot.
-              $parts = explode('.', $group->name);
-              if (count($parts) > 1) {
-                // Convert the part after the dot to uppercase and add it to the data.
-                array_push($langs, strtoupper($parts[1]));
-              }
+        if (!empty($cm->availability)) {
+            $availability = json_decode($cm->availability);
+            foreach ($availability->c as $condition) {
+                // Check if the condition type is 'group'.
+                if ($condition->type == 'group') {
+                    // Get the group name from the database.
+                    $group = $DB->get_record('groups', ['id' => $condition->id], 'name');
+                    if ($group) {
+                        // Split the group name and take the part after the dot.
+                        $parts = explode('.', $group->name);
+                        if (count($parts) > 1) {
+                            // Convert the part after the dot to uppercase and add it to the data.
+                            array_push($langs, strtoupper($parts[1]));
+                        }
+                    }
+                }
             }
-          }
         }
-      }
-  
-      return $langs;
-  }
+
+        return $langs;
+    }
 }

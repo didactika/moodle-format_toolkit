@@ -26,7 +26,7 @@ namespace format_toolkit\output\courseformat\content;
 
 use format_toolkit\output\courseformat\format_toolkit_named_templatable;
 use format_toolkit\output\interfaces\format_toolkit_export_templatable;
-use \core_courseformat\output\local\content\sectionnavigation as sectionnavigation_base;
+use core_courseformat\output\local\content\sectionnavigation as sectionnavigation_base;
 
 /**
  * Base class to render a course add section navigation.
@@ -35,8 +35,7 @@ use \core_courseformat\output\local\content\sectionnavigation as sectionnavigati
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class sectionnavigation extends sectionnavigation_base implements format_toolkit_export_templatable
-{
+class sectionnavigation extends sectionnavigation_base implements format_toolkit_export_templatable {
     use format_toolkit_named_templatable;
 
     /**
@@ -44,6 +43,12 @@ class sectionnavigation extends sectionnavigation_base implements format_toolkit
      */
     private ?\stdClass $data = null;
 
+    /**
+     * Export this data so it can be used as the context for a mustache template.
+     *
+     * @param \renderer_base $output typically, the renderer that's calling this function
+     * @return \stdClass data context for a mustache template
+     */
     public function export_for_template(\renderer_base $output): \stdClass {
         global $USER;
 
@@ -77,10 +82,24 @@ class sectionnavigation extends sectionnavigation_base implements format_toolkit
         return $data;
     }
 
+    /**
+     * Checks whether the given section is a delegated subsection module.
+     *
+     * @param \section_info|null $section Section info object.
+     * @return bool True if subsection, false otherwise.
+     */
     private function is_subsection($section): bool {
         return !empty($section) && !empty($section->component) && $section->component === 'mod_subsection';
     }
 
+    /**
+     * Populates the previous section navigation links on the exported data object.
+     *
+     * @param object $data Export data object passed by reference.
+     * @param array $sections Course section_info list.
+     * @param \stdClass $course The course object.
+     * @param bool $canviewhidden Whether the user can view hidden sections.
+     */
     private function populate_previous_section(object &$data, array $sections, \stdClass $course, bool $canviewhidden): void {
         $back = $this->sectionno - 1;
 
@@ -104,6 +123,14 @@ class sectionnavigation extends sectionnavigation_base implements format_toolkit
         }
     }
 
+    /**
+     * Populates the next section navigation links on the exported data object.
+     *
+     * @param object $data Export data object passed by reference.
+     * @param array $sections Course section_info list.
+     * @param \stdClass $course The course object.
+     * @param bool $canviewhidden Whether the user can view hidden sections.
+     */
     private function populate_next_section(object &$data, array $sections, \stdClass $course, bool $canviewhidden): void {
         $forward = $this->sectionno + 1;
         $numsections = course_get_format($course)->get_last_section_number();

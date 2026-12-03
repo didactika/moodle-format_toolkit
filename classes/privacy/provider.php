@@ -24,13 +24,12 @@
 
 namespace format_toolkit\privacy;
 
-defined('MOODLE_INTERNAL') || die();
-
 use core_privacy\local\metadata\null_provider;
 
 /**
  * Privacy Subsystem for Topics course format implementing null_provider.
  *
+ * @package    format_toolkit
  * @copyright  2018 Carlos Escobedo <carlos@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

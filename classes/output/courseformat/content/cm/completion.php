@@ -16,15 +16,8 @@
 
 namespace format_toolkit\output\courseformat\content\cm;
 
-use cm_info;
-use core_course\output\activity_completion;
-use section_info;
-use renderable;
 use stdClass;
-use core\output\named_templatable;
 use core\output\local\dropdown\dialog as dropdown_dialog;
-use core_completion\cm_completion_details;
-use core_courseformat\base as course_format;
 use core_courseformat\output\local\courseformat_named_templatable;
 use core_courseformat\output\local\content\cm\completion as completion_base;
 
@@ -79,7 +72,8 @@ class completion extends completion_base {
             require_once($CFG->dirroot . '/course/format/toolkit/lib.php');
         }
 
-        if ((is_siteadmin() || (\format_toolkit_has_custom_permission($this->mod->get_section_info()))) && $PAGE->user_is_editing()) {
+        $haspermission = is_siteadmin() || \format_toolkit_has_custom_permission($this->mod->get_section_info());
+        if ($haspermission && $PAGE->user_is_editing()) {
             $completioninfo->editing = $PAGE->user_is_editing();
         } else {
             $completioninfo->editing = false;
@@ -93,7 +87,7 @@ class completion extends completion_base {
         if ($completioninfo->istrackeduser) {
             $buttoncontent = get_string('todo', 'completion');
             if ($completioninfo->overallcomplete) {
-                $buttoncontent = $output->pix_icon('i/checked', '') . " " . get_string('completion_manual:done', 'core_course');
+                $buttoncontent = $output->pix_icon('i/checked', '') . ' ' . get_string('completion_manual:done', 'core_course');
                 $buttonclass = 'btn-success';
             }
         }

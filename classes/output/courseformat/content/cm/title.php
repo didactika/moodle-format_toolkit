@@ -19,7 +19,7 @@
  *
  * This class is usually rendered inside the cmname inplace editable.
  *
- * @package    core_courseformat
+ * @package    format_toolkit
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -39,17 +39,17 @@ use context_course;
  */
 class title extends title_base {
 
-    /** @var course_format the course format */
+    /** @var \core_courseformat\base the course format */
     protected $format;
 
-    /** @var editable if the title is editable */
+    /** @var bool if the title is editable */
     protected $editable;
 
     /**
      * Export this data so it can be used as the context for a mustache template.
      *
      * @param \renderer_base $output typically, the renderer that's calling this function
-     * @return stdClass data context for a mustache template
+     * @return array data context for a mustache template
      */
     public function export_for_template(\renderer_base $output): array {
 

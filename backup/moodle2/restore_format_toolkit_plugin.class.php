@@ -35,8 +35,7 @@ defined('MOODLE_INTERNAL') || die();
  * @copyright 2017 Marina Glancy
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class restore_format_toolkit_plugin extends restore_format_plugin
-{
+class restore_format_toolkit_plugin extends restore_format_plugin {
 
     /** @var int */
     protected $originalnumsections = 0;
@@ -47,8 +46,7 @@ class restore_format_toolkit_plugin extends restore_format_plugin
      *
      * @return bool
      */
-    protected function need_restore_numsections()
-    {
+    protected function need_restore_numsections() {
         $backupinfo = $this->step->get_task()->get_info();
         $backuprelease = $backupinfo->backup_release; // The major version: 2.9, 3.0, 3.10...
         return version_compare($backuprelease, '3.3', '<');
@@ -59,8 +57,7 @@ class restore_format_toolkit_plugin extends restore_format_plugin
      *
      * @return restore_path_element[]
      */
-    public function define_course_plugin_structure()
-    {
+    public function define_course_plugin_structure() {
         global $DB;
 
         // Since this method is executed before the restore we can do some pre-checks here.
@@ -83,9 +80,7 @@ class restore_format_toolkit_plugin extends restore_format_plugin
      *
      * @return void
      */
-    public function process_dummy_course()
-    {
-
+    public function process_dummy_course() {
     }
 
     /**
@@ -95,8 +90,7 @@ class restore_format_toolkit_plugin extends restore_format_plugin
      *
      * @return void
      */
-    public function after_restore_course()
-    {
+    public function after_restore_course() {
         global $DB;
 
         if (!$this->need_restore_numsections()) {
@@ -121,7 +115,7 @@ class restore_format_toolkit_plugin extends restore_format_plugin
             if ($this->step->get_task()->get_setting_value($key . '_included')) {
                 $sectionnum = (int)$section->title;
                 if ($sectionnum > $numsections && $sectionnum > $this->originalnumsections) {
-                    $DB->execute("UPDATE {course_sections} SET visible = 0 WHERE course = ? AND section = ?",
+                    $DB->execute('UPDATE {course_sections} SET visible = 0 WHERE course = ? AND section = ?',
                         [$this->step->get_task()->get_courseid(), $sectionnum]);
                 }
             }

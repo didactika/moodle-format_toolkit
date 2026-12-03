@@ -22,23 +22,24 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
- namespace format_toolkit\output\courseformat\content;
+namespace format_toolkit\output\courseformat\content;
 
- require_once(__DIR__ . "/../format_toolkit_named_templatable.php");
-require_once(__DIR__ . "/../../interfaces/format_toolkit_export_templatable.php");
-
+use core_courseformat\output\local\content\delegatedsection as delegatedsection_base;
 use format_toolkit\output\courseformat\format_toolkit_named_templatable;
 use format_toolkit\output\interfaces\format_toolkit_export_templatable;
 
- use core_courseformat\output\local\content\delegatedsection as delegatedsection_base;
- 
- /**
-  * Base class to render a delegated section.
-  *
-  * @package   format_toolkit
-  * @copyright 2020 Ferran Recio <ferran@moodle.com>
-  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
-  */
- class delegatedsection extends delegatedsection_base implements format_toolkit_export_templatable{
+defined('MOODLE_INTERNAL') || die();
+
+require_once(__DIR__ . '/../format_toolkit_named_templatable.php');
+require_once(__DIR__ . '/../../interfaces/format_toolkit_export_templatable.php');
+
+/**
+ * Base class to render a delegated section.
+ *
+ * @package   format_toolkit
+ * @copyright 2020 Ferran Recio <ferran@moodle.com>
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class delegatedsection extends delegatedsection_base implements format_toolkit_export_templatable {
     use format_toolkit_named_templatable;
- }
+}

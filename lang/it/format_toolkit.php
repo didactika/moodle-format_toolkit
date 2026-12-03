@@ -59,7 +59,6 @@ $string['toolkit:allow_group_name_view'] = 'Consente di visualizzare la vista pe
 $string['toolkit:allow_section_navigation_view'] = 'Consente di visualizzare la vista di navigazione delle sezioni nella pagina del corso.';
 $string['toolkit:allow_standard_view'] = 'Consente di visualizzare la vista standard nella pagina del corso.';
 
-
 $string['subplugins_overview'] = 'Panoramica dei sotto-plugin';
 $string['subplugins_overview_desc'] = 'Gestisci lo stato di attivazione di ciascun sotto-plugin del formato Toolkit. Deselezionando la casella si disattiveranno completamente le funzionalità.';
 $string['subplugin_type'] = 'Tipo';

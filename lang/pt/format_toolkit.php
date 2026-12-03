@@ -59,12 +59,6 @@ $string['toolkit:allow_group_name_view'] = 'Permite visualizar a visualização 
 $string['toolkit:allow_section_navigation_view'] = 'Permite visualizar a navegação entre seções na página do curso.';
 $string['toolkit:allow_standard_view'] = 'Permite visualizar a visualização padrão na página do curso.';
 
-
-
-
-
-
-
 $string['subplugins_overview'] = 'Visão geral dos subplugins';
 $string['subplugins_overview_desc'] = 'Gerencie o status de ativação de cada subplugin do formato Toolkit. Desmarcar a caixa desativará completamente os recursos do subplugin.';
 $string['subplugin_type'] = 'Tipo';

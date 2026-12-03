@@ -36,6 +36,10 @@ use stdClass;
  *
  * Inherits all behavior from the core header class and
  * only overrides export_for_template to call the parent.
+ *
+ * @package    format_toolkit
+ * @copyright  2020 Ferran Recio <ferran@moodle.com>
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class header extends core_header {
 

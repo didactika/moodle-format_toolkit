@@ -18,6 +18,7 @@
  * Settings for format_toolkit.
  *
  * @package    format_toolkit
+ * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -38,10 +39,10 @@ if ($hassiteconfig) {
         );
 
         $roles = array_values(get_all_roles());
-        $optionsRoles = array();
+        $optionsroles = [];
 
         foreach ($roles as $role) {
-            $optionsRoles[$role->shortname] = $role->shortname;
+            $optionsroles[$role->shortname] = $role->shortname;
         }
 
         $page = new admin_settingpage('format_toolkit_general', get_string('settingpage:general', 'format_toolkit'));

@@ -16,7 +16,8 @@
 
 namespace format_toolkit\output\courseformat;
 
-use format_toolkit\output\courseformat\renderer_base;use stdClass;
+use renderer_base;
+use stdClass;
 
 /**
  * Base templatable class for courseformat templateables which are typically overridden by course formats.
@@ -26,26 +27,28 @@ use format_toolkit\output\courseformat\renderer_base;use stdClass;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 trait format_toolkit_named_templatable {
+    /** @var \core_courseformat\base The course format. */
     protected $format;
+
     /**
      * Get the name of the template to use for this templatable.
      *
-     * @param \renderer_base $renderer The renderer requesting the template name
+     * @param renderer_base $renderer The renderer requesting the template name
      * @return string
      */
-    public function get_template_name(\renderer_base $renderer): string {
+    public function get_template_name(renderer_base $renderer): string {
         $fullpath = str_replace('\\', '/', get_class($this));
 
         $specialrenderers = '@^.*/output/(local|courseformat|format_toolkit)/(?<template>.+)$@';
         $matches = null;
 
         if (preg_match($specialrenderers, $fullpath, $matches)) {
-            $templateBase = "format_toolkit/" . strtolower($this->format->get_active_view()) . "/";
+            $templatebase = 'format_toolkit/' . strtolower($this->format->get_active_view()) . '/';
 
-            return "$templateBase{$matches['template']}";
+            return "{$templatebase}{$matches['template']}";
         }
 
-        throw new \coding_exception("Unable to determine template name for class " . get_class($this));
+        throw new \coding_exception('Unable to determine template name for class ' . get_class($this));
     }
 
     /**
@@ -54,7 +57,7 @@ trait format_toolkit_named_templatable {
      * @param renderer_base $output The renderer instance.
      * @return stdClass The exported data.
      */
-    public function export_for_standard_view_template(\renderer_base $output): stdClass {
+    public function export_for_standard_view_template(renderer_base $output): stdClass {
         return parent::export_for_template($output);
     }
 
@@ -64,7 +67,7 @@ trait format_toolkit_named_templatable {
      * @param renderer_base $output The renderer instance.
      * @return stdClass The exported data.
      */
-    public function export_for_group_name_view_template(\renderer_base $output): stdClass {
+    public function export_for_group_name_view_template(renderer_base $output): stdClass {
         return parent::export_for_template($output);
     }
 
@@ -74,27 +77,25 @@ trait format_toolkit_named_templatable {
      * @param renderer_base $output The renderer instance.
      * @return stdClass The exported data.
      */
-    public function export_for_section_navigation_view_template(\renderer_base $output): stdClass {
+    public function export_for_section_navigation_view_template(renderer_base $output): stdClass {
         return parent::export_for_template($output);
     }
-
 
     /**
      * Export this data so it can be used as the context for a mustache template.
      *
-     * @param \renderer_base $output typically, the renderer that's calling this function
+     * @param renderer_base $output typically, the renderer that's calling this function
      * @return stdClass data context for a mustache template
      */
-    public function export_for_template(\renderer_base $output): stdClass {
-        $active_view = strtolower($this->format->get_active_view());
+    public function export_for_template(renderer_base $output): stdClass {
+        $activeview = strtolower($this->format->get_active_view());
 
-        $method_name = "export_for_{$active_view}_view_template";
+        $methodname = "export_for_{$activeview}_view_template";
 
-        if (method_exists($this, $method_name)) {
-            return $this->$method_name($output);
+        if (method_exists($this, $methodname)) {
+            return $this->$methodname($output);
         }
 
         return new stdClass();
     }
-
 }

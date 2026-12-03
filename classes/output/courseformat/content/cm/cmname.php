@@ -17,7 +17,7 @@
 /**
  * Contains the default activity name inplace editable.
  *
- * @package   core_courseformat
+ * @package   format_toolkit
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,12 +26,11 @@ namespace format_toolkit\output\courseformat\content\cm;
 
 use core\output\named_templatable;
 use renderable;
-use stdClass;
 
 /**
  * Base class to render a course module inplace editable header.
  *
- * @package   core_courseformat
+ * @package   format_toolkit
  * @copyright 2020 Ferran Recio <ferran@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -41,22 +40,22 @@ class cmname extends \core_courseformat\output\local\content\cm\cmname implement
      * Export this data so it can be used as the context for a mustache template.
      *
      * @param \renderer_base $output typically, the renderer that's calling this function
-     * @return stdClass data context for a mustache template
+     * @return array data context for a mustache template
      */
     public function export_for_template(\renderer_base $output): array {
         global $CFG;
         $mod = $this->mod;
         $displayoptions = $this->displayoptions;
-    
+
         if (!$this->has_name()) {
             return [];
         }
-    
+
         $iconurl = $mod->get_icon_url();
         $iconclass = $iconurl->get_param('filtericon') ? '' : 'nofilter';
 
         $modurl = $CFG->wwwroot . "/mod/{$mod->modname}/view.php?id={$mod->id}";
-    
+
         $data = [
             'url' => $mod->url,
             'icon' => $iconurl,
@@ -72,10 +71,10 @@ class cmname extends \core_courseformat\output\local\content\cm\cmname implement
             'activityicon' => $this->get_icon_data(output: $output),
             'langs' => $this->get_langs(),
         ];
-    
+
         return $data;
     }
-    
+
     /**
      * Retrieves languages from the names of the restricted groups.
      *
@@ -109,5 +108,4 @@ class cmname extends \core_courseformat\output\local\content\cm\cmname implement
 
         return $langs;
     }
-
 }

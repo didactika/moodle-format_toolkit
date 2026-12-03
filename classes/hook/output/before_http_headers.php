@@ -1,16 +1,43 @@
 <?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Hook callbacks before HTTP headers are sent.
+ *
+ * @package    format_toolkit
+ * @copyright  2026 Didactika.org
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 namespace format_toolkit\hook\output;
 
 use core\hook\output\before_http_headers as before_http_headers_hook;
+use format_toolkit\constants;
 use moodle_url;
-require_once($CFG->dirroot.'/course/format/toolkit/constants.php');
-
-use format_toolkit\CONSTANTS;
 
 defined('MOODLE_INTERNAL') || die();
 
+require_once(__DIR__ . '/../../../constants.php');
+
 /**
  * Hook callback to redirect before HTTP headers are sent.
+ *
+ * @package    format_toolkit
+ * @copyright  2026 Didactika.org
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class before_http_headers {
 
@@ -47,7 +74,7 @@ final class before_http_headers {
                 ? strpos($PAGE->bodyclasses, 'section_navigation_view') === false
                 : !in_array('section_navigation_view', $PAGE->bodyclasses, true))
         ) {
-            redirect(new \moodle_url('/course/view.php', ['id' => $COURSE->id]));
+            redirect(new moodle_url('/course/view.php', ['id' => $COURSE->id]));
         }
     }
 
@@ -68,26 +95,31 @@ final class before_http_headers {
 
         if ($PAGE->pagetype === 'course-view-toolkit' && $COURSE->format === 'toolkit') {
             $format = course_get_format($COURSE);
-            if ($format->get_active_view() == CONSTANTS::VIEW_SECTION_NAVIGATION) {
+            if ($format->get_active_view() == constants::VIEW_SECTION_NAVIGATION) {
                 $firstsectionid = format_toolkit_get_first_visible_section_id($COURSE);
 
                 if ($firstsectionid) {
-                    redirect(new \moodle_url('/course/section.php', ['id' => $firstsectionid]));
+                    redirect(new moodle_url('/course/section.php', ['id' => $firstsectionid]));
                 } else {
-                    redirect(new \moodle_url('/course/view.php', ['id' => $COURSE->id]));
+                    redirect(new moodle_url('/course/view.php', ['id' => $COURSE->id]));
                 }
             }
         }
     }
 
-    public static function add_view_body_class(before_http_headers_hook $hook){
+    /**
+     * Adds the active view body class for courses using the toolkit format.
+     *
+     * @param before_http_headers_hook $hook The hook context object.
+     */
+    public static function add_view_body_class(before_http_headers_hook $hook) {
         global $PAGE, $COURSE;
 
         if (!self::is_installed()) {
             return;
         }
 
-        if($COURSE->format === 'toolkit'){
+        if ($COURSE->format === 'toolkit') {
             $format = course_get_format($PAGE->course);
             $activeview = $format->get_active_view();
             $PAGE->add_body_class(strtolower($activeview) . '_view');

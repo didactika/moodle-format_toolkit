@@ -48,7 +48,7 @@ class service_manager {
             $subfunctions = [];
             $subservices = [];
 
-            (function() use ($servicesfile, &$subfunctions, &$subservices) {
+            (function () use ($servicesfile, &$subfunctions, &$subservices) {
                 $functions = [];
                 $services = [];
                 include($servicesfile);

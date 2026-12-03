@@ -18,19 +18,20 @@
  * This file contains main class for topics course format.
  *
  * @since     Moodle 2.0
- * @package    format_topics
+ * @package    format_toolkit
  * @copyright 2009 Sam Hemelryk
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 require_once($CFG->dirroot . '/course/format/topics/lib.php');
-require_once(__DIR__ . "/constants.php");
-require_once(__DIR__ . "/classes/features/feature_base.php");
-require_once(__DIR__ . "/classes/features/feature_manager.php");
+require_once(__DIR__ . '/constants.php');
+require_once(__DIR__ . '/classes/features/feature_base.php');
+require_once(__DIR__ . '/classes/features/feature_manager.php');
 \format_toolkit\features\feature_manager::register_autoloader();
 
-use format_toolkit\CONSTANTS;
+use format_toolkit\constants;
+
 /**
  * Main class for the toolkit course format.
  *
@@ -41,34 +42,56 @@ use format_toolkit\CONSTANTS;
  */
 class format_toolkit extends format_topics {
 
-    protected $active_view;
+    /** @var string Active view identifier. */
+    protected $activeview;
 
+    /**
+     * Class constructor.
+     *
+     * @param string $format Format name.
+     * @param int $courseid Course ID.
+     */
     public function __construct($format, $courseid) {
         parent::__construct($format, $courseid);
     }
 
+    /**
+     * Whether this course format allows activity indentation.
+     *
+     * @return bool True if indentation is enabled.
+     */
     public function uses_indentation(): bool {
         return (get_config('format_toolkit', 'indentation')) ? true : false;
     }
 
+    /**
+     * Returns the active view mode for the current user and course.
+     *
+     * @return string Active view constant.
+     */
     public function get_active_view() {
-        if (!isset($this->active_view)) {
-            $this->active_view = $this->get_initial_active_view();
+        if (!isset($this->activeview)) {
+            $this->activeview = $this->get_initial_active_view();
         }
-        return $this->active_view;
+        return $this->activeview;
     }
 
+    /**
+     * Determines the initial active view based on user capabilities.
+     *
+     * @return string View constant.
+     */
     protected function get_initial_active_view() {
         if (format_toolkit_is_allow_standard_view()) {
-            return CONSTANTS::VIEW_STANDARD;
+            return constants::VIEW_STANDARD;
         }
         if (format_toolkit_is_allow_section_navigation_view()) {
-            return CONSTANTS::VIEW_SECTION_NAVIGATION;
+            return constants::VIEW_SECTION_NAVIGATION;
         }
-        if(format_toolkit_is_allow_group_name_view()) {
-            return CONSTANTS::VIEW_GROUP_VIEW;
+        if (format_toolkit_is_allow_group_name_view()) {
+            return constants::VIEW_GROUP_VIEW;
         }
-        return CONSTANTS::VIEW_STANDARD;
+        return constants::VIEW_STANDARD;
     }
 
     /**
@@ -120,7 +143,7 @@ class format_toolkit extends format_topics {
                     'element_attributes' => [
                         [
                             0 => new lang_string('hiddensectionscollapsed'),
-                            1 => new lang_string('hiddensectionsinvisible')
+                            1 => new lang_string('hiddensectionsinvisible'),
                         ],
                     ],
                 ],
@@ -152,6 +175,7 @@ function format_toolkit_inplace_editable($itemtype, $itemid, $newvalue) {
 
 /**
  * Checks if the user can view group names in the course.
+ *
  * @return bool True if allowed, false otherwise.
  */
 function format_toolkit_is_allow_group_name_view() {
@@ -164,6 +188,7 @@ function format_toolkit_is_allow_group_name_view() {
 
 /**
  * Checks if the user can have standard view access in the course.
+ *
  * @return bool True if allowed, false otherwise.
  */
 function format_toolkit_is_allow_standard_view() {
@@ -174,6 +199,11 @@ function format_toolkit_is_allow_standard_view() {
     return has_capability('format/toolkit:allow_standard_view', $context);
 }
 
+/**
+ * Checks if the user can access the section navigation view in the course.
+ *
+ * @return bool True if allowed, false otherwise.
+ */
 function format_toolkit_is_allow_section_navigation_view() {
     global $COURSE;
 
@@ -182,6 +212,11 @@ function format_toolkit_is_allow_section_navigation_view() {
     return has_capability('format/toolkit:allow_section_navigation_view', $context);
 }
 
+/**
+ * Returns the active theme name for the current page or site fallback.
+ *
+ * @return string|false Active theme name or false if unset.
+ */
 function format_toolkit_get_current_theme() {
     global $PAGE;
 
@@ -214,6 +249,12 @@ function format_toolkit_get_first_visible_section_id(stdClass $course): ?int {
     return null;
 }
 
+/**
+ * Returns module name and icon link for module view/edit pages.
+ *
+ * @param stdClass $course The course object.
+ * @return array|null Associative array with 'name' and 'iconhtml', or null.
+ */
 function format_toolkit_get_module_info(stdClass $course): ?array {
     global $PAGE, $OUTPUT;
 
@@ -223,17 +264,21 @@ function format_toolkit_get_module_info(stdClass $course): ?array {
     }
 
     $cmid = optional_param('id', 0, PARAM_INT);
-    if (!$cmid) return null;
+    if (!$cmid) {
+        return null;
+    }
 
     try {
         $cm = get_fast_modinfo($course)->get_cm($cmid);
-        if (!$cm->uservisible) return null;
+        if (!$cm->uservisible) {
+            return null;
+        }
 
         $iconurl = $cm->get_icon_url();
         $iconhtml = \html_writer::empty_tag('img', [
             'src' => $iconurl,
             'alt' => get_string('modulename', $cm->modname),
-            'class' => 'activityicon'
+            'class' => 'activityicon',
         ]);
 
         $iconlink = \html_writer::link(

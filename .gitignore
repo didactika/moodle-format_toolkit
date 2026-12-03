@@ -5,3 +5,5 @@
 lang/*
 !lang/en/
 !lang/en/**
+layout/*
+tool/*

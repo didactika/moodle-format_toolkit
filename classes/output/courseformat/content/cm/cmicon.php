@@ -17,25 +17,19 @@
 /**
  * Contains the default activity icon.
  *
- * @package   core_courseformat
+ * @package   format_toolkit
  * @copyright 2023 Mikel Martin <mikel@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace format_toolkit\output\courseformat\content\cm;
 
-use cm_info;
-use core\output\named_templatable;
-use core_courseformat\base as course_format;
-use core_courseformat\output\local\courseformat_named_templatable;
-use renderable;
-use stdClass;
 use core_courseformat\output\local\content\cm\cmicon as cmicon_base;
 
 /**
  * Base class to render a course module icon.
  *
- * @package   core_courseformat
+ * @package   format_toolkit
  * @copyright 2023 Mikel Martin <mikel@moodle.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -44,7 +38,7 @@ class cmicon extends cmicon_base {
      * Export this data so it can be used as the context for a mustache template.
      *
      * @param \renderer_base $output typically, the renderer that's calling this function
-     * @return stdClass data context for a mustache template
+     * @return array data context for a mustache template
      */
     public function export_for_template(\renderer_base $output): array {
         $data = parent::export_for_template($output);

@@ -16,15 +16,8 @@
 
 namespace format_toolkit\output\courseformat\content\cm;
 
-use cm_info;
 use core_courseformat\base as course_format;
 use core_courseformat\output\local\courseformat_named_templatable;
-use core\output\named_templatable;
-use core\output\choicelist;
-use core\output\local\dropdown\status;
-use pix_icon;
-use renderable;
-use section_info;
 use stdClass;
 use core_courseformat\output\local\content\cm\groupmode as groupmode_base;
 
@@ -58,7 +51,8 @@ class groupmode extends groupmode_base {
             global $CFG;
             require_once($CFG->dirroot . '/course/format/toolkit/lib.php');
         }
-        if ($this->format->show_editor() && $usecomponents && !$this->mod->coursegroupmodeforce && (is_siteadmin() || \format_toolkit_has_custom_permission($this->mod->get_section_info()))) {
+        $haspermission = is_siteadmin() || \format_toolkit_has_custom_permission($this->mod->get_section_info());
+        if ($this->format->show_editor() && $usecomponents && !$this->mod->coursegroupmodeforce && $haspermission) {
             return $this->build_editor_data($output);
         }
         // If the group mode is not editable, the no groups badge is not displayed.
