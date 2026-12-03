@@ -79,22 +79,18 @@
 
     <ul class="section m-0 p-0 img-text d-block" data-for="cmlist">
         {{#cms}}
-
-            <div class="mod-group border rounded my-3 py-3">
+            <li class="mod-group border rounded my-3 py-3">
                 <div class="mod-group-title mx-4 mt-3 mb-2">{{groupname}}</div>
-                <div class="mod-group-items">
+                <ul class="mod-group-items list-unstyled m-0 p-0">
                     {{#items}}
-                        <div class="mod-item">
-                            {{#cmitem}}
-                                {{$ format_toolkit/group_name/content/section/cmitem }}
-                                    {{> format_toolkit/group_name/content/section/cmitem }}
-                                {{/ format_toolkit/group_name/content/section/cmitem }}
-                            {{/cmitem}}
-                        </div>
+                        {{#cmitem}}
+                            {{$ format_toolkit/group_name/content/section/cmitem }}
+                                {{> format_toolkit/group_name/content/section/cmitem }}
+                            {{/ format_toolkit/group_name/content/section/cmitem }}
+                        {{/cmitem}}
                     {{/items}}
-                </div>
-            </div>
-
+                </ul>
+            </li>
         {{/cms}}
 
         {{#showmovehere}}

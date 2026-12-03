@@ -58,3 +58,14 @@ if (
         }
     }
 }
+
+/**
+ * Legacy renderer class for format_toolkit.
+ *
+ * @deprecated since Moodle 4.0 MDL-72656
+ * @package    format_toolkit
+ * @copyright  2021 Ferran Recio <ferran@moodle.com>
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class format_toolkit_renderer extends \format_toolkit\output\renderer {
+}

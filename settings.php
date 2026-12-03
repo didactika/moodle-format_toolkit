@@ -25,14 +25,12 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($hassiteconfig) {
-
     $ADMIN->add('formatsettings', new admin_category(
         'format_toolkit_category',
         get_string('pluginname', 'format_toolkit')
     ));
 
     if ($ADMIN->fulltree) {
-
         $settings = new theme_boost_admin_settingspage_tabs(
             'formatsettingtoolkit',
             get_string('pluginname', 'format_toolkit')

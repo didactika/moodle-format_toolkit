@@ -122,7 +122,7 @@ class format_toolkit extends format_topics {
                 ],
             ];
         }
-        if ($foreditform && !isset($courseformatoptions['coursedisplay']['label'])) {
+        if ($foreditform && !isset($courseformatoptions['hiddensections']['label'])) {
             $courseformatoptionsedit = [
                 'hiddensections' => [
                     'label' => new lang_string('hiddensections'),

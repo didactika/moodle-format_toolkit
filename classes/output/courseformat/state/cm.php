@@ -68,7 +68,7 @@ class cm extends cm_base {
             'plugin' => 'mod_' . $cm->modname,
             // Activities with delegate section has some restriction to prevent structure loops.
             'hasdelegatedsection' => !empty($delegatedsectioninfo),
-            'langs' => cm::get_langs(),
+            'langs' => $this->get_langs(),
             'icon' => $cm->get_icon_url()->out(),
             'purpose' => plugin_supports('mod', $cm->modname, FEATURE_MOD_PURPOSE, MOD_PURPOSE_OTHER),
         ];
