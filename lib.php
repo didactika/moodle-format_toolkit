@@ -198,7 +198,7 @@ class format_toolkit extends format_topics {
                         return $pagecontext;
                     }
                 } catch (\coding_exception $e) {
-                    // Fall through to system context if $PAGE->context was not initialized yet.
+                    return context_system::instance();
                 }
             } else if (!empty($PAGE->context) && $PAGE->context instanceof context) {
                 return $PAGE->context;
