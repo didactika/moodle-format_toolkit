@@ -109,8 +109,17 @@ abstract class feature_base {
         global $PAGE;
         static $registered = [];
 
-        if (empty($modules) || empty($PAGE) || empty($PAGE->requires)) {
+        if (empty($modules) || !is_object($PAGE)) {
             return;
+        }
+        $requires = ($PAGE instanceof \moodle_page) ? $PAGE->requires : ($PAGE->requires ?? null);
+        if (empty($requires)) {
+            return;
+        }
+
+        $pagehash = spl_object_hash($PAGE);
+        if (!isset($registered[$pagehash])) {
+            $registered[$pagehash] = [];
         }
 
         $component = $this->get_component();
@@ -123,15 +132,15 @@ abstract class feature_base {
                 continue;
             }
             $fullname = "{$component}/{$cleanmod}";
-            if (!isset($registered[$fullname])) {
+            if (!isset($registered[$pagehash][$fullname])) {
                 $paths[$fullname] = "{$amdurl}/{$cleanmod}.min";
-                $registered[$fullname] = true;
+                $registered[$pagehash][$fullname] = true;
             }
         }
 
         if (!empty($paths)) {
             $pathsjson = json_encode($paths, JSON_UNESCAPED_SLASHES);
-            $PAGE->requires->js_amd_inline("require.config({paths: {$pathsjson}});");
+            $requires->js_amd_inline("require.config({paths: {$pathsjson}});");
         }
     }
 

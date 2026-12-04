@@ -190,8 +190,19 @@ class format_toolkit extends format_topics {
                 return $coursecontext;
             }
         }
-        if (isset($PAGE) && !empty($PAGE->context)) {
-            return $PAGE->context;
+        if (isset($PAGE) && is_object($PAGE)) {
+            if ($PAGE instanceof \moodle_page) {
+                try {
+                    $pagecontext = $PAGE->context;
+                    if ($pagecontext instanceof context) {
+                        return $pagecontext;
+                    }
+                } catch (\coding_exception $e) {
+                    // Fall through to system context if $PAGE->context was not initialized yet.
+                }
+            } else if (!empty($PAGE->context) && $PAGE->context instanceof context) {
+                return $PAGE->context;
+            }
         }
         return context_system::instance();
     }

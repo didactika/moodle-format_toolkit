@@ -41,7 +41,7 @@ class template_manager {
     /** @var Mustache_Engine[] Cached mustache engines per component */
     private static array $engines = [];
 
-    /** @var array<string, bool> Tracks templates already pushed into client-side JS cache */
+    /** @var array<string, array<string, bool>> Tracks templates already pushed into client-side JS cache per page */
     private static array $registeredtemplates = [];
 
     /**
@@ -134,8 +134,11 @@ class template_manager {
             if (class_exists('\\core\\output\\mustache_uniqid_helper')) {
                 $helpers['uniqid'] = new \core\output\mustache_uniqid_helper();
             }
-            if (!empty($PAGE) && !empty($OUTPUT) && !empty($PAGE->requires)) {
-                $helpers['config'] = $PAGE->requires->get_config_for_javascript($PAGE, $OUTPUT);
+            if (is_object($PAGE) && !empty($OUTPUT)) {
+                $requires = ($PAGE instanceof \moodle_page) ? $PAGE->requires : ($PAGE->requires ?? null);
+                if (!empty($requires)) {
+                    $helpers['config'] = $requires->get_config_for_javascript($PAGE, $OUTPUT);
+                }
             }
 
             $cachedir = null;
@@ -193,7 +196,11 @@ class template_manager {
     public static function register_js_templates(string $component, array $templatenames): void {
         global $PAGE;
 
-        if (empty($templatenames) || empty($PAGE) || empty($PAGE->requires)) {
+        if (empty($templatenames) || !is_object($PAGE)) {
+            return;
+        }
+        $requires = ($PAGE instanceof \moodle_page) ? $PAGE->requires : ($PAGE->requires ?? null);
+        if (empty($requires)) {
             return;
         }
 
@@ -203,6 +210,11 @@ class template_manager {
             return;
         }
 
+        $pagehash = spl_object_hash($PAGE);
+        if (!isset(self::$registeredtemplates[$pagehash])) {
+            self::$registeredtemplates[$pagehash] = [];
+        }
+
         $topush = [];
         foreach ($templatenames as $name) {
             $clean = ltrim((string)$name, '/');
@@ -210,13 +222,13 @@ class template_manager {
                 continue;
             }
             $fullname = "{$canonical}/{$clean}";
-            if (!empty(self::$registeredtemplates[$fullname])) {
+            if (!empty(self::$registeredtemplates[$pagehash][$fullname])) {
                 continue;
             }
             $file = "{$dir}/templates/{$clean}.mustache";
             if (file_exists($file)) {
                 $topush[$fullname] = (string)file_get_contents($file);
-                self::$registeredtemplates[$fullname] = true;
+                self::$registeredtemplates[$pagehash][$fullname] = true;
             }
         }
 
@@ -224,13 +236,19 @@ class template_manager {
             return;
         }
 
-        $entriesjs = json_encode($topush, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-        $PAGE->requires->js_amd_inline(
-            "require(['core/local/templates/loader', 'core/config'], function(Loader, Config) {"
-            . "var t = {$entriesjs};"
+        $entriesjs = json_encode($topush, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
+        $requires->js_amd_inline(
+            "window.__formatToolkitTemplates = Object.assign(window.__formatToolkitTemplates || {}, {$entriesjs});\n"
+            . "require(['core/local/templates/renderer', 'core/config'], function(Renderer, Config) {"
+            . "var Loader = Renderer.getLoader();"
+            . "var t = window.__formatToolkitTemplates || {};"
             . "Object.keys(t).forEach(function(k) {"
             . "var key = Loader.getSearchKey(Config.theme, k);"
+            . "if (!Loader.hasTemplateInCache(key)) {"
+            . "delete Loader.templatePromises[key];"
+            . "delete Loader.cachePartialPromises[key];"
             . "Loader.setTemplateInCache(key, t[k]);"
+            . "}"
             . "});"
             . "});"
         );

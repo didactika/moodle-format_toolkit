@@ -153,7 +153,7 @@ abstract class view_base extends layout_base {
         }
 
         if (empty($loaded[$pagehash][$component])) {
-            if (empty($page->state) || $page->state === moodle_page::STATE_BEFORE_HEADER) {
+            if ($page->state === moodle_page::STATE_BEFORE_HEADER) {
                 foreach ($this->get_css_urls() as $url) {
                     $page->requires->css($url);
                 }
