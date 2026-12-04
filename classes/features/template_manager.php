@@ -134,10 +134,13 @@ class template_manager {
             if (class_exists('\\core\\output\\mustache_uniqid_helper')) {
                 $helpers['uniqid'] = new \core\output\mustache_uniqid_helper();
             }
+            if (!empty($PAGE) && !empty($OUTPUT) && !empty($PAGE->requires)) {
+                $helpers['config'] = $PAGE->requires->get_config_for_javascript($PAGE, $OUTPUT);
+            }
 
             $cachedir = null;
             if (function_exists('make_localcache_directory')) {
-                $cachedir = make_localcache_directory("mustache_features/{$canonical}");
+                $cachedir = make_localcache_directory("mustache_features/v2/{$canonical}");
             }
 
             $loader = new subplugin_mustache_loader($canonical, $templatedir);
@@ -145,6 +148,9 @@ class template_manager {
                 'loader' => $loader,
                 'partials_loader' => $loader,
                 'escape' => function_exists('s') ? 's' : 'htmlspecialchars',
+                'pragmas' => [Mustache_Engine::PRAGMA_BLOCKS],
+                'disallowednestedhelpers' => ['js'],
+                'disable_lambda_rendering' => true,
             ];
 
             if ($cachedir) {
@@ -154,7 +160,10 @@ class template_manager {
                 $options['helpers'] = $helpers;
             }
 
-            self::$engines[$canonical] = new Mustache_Engine($options);
+            $engineclass = class_exists('\\core\\output\\mustache_engine')
+                ? '\\core\\output\\mustache_engine'
+                : Mustache_Engine::class;
+            self::$engines[$canonical] = new $engineclass($options);
         }
 
         $engine = self::$engines[$canonical];
