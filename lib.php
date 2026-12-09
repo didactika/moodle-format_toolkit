@@ -99,19 +99,19 @@ class format_toolkit extends format_topics {
      * @return array of options
      */
     public function course_format_options($foreditform = false) {
-        $visibleroleids = view_manager::get_visible_role_ids();
+        $allroleids = view_manager::get_role_priority_order();
         $courseformatoptions = [
             'hiddensections' => [
                 'default' => 1,
                 'type' => PARAM_INT,
             ],
             'defaultlayout' => [
-                'default' => view_manager::VIEW_STANDARD,
+                'default' => '',
                 'type' => PARAM_ALPHANUMEXT,
             ],
         ];
 
-        foreach ($visibleroleids as $roleid) {
+        foreach ($allroleids as $roleid) {
             $courseformatoptions["rolelayout_{$roleid}"] = [
                 'default' => '',
                 'type' => PARAM_ALPHANUMEXT,
@@ -137,23 +137,40 @@ class format_toolkit extends format_topics {
 
             if (has_capability('format/toolkit:selectlayout', $context)) {
                 $selectableviews = view_manager::get_selectable_views($context);
+                $sitedefault = view_manager::get_site_default_view();
+                $sitedefaultname = view_manager::get_view_display_name($sitedefault);
+                $defaultinheritlabel = get_string('view_inherit_site', 'format_toolkit', $sitedefaultname);
+                $defaultchoices = ['' => $defaultinheritlabel] + $selectableviews;
+
                 $courseformatoptionsedit['defaultlayout'] = [
                     'label' => new lang_string('courseoption:defaultlayout', 'format_toolkit'),
                     'help' => 'courseoption:defaultlayout',
                     'help_component' => 'format_toolkit',
                     'element_type' => 'select',
-                    'element_attributes' => [$selectableviews],
+                    'element_attributes' => [$defaultchoices],
                 ];
 
                 $roles = view_manager::get_assignable_course_roles();
+                $visibleroleids = view_manager::get_visible_role_ids();
+                $roledefaults = view_manager::get_role_default_views();
+                $existingoptions = !empty($this->courseid) ? $this->get_format_options() : [];
                 $inheritlabel = get_string('view_inherit_default', 'format_toolkit');
-                $rolechoices = ['' => $inheritlabel] + $selectableviews;
 
-                foreach ($visibleroleids as $roleid) {
-                    if (!isset($roles[$roleid])) {
+                foreach ($allroleids as $roleid) {
+                    $isvisible = in_array($roleid, $visibleroleids, true);
+                    $hasexisting = !empty($existingoptions["rolelayout_{$roleid}"]);
+                    if (!isset($roles[$roleid]) || (!$isvisible && !$hasexisting)) {
                         unset($courseformatoptions["rolelayout_{$roleid}"]);
                         continue;
                     }
+
+                    $roleinheritlabel = $inheritlabel;
+                    if (!empty($roledefaults[$roleid]) && view_manager::is_valid_view_id($roledefaults[$roleid])) {
+                        $roledefaultname = view_manager::get_view_display_name($roledefaults[$roleid]);
+                        $roleinheritlabel = get_string('view_inherit_role_site', 'format_toolkit', $roledefaultname);
+                    }
+                    $rolechoices = ['' => $roleinheritlabel] + $selectableviews;
+
                     $rolelabel = $roles[$roleid]->localname;
                     $courseformatoptionsedit["rolelayout_{$roleid}"] = [
                         'label' => get_string('courseoption:rolelayout', 'format_toolkit', $rolelabel),
@@ -165,7 +182,7 @@ class format_toolkit extends format_topics {
                 }
             } else {
                 unset($courseformatoptions['defaultlayout']);
-                foreach ($visibleroleids as $roleid) {
+                foreach ($allroleids as $roleid) {
                     unset($courseformatoptions["rolelayout_{$roleid}"]);
                 }
             }
@@ -228,7 +245,7 @@ class format_toolkit extends format_topics {
         } else {
             if (array_key_exists('defaultlayout', $data)) {
                 $val = (string)$data['defaultlayout'];
-                if (!view_manager::can_user_select_view($val, $context)) {
+                if ($val !== '' && !view_manager::can_user_select_view($val, $context)) {
                     unset($data['defaultlayout']);
                 }
             }

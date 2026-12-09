@@ -353,4 +353,174 @@ final class format_toolkit_test extends \advanced_testcase {
         $this->assertArrayHasKey('defaultlayout', $adminoptions);
         $this->assertArrayHasKey('standard', $adminoptions['defaultlayout']['element_attributes'][0]);
     }
+
+    /**
+     * Test persisting and resetting site fallback default and per-role site default views.
+     *
+     * @return void
+     */
+    public function test_site_and_role_default_views_persistence(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        \format_toolkit\features\view_manager::reset_cache();
+
+        $studentrole = $DB->get_record('role', ['shortname' => 'student'], '*', MUST_EXIST);
+        $defaultorder = \format_toolkit\features\view_manager::get_role_priority_order();
+
+        \format_toolkit\features\view_manager::save_role_settings(
+            $defaultorder,
+            $defaultorder,
+            [(int)$studentrole->id => \format_toolkit\features\view_manager::VIEW_STANDARD],
+            \format_toolkit\features\view_manager::VIEW_STANDARD
+        );
+
+        $this->assertEquals(
+            \format_toolkit\features\view_manager::VIEW_STANDARD,
+            \format_toolkit\features\view_manager::get_site_default_view()
+        );
+        $roledefaults = \format_toolkit\features\view_manager::get_role_default_views();
+        $this->assertSame(
+            \format_toolkit\features\view_manager::VIEW_STANDARD,
+            $roledefaults[(int)$studentrole->id] ?? null
+        );
+
+        \format_toolkit\features\view_manager::reset_role_settings();
+        $this->assertEquals(
+            \format_toolkit\features\view_manager::VIEW_STANDARD,
+            \format_toolkit\features\view_manager::get_site_default_view()
+        );
+        $this->assertEmpty(\format_toolkit\features\view_manager::get_role_default_views());
+    }
+
+    /**
+     * Test adding, reordering, deleting, and resolving Scenario A cohort view rules.
+     *
+     * @return void
+     */
+    public function test_cohort_rules_crud_and_resolution(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        \format_toolkit\features\view_manager::reset_cache();
+
+        $generator = $this->getDataGenerator();
+        $parentcat = $generator->create_category();
+        $subcat = $generator->create_category(['parent' => $parentcat->id]);
+        $othercat = $generator->create_category();
+
+        $subcourse = $generator->create_course(['format' => 'toolkit', 'category' => $subcat->id]);
+        $othercourse = $generator->create_course(['format' => 'toolkit', 'category' => $othercat->id]);
+
+        $cohorta = $generator->create_cohort();
+        $cohortb = $generator->create_cohort();
+
+        $user = $generator->create_user();
+        $studentrole = $DB->get_record('role', ['shortname' => 'student'], '*', MUST_EXIST);
+        $generator->enrol_user($user->id, $subcourse->id, $studentrole->id);
+        $generator->enrol_user($user->id, $othercourse->id, $studentrole->id);
+
+        cohort_add_member($cohorta->id, $user->id);
+        cohort_add_member($cohortb->id, $user->id);
+
+        $views = \format_toolkit\features\view_manager::get_all_views();
+        $targetview = !empty($views)
+            ? array_key_first($views)
+            : \format_toolkit\features\view_manager::VIEW_STANDARD;
+
+        // Invalid input should be rejected cleanly.
+        $this->assertFalse(\format_toolkit\features\view_manager::add_cohort_rule(0, 0, 0, $targetview));
+
+        // Add rule scoped to parent category + cohort A, and a global rule for cohort B.
+        $this->assertTrue(
+            \format_toolkit\features\view_manager::add_cohort_rule(
+                (int)$cohorta->id,
+                (int)$studentrole->id,
+                (int)$parentcat->id,
+                $targetview
+            )
+        );
+        $this->assertTrue(
+            \format_toolkit\features\view_manager::add_cohort_rule(
+                (int)$cohortb->id,
+                0,
+                0,
+                \format_toolkit\features\view_manager::VIEW_STANDARD
+            )
+        );
+
+        $rules = \format_toolkit\features\view_manager::get_cohort_rules();
+        $this->assertCount(2, $rules);
+        $firstid = $rules[0]['id'];
+        $secondid = $rules[1]['id'];
+
+        // In subcourse, Cohort A (parent category rule) matches first and applies $targetview.
+        $subformat = course_get_format($subcourse);
+        $this->assertEquals($targetview, $subformat->get_active_view());
+        $this->setUser($user);
+        $this->assertEquals(
+            $targetview,
+            \format_toolkit\features\view_manager::resolve_active_view($subformat, (int)$user->id)
+        );
+
+        // In othercourse, Cohort A's parent category scope does not match, so Cohort B's standard rule applies.
+        $otherformat = course_get_format($othercourse);
+        $this->assertEquals(
+            \format_toolkit\features\view_manager::VIEW_STANDARD,
+            \format_toolkit\features\view_manager::resolve_active_view($otherformat, (int)$user->id)
+        );
+
+        // Move second rule above first rule: now Cohort B ('standard') takes precedence even in subcourse.
+        \format_toolkit\features\view_manager::move_cohort_rule($secondid, -1);
+        $reordered = \format_toolkit\features\view_manager::get_cohort_rules();
+        $this->assertSame($secondid, $reordered[0]['id']);
+        $this->assertEquals(
+            \format_toolkit\features\view_manager::VIEW_STANDARD,
+            \format_toolkit\features\view_manager::resolve_active_view($subformat, (int)$user->id)
+        );
+
+        // Delete moved rule and verify remaining rule count.
+        \format_toolkit\features\view_manager::delete_cohort_rule($secondid);
+        $remaining = \format_toolkit\features\view_manager::get_cohort_rules();
+        $this->assertCount(1, $remaining);
+        $this->assertSame($firstid, $remaining[0]['id']);
+    }
+
+    /**
+     * Test decoupling between course-form role visibility and runtime resolution/existing overrides.
+     *
+     * @return void
+     */
+    public function test_role_visibility_decoupled_from_resolution(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        \format_toolkit\features\view_manager::reset_cache();
+        $this->setAdminUser();
+
+        $generator = $this->getDataGenerator();
+        $studentrole = $DB->get_record('role', ['shortname' => 'student'], '*', MUST_EXIST);
+        $rolekey = 'rolelayout_' . (int)$studentrole->id;
+
+        $coursewithoverride = $generator->create_course([
+            'format' => 'toolkit',
+            $rolekey => \format_toolkit\features\view_manager::VIEW_STANDARD,
+        ]);
+        $coursewithoutoverride = $generator->create_course(['format' => 'toolkit']);
+
+        // Hide the student role from new course settings dropdowns.
+        $order = \format_toolkit\features\view_manager::get_role_priority_order();
+        \format_toolkit\features\view_manager::save_role_settings($order, []);
+
+        $formatwith = course_get_format($coursewithoverride);
+        $formatwithout = course_get_format($coursewithoutoverride);
+
+        // Runtime options (foreditform=false) must still include rolelayout_{roleid} for all assignable roles.
+        $this->assertArrayHasKey($rolekey, $formatwith->course_format_options(false));
+        $this->assertArrayHasKey($rolekey, $formatwithout->course_format_options(false));
+
+        // Edit form options (foreditform=true) keep hidden role visible ONLY when an override is already saved.
+        $this->assertArrayHasKey($rolekey, $formatwith->course_format_options(true));
+        $this->assertArrayNotHasKey($rolekey, $formatwithout->course_format_options(true));
+    }
 }

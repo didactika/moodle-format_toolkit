@@ -41,6 +41,15 @@ class view_manager {
     /** @var string Config key storing comma-separated role IDs in priority order (highest first). */
     public const CONFIG_ROLE_PRIORITY = 'view_role_priority';
 
+    /** @var string Config key storing global site default view ID. */
+    public const CONFIG_SITE_DEFAULT = 'view_site_default';
+
+    /** @var string Config key storing JSON map of roleid => default view ID at site level. */
+    public const CONFIG_ROLE_DEFAULTS = 'view_role_defaults';
+
+    /** @var string Config key storing JSON list of ordered cohort view rules. */
+    public const CONFIG_COHORT_RULES = 'view_cohort_rules';
+
     /** @var array<string, string> Cached resolved active view keyed by courseid:userid:isediting. */
     private static array $resolvedcache = [];
 
@@ -50,6 +59,21 @@ class view_manager {
     /** @var int[]|null Cached ordered role priority IDs. */
     private static ?array $prioritycache = null;
 
+    /** @var string|null Cached global site default view ID. */
+    private static ?string $sitedefaultcache = null;
+
+    /** @var array<int, string>|null Cached site per-role default views. */
+    private static ?array $roledefaultscache = null;
+
+    /** @var array|null Cached cohort rules list. */
+    private static ?array $cohortrulescache = null;
+
+    /** @var array<int, array<int, bool>> Cached cohort ID maps keyed by userid. */
+    private static array $usercohortcache = [];
+
+    /** @var array<int, array<int, bool>> Cached category ancestry maps keyed by categoryid. */
+    private static array $catancestrycache = [];
+
     /**
      * Clears per-request caches.
      */
@@ -57,6 +81,11 @@ class view_manager {
         self::$resolvedcache = [];
         self::$visiblecache = null;
         self::$prioritycache = null;
+        self::$sitedefaultcache = null;
+        self::$roledefaultscache = null;
+        self::$cohortrulescache = null;
+        self::$usercohortcache = [];
+        self::$catancestrycache = [];
     }
 
     /**
@@ -232,12 +261,101 @@ class view_manager {
     }
 
     /**
-     * Persists role priority order and visible role IDs in plugin configuration.
+     * Checks whether a view ID is either 'standard' or an active, runnable view plugin.
+     *
+     * @param string $viewid Candidate view identifier.
+     * @return bool
+     */
+    public static function is_valid_view_id(string $viewid): bool {
+        return $viewid === self::VIEW_STANDARD || self::get_view($viewid) !== null;
+    }
+
+    /**
+     * Returns the human-readable display name for a view ID.
+     *
+     * @param string $viewid View identifier ('standard' or view component name).
+     * @return string
+     */
+    public static function get_view_display_name(string $viewid): string {
+        if ($viewid === '' || $viewid === self::VIEW_STANDARD) {
+            return function_exists('get_string_manager')
+                && get_string_manager()->string_exists('view_standard', 'format_toolkit')
+                    ? get_string('view_standard', 'format_toolkit')
+                    : 'Standard view';
+        }
+
+        $view = self::get_view($viewid);
+        return $view ? $view->get_view_name() : $viewid;
+    }
+
+    /**
+     * Returns the configured global site default view ID, falling back to 'standard'.
+     *
+     * @return string
+     */
+    public static function get_site_default_view(): string {
+        if (self::$sitedefaultcache !== null) {
+            return self::$sitedefaultcache;
+        }
+
+        $configured = function_exists('get_config')
+            ? get_config('format_toolkit', self::CONFIG_SITE_DEFAULT)
+            : false;
+
+        $resolved = self::VIEW_STANDARD;
+        if (is_string($configured) && $configured !== '' && self::is_valid_view_id($configured)) {
+            $resolved = $configured;
+        }
+
+        self::$sitedefaultcache = $resolved;
+        return self::$sitedefaultcache;
+    }
+
+    /**
+     * Returns site-level default view overrides configured per role ID.
+     *
+     * @return array<int, string> Map of roleid => viewid.
+     */
+    public static function get_role_default_views(): array {
+        if (self::$roledefaultscache !== null) {
+            return self::$roledefaultscache;
+        }
+
+        $configured = function_exists('get_config')
+            ? get_config('format_toolkit', self::CONFIG_ROLE_DEFAULTS)
+            : false;
+
+        $result = [];
+        if (is_string($configured) && $configured !== '') {
+            $decoded = json_decode($configured, true);
+            if (is_array($decoded)) {
+                foreach ($decoded as $rawroleid => $viewid) {
+                    $roleid = (int)$rawroleid;
+                    if ($roleid > 0 && is_string($viewid) && $viewid !== '') {
+                        $result[$roleid] = $viewid;
+                    }
+                }
+            }
+        }
+
+        self::$roledefaultscache = $result;
+        return self::$roledefaultscache;
+    }
+
+    /**
+     * Persists role priority order, course-form visibility, and optional site/role defaults.
      *
      * @param int[] $priorityids Ordered role IDs (highest priority first).
-     * @param int[] $visibleids Role IDs enabled in course format dropdowns.
+     * @param int[] $visibleids Role IDs shown as configurable in course settings.
+     * @param array<int|string, string>|null $roledefaults Optional map of roleid => site default view ID.
+     * @param string|null $sitedefault Optional global site default view ID.
      */
-    public static function save_role_settings(array $priorityids, array $visibleids): void {
+    public static function save_role_settings(
+        array $priorityids,
+        array $visibleids,
+        ?array $roledefaults = null,
+        ?string $sitedefault = null
+    ): void {
         $roles = self::fetch_raw_course_roles();
 
         $cleanpriority = [];
@@ -268,16 +386,204 @@ class view_manager {
 
         set_config(self::CONFIG_ROLE_PRIORITY, implode(',', $cleanpriority), 'format_toolkit');
         set_config(self::CONFIG_VISIBLE_ROLES, implode(',', $cleanvisible), 'format_toolkit');
+
+        if ($roledefaults !== null) {
+            $cleanroledefaults = [];
+            foreach ($roledefaults as $rawroleid => $rawviewid) {
+                $roleid = (int)$rawroleid;
+                $viewid = trim((string)$rawviewid);
+                if ($roleid > 0 && isset($roles[$roleid]) && $viewid !== '' && self::is_valid_view_id($viewid)) {
+                    $cleanroledefaults[$roleid] = $viewid;
+                }
+            }
+            set_config(self::CONFIG_ROLE_DEFAULTS, json_encode($cleanroledefaults), 'format_toolkit');
+        }
+
+        if ($sitedefault !== null) {
+            $cleansite = trim($sitedefault);
+            if (!self::is_valid_view_id($cleansite)) {
+                $cleansite = self::VIEW_STANDARD;
+            }
+            set_config(self::CONFIG_SITE_DEFAULT, $cleansite, 'format_toolkit');
+        }
+
         self::reset_cache();
     }
 
     /**
-     * Resets role priority and visibility configuration back to Moodle defaults.
+     * Resets role priority, course-form visibility, and site/role default views back to defaults.
      */
     public static function reset_role_settings(): void {
         unset_config(self::CONFIG_ROLE_PRIORITY, 'format_toolkit');
         unset_config(self::CONFIG_VISIBLE_ROLES, 'format_toolkit');
+        unset_config(self::CONFIG_ROLE_DEFAULTS, 'format_toolkit');
+        unset_config(self::CONFIG_SITE_DEFAULT, 'format_toolkit');
         self::reset_cache();
+    }
+
+    /**
+     * Returns configured cohort view rules in priority order (highest priority first).
+     *
+     * Each item is ['id' => string, 'cohortid' => int, 'roleid' => int, 'categoryid' => int, 'viewid' => string].
+     *
+     * @return array[]
+     */
+    public static function get_cohort_rules(): array {
+        if (self::$cohortrulescache !== null) {
+            return self::$cohortrulescache;
+        }
+
+        $configured = function_exists('get_config')
+            ? get_config('format_toolkit', self::CONFIG_COHORT_RULES)
+            : false;
+
+        $rules = [];
+        if (is_string($configured) && $configured !== '') {
+            $decoded = json_decode($configured, true);
+            if (is_array($decoded)) {
+                foreach ($decoded as $entry) {
+                    $normalized = self::normalize_cohort_rule($entry);
+                    if ($normalized !== null) {
+                        $rules[] = $normalized;
+                    }
+                }
+            }
+        }
+
+        self::$cohortrulescache = $rules;
+        return self::$cohortrulescache;
+    }
+
+    /**
+     * Normalizes a single cohort rule entry, returning null when required fields are invalid.
+     *
+     * @param mixed $entry Raw rule array or object.
+     * @return array|null
+     */
+    private static function normalize_cohort_rule(mixed $entry): ?array {
+        if (is_object($entry)) {
+            $entry = (array)$entry;
+        }
+        if (!is_array($entry)) {
+            return null;
+        }
+
+        $cohortid = isset($entry['cohortid']) ? (int)$entry['cohortid'] : 0;
+        $roleid = isset($entry['roleid']) ? max(0, (int)$entry['roleid']) : 0;
+        $categoryid = isset($entry['categoryid']) ? max(0, (int)$entry['categoryid']) : 0;
+        $viewid = isset($entry['viewid']) ? trim((string)$entry['viewid']) : '';
+
+        if ($cohortid <= 0 || $viewid === '') {
+            return null;
+        }
+
+        $rawid = isset($entry['id']) ? (string)$entry['id'] : '';
+        $id = preg_replace('/[^a-zA-Z0-9_-]/', '', $rawid);
+        if ($id === '') {
+            $id = 'cr_' . bin2hex(random_bytes(6));
+        }
+
+        return [
+            'id' => $id,
+            'cohortid' => $cohortid,
+            'roleid' => $roleid,
+            'categoryid' => $categoryid,
+            'viewid' => $viewid,
+        ];
+    }
+
+    /**
+     * Persists the ordered list of cohort view rules.
+     *
+     * @param array[] $rules Ordered list of rule definitions.
+     */
+    public static function save_cohort_rules(array $rules): void {
+        $clean = [];
+        $seenids = [];
+        foreach ($rules as $entry) {
+            $normalized = self::normalize_cohort_rule($entry);
+            if ($normalized !== null && !isset($seenids[$normalized['id']])) {
+                $seenids[$normalized['id']] = true;
+                $clean[] = $normalized;
+            }
+        }
+
+        set_config(self::CONFIG_COHORT_RULES, json_encode($clean), 'format_toolkit');
+        self::reset_cache();
+    }
+
+    /**
+     * Validates and appends a new cohort view rule.
+     *
+     * @param int $cohortid Cohort ID.
+     * @param int $roleid Optional role ID filter (0 = any role).
+     * @param int $categoryid Optional category scope ID (0 = entire site).
+     * @param string $viewid View ID to apply when matched.
+     * @return bool True if added, false if validation failed.
+     */
+    public static function add_cohort_rule(int $cohortid, int $roleid, int $categoryid, string $viewid): bool {
+        $viewid = trim($viewid);
+        if ($cohortid <= 0 || $roleid < 0 || $categoryid < 0 || !self::is_valid_view_id($viewid)) {
+            return false;
+        }
+
+        $rules = self::get_cohort_rules();
+        $rules[] = [
+            'id' => 'cr_' . bin2hex(random_bytes(6)),
+            'cohortid' => $cohortid,
+            'roleid' => $roleid,
+            'categoryid' => $categoryid,
+            'viewid' => $viewid,
+        ];
+        self::save_cohort_rules($rules);
+        return true;
+    }
+
+    /**
+     * Removes a cohort rule by its rule ID.
+     *
+     * @param string $ruleid Rule identifier.
+     */
+    public static function delete_cohort_rule(string $ruleid): void {
+        $rules = array_values(array_filter(
+            self::get_cohort_rules(),
+            static fn(array $rule): bool => $rule['id'] !== $ruleid
+        ));
+        self::save_cohort_rules($rules);
+    }
+
+    /**
+     * Moves a cohort rule one position up (direction < 0) or down (direction > 0).
+     *
+     * @param string $ruleid Rule identifier.
+     * @param int $direction Negative to move up, positive to move down.
+     */
+    public static function move_cohort_rule(string $ruleid, int $direction): void {
+        if ($direction === 0) {
+            return;
+        }
+
+        $rules = self::get_cohort_rules();
+        $targetidx = null;
+        foreach ($rules as $idx => $rule) {
+            if ($rule['id'] === $ruleid) {
+                $targetidx = $idx;
+                break;
+            }
+        }
+        if ($targetidx === null) {
+            return;
+        }
+
+        $swapidx = $direction < 0 ? $targetidx - 1 : $targetidx + 1;
+        if ($swapidx < 0 || $swapidx >= count($rules)) {
+            return;
+        }
+
+        $tmp = $rules[$swapidx];
+        $rules[$swapidx] = $rules[$targetidx];
+        $rules[$targetidx] = $tmp;
+        self::save_cohort_rules($rules);
     }
 
     /**
@@ -317,13 +623,8 @@ class view_manager {
      * @return array<string, string> Map of viewid => localized label.
      */
     public static function get_selectable_views(context $context, ?int $userid = null): array {
-        $standardlabel = function_exists('get_string_manager')
-            && get_string_manager()->string_exists('view_standard', 'format_toolkit')
-                ? get_string('view_standard', 'format_toolkit')
-                : 'Standard view';
-
         $choices = [
-            self::VIEW_STANDARD => $standardlabel,
+            self::VIEW_STANDARD => self::get_view_display_name(self::VIEW_STANDARD),
         ];
 
         foreach (self::get_all_views() as $viewid => $view) {
@@ -339,11 +640,13 @@ class view_manager {
      * Resolves a single exclusive course view ID for a format instance and user.
      *
      * Resolution rules (deterministic, single winner):
-     * 1. Collect all course role assignments for the user (including inherited parent roles).
-     * 2. Sort assigned roles by configured role priority order.
-     * 3. Return the first non-empty role override whose view is 'standard' or an enabled view.
-     * 4. Otherwise fall back to the course 'defaultlayout' option.
-     * 5. If editing mode is active and the selected view does not support editing, fall back to 'standard'.
+     * 1. Collect all course role assignments for the user ordered by configured role priority.
+     * 2. Course per-role override ('rolelayout_{roleid}'), in role priority order.
+     * 3. Course explicit default ('defaultlayout'), when set and non-empty.
+     * 4. Cohort rules (Scenario A), in configured rule priority order (cohort + optional role + optional category).
+     * 5. Site per-role default ('view_role_defaults'), in role priority order.
+     * 6. Site global default ('view_site_default'), or 'standard'.
+     * 7. If editing mode is active and the selected view does not support editing, fall back to 'standard'.
      *
      * @param course_format $format Course format instance.
      * @param int|null $userid Optional user ID (defaults to global $USER->id).
@@ -369,19 +672,18 @@ class view_manager {
         }
 
         $options = $format->get_format_options();
-        $candidate = '';
+        $userroleids = [];
+        $ordereduserroles = [];
 
         $context = context_course::instance($courseid, IGNORE_MISSING);
         if ($context && $userid > 0 && function_exists('get_user_roles')) {
             $assignments = get_user_roles($context, $userid, true);
             if (!empty($assignments)) {
-                $userroleids = [];
                 foreach ($assignments as $ra) {
                     $userroleids[(int)$ra->roleid] = true;
                 }
 
                 $priorityorder = self::get_role_priority_order();
-                $ordereduserroles = [];
                 $seen = [];
                 foreach ($priorityorder as $roleid) {
                     if (isset($userroleids[$roleid])) {
@@ -394,31 +696,53 @@ class view_manager {
                         $ordereduserroles[] = $roleid;
                     }
                 }
+            }
+        }
 
-                foreach ($ordereduserroles as $roleid) {
-                    $optkey = "rolelayout_{$roleid}";
-                    if (!empty($options[$optkey]) && is_string($options[$optkey])) {
-                        $val = $options[$optkey];
-                        if ($val === self::VIEW_STANDARD || self::get_view($val) !== null) {
-                            $candidate = $val;
-                            break;
-                        }
-                    }
+        $candidate = '';
+
+        // 1. Course per-role overrides (in configured role priority order).
+        foreach ($ordereduserroles as $roleid) {
+            $optkey = "rolelayout_{$roleid}";
+            if (!empty($options[$optkey]) && is_string($options[$optkey])) {
+                $val = $options[$optkey];
+                if (self::is_valid_view_id($val)) {
+                    $candidate = $val;
+                    break;
                 }
             }
         }
 
+        // 2. Course explicit default layout (when not set to Inherit '').
         if ($candidate === '' && !empty($options['defaultlayout']) && is_string($options['defaultlayout'])) {
             $defaultval = $options['defaultlayout'];
-            if ($defaultval === self::VIEW_STANDARD || self::get_view($defaultval) !== null) {
+            if (self::is_valid_view_id($defaultval)) {
                 $candidate = $defaultval;
             }
         }
 
-        if ($candidate === '') {
-            $candidate = self::VIEW_STANDARD;
+        // 3. Cohort rules (Scenario A), ordered top-to-bottom by priority.
+        if ($candidate === '' && $userid > 0) {
+            $candidate = self::resolve_cohort_rule_view($format, $userid, $userroleids);
         }
 
+        // 4. Site per-role defaults (in configured role priority order).
+        if ($candidate === '' && !empty($ordereduserroles)) {
+            $roledefaults = self::get_role_default_views();
+            foreach ($ordereduserroles as $roleid) {
+                if (!empty($roledefaults[$roleid]) && self::is_valid_view_id($roledefaults[$roleid])) {
+                    $candidate = $roledefaults[$roleid];
+                    break;
+                }
+            }
+        }
+
+        // 5. Site global default (falls back to VIEW_STANDARD).
+        if ($candidate === '') {
+            $candidate = self::get_site_default_view();
+        }
+
+        // 6. Safety editing fallback.
         if ($isediting && $candidate !== self::VIEW_STANDARD) {
             $view = self::get_view($candidate);
             if (!$view || !$view->supports_editing()) {
@@ -428,6 +752,118 @@ class view_manager {
 
         self::$resolvedcache[$cachekey] = $candidate;
         return $candidate;
+    }
+
+    /**
+     * Evaluates ordered cohort rules (Scenario A) for a user and course format instance.
+     *
+     * @param course_format $format Course format instance.
+     * @param int $userid User ID.
+     * @param array<int, bool> $userroleids Map of role IDs assigned to the user in the course.
+     * @return string Matched valid view ID, or '' if no rule matched.
+     */
+    private static function resolve_cohort_rule_view(course_format $format, int $userid, array $userroleids): string {
+        $rules = self::get_cohort_rules();
+        if (empty($rules)) {
+            return '';
+        }
+
+        $usercohorts = self::get_user_cohort_map($userid);
+        if (empty($usercohorts)) {
+            return '';
+        }
+
+        $catancestry = null;
+        foreach ($rules as $rule) {
+            if (!isset($usercohorts[$rule['cohortid']])) {
+                continue;
+            }
+            if ($rule['roleid'] > 0 && !isset($userroleids[$rule['roleid']])) {
+                continue;
+            }
+            if ($rule['categoryid'] > 0) {
+                if ($catancestry === null) {
+                    $catancestry = self::get_course_category_ancestry($format);
+                }
+                if (!isset($catancestry[$rule['categoryid']])) {
+                    continue;
+                }
+            }
+            if (self::is_valid_view_id($rule['viewid'])) {
+                return $rule['viewid'];
+            }
+        }
+
+        return '';
+    }
+
+    /**
+     * Returns a lookup map of cohort IDs the given user belongs to.
+     *
+     * @param int $userid User ID.
+     * @return array<int, bool>
+     */
+    private static function get_user_cohort_map(int $userid): array {
+        global $DB;
+
+        if ($userid <= 0 || empty($DB)) {
+            return [];
+        }
+        if (isset(self::$usercohortcache[$userid])) {
+            return self::$usercohortcache[$userid];
+        }
+
+        $records = $DB->get_records('cohort_members', ['userid' => $userid], '', 'cohortid, id');
+        $map = [];
+        if (is_array($records)) {
+            foreach ($records as $rec) {
+                $cid = (int)$rec->cohortid;
+                if ($cid > 0) {
+                    $map[$cid] = true;
+                }
+            }
+        }
+
+        self::$usercohortcache[$userid] = $map;
+        return self::$usercohortcache[$userid];
+    }
+
+    /**
+     * Returns a lookup map containing the course's category ID and all ancestor category IDs.
+     *
+     * @param course_format $format Course format instance.
+     * @return array<int, bool>
+     */
+    private static function get_course_category_ancestry(course_format $format): array {
+        global $DB;
+
+        if (!method_exists($format, 'get_course')) {
+            return [];
+        }
+        $course = $format->get_course();
+        $catid = !empty($course->category) ? (int)$course->category : 0;
+        if ($catid <= 0) {
+            return [];
+        }
+        if (isset(self::$catancestrycache[$catid])) {
+            return self::$catancestrycache[$catid];
+        }
+
+        $ancestry = [$catid => true];
+        if (!empty($DB)) {
+            $cat = $DB->get_record('course_categories', ['id' => $catid], 'id, path', IGNORE_MISSING);
+            if ($cat && !empty($cat->path)) {
+                foreach (explode('/', trim((string)$cat->path, '/')) as $part) {
+                    $ancestorid = (int)$part;
+                    if ($ancestorid > 0) {
+                        $ancestry[$ancestorid] = true;
+                    }
+                }
+            }
+        }
+
+        self::$catancestrycache[$catid] = $ancestry;
+        return self::$catancestrycache[$catid];
     }
 
     /**

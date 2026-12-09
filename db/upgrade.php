@@ -30,26 +30,6 @@
  * @return bool True on success.
  */
 function xmldb_format_toolkit_upgrade($oldversion) {
-    global $CFG, $DB;
-
-    $dbman = $DB->get_manager();
-
-    if ($oldversion < 2026072700) {
-        upgrade_plugin_savepoint(true, 2026072700, 'format', 'toolkit');
-    }
-
-    if ($oldversion < 2026120100) {
-        require_once(__DIR__ . '/../classes/features/feature_manager.php');
-        \format_toolkit\features\feature_manager::install_all_features();
-        upgrade_plugin_savepoint(true, 2026120100, 'format', 'toolkit');
-    }
-
-    if ($oldversion < 2026120200) {
-        require_once(__DIR__ . '/../classes/features/feature_manager.php');
-        \format_toolkit\features\feature_manager::install_all_features();
-        upgrade_plugin_savepoint(true, 2026120200, 'format', 'toolkit');
-    }
-
     if ($oldversion < 2026120300) {
         require_once(__DIR__ . '/../classes/features/feature_manager.php');
         \format_toolkit\features\feature_manager::install_all_features();
