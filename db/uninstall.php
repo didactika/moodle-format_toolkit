@@ -31,7 +31,5 @@
  * @return bool True on success.
  */
 function xmldb_format_toolkit_uninstall(): bool {
-    require_once(__DIR__ . '/../classes/features/feature_manager.php');
-
     return \format_toolkit\features\feature_manager::uninstall_all_features();
 }

@@ -16,10 +16,6 @@
 
 namespace format_toolkit\features;
 
-defined('MOODLE_INTERNAL') || die();
-
-require_once(__DIR__ . '/feature_manager.php');
-
 /**
  * Self-contained language string loader and resolver for format_toolkit subplugins.
  *

@@ -19,11 +19,6 @@ namespace format_toolkit\features;
 use moodle_url;
 use stdClass;
 
-defined('MOODLE_INTERNAL') || die();
-
-require_once(__DIR__ . '/feature_manager.php');
-require_once(__DIR__ . '/lang_manager.php');
-
 /**
  * Universal base class for format features (subplugins).
  *

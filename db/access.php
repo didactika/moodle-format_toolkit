@@ -44,8 +44,4 @@ $capabilities = [
     ],
 ];
 
-if (!class_exists('\format_toolkit\features\capability_manager')) {
-    require_once(__DIR__ . '/../classes/features/capability_manager.php');
-}
-
 $capabilities = \format_toolkit\features\capability_manager::merge_feature_capabilities($capabilities);

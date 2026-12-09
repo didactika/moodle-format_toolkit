@@ -19,12 +19,6 @@ namespace format_toolkit\features;
 use Mustache_Engine;
 use stdClass;
 
-defined('MOODLE_INTERNAL') || die();
-
-require_once(__DIR__ . '/feature_manager.php');
-require_once(__DIR__ . '/lang_manager.php');
-require_once(__DIR__ . '/subplugin_mustache_loader.php');
-
 /**
  * Template manager for format features.
  *

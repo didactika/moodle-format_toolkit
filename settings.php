@@ -74,8 +74,6 @@ if ($hassiteconfig) {
     );
     $ADMIN->add('format_toolkit_category', $roleviewspage);
 
-    require_once(__DIR__ . '/classes/features/feature_base.php');
-    require_once(__DIR__ . '/classes/features/feature_manager.php');
     \format_toolkit\features\feature_manager::register_autoloader();
 
     foreach (\format_toolkit\features\feature_manager::get_all_subplugins() as $component => $sub) {

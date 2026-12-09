@@ -22,16 +22,6 @@ use section_info;
 use action_menu;
 use core_courseformat\base as format_base;
 
-defined('MOODLE_INTERNAL') || die();
-
-require_once(__DIR__ . '/feature_base.php');
-require_once(__DIR__ . '/tool_base.php');
-require_once(__DIR__ . '/layout_base.php');
-require_once(__DIR__ . '/view_base.php');
-require_once(__DIR__ . '/view_manager.php');
-require_once(__DIR__ . '/lang_manager.php');
-require_once(__DIR__ . '/template_manager.php');
-
 /**
  * Universal manager for format features (subplugins) grouped by types (tool, layout).
  *

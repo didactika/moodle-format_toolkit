@@ -22,10 +22,6 @@ use section_info;
 use action_menu;
 use core_courseformat\base as format_base;
 
-defined('MOODLE_INTERNAL') || die();
-
-require_once(__DIR__ . '/feature_base.php');
-
 /**
  * Base abstract class for tool features (plugintype: tool).
  *

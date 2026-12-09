@@ -28,5 +28,4 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once(__DIR__ . '/classes/features/feature_manager.php');
 \format_toolkit\features\feature_manager::register_autoloader();

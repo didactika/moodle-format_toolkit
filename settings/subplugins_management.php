@@ -25,8 +25,6 @@
 
 require_once(__DIR__ . '/../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
-require_once($CFG->dirroot . '/course/format/toolkit/classes/features/feature_base.php');
-require_once($CFG->dirroot . '/course/format/toolkit/classes/features/feature_manager.php');
 
 \format_toolkit\features\feature_manager::register_autoloader();
 

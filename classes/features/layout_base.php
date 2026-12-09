@@ -18,10 +18,6 @@ namespace format_toolkit\features;
 
 use stdClass;
 
-defined('MOODLE_INTERNAL') || die();
-
-require_once(__DIR__ . '/feature_base.php');
-
 /**
  * Base abstract class for layout features (plugintype: layout).
  *

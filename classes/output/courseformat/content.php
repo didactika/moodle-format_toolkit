@@ -31,10 +31,6 @@ use format_toolkit\output\courseformat\format_toolkit_named_templatable;
 use renderer_base;
 use stdClass;
 
-defined('MOODLE_INTERNAL') || die();
-
-require_once(__DIR__ . '/format_toolkit_named_templatable.php');
-
 /**
  * Base class to render a course content.
  *

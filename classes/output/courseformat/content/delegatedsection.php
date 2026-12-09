@@ -27,10 +27,6 @@ namespace format_toolkit\output\courseformat\content;
 use core_courseformat\output\local\content\delegatedsection as delegatedsection_base;
 use format_toolkit\output\courseformat\format_toolkit_named_templatable;
 
-defined('MOODLE_INTERNAL') || die();
-
-require_once(__DIR__ . '/../format_toolkit_named_templatable.php');
-
 /**
  * Base class to render a delegated section.
  *

@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Privacy Subsystem implementation for Topics course format.
+ * Privacy Subsystem implementation for Toolkit course format.
  *
  * @package    format_toolkit
  * @copyright  2018 Carlos Escobedo <carlos@moodle.com>
@@ -27,7 +27,7 @@ namespace format_toolkit\privacy;
 use core_privacy\local\metadata\null_provider;
 
 /**
- * Privacy Subsystem for Topics course format implementing null_provider.
+ * Privacy Subsystem for Toolkit course format implementing null_provider.
  *
  * @package    format_toolkit
  * @copyright  2018 Carlos Escobedo <carlos@moodle.com>

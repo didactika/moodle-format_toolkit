@@ -24,8 +24,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once(__DIR__ . '/../classes/features/service_manager.php');
-
 $functions = [];
 $services = [];
 

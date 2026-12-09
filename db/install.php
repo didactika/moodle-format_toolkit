@@ -32,7 +32,6 @@
  * @return bool True on success.
  */
 function xmldb_format_toolkit_install(): bool {
-    require_once(__DIR__ . '/../classes/features/feature_manager.php');
     \format_toolkit\features\feature_manager::install_all_features();
 
     return true;
