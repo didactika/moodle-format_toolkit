@@ -1,0 +1,240 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// Form controls, selects, switches, cohort rule grid and Moodle mform styling under .ftk.
+// @copyright 2026 Didactika.org
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+.ftk {
+    & :is(.form-control, .form-select, .custom-select):not([type="file"]):not([size]) {
+        min-height: var(--dd-h);
+        border-color: var(--dd-line);
+        border-radius: var(--dd-radius-sm);
+        background-color: var(--dd-surface);
+        box-shadow: none;
+        color: var(--dd-ink);
+        font-size: 0.9375rem;
+        transition: border-color var(--dd-ease), box-shadow var(--dd-ease);
+
+        &:hover:not(:disabled):not([readonly]) {
+            border-color: var(--dd-line-hover);
+        }
+
+        &:focus,
+        &[aria-expanded="true"] {
+            border-color: var(--dd-primary);
+            outline: 0;
+            box-shadow: 0 0 0 3px var(--dd-ring);
+        }
+
+        &::placeholder {
+            color: var(--dd-muted);
+        }
+    }
+
+    & select[size].form-control {
+        border-color: var(--dd-line);
+        border-radius: var(--dd-radius);
+        background-color: var(--dd-surface);
+        box-shadow: none;
+        color: var(--dd-ink);
+        font-size: 0.9375rem;
+        transition: border-color var(--dd-ease), box-shadow var(--dd-ease);
+
+        &:hover:not(:disabled) {
+            border-color: var(--dd-line-hover);
+        }
+
+        &:focus {
+            border-color: var(--dd-primary);
+            outline: 0;
+            box-shadow: 0 0 0 3px var(--dd-ring);
+        }
+    }
+
+    & :is(.form-select, .custom-select).custom-select-sm,
+    & :is(.form-select, .custom-select).form-select-sm {
+        min-height: var(--dd-h-sm);
+        padding-top: 0.125rem;
+        padding-bottom: 0.125rem;
+        font-size: 0.875rem;
+    }
+
+    & select:is(.form-select, .custom-select):not([size]) {
+        cursor: pointer;
+    }
+
+    & .ftk-field-label {
+        display: block;
+        margin-bottom: 0.375rem;
+        color: var(--dd-ink);
+        font-size: 0.8125rem;
+        font-weight: 600;
+    }
+
+    // Search field inside card panel.
+    & .ftk-search-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+
+        & .icon {
+            position: absolute;
+            left: 0.75rem;
+            margin: 0;
+            color: var(--dd-muted);
+            pointer-events: none;
+        }
+
+        & .form-control {
+            padding-left: 2.25rem;
+        }
+    }
+
+    // Cohort rule builder grid in footer.
+    & .ftk-rule-form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+        gap: 0.75rem;
+        align-items: end;
+    }
+
+    & .ftk-rule-submit {
+        display: flex;
+        align-items: flex-end;
+    }
+
+    // Moodle mform overrides scoped inside .ftk.
+    & .mform {
+        & fieldset {
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--dd-hairline);
+        }
+
+        & legend,
+        & .ftoggler .fheader {
+            color: var(--dd-ink);
+            font-weight: 700;
+        }
+
+        & :not(.form-switch) > .form-check-input {
+            flex: none;
+            width: 1.125rem;
+            height: 1.125rem;
+            margin-top: 0.1875rem;
+            border: 1.5px solid var(--dd-line);
+            border-radius: 0.3rem;
+            background-color: var(--dd-surface);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+            cursor: pointer;
+            appearance: none;
+            transition: background-color var(--dd-ease), border-color var(--dd-ease), box-shadow var(--dd-ease);
+
+            &[type="radio"] {
+                border-radius: 50%;
+            }
+
+            &:hover:not(:disabled) {
+                border-color: var(--dd-line-hover);
+            }
+
+            &:focus {
+                outline: 0;
+                box-shadow: none;
+            }
+
+            &:focus-visible {
+                box-shadow: 0 0 0 3px var(--dd-ring);
+            }
+
+            &:checked,
+            &:indeterminate {
+                border-color: var(--dd-primary);
+                background-color: var(--dd-primary);
+            }
+
+            &:checked[type="checkbox"] {
+                background-image: var(--dd-check);
+            }
+
+            &:indeterminate[type="checkbox"] {
+                background-image: var(--dd-dash);
+            }
+
+            &:checked[type="radio"] {
+                background-image: var(--dd-dot);
+            }
+
+            &:disabled {
+                cursor: default;
+                opacity: 0.5;
+            }
+        }
+
+        & .form-autocomplete-selection {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.375rem;
+            min-height: 0;
+            margin-bottom: 0.5rem;
+
+            & > [role="option"] {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.25rem;
+                /* stylelint-disable-next-line declaration-no-important */
+                margin: 0 !important;
+                padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+                border-radius: 999px;
+                /* stylelint-disable-next-line declaration-no-important */
+                background-color: var(--dd-primary-soft) !important;
+                /* stylelint-disable-next-line declaration-no-important */
+                color: var(--dd-primary-ink) !important;
+                font-size: 0.8125rem;
+                font-weight: 600;
+                cursor: pointer;
+            }
+        }
+
+        & .form-autocomplete-suggestions {
+            z-index: 1060;
+            min-width: 14rem;
+            max-height: 17rem;
+            margin-top: 2px;
+            padding: 0.25rem;
+            border: 1px solid var(--dd-hairline);
+            border-radius: var(--dd-radius);
+            background-color: var(--dd-surface);
+            box-shadow: var(--dd-shadow-md);
+            list-style: none;
+
+            & > li {
+                padding: 0.5rem 0.75rem;
+                border-radius: 0.5rem;
+                color: var(--dd-ink);
+                cursor: pointer;
+
+                &:hover,
+                &[aria-selected="true"] {
+                    outline: 0;
+                    box-shadow: none;
+                    background-color: var(--dd-surface-2);
+                    color: var(--dd-ink);
+                }
+
+                &:empty {
+                    display: none;
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 992px) {
+    .ftk .ftk-rule-form {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    }
+}

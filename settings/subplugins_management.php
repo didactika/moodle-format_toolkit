@@ -97,13 +97,39 @@ if ($data && confirm_sesskey()) {
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('subplugins_overview', 'format_toolkit'));
-echo html_writer::tag('p', get_string('subplugins_overview_desc', 'format_toolkit'), ['class' => 'text-muted mb-4']);
 
 $features = \format_toolkit\features\feature_manager::get_all_features_info();
 
+echo html_writer::start_div('ftk');
+
+$countbadge = !empty($features)
+    ? html_writer::span((string)count($features), 'badge badge-pill badge-secondary')
+    : '';
+$header = html_writer::start_tag('header', ['data-region' => 'page-header']);
+$header .= html_writer::start_div('ftk-header-row');
+$header .= html_writer::start_div('ftk-header-main');
+$header .= html_writer::span($OUTPUT->pix_icon('i/settings', ''), 'icon-box', ['aria-hidden' => 'true']);
+$header .= html_writer::div(
+    html_writer::div(
+        html_writer::tag('h2', get_string('subplugins_overview', 'format_toolkit'), ['class' => 'h4 ftk-title'])
+            . $countbadge,
+        'ftk-title-row'
+    ) . html_writer::tag('p', get_string('subplugins_overview_desc', 'format_toolkit'), ['class' => 'ftk-subtitle'])
+);
+$header .= html_writer::end_div();
+$header .= html_writer::end_div();
+$header .= html_writer::end_tag('header');
+echo $header;
+
 if (empty($features)) {
-    echo $OUTPUT->notification(get_string('subplugins_none_installed', 'format_toolkit'), \core\output\notification::NOTIFY_INFO);
+    $empty = html_writer::start_tag('section', ['class' => 'card']);
+    $empty .= html_writer::start_div('ftk-empty-dashed', ['data-region' => 'empty']);
+    $empty .= html_writer::span($OUTPUT->pix_icon('i/settings', ''), 'icon-box', ['aria-hidden' => 'true']);
+    $empty .= html_writer::tag('p', get_string('subplugins_none_installed', 'format_toolkit'), ['class' => 'ftk-empty-title']);
+    $empty .= html_writer::end_div();
+    $empty .= html_writer::end_tag('section');
+    echo $empty;
+    echo html_writer::end_div();
     echo $OUTPUT->footer();
     exit;
 }
@@ -135,12 +161,16 @@ if ($haspending) {
         get_string('subplugins_pending_changes_notice', 'format_toolkit'),
         \core\output\notification::NOTIFY_WARNING
     );
-    $upgradeform = html_writer::start_tag('form', ['method' => 'post', 'action' => $pageurl->out(false), 'class' => 'mb-3']);
+    $upgradeform = html_writer::start_tag('form', [
+        'method' => 'post',
+        'action' => $pageurl->out(false),
+        'class' => 'ftk-upgrade-banner',
+    ]);
     $upgradeform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
     $upgradeform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'action', 'value' => 'upgrade_subplugins']);
     $upgradeform .= html_writer::tag('button', get_string('subplugins_apply_upgrades', 'format_toolkit'), [
         'type' => 'submit',
-        'class' => 'btn btn-info font-weight-bold',
+        'class' => 'btn btn-primary',
     ]);
     $upgradeform .= html_writer::end_tag('form');
     echo $upgradeform;
@@ -157,7 +187,7 @@ $table->head = [
     get_string('subplugin_enable', 'format_toolkit'),
 ];
 $table->align = ['left', 'left', 'left', 'center', 'left', 'center', 'center'];
-$table->attributes['class'] = 'generaltable admintable subplugins-overview-table mt-2 mb-4';
+$table->attributes['class'] = 'table table-hover mb-0 subplugins-overview-table';
 $table->data = [];
 
 foreach ($features as $feature) {
@@ -171,30 +201,30 @@ foreach ($features as $feature) {
 
     if ($feature->type === 'layout' && !empty($feature->iscourseview)) {
         $typedisplay = get_string('subplugintype_layout_view', 'format_toolkit');
-        $typetd = html_writer::span($typedisplay, 'badge badge-info px-2 py-1 text-white');
+        $typetd = html_writer::span($typedisplay, 'badge badge-pill badge-info');
     } else if ($feature->type === 'layout') {
         $typedisplay = get_string('subplugintype_layout_extension', 'format_toolkit');
-        $typetd = html_writer::span($typedisplay, 'badge badge-primary px-2 py-1 text-white');
+        $typetd = html_writer::span($typedisplay, 'badge badge-pill badge-primary');
     } else {
         $typekey = "subplugintype_{$feature->type}";
         $typedisplay = get_string_manager()->string_exists($typekey, 'format_toolkit')
             ? get_string($typekey, 'format_toolkit')
             : ucfirst($feature->type);
-        $typetd = html_writer::span($typedisplay, 'badge badge-primary px-2 py-1 text-white');
+        $typetd = html_writer::span($typedisplay, 'badge badge-pill badge-primary');
     }
 
-    $nametd = html_writer::tag('strong', html_writer::span($feature->displayname));
+    $nametd = html_writer::tag('strong', s($feature->displayname));
 
-    $componenttd = html_writer::tag('code', $feature->component);
+    $componenttd = html_writer::tag('code', s($feature->component), ['class' => 'ftk-code']);
 
     $versiontd = html_writer::span($feature->version, 'text-monospace');
     if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_NEW) {
         $versiontd .= html_writer::empty_tag('br')
-            . html_writer::span(get_string('subplugin_status_new', 'format_toolkit'), 'badge badge-info mt-1');
+            . html_writer::span(get_string('subplugin_status_new', 'format_toolkit'), 'badge badge-pill badge-info mt-1');
     } else if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_UPGRADE) {
         $versiontd = html_writer::span("{$feature->installedversion} &rarr; {$feature->version}", 'text-monospace')
             . html_writer::empty_tag('br')
-            . html_writer::span(get_string('subplugin_status_upgrade', 'format_toolkit'), 'badge badge-info mt-1');
+            . html_writer::span(get_string('subplugin_status_upgrade', 'format_toolkit'), 'badge badge-pill badge-info mt-1');
     } else if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_DOWNGRADE) {
         $detail = get_string('subplugin_version_downgrade_detail', 'format_toolkit', (object)[
             'installed' => $feature->installedversion,
@@ -202,29 +232,38 @@ foreach ($features as $feature) {
         ]);
         $versiontd = html_writer::span($detail, 'text-monospace text-danger')
             . html_writer::empty_tag('br')
-            . html_writer::span(get_string('subplugin_status_downgrade', 'format_toolkit'), 'badge badge-danger mt-1');
+            . html_writer::span(
+                get_string('subplugin_status_downgrade', 'format_toolkit'),
+                'badge badge-pill badge-danger mt-1'
+            );
     } else if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_INCOMPATIBLE) {
         $versiontd .= html_writer::empty_tag('br')
-            . html_writer::span(get_string('subplugin_status_incompatible', 'format_toolkit'), 'badge badge-danger mt-1');
+            . html_writer::span(
+                get_string('subplugin_status_incompatible', 'format_toolkit'),
+                'badge badge-pill badge-danger mt-1'
+            );
         if (!empty($feature->versionerror)) {
             $versiontd .= html_writer::div(s($feature->versionerror), 'small text-danger mt-1');
         }
     }
 
-    $desctd = html_writer::span($feature->description, 'text-muted small');
+    $desctd = html_writer::span(s($feature->description), 'text-muted small');
 
     if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_DOWNGRADE) {
-        $badgetd = html_writer::span(get_string('subplugin_status_downgrade', 'format_toolkit'), 'badge badge-danger px-2 py-1');
+        $badgetd = html_writer::span(get_string('subplugin_status_downgrade', 'format_toolkit'), 'badge badge-pill badge-danger');
     } else if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_INCOMPATIBLE) {
-        $badgetd = html_writer::span(get_string('subplugin_status_incompatible', 'format_toolkit'), 'badge badge-danger px-2 py-1');
+        $badgetd = html_writer::span(
+            get_string('subplugin_status_incompatible', 'format_toolkit'),
+            'badge badge-pill badge-danger'
+        );
     } else if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_NEW) {
-        $badgetd = html_writer::span(get_string('subplugin_status_new', 'format_toolkit'), 'badge badge-info px-2 py-1');
+        $badgetd = html_writer::span(get_string('subplugin_status_new', 'format_toolkit'), 'badge badge-pill badge-info');
     } else if ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_UPGRADE) {
-        $badgetd = html_writer::span(get_string('subplugin_status_upgrade', 'format_toolkit'), 'badge badge-info px-2 py-1');
+        $badgetd = html_writer::span(get_string('subplugin_status_upgrade', 'format_toolkit'), 'badge badge-pill badge-info');
     } else if ($isactive) {
-        $badgetd = html_writer::span(get_string('subplugin_enabled', 'format_toolkit'), 'badge badge-success px-2 py-1');
+        $badgetd = html_writer::span(get_string('subplugin_enabled', 'format_toolkit'), 'badge badge-pill badge-success');
     } else {
-        $badgetd = html_writer::span(get_string('subplugin_disabled', 'format_toolkit'), 'badge badge-secondary px-2 py-1');
+        $badgetd = html_writer::span(get_string('subplugin_disabled', 'format_toolkit'), 'badge badge-pill badge-secondary');
     }
 
     $checkboxid = "subplugin_enable_{$feature->component}";
@@ -242,9 +281,10 @@ foreach ($features as $feature) {
         $checkboxattrs['disabled'] = 'disabled';
     }
 
+    $switchlabel = html_writer::span(s($feature->displayname), 'sr-only');
     $checkboxhtml = html_writer::start_div('custom-control custom-switch d-inline-block')
         . html_writer::empty_tag('input', $checkboxattrs)
-        . html_writer::tag('label', '', ['class' => 'custom-control-label', 'for' => $checkboxid])
+        . html_writer::tag('label', $switchlabel, ['class' => 'custom-control-label', 'for' => $checkboxid])
         . html_writer::end_div();
 
     $row = new html_table_row([
@@ -262,17 +302,20 @@ foreach ($features as $feature) {
     $table->data[] = $row;
 }
 
-$formhtml = html_writer::start_tag('form', ['method' => 'post', 'action' => $pageurl->out(false)]);
+$formhtml = html_writer::start_tag('section', ['class' => 'card']);
+$formhtml .= html_writer::start_tag('form', ['method' => 'post', 'action' => $pageurl->out(false)]);
 $formhtml .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
 $formhtml .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'subplugins[__sent]', 'value' => '1']);
-$formhtml .= html_writer::table($table);
+$formhtml .= html_writer::div(html_writer::table($table), 'table-responsive');
 
 $savebutton = html_writer::tag('button', get_string('savechanges', 'admin'), [
     'type' => 'submit',
     'class' => 'btn btn-primary',
 ]);
-$formhtml .= html_writer::div($savebutton, 'text-center my-4');
+$formhtml .= html_writer::tag('footer', $savebutton, ['class' => 'card-footer ftk-actions']);
 $formhtml .= html_writer::end_tag('form');
+$formhtml .= html_writer::end_tag('section');
 
 echo $formhtml;
+echo html_writer::end_div();
 echo $OUTPUT->footer();

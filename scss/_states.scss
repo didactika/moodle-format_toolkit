@@ -1,0 +1,93 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// Focus and press states: ring appears only on keyboard focus (:focus-visible), no dark fill or click halo.
+// @copyright 2026 Didactika.org
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+@mixin dd-states {
+    & .btn.btn,
+    & .page-link.page-link,
+    & .dropdown-item.dropdown-item,
+    & .list-group-item-action.list-group-item-action,
+    & button:is(.form-select, .custom-select),
+    & select.custom-select,
+    & select.form-select {
+        &:focus:not(:focus-visible),
+        &:active:focus:not(:focus-visible) {
+            outline: 0;
+            box-shadow: none;
+        }
+
+        &:focus-visible {
+            outline: 0;
+            box-shadow: 0 0 0 3px var(--dd-ring);
+        }
+    }
+
+    & select.custom-select,
+    & select.form-select,
+    & button:is(.form-select, .custom-select) {
+        &:focus:not(:focus-visible) {
+            border-color: var(--dd-line-hover);
+        }
+    }
+
+    & .btn.btn:is([class*="btn-outline-"], .btn-link):active:not(:disabled):not(.disabled),
+    & .btn.btn:is([class*="btn-outline-"], .btn-link).active:not(:disabled):not(.disabled) {
+        border-color: var(--dd-c);
+        background-color: var(--dd-c-soft-2);
+        box-shadow: none;
+        color: var(--dd-c-ink);
+    }
+
+    & .btn.btn.btn-link:active:not(:disabled):not(.disabled) {
+        border-color: transparent;
+    }
+
+    & .btn.btn.btn-primary:active:not(:disabled):not(.disabled),
+    & .btn.btn.btn-secondary:active:not(:disabled):not(.disabled),
+    & .btn.btn.btn-danger:active:not(:disabled):not(.disabled),
+    & .btn.btn.btn-success:active:not(:disabled):not(.disabled),
+    & .btn.btn.btn-warning:active:not(:disabled):not(.disabled),
+    & .btn.btn.btn-info:active:not(:disabled):not(.disabled) {
+        box-shadow: none;
+        filter: brightness(0.94);
+    }
+
+    & input.form-check-input[type],
+    & input[type="checkbox"].form-check-input,
+    & input[type="radio"].form-check-input {
+        &:focus:not(:focus-visible) {
+            outline: 0;
+            box-shadow: none;
+        }
+
+        &:not(:checked):focus:not(:focus-visible) {
+            border-color: var(--dd-line-hover);
+        }
+
+        &:active {
+            filter: none;
+        }
+
+        &:focus-visible {
+            outline: 0;
+            box-shadow: 0 0 0 3px var(--dd-ring);
+        }
+    }
+
+    // Moodle 4.x switches/checkboxes with custom-control render their halo on the label pseudo-element.
+    & .custom-control-input:focus:not(:focus-visible) ~ .custom-control-label::before {
+        box-shadow: none;
+    }
+
+    & .custom-control-input:not(:checked):focus:not(:focus-visible) ~ .custom-control-label::before {
+        border-color: var(--dd-line-hover);
+    }
+
+    & .custom-control-input:not(:disabled):active ~ .custom-control-label::before {
+        border-color: var(--dd-primary);
+        background-color: var(--dd-primary-soft);
+    }
+}

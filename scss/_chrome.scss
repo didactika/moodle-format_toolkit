@@ -1,0 +1,296 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// Page header, cards, settings rows, tables, empty states and split grids following Didactika Design System.
+// Scoped under .ftk so nothing leaks to Moodle core or course rendering.
+// @copyright 2026 Didactika.org
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+.ftk {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+
+    & > * {
+        min-width: 0;
+    }
+
+    // Page header: icon box, title, count/context and actions above a hairline.
+    & [data-region="page-header"] {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--dd-hairline);
+
+        & .ftk-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        & .ftk-header-main {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            min-width: 0;
+        }
+
+        & .ftk-title-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        & .ftk-title {
+            margin: 0;
+            color: var(--dd-ink);
+            font-weight: 700;
+        }
+
+        & .ftk-subtitle {
+            margin: 0.125rem 0 0;
+            color: var(--dd-muted);
+            font-size: 0.875rem;
+        }
+
+        & .ftk-header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    }
+
+    // Cards: hairline border, system radius, no shadow.
+    & .card {
+        overflow: hidden;
+        border: 1px solid var(--dd-hairline);
+        border-radius: var(--dd-radius-lg);
+        background: var(--dd-surface);
+        box-shadow: none;
+    }
+
+    & .card-header {
+        padding: 0.875rem 1.25rem;
+        border-bottom: 1px solid var(--dd-hairline);
+        background-color: var(--dd-surface);
+    }
+
+    & .card-body {
+        padding: 1.25rem;
+    }
+
+    & .card-footer {
+        padding: 0.875rem 1.25rem;
+        border-top: 1px solid var(--dd-hairline);
+        background-color: var(--dd-surface-2);
+    }
+
+    & .ftk-panel-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+    }
+
+    & .ftk-panel-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        color: var(--dd-ink);
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    & .ftk-panel-desc {
+        margin: 0.25rem 0 0;
+        color: var(--dd-muted);
+        font-size: 0.875rem;
+    }
+
+    // Settings row pattern: bold label + description on left, control on right.
+    & .ftk-setting-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--dd-hairline);
+
+        & .ftk-setting-info {
+            min-width: 0;
+        }
+
+        & .ftk-setting-label {
+            display: block;
+            margin: 0;
+            color: var(--dd-ink);
+            font-weight: 700;
+        }
+
+        & .ftk-setting-desc {
+            margin: 0.25rem 0 0;
+            color: var(--dd-muted);
+            font-size: 0.875rem;
+        }
+
+        & .ftk-setting-control {
+            flex: none;
+        }
+    }
+
+    // Quiet inline monospace code labels for component/role shortnames.
+    & .ftk-code {
+        padding: 0.15rem 0.45rem;
+        border-radius: 0.375rem;
+        background-color: var(--dd-surface-2);
+        color: var(--dd-ink);
+        font-size: 0.8125rem;
+    }
+
+    // Tables: quiet hairlines, small uppercase muted thead, room to breathe.
+    & .table-responsive {
+        margin: 0;
+    }
+
+    & .table {
+        margin-bottom: 0;
+        color: var(--dd-ink);
+        font-size: 0.9375rem;
+
+        & th,
+        & td {
+            padding: 0.75rem 1rem;
+            border-color: var(--dd-hairline);
+            vertical-align: middle;
+        }
+
+        & thead th {
+            border-top: 0;
+            border-bottom: 1px solid var(--dd-line);
+            background-color: var(--dd-surface-2);
+            color: var(--dd-muted);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        & tbody th {
+            font-weight: 600;
+        }
+
+        & tbody tr:hover > * {
+            background-color: color-mix(in srgb, var(--dd-primary) 5%, var(--dd-surface));
+        }
+
+        & tbody tr:last-child > * {
+            border-bottom: 0;
+        }
+
+        & th[data-column="actions"],
+        & td[data-column="actions"],
+        & td:has(> [data-column="actions"]) {
+            width: 1%;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        & span[data-column="actions"] {
+            white-space: nowrap;
+        }
+    }
+
+    // Empty states: centered vertical or compact inline.
+    & [data-region="empty"] {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+
+        &.ftk-empty-dashed {
+            border: 1px dashed var(--dd-line);
+            border-radius: var(--dd-radius-lg);
+        }
+
+        &.ftk-empty-inline {
+            flex-direction: row;
+            gap: 0.75rem;
+            padding: 1.25rem;
+            text-align: left;
+        }
+
+        & .ftk-empty-title {
+            margin: 0;
+            color: var(--dd-ink);
+            font-size: 0.9375rem;
+            font-weight: 700;
+        }
+
+        & .ftk-empty-text {
+            margin: 0;
+            color: var(--dd-muted);
+            font-size: 0.875rem;
+        }
+    }
+
+    // Two-column split grid for dual-panel screens (e.g. course/section selectors).
+    & .ftk-split-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    // Dual role shuttle table container.
+    & .ftk-dual-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        align-items: center;
+    }
+
+    & .ftk-dual-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .ftk {
+        & .ftk-split-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        & .ftk-dual-grid {
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        }
+
+        & .ftk-dual-actions {
+            min-width: 9rem;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .ftk {
+        & .ftk-setting-row {
+            flex-direction: column;
+            align-items: stretch;
+
+            & .ftk-setting-control {
+                width: 100%;
+            }
+        }
+    }
+}

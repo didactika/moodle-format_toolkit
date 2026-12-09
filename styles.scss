@@ -1,0 +1,23 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// Nested component sources; styles.css is generated from them for the browsers Moodle supports.
+// Every colour comes from the variables of Bootstrap, so screens follow the site theme and colour mode automatically.
+// @copyright 2026 Didactika.org
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* stylelint-disable max-line-length */
+
+$ftk-modal: '[class*="admin-setting-format_toolkit"] .modal, [class*="admin-setting-tool_sectionroles"] .modal';
+
+@import 'scss/course';
+@import 'scss/tokens';
+@import 'scss/chrome';
+@import 'scss/feedback';
+@import 'scss/forms';
+@import 'scss/states';
+
+.ftk,
+#{$ftk-modal} {
+    @include dd-states;
+}

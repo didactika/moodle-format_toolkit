@@ -143,16 +143,36 @@ $cohorts = $DB->get_records('cohort', null, 'name ASC', 'id, name, idnumber');
 $categories = class_exists('core_course_category') ? \core_course_category::make_categories_list() : [];
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('role_views_settings', 'format_toolkit'));
-echo html_writer::tag('p', get_string('role_views_settings_desc', 'format_toolkit'), ['class' => 'text-muted mb-4']);
+echo html_writer::start_div('ftk');
+
+$header = html_writer::start_tag('header', ['data-region' => 'page-header']);
+$header .= html_writer::start_div('ftk-header-row');
+$header .= html_writer::start_div('ftk-header-main');
+$header .= html_writer::span($OUTPUT->pix_icon('i/permissions', ''), 'icon-box', ['aria-hidden' => 'true']);
+$header .= html_writer::div(
+    html_writer::tag('h2', get_string('role_views_settings', 'format_toolkit'), ['class' => 'h4 ftk-title'])
+        . html_writer::tag('p', get_string('role_views_settings_desc', 'format_toolkit'), ['class' => 'ftk-subtitle'])
+);
+$header .= html_writer::end_div();
+$header .= html_writer::end_div();
+$header .= html_writer::end_tag('header');
+echo $header;
 
 if (empty($roles)) {
-    echo $OUTPUT->notification(get_string('role_views_no_roles', 'format_toolkit'), \core\output\notification::NOTIFY_INFO);
+    $empty = html_writer::start_tag('section', ['class' => 'card']);
+    $empty .= html_writer::start_div('ftk-empty-dashed', ['data-region' => 'empty']);
+    $empty .= html_writer::span($OUTPUT->pix_icon('i/permissions', ''), 'icon-box', ['aria-hidden' => 'true']);
+    $empty .= html_writer::tag('p', get_string('role_views_no_roles', 'format_toolkit'), ['class' => 'ftk-empty-title']);
+    $empty .= html_writer::end_div();
+    $empty .= html_writer::end_tag('section');
+    echo $empty;
+    echo html_writer::end_div();
     echo $OUTPUT->footer();
     exit;
 }
 
-$formhtml = html_writer::start_tag('form', ['method' => 'post', 'action' => $pageurl->out(false)]);
+$formhtml = html_writer::start_tag('section', ['class' => 'card']);
+$formhtml .= html_writer::start_tag('form', ['method' => 'post', 'action' => $pageurl->out(false)]);
 $formhtml .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
 
 $sitedefaultselect = html_writer::select(
@@ -162,18 +182,16 @@ $sitedefaultselect = html_writer::select(
     false,
     ['id' => 'id_sitedefault', 'class' => 'custom-select w-auto']
 );
-$sitedefaultbox = html_writer::start_div('form-group row align-items-center mb-4 p-3 border rounded bg-light');
-$sitedefaultbox .= html_writer::tag(
-    'label',
-    html_writer::tag('strong', get_string('role_views_site_default', 'format_toolkit')),
-    ['for' => 'id_sitedefault', 'class' => 'col-md-4 col-form-label']
+$sitedefaultbox = html_writer::start_div('ftk-setting-row');
+$sitedefaultbox .= html_writer::div(
+    html_writer::tag(
+        'label',
+        get_string('role_views_site_default', 'format_toolkit'),
+        ['for' => 'id_sitedefault', 'class' => 'ftk-setting-label']
+    ) . html_writer::tag('p', get_string('role_views_site_default_desc', 'format_toolkit'), ['class' => 'ftk-setting-desc']),
+    'ftk-setting-info'
 );
-$sitedefaultdesc = html_writer::tag(
-    'div',
-    get_string('role_views_site_default_desc', 'format_toolkit'),
-    ['class' => 'form-text text-muted small mt-1']
-);
-$sitedefaultbox .= html_writer::div($sitedefaultselect . $sitedefaultdesc, 'col-md-8');
+$sitedefaultbox .= html_writer::div($sitedefaultselect, 'ftk-setting-control');
 $sitedefaultbox .= html_writer::end_div();
 $formhtml .= $sitedefaultbox;
 
@@ -184,15 +202,15 @@ $table->head = [
     get_string('role_views_visible', 'format_toolkit'),
     get_string('role_views_order_actions', 'format_toolkit'),
 ];
-$table->align = ['left', 'left', 'center', 'center'];
-$table->attributes['class'] = 'generaltable admintable mt-2 mb-4';
+$table->align = ['left', 'left', 'center', 'right'];
+$table->attributes['class'] = 'table table-hover mb-0';
 $table->data = [];
 
 $rolekeys = array_keys($roles);
 $totalroles = count($rolekeys);
-$spacer = $OUTPUT->spacer();
+$actionslot = html_writer::span('', 'ftk-action-slot', ['aria-hidden' => 'true']);
 $roledefaultchoices = ['' => get_string('role_views_inherit_site_default', 'format_toolkit')] + $selectableviews;
-$btnclasses = 'btn btn-link p-0 border-0 bg-transparent shadow-none';
+$movebtnclasses = 'btn btn-link btn-icon btn-sm ftk-icon-plain';
 
 foreach ($rolekeys as $position => $roleid) {
     $role = $roles[$roleid];
@@ -205,7 +223,7 @@ foreach ($rolekeys as $position => $roleid) {
     }
 
     $roletd = html_writer::tag('strong', s($role->localname))
-        . ' ' . html_writer::tag('code', s($role->shortname))
+        . ' ' . html_writer::tag('code', s($role->shortname), ['class' => 'ftk-code'])
         . html_writer::empty_tag('input', [
             'type' => 'hidden',
             'name' => 'order[]',
@@ -231,9 +249,10 @@ foreach ($rolekeys as $position => $roleid) {
     if ($isvisible) {
         $checkboxattrs['checked'] = 'checked';
     }
+    $switchlabel = html_writer::span(s($role->localname), 'sr-only');
     $visibletd = html_writer::start_div('custom-control custom-switch d-inline-block')
         . html_writer::empty_tag('input', $checkboxattrs)
-        . html_writer::tag('label', '', ['class' => 'custom-control-label', 'for' => $checkboxid])
+        . html_writer::tag('label', $switchlabel, ['class' => 'custom-control-label', 'for' => $checkboxid])
         . html_writer::end_div();
 
     $actionstd = '';
@@ -245,12 +264,13 @@ foreach ($rolekeys as $position => $roleid) {
                 'type' => 'submit',
                 'name' => 'moveup',
                 'value' => (int)$roleid,
-                'class' => $btnclasses,
+                'class' => $movebtnclasses,
                 'title' => get_string('moveup'),
+                'aria-label' => get_string('moveup'),
             ]
         );
     } else {
-        $actionstd .= $spacer;
+        $actionstd .= $actionslot;
     }
 
     if (!$islast) {
@@ -261,44 +281,56 @@ foreach ($rolekeys as $position => $roleid) {
                 'type' => 'submit',
                 'name' => 'movedown',
                 'value' => (int)$roleid,
-                'class' => $btnclasses,
+                'class' => $movebtnclasses,
                 'title' => get_string('movedown'),
+                'aria-label' => get_string('movedown'),
             ]
         );
     } else {
-        $actionstd .= $spacer;
+        $actionstd .= $actionslot;
     }
 
     $table->data[] = [
         $roletd,
         $roledefaulttd,
         $visibletd,
-        $actionstd,
+        html_writer::span($actionstd, 'd-inline-flex align-items-center', ['data-column' => 'actions']),
     ];
 }
 
-$formhtml .= html_writer::table($table);
+$formhtml .= html_writer::div(html_writer::table($table), 'table-responsive');
 
+$resetbtn = html_writer::tag('button', get_string('role_views_reset_btn', 'format_toolkit'), [
+    'type' => 'submit',
+    'name' => 'reset_defaults',
+    'value' => '1',
+    'class' => 'btn btn-outline-secondary',
+]);
 $savebtn = html_writer::tag('button', get_string('savechanges', 'admin'), [
     'type' => 'submit',
     'name' => 'save_settings',
     'value' => '1',
     'class' => 'btn btn-primary',
 ]);
-$resetbtn = html_writer::tag('button', get_string('role_views_reset_btn', 'format_toolkit'), [
-    'type' => 'submit',
-    'name' => 'reset_defaults',
-    'value' => '1',
-    'class' => 'btn btn-secondary ml-2',
-]);
-$formhtml .= html_writer::div($savebtn . $resetbtn, 'text-center my-4');
+$formhtml .= html_writer::tag('footer', $resetbtn . $savebtn, ['class' => 'card-footer ftk-actions']);
 $formhtml .= html_writer::end_tag('form');
+$formhtml .= html_writer::end_tag('section');
 
 echo $formhtml;
 
-echo html_writer::empty_tag('hr', ['class' => 'my-5']);
-echo $OUTPUT->heading(get_string('cohort_rules_heading', 'format_toolkit'), 3);
-echo html_writer::tag('p', get_string('cohort_rules_desc', 'format_toolkit'), ['class' => 'text-muted mb-3']);
+$cohortsection = html_writer::start_tag('section', ['class' => 'card']);
+$cohorttitle = html_writer::tag(
+    'h3',
+    html_writer::span(get_string('cohort_rules_heading', 'format_toolkit'))
+        . html_writer::span((string)count($cohortrules), 'badge badge-pill badge-secondary'),
+    ['class' => 'ftk-panel-title']
+);
+$cohortdesc = html_writer::tag('p', get_string('cohort_rules_desc', 'format_toolkit'), ['class' => 'ftk-panel-desc']);
+$cohortsection .= html_writer::tag(
+    'header',
+    html_writer::div($cohorttitle . $cohortdesc),
+    ['class' => 'card-header ftk-panel-head']
+);
 
 if (!empty($cohortrules)) {
     $rulesform = html_writer::start_tag('form', ['method' => 'post', 'action' => $pageurl->out(false)]);
@@ -312,17 +344,20 @@ if (!empty($cohortrules)) {
         get_string('cohort_rules_view', 'format_toolkit'),
         get_string('role_views_order_actions', 'format_toolkit'),
     ];
-    $rulestable->align = ['left', 'left', 'left', 'left', 'center'];
-    $rulestable->attributes['class'] = 'generaltable admintable mt-2 mb-4';
+    $rulestable->align = ['left', 'left', 'left', 'left', 'right'];
+    $rulestable->attributes['class'] = 'table table-hover mb-0';
     $rulestable->data = [];
 
     $totalrules = count($cohortrules);
     foreach ($cohortrules as $idx => $rule) {
         $cid = (int)$rule['cohortid'];
         if (isset($cohorts[$cid])) {
-            $cohortlabel = format_string($cohorts[$cid]->name, true, ['context' => $systemcontext]);
+            $cohortlabel = html_writer::tag(
+                'strong',
+                format_string($cohorts[$cid]->name, true, ['context' => $systemcontext])
+            );
             if (!empty($cohorts[$cid]->idnumber)) {
-                $cohortlabel .= ' ' . html_writer::tag('code', s($cohorts[$cid]->idnumber));
+                $cohortlabel .= ' ' . html_writer::tag('code', s($cohorts[$cid]->idnumber), ['class' => 'ftk-code']);
             }
         } else {
             $cohortlabel = html_writer::tag(
@@ -342,7 +377,7 @@ if (!empty($cohortrules)) {
             ? s($categories[$catid])
             : get_string('cohort_rules_entire_site', 'format_toolkit');
 
-        $viewlabel = s(view_manager::get_view_display_name($rule['viewid']));
+        $viewlabel = html_writer::span(s(view_manager::get_view_display_name($rule['viewid'])), 'badge badge-pill badge-info');
 
         $ruleactions = '';
         if ($idx > 0) {
@@ -353,12 +388,13 @@ if (!empty($cohortrules)) {
                     'type' => 'submit',
                     'name' => 'moveup_cohort_rule',
                     'value' => s($rule['id']),
-                    'class' => $btnclasses,
+                    'class' => $movebtnclasses,
                     'title' => get_string('moveup'),
+                    'aria-label' => get_string('moveup'),
                 ]
             );
         } else {
-            $ruleactions .= $spacer;
+            $ruleactions .= $actionslot;
         }
 
         if ($idx < $totalrules - 1) {
@@ -369,12 +405,13 @@ if (!empty($cohortrules)) {
                     'type' => 'submit',
                     'name' => 'movedown_cohort_rule',
                     'value' => s($rule['id']),
-                    'class' => $btnclasses,
+                    'class' => $movebtnclasses,
                     'title' => get_string('movedown'),
+                    'aria-label' => get_string('movedown'),
                 ]
             );
         } else {
-            $ruleactions .= $spacer;
+            $ruleactions .= $actionslot;
         }
 
         $ruleactions .= html_writer::tag(
@@ -384,8 +421,9 @@ if (!empty($cohortrules)) {
                 'type' => 'submit',
                 'name' => 'delete_cohort_rule',
                 'value' => s($rule['id']),
-                'class' => $btnclasses . ' ml-2',
+                'class' => 'btn btn-link btn-icon btn-sm text-danger',
                 'title' => get_string('delete'),
+                'aria-label' => get_string('delete'),
             ]
         );
 
@@ -394,19 +432,31 @@ if (!empty($cohortrules)) {
             $rolelabel,
             $catlabel,
             $viewlabel,
-            $ruleactions,
+            html_writer::span($ruleactions, 'd-inline-flex align-items-center', ['data-column' => 'actions']),
         ];
     }
 
-    $rulesform .= html_writer::table($rulestable);
+    $rulesform .= html_writer::div(html_writer::table($rulestable), 'table-responsive');
     $rulesform .= html_writer::end_tag('form');
-    echo $rulesform;
+    $cohortsection .= $rulesform;
 } else {
-    echo html_writer::tag('p', get_string('cohort_rules_none', 'format_toolkit'), ['class' => 'text-muted font-italic']);
+    $emptycohort = html_writer::start_div('ftk-empty-inline', ['data-region' => 'empty']);
+    $emptycohort .= html_writer::span(
+        $OUTPUT->pix_icon('i/cohort', ''),
+        'icon-box icon-box-sm text-info',
+        ['aria-hidden' => 'true']
+    );
+    $emptycohort .= html_writer::tag('span', get_string('cohort_rules_none', 'format_toolkit'), ['class' => 'ftk-empty-text']);
+    $emptycohort .= html_writer::end_div();
+    $cohortsection .= $emptycohort;
 }
 
+$cohortfooter = '';
 if (empty($cohorts)) {
-    echo $OUTPUT->notification(get_string('cohort_rules_no_cohorts', 'format_toolkit'), \core\output\notification::NOTIFY_INFO);
+    $cohortfooter = $OUTPUT->notification(
+        get_string('cohort_rules_no_cohorts', 'format_toolkit'),
+        \core\output\notification::NOTIFY_INFO
+    );
 } else {
     $cohortoptions = [];
     foreach ($cohorts as $cohort) {
@@ -427,62 +477,74 @@ if (empty($cohorts)) {
     $addform = html_writer::start_tag('form', [
         'method' => 'post',
         'action' => $pageurl->out(false),
-        'class' => 'p-3 border rounded bg-light mt-3',
     ]);
     $addform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
-    $addform .= html_writer::start_div('form-row align-items-end');
+    $addform .= html_writer::start_div('ftk-rule-form');
 
     $addform .= html_writer::div(
-        html_writer::tag('label', get_string('cohort_rules_cohort', 'format_toolkit'), ['for' => 'id_cohortid'])
-        . html_writer::select($cohortoptions, 'cohortid', '', false, ['id' => 'id_cohortid', 'class' => 'custom-select']),
-        'form-group col-md-3'
+        html_writer::tag(
+            'label',
+            get_string('cohort_rules_cohort', 'format_toolkit'),
+            ['for' => 'id_cohortid', 'class' => 'ftk-field-label']
+        ) . html_writer::select($cohortoptions, 'cohortid', '', false, ['id' => 'id_cohortid', 'class' => 'custom-select w-100'])
     );
     $addform .= html_writer::div(
-        html_writer::tag('label', get_string('cohort_rules_role', 'format_toolkit'), ['for' => 'id_cohort_roleid'])
-        . html_writer::select(
+        html_writer::tag(
+            'label',
+            get_string('cohort_rules_role', 'format_toolkit'),
+            ['for' => 'id_cohort_roleid', 'class' => 'ftk-field-label']
+        ) . html_writer::select(
             $rolefilteroptions,
             'cohort_roleid',
             0,
             false,
-            ['id' => 'id_cohort_roleid', 'class' => 'custom-select']
-        ),
-        'form-group col-md-3'
+            ['id' => 'id_cohort_roleid', 'class' => 'custom-select w-100']
+        )
     );
     $addform .= html_writer::div(
-        html_writer::tag('label', get_string('cohort_rules_category', 'format_toolkit'), ['for' => 'id_cohort_categoryid'])
-        . html_writer::select(
+        html_writer::tag(
+            'label',
+            get_string('cohort_rules_category', 'format_toolkit'),
+            ['for' => 'id_cohort_categoryid', 'class' => 'ftk-field-label']
+        ) . html_writer::select(
             $scopeoptions,
             'cohort_categoryid',
             0,
             false,
-            ['id' => 'id_cohort_categoryid', 'class' => 'custom-select']
-        ),
-        'form-group col-md-3'
+            ['id' => 'id_cohort_categoryid', 'class' => 'custom-select w-100']
+        )
     );
     $addform .= html_writer::div(
-        html_writer::tag('label', get_string('cohort_rules_view', 'format_toolkit'), ['for' => 'id_cohort_viewid'])
-        . html_writer::select(
+        html_writer::tag(
+            'label',
+            get_string('cohort_rules_view', 'format_toolkit'),
+            ['for' => 'id_cohort_viewid', 'class' => 'ftk-field-label']
+        ) . html_writer::select(
             $selectableviews,
             'cohort_viewid',
             '',
             false,
-            ['id' => 'id_cohort_viewid', 'class' => 'custom-select']
-        ),
-        'form-group col-md-2'
+            ['id' => 'id_cohort_viewid', 'class' => 'custom-select w-100']
+        )
     );
     $addform .= html_writer::div(
         html_writer::tag('button', get_string('cohort_rules_add_btn', 'format_toolkit'), [
             'type' => 'submit',
             'name' => 'add_cohort_rule',
             'value' => '1',
-            'class' => 'btn btn-primary btn-block',
+            'class' => 'btn btn-primary',
         ]),
-        'form-group col-md-1'
+        'ftk-rule-submit'
     );
 
     $addform .= html_writer::end_div();
     $addform .= html_writer::end_tag('form');
-    echo $addform;
+    $cohortfooter = $addform;
 }
 
+$cohortsection .= html_writer::tag('footer', $cohortfooter, ['class' => 'card-footer']);
+$cohortsection .= html_writer::end_tag('section');
+
+echo $cohortsection;
+echo html_writer::end_div();
 echo $OUTPUT->footer();
