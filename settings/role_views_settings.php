@@ -427,8 +427,9 @@ if (!empty($cohortrules)) {
 $cohortfooter = '';
 if (empty($cohorts)) {
     $cohortfooter = html_writer::div(
-        get_string('cohort_rules_no_cohorts', 'format_toolkit'),
-        'alert alert-primary mb-0',
+        html_writer::span($OUTPUT->pix_icon('i/info', ''), 'icon-box', ['aria-hidden' => 'true'])
+            . html_writer::div(s(get_string('cohort_rules_no_cohorts', 'format_toolkit')), 'ftk-alert-body'),
+        'alert alert-primary ftk-alert-rich mb-0',
         ['role' => 'status']
     );
 } else {

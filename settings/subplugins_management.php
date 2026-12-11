@@ -151,27 +151,35 @@ foreach ($features as $feature) {
 }
 
 if ($hasblocked) {
-    echo $OUTPUT->notification(get_string('subplugins_blocked_notice', 'format_toolkit'), \core\output\notification::NOTIFY_ERROR);
+    echo html_writer::div(
+        html_writer::span($OUTPUT->pix_icon('i/risk_xss', ''), 'icon-box', ['aria-hidden' => 'true'])
+            . html_writer::div(s(get_string('subplugins_blocked_notice', 'format_toolkit')), 'ftk-alert-body'),
+        'alert alert-danger ftk-alert-rich mb-0',
+        ['role' => 'alert']
+    );
 }
 
 if ($haspending) {
-    echo $OUTPUT->notification(
-        get_string('subplugins_pending_changes_notice', 'format_toolkit'),
-        \core\output\notification::NOTIFY_WARNING
-    );
     $upgradeform = html_writer::start_tag('form', [
         'method' => 'post',
         'action' => $pageurl->out(false),
-        'class' => 'ftk-upgrade-banner',
+        'class' => 'ftk-alert-actions',
     ]);
     $upgradeform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
     $upgradeform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'action', 'value' => 'upgrade_subplugins']);
     $upgradeform .= html_writer::tag('button', get_string('subplugins_apply_upgrades', 'format_toolkit'), [
         'type' => 'submit',
-        'class' => 'btn btn-primary',
+        'class' => 'btn btn-sm btn-warning',
     ]);
     $upgradeform .= html_writer::end_tag('form');
-    echo $upgradeform;
+
+    echo html_writer::div(
+        html_writer::span($OUTPUT->pix_icon('i/warning', ''), 'icon-box', ['aria-hidden' => 'true'])
+            . html_writer::div(s(get_string('subplugins_pending_changes_notice', 'format_toolkit')), 'ftk-alert-body')
+            . $upgradeform,
+        'alert alert-warning ftk-alert-rich mb-0',
+        ['role' => 'alert']
+    );
 }
 
 $table = new html_table();

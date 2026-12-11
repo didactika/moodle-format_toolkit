@@ -422,8 +422,14 @@ body.format-toolkit.single-section-page .course-section {
 /* stylelint-enable declaration-no-important */
 
 .ftk,
-[class*=admin-setting-format_toolkit] .modal,
-[class*=admin-setting-tool_sectionroles] .modal {
+[id*=admin-setting-format_toolkit] .modal,
+[id*=admin-setting-formatsettingtoolkit] .modal,
+[id*=admin-setting-tool_sectionroles] .modal,
+.path-course-format-toolkit .modal,
+[id*=admin-setting-format_toolkit] #user-notifications,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications,
+[id*=admin-setting-tool_sectionroles] #user-notifications,
+.path-course-format-toolkit #user-notifications {
     --dd-primary: var(--bs-primary, var(--primary, #0f6cbf));
     --dd-secondary: var(--bs-secondary, var(--secondary, #6a737b));
     --dd-success: var(--bs-success, var(--success, #357a32));
@@ -458,89 +464,256 @@ body.format-toolkit.single-section-page .course-section {
 
 .ftk .btn,
 .ftk .badge,
-.ftk .icon-box,
-[class*=admin-setting-format_toolkit] .modal .btn,
-[class*=admin-setting-format_toolkit] .modal .badge,
-[class*=admin-setting-format_toolkit] .modal .icon-box,
-[class*=admin-setting-tool_sectionroles] .modal .btn,
-[class*=admin-setting-tool_sectionroles] .modal .badge,
-[class*=admin-setting-tool_sectionroles] .modal .icon-box {
+.ftk .alert,
+[id*=admin-setting-format_toolkit] .modal .btn,
+[id*=admin-setting-format_toolkit] .modal .badge,
+[id*=admin-setting-format_toolkit] .modal .alert,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn,
+[id*=admin-setting-formatsettingtoolkit] .modal .badge,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert,
+[id*=admin-setting-tool_sectionroles] .modal .btn,
+[id*=admin-setting-tool_sectionroles] .modal .badge,
+[id*=admin-setting-tool_sectionroles] .modal .alert,
+.path-course-format-toolkit .modal .btn,
+.path-course-format-toolkit .modal .badge,
+.path-course-format-toolkit .modal .alert,
+[id*=admin-setting-format_toolkit] #user-notifications .btn,
+[id*=admin-setting-format_toolkit] #user-notifications .badge,
+[id*=admin-setting-format_toolkit] #user-notifications .alert,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .badge,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert,
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn,
+[id*=admin-setting-tool_sectionroles] #user-notifications .badge,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert,
+.path-course-format-toolkit #user-notifications .btn,
+.path-course-format-toolkit #user-notifications .badge,
+.path-course-format-toolkit #user-notifications .alert {
     --dd-c: var(--dd-primary);
 }
 
 .ftk [class*=-primary],
-[class*=admin-setting-format_toolkit] .modal [class*=-primary],
-[class*=admin-setting-tool_sectionroles] .modal [class*=-primary] {
+[id*=admin-setting-format_toolkit] .modal [class*=-primary],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-primary],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-primary],
+.path-course-format-toolkit .modal [class*=-primary],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-primary],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-primary],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-primary],
+.path-course-format-toolkit #user-notifications [class*=-primary] {
     --dd-c: var(--dd-primary);
 }
 
 .ftk [class*=-secondary],
-[class*=admin-setting-format_toolkit] .modal [class*=-secondary],
-[class*=admin-setting-tool_sectionroles] .modal [class*=-secondary] {
+[id*=admin-setting-format_toolkit] .modal [class*=-secondary],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-secondary],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-secondary],
+.path-course-format-toolkit .modal [class*=-secondary],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-secondary],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-secondary],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-secondary],
+.path-course-format-toolkit #user-notifications [class*=-secondary] {
     --dd-c: var(--dd-secondary);
 }
 
 .ftk [class*=-success],
-[class*=admin-setting-format_toolkit] .modal [class*=-success],
-[class*=admin-setting-tool_sectionroles] .modal [class*=-success] {
+[id*=admin-setting-format_toolkit] .modal [class*=-success],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-success],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-success],
+.path-course-format-toolkit .modal [class*=-success],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-success],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-success],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-success],
+.path-course-format-toolkit #user-notifications [class*=-success] {
     --dd-c: var(--dd-success);
 }
 
 .ftk [class*=-info],
-[class*=admin-setting-format_toolkit] .modal [class*=-info],
-[class*=admin-setting-tool_sectionroles] .modal [class*=-info] {
+[id*=admin-setting-format_toolkit] .modal [class*=-info],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-info],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-info],
+.path-course-format-toolkit .modal [class*=-info],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-info],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-info],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-info],
+.path-course-format-toolkit #user-notifications [class*=-info] {
     --dd-c: var(--dd-info);
 }
 
 .ftk [class*=-warning],
-[class*=admin-setting-format_toolkit] .modal [class*=-warning],
-[class*=admin-setting-tool_sectionroles] .modal [class*=-warning] {
+[id*=admin-setting-format_toolkit] .modal [class*=-warning],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-warning],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-warning],
+.path-course-format-toolkit .modal [class*=-warning],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-warning],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-warning],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-warning],
+.path-course-format-toolkit #user-notifications [class*=-warning] {
     --dd-c: var(--dd-warning);
 }
 
 .ftk [class*=-danger],
-[class*=admin-setting-format_toolkit] .modal [class*=-danger],
-[class*=admin-setting-tool_sectionroles] .modal [class*=-danger] {
+[id*=admin-setting-format_toolkit] .modal [class*=-danger],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-danger],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-danger],
+.path-course-format-toolkit .modal [class*=-danger],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-danger],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-danger],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-danger],
+.path-course-format-toolkit #user-notifications [class*=-danger] {
     --dd-c: var(--dd-danger);
+}
+
+.ftk [class*=-light],
+[id*=admin-setting-format_toolkit] .modal [class*=-light],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-light],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-light],
+.path-course-format-toolkit .modal [class*=-light],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-light],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-light],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-light],
+.path-course-format-toolkit #user-notifications [class*=-light] {
+    --dd-c: var(--dd-line);
+}
+
+.ftk [class*=-dark],
+[id*=admin-setting-format_toolkit] .modal [class*=-dark],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-dark],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-dark],
+.path-course-format-toolkit .modal [class*=-dark],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-dark],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-dark],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-dark],
+.path-course-format-toolkit #user-notifications [class*=-dark] {
+    --dd-c: var(--dd-ink);
 }
 
 .ftk .btn,
 .ftk .badge,
-.ftk .icon-box,
+.ftk .alert,
 .ftk [class*=-primary],
 .ftk [class*=-secondary],
 .ftk [class*=-success],
 .ftk [class*=-info],
 .ftk [class*=-warning],
 .ftk [class*=-danger],
-[class*=admin-setting-format_toolkit] .modal .btn,
-[class*=admin-setting-format_toolkit] .modal .badge,
-[class*=admin-setting-format_toolkit] .modal .icon-box,
-[class*=admin-setting-format_toolkit] .modal [class*=-primary],
-[class*=admin-setting-format_toolkit] .modal [class*=-secondary],
-[class*=admin-setting-format_toolkit] .modal [class*=-success],
-[class*=admin-setting-format_toolkit] .modal [class*=-info],
-[class*=admin-setting-format_toolkit] .modal [class*=-warning],
-[class*=admin-setting-format_toolkit] .modal [class*=-danger],
-[class*=admin-setting-tool_sectionroles] .modal .btn,
-[class*=admin-setting-tool_sectionroles] .modal .badge,
-[class*=admin-setting-tool_sectionroles] .modal .icon-box,
-[class*=admin-setting-tool_sectionroles] .modal [class*=-primary],
-[class*=admin-setting-tool_sectionroles] .modal [class*=-secondary],
-[class*=admin-setting-tool_sectionroles] .modal [class*=-success],
-[class*=admin-setting-tool_sectionroles] .modal [class*=-info],
-[class*=admin-setting-tool_sectionroles] .modal [class*=-warning],
-[class*=admin-setting-tool_sectionroles] .modal [class*=-danger] {
+.ftk [class*=-light],
+.ftk [class*=-dark],
+[id*=admin-setting-format_toolkit] .modal .btn,
+[id*=admin-setting-format_toolkit] .modal .badge,
+[id*=admin-setting-format_toolkit] .modal .alert,
+[id*=admin-setting-format_toolkit] .modal [class*=-primary],
+[id*=admin-setting-format_toolkit] .modal [class*=-secondary],
+[id*=admin-setting-format_toolkit] .modal [class*=-success],
+[id*=admin-setting-format_toolkit] .modal [class*=-info],
+[id*=admin-setting-format_toolkit] .modal [class*=-warning],
+[id*=admin-setting-format_toolkit] .modal [class*=-danger],
+[id*=admin-setting-format_toolkit] .modal [class*=-light],
+[id*=admin-setting-format_toolkit] .modal [class*=-dark],
+[id*=admin-setting-formatsettingtoolkit] .modal .btn,
+[id*=admin-setting-formatsettingtoolkit] .modal .badge,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert,
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-primary],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-secondary],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-success],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-info],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-warning],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-danger],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-light],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-dark],
+[id*=admin-setting-tool_sectionroles] .modal .btn,
+[id*=admin-setting-tool_sectionroles] .modal .badge,
+[id*=admin-setting-tool_sectionroles] .modal .alert,
+[id*=admin-setting-tool_sectionroles] .modal [class*=-primary],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-secondary],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-success],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-info],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-warning],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-danger],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-light],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-dark],
+.path-course-format-toolkit .modal .btn,
+.path-course-format-toolkit .modal .badge,
+.path-course-format-toolkit .modal .alert,
+.path-course-format-toolkit .modal [class*=-primary],
+.path-course-format-toolkit .modal [class*=-secondary],
+.path-course-format-toolkit .modal [class*=-success],
+.path-course-format-toolkit .modal [class*=-info],
+.path-course-format-toolkit .modal [class*=-warning],
+.path-course-format-toolkit .modal [class*=-danger],
+.path-course-format-toolkit .modal [class*=-light],
+.path-course-format-toolkit .modal [class*=-dark],
+[id*=admin-setting-format_toolkit] #user-notifications .btn,
+[id*=admin-setting-format_toolkit] #user-notifications .badge,
+[id*=admin-setting-format_toolkit] #user-notifications .alert,
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-primary],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-secondary],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-success],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-info],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-warning],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-danger],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-light],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-dark],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .badge,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-primary],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-secondary],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-success],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-info],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-warning],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-danger],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-light],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-dark],
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn,
+[id*=admin-setting-tool_sectionroles] #user-notifications .badge,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert,
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-primary],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-secondary],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-success],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-info],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-warning],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-danger],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-light],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-dark],
+.path-course-format-toolkit #user-notifications .btn,
+.path-course-format-toolkit #user-notifications .badge,
+.path-course-format-toolkit #user-notifications .alert,
+.path-course-format-toolkit #user-notifications [class*=-primary],
+.path-course-format-toolkit #user-notifications [class*=-secondary],
+.path-course-format-toolkit #user-notifications [class*=-success],
+.path-course-format-toolkit #user-notifications [class*=-info],
+.path-course-format-toolkit #user-notifications [class*=-warning],
+.path-course-format-toolkit #user-notifications [class*=-danger],
+.path-course-format-toolkit #user-notifications [class*=-light],
+.path-course-format-toolkit #user-notifications [class*=-dark] {
     --dd-c-soft: color-mix(in srgb, var(--dd-c) 10%, var(--dd-surface));
     --dd-c-soft-2: color-mix(in srgb, var(--dd-c) 18%, var(--dd-surface));
+    --dd-c-line: color-mix(in srgb, var(--dd-c) 32%, var(--dd-surface));
     --dd-c-ink: color-mix(in srgb, var(--dd-c) 55%, var(--dd-ink));
 }
 
 .ftk [class*=-secondary],
-[class*=admin-setting-format_toolkit] .modal [class*=-secondary],
-[class*=admin-setting-tool_sectionroles] .modal [class*=-secondary] {
+.ftk [class*=-light],
+[id*=admin-setting-format_toolkit] .modal [class*=-secondary],
+[id*=admin-setting-format_toolkit] .modal [class*=-light],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-secondary],
+[id*=admin-setting-formatsettingtoolkit] .modal [class*=-light],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-secondary],
+[id*=admin-setting-tool_sectionroles] .modal [class*=-light],
+.path-course-format-toolkit .modal [class*=-secondary],
+.path-course-format-toolkit .modal [class*=-light],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-secondary],
+[id*=admin-setting-format_toolkit] #user-notifications [class*=-light],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-secondary],
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [class*=-light],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-secondary],
+[id*=admin-setting-tool_sectionroles] #user-notifications [class*=-light],
+.path-course-format-toolkit #user-notifications [class*=-secondary],
+.path-course-format-toolkit #user-notifications [class*=-light] {
     --dd-c-soft: color-mix(in srgb, var(--dd-c) 24%, var(--dd-surface));
     --dd-c-soft-2: color-mix(in srgb, var(--dd-c) 36%, var(--dd-surface));
+    --dd-c-line: color-mix(in srgb, var(--dd-c) 60%, var(--dd-surface));
     --dd-c-ink: color-mix(in srgb, var(--dd-c) 18%, var(--dd-ink));
 }
 
@@ -869,8 +1042,14 @@ body.format-toolkit.single-section-page .course-section {
 }
 
 .ftk .icon-box,
-[class*=admin-setting-format_toolkit] .modal .icon-box,
-[class*=admin-setting-tool_sectionroles] .modal .icon-box {
+[id*=admin-setting-format_toolkit] .modal .icon-box,
+[id*=admin-setting-formatsettingtoolkit] .modal .icon-box,
+[id*=admin-setting-tool_sectionroles] .modal .icon-box,
+.path-course-format-toolkit .modal .icon-box,
+[id*=admin-setting-format_toolkit] #user-notifications .icon-box,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .icon-box,
+[id*=admin-setting-tool_sectionroles] #user-notifications .icon-box,
+.path-course-format-toolkit #user-notifications .icon-box {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -879,15 +1058,21 @@ body.format-toolkit.single-section-page .course-section {
     height: 2.75rem;
     padding: 0;
     border-radius: 0.75rem;
-    background-color: var(--dd-c-soft-2);
-    color: var(--dd-c-ink);
+    background-color: var(--dd-c-soft-2, var(--dd-primary-soft-2));
+    color: var(--dd-c-ink, var(--dd-primary-ink));
     font-size: 1.25rem;
     line-height: 1;
 }
 
 .ftk .icon-box.icon-box-sm,
-[class*=admin-setting-format_toolkit] .modal .icon-box.icon-box-sm,
-[class*=admin-setting-tool_sectionroles] .modal .icon-box.icon-box-sm {
+[id*=admin-setting-format_toolkit] .modal .icon-box.icon-box-sm,
+[id*=admin-setting-formatsettingtoolkit] .modal .icon-box.icon-box-sm,
+[id*=admin-setting-tool_sectionroles] .modal .icon-box.icon-box-sm,
+.path-course-format-toolkit .modal .icon-box.icon-box-sm,
+[id*=admin-setting-format_toolkit] #user-notifications .icon-box.icon-box-sm,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .icon-box.icon-box-sm,
+[id*=admin-setting-tool_sectionroles] #user-notifications .icon-box.icon-box-sm,
+.path-course-format-toolkit #user-notifications .icon-box.icon-box-sm {
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 0.625rem;
@@ -895,8 +1080,14 @@ body.format-toolkit.single-section-page .course-section {
 }
 
 .ftk .icon-box .icon,
-[class*=admin-setting-format_toolkit] .modal .icon-box .icon,
-[class*=admin-setting-tool_sectionroles] .modal .icon-box .icon {
+[id*=admin-setting-format_toolkit] .modal .icon-box .icon,
+[id*=admin-setting-formatsettingtoolkit] .modal .icon-box .icon,
+[id*=admin-setting-tool_sectionroles] .modal .icon-box .icon,
+.path-course-format-toolkit .modal .icon-box .icon,
+[id*=admin-setting-format_toolkit] #user-notifications .icon-box .icon,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .icon-box .icon,
+[id*=admin-setting-tool_sectionroles] #user-notifications .icon-box .icon,
+.path-course-format-toolkit #user-notifications .icon-box .icon {
     width: auto;
     height: auto;
     margin: 0;
@@ -905,8 +1096,14 @@ body.format-toolkit.single-section-page .course-section {
 }
 
 .ftk .btn-icon,
-[class*=admin-setting-format_toolkit] .modal .btn-icon,
-[class*=admin-setting-tool_sectionroles] .modal .btn-icon {
+[id*=admin-setting-format_toolkit] .modal .btn-icon,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn-icon,
+[id*=admin-setting-tool_sectionroles] .modal .btn-icon,
+.path-course-format-toolkit .modal .btn-icon,
+[id*=admin-setting-format_toolkit] #user-notifications .btn-icon,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn-icon,
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn-icon,
+.path-course-format-toolkit #user-notifications .btn-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -918,21 +1115,39 @@ body.format-toolkit.single-section-page .course-section {
 }
 
 .ftk .btn-icon.btn-sm,
-[class*=admin-setting-format_toolkit] .modal .btn-icon.btn-sm,
-[class*=admin-setting-tool_sectionroles] .modal .btn-icon.btn-sm {
+[id*=admin-setting-format_toolkit] .modal .btn-icon.btn-sm,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn-icon.btn-sm,
+[id*=admin-setting-tool_sectionroles] .modal .btn-icon.btn-sm,
+.path-course-format-toolkit .modal .btn-icon.btn-sm,
+[id*=admin-setting-format_toolkit] #user-notifications .btn-icon.btn-sm,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn-icon.btn-sm,
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn-icon.btn-sm,
+.path-course-format-toolkit #user-notifications .btn-icon.btn-sm {
     width: var(--dd-h-sm);
     height: var(--dd-h-sm);
 }
 
 .ftk .btn-icon .icon,
-[class*=admin-setting-format_toolkit] .modal .btn-icon .icon,
-[class*=admin-setting-tool_sectionroles] .modal .btn-icon .icon {
+[id*=admin-setting-format_toolkit] .modal .btn-icon .icon,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn-icon .icon,
+[id*=admin-setting-tool_sectionroles] .modal .btn-icon .icon,
+.path-course-format-toolkit .modal .btn-icon .icon,
+[id*=admin-setting-format_toolkit] #user-notifications .btn-icon .icon,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn-icon .icon,
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn-icon .icon,
+.path-course-format-toolkit #user-notifications .btn-icon .icon {
     margin: 0;
 }
 
 .ftk .btn-link.btn-icon,
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon,
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon {
+[id*=admin-setting-format_toolkit] .modal .btn-link.btn-icon,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn-link.btn-icon,
+[id*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon,
+.path-course-format-toolkit .modal .btn-link.btn-icon,
+[id*=admin-setting-format_toolkit] #user-notifications .btn-link.btn-icon,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn-link.btn-icon,
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn-link.btn-icon,
+.path-course-format-toolkit #user-notifications .btn-link.btn-icon {
     --dd-c: var(--dd-muted);
     border: 0;
     background-color: transparent;
@@ -942,47 +1157,95 @@ body.format-toolkit.single-section-page .course-section {
 }
 
 .ftk .btn-link.btn-icon.text-primary,
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon.text-primary,
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon.text-primary {
+[id*=admin-setting-format_toolkit] .modal .btn-link.btn-icon.text-primary,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn-link.btn-icon.text-primary,
+[id*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon.text-primary,
+.path-course-format-toolkit .modal .btn-link.btn-icon.text-primary,
+[id*=admin-setting-format_toolkit] #user-notifications .btn-link.btn-icon.text-primary,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn-link.btn-icon.text-primary,
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn-link.btn-icon.text-primary,
+.path-course-format-toolkit #user-notifications .btn-link.btn-icon.text-primary {
     --dd-c: var(--dd-primary);
 }
 
 .ftk .btn-link.btn-icon.text-info,
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon.text-info,
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon.text-info {
+[id*=admin-setting-format_toolkit] .modal .btn-link.btn-icon.text-info,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn-link.btn-icon.text-info,
+[id*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon.text-info,
+.path-course-format-toolkit .modal .btn-link.btn-icon.text-info,
+[id*=admin-setting-format_toolkit] #user-notifications .btn-link.btn-icon.text-info,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn-link.btn-icon.text-info,
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn-link.btn-icon.text-info,
+.path-course-format-toolkit #user-notifications .btn-link.btn-icon.text-info {
     --dd-c: var(--dd-info);
 }
 
 .ftk .btn-link.btn-icon.text-success,
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon.text-success,
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon.text-success {
+[id*=admin-setting-format_toolkit] .modal .btn-link.btn-icon.text-success,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn-link.btn-icon.text-success,
+[id*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon.text-success,
+.path-course-format-toolkit .modal .btn-link.btn-icon.text-success,
+[id*=admin-setting-format_toolkit] #user-notifications .btn-link.btn-icon.text-success,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn-link.btn-icon.text-success,
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn-link.btn-icon.text-success,
+.path-course-format-toolkit #user-notifications .btn-link.btn-icon.text-success {
     --dd-c: var(--dd-success);
 }
 
 .ftk .btn-link.btn-icon.text-warning,
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon.text-warning,
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon.text-warning {
+[id*=admin-setting-format_toolkit] .modal .btn-link.btn-icon.text-warning,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn-link.btn-icon.text-warning,
+[id*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon.text-warning,
+.path-course-format-toolkit .modal .btn-link.btn-icon.text-warning,
+[id*=admin-setting-format_toolkit] #user-notifications .btn-link.btn-icon.text-warning,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn-link.btn-icon.text-warning,
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn-link.btn-icon.text-warning,
+.path-course-format-toolkit #user-notifications .btn-link.btn-icon.text-warning {
     --dd-c: color-mix(in srgb, var(--dd-warning) 70%, var(--dd-ink));
 }
 
 .ftk .btn-link.btn-icon.text-danger,
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon.text-danger,
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon.text-danger {
+[id*=admin-setting-format_toolkit] .modal .btn-link.btn-icon.text-danger,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn-link.btn-icon.text-danger,
+[id*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon.text-danger,
+.path-course-format-toolkit .modal .btn-link.btn-icon.text-danger,
+[id*=admin-setting-format_toolkit] #user-notifications .btn-link.btn-icon.text-danger,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn-link.btn-icon.text-danger,
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn-link.btn-icon.text-danger,
+.path-course-format-toolkit #user-notifications .btn-link.btn-icon.text-danger {
     --dd-c: var(--dd-danger);
 }
 
 .ftk .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle),
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle),
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle) {
+[id*=admin-setting-format_toolkit] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle),
+[id*=admin-setting-formatsettingtoolkit] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle),
+[id*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle),
+.path-course-format-toolkit .modal .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle),
+[id*=admin-setting-format_toolkit] #user-notifications .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle),
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle),
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle),
+.path-course-format-toolkit #user-notifications .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle) {
     background-color: color-mix(in srgb, var(--dd-c) 9%, var(--dd-surface));
 }
 
 .ftk .btn-link.btn-icon:not(.disabled):not(:disabled):hover,
 .ftk .btn-link.btn-icon:not(.disabled):not(:disabled):focus-visible,
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):hover,
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):focus-visible,
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):hover,
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):focus-visible {
+[id*=admin-setting-format_toolkit] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):hover,
+[id*=admin-setting-format_toolkit] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):hover,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):hover,
+[id*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):focus-visible,
+.path-course-format-toolkit .modal .btn-link.btn-icon:not(.disabled):not(:disabled):hover,
+.path-course-format-toolkit .modal .btn-link.btn-icon:not(.disabled):not(:disabled):focus-visible,
+[id*=admin-setting-format_toolkit] #user-notifications .btn-link.btn-icon:not(.disabled):not(:disabled):hover,
+[id*=admin-setting-format_toolkit] #user-notifications .btn-link.btn-icon:not(.disabled):not(:disabled):focus-visible,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn-link.btn-icon:not(.disabled):not(:disabled):hover,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn-link.btn-icon:not(.disabled):not(:disabled):focus-visible,
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn-link.btn-icon:not(.disabled):not(:disabled):hover,
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn-link.btn-icon:not(.disabled):not(:disabled):focus-visible,
+.path-course-format-toolkit #user-notifications .btn-link.btn-icon:not(.disabled):not(:disabled):hover,
+.path-course-format-toolkit #user-notifications .btn-link.btn-icon:not(.disabled):not(:disabled):focus-visible {
     outline: 0;
     background-color: color-mix(in srgb, var(--dd-c) 16%, var(--dd-surface));
     color: color-mix(in srgb, var(--dd-c) 80%, var(--dd-ink));
@@ -990,20 +1253,38 @@ body.format-toolkit.single-section-page .course-section {
 }
 
 .ftk .btn-link.btn-icon:focus-visible,
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon:focus-visible,
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon:focus-visible {
+[id*=admin-setting-format_toolkit] .modal .btn-link.btn-icon:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn-link.btn-icon:focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon:focus-visible,
+.path-course-format-toolkit .modal .btn-link.btn-icon:focus-visible,
+[id*=admin-setting-format_toolkit] #user-notifications .btn-link.btn-icon:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .btn-link.btn-icon:focus-visible,
+[id*=admin-setting-tool_sectionroles] #user-notifications .btn-link.btn-icon:focus-visible,
+.path-course-format-toolkit #user-notifications .btn-link.btn-icon:focus-visible {
     box-shadow: 0 0 0 3px var(--dd-ring);
 }
 
 .ftk [data-column=actions] .btn-icon + .btn-icon,
-[class*=admin-setting-format_toolkit] .modal [data-column=actions] .btn-icon + .btn-icon,
-[class*=admin-setting-tool_sectionroles] .modal [data-column=actions] .btn-icon + .btn-icon {
+[id*=admin-setting-format_toolkit] .modal [data-column=actions] .btn-icon + .btn-icon,
+[id*=admin-setting-formatsettingtoolkit] .modal [data-column=actions] .btn-icon + .btn-icon,
+[id*=admin-setting-tool_sectionroles] .modal [data-column=actions] .btn-icon + .btn-icon,
+.path-course-format-toolkit .modal [data-column=actions] .btn-icon + .btn-icon,
+[id*=admin-setting-format_toolkit] #user-notifications [data-column=actions] .btn-icon + .btn-icon,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications [data-column=actions] .btn-icon + .btn-icon,
+[id*=admin-setting-tool_sectionroles] #user-notifications [data-column=actions] .btn-icon + .btn-icon,
+.path-course-format-toolkit #user-notifications [data-column=actions] .btn-icon + .btn-icon {
     margin-left: 0.25rem;
 }
 
 .ftk .ftk-actions,
-[class*=admin-setting-format_toolkit] .modal .ftk-actions,
-[class*=admin-setting-tool_sectionroles] .modal .ftk-actions {
+[id*=admin-setting-format_toolkit] .modal .ftk-actions,
+[id*=admin-setting-formatsettingtoolkit] .modal .ftk-actions,
+[id*=admin-setting-tool_sectionroles] .modal .ftk-actions,
+.path-course-format-toolkit .modal .ftk-actions,
+[id*=admin-setting-format_toolkit] #user-notifications .ftk-actions,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .ftk-actions,
+[id*=admin-setting-tool_sectionroles] #user-notifications .ftk-actions,
+.path-course-format-toolkit #user-notifications .ftk-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1012,35 +1293,356 @@ body.format-toolkit.single-section-page .course-section {
 }
 
 .ftk .alert,
-[class*=admin-setting-format_toolkit] .modal .alert,
-[class*=admin-setting-tool_sectionroles] .modal .alert {
+[id*=admin-setting-format_toolkit] .modal .alert,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert,
+[id*=admin-setting-tool_sectionroles] .modal .alert,
+.path-course-format-toolkit .modal .alert,
+[id*=admin-setting-format_toolkit] #user-notifications .alert,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert,
+.path-course-format-toolkit #user-notifications .alert {
+    position: relative;
     margin-bottom: 0;
-    border-radius: var(--dd-radius);
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--dd-c-line);
+    border-radius: var(--dd-radius-lg);
+    background-color: var(--dd-c-soft);
+    box-shadow: none;
+    color: var(--dd-c-ink);
+    font-size: 0.9375rem;
+    line-height: 1.55;
 }
 
-.ftk .alert-primary,
-[class*=admin-setting-format_toolkit] .modal .alert-primary,
-[class*=admin-setting-tool_sectionroles] .modal .alert-primary {
-    border-color: color-mix(in srgb, var(--dd-primary) 32%, var(--dd-surface));
-    background-color: var(--dd-primary-soft);
-    color: var(--dd-primary-ink);
+.ftk .alert + .alert,
+[id*=admin-setting-format_toolkit] .modal .alert + .alert,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert + .alert,
+[id*=admin-setting-tool_sectionroles] .modal .alert + .alert,
+.path-course-format-toolkit .modal .alert + .alert,
+[id*=admin-setting-format_toolkit] #user-notifications .alert + .alert,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert + .alert,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert + .alert,
+.path-course-format-toolkit #user-notifications .alert + .alert {
+    margin-top: 0.75rem;
 }
 
-.ftk .ftk-upgrade-banner,
-[class*=admin-setting-format_toolkit] .modal .ftk-upgrade-banner,
-[class*=admin-setting-tool_sectionroles] .modal .ftk-upgrade-banner {
+.ftk .alert .alert-link,
+[id*=admin-setting-format_toolkit] .modal .alert .alert-link,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert .alert-link,
+[id*=admin-setting-tool_sectionroles] .modal .alert .alert-link,
+.path-course-format-toolkit .modal .alert .alert-link,
+[id*=admin-setting-format_toolkit] #user-notifications .alert .alert-link,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert .alert-link,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert .alert-link,
+.path-course-format-toolkit #user-notifications .alert .alert-link {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.ftk .alert .icon,
+[id*=admin-setting-format_toolkit] .modal .alert .icon,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert .icon,
+[id*=admin-setting-tool_sectionroles] .modal .alert .icon,
+.path-course-format-toolkit .modal .alert .icon,
+[id*=admin-setting-format_toolkit] #user-notifications .alert .icon,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert .icon,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert .icon,
+.path-course-format-toolkit #user-notifications .alert .icon {
+    color: inherit;
+}
+
+.ftk .alert .icon-box,
+[id*=admin-setting-format_toolkit] .modal .alert .icon-box,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert .icon-box,
+[id*=admin-setting-tool_sectionroles] .modal .alert .icon-box,
+.path-course-format-toolkit .modal .alert .icon-box,
+[id*=admin-setting-format_toolkit] #user-notifications .alert .icon-box,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert .icon-box,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert .icon-box,
+.path-course-format-toolkit #user-notifications .alert .icon-box {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.625rem;
+    font-size: 1rem;
+}
+
+.ftk .alert-heading,
+[id*=admin-setting-format_toolkit] .modal .alert-heading,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-heading,
+[id*=admin-setting-tool_sectionroles] .modal .alert-heading,
+.path-course-format-toolkit .modal .alert-heading,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-heading,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-heading,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-heading,
+.path-course-format-toolkit #user-notifications .alert-heading {
+    margin-bottom: 0.25rem;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.ftk .alert-light,
+[id*=admin-setting-format_toolkit] .modal .alert-light,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-light,
+[id*=admin-setting-tool_sectionroles] .modal .alert-light,
+.path-course-format-toolkit .modal .alert-light,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-light,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-light,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-light,
+.path-course-format-toolkit #user-notifications .alert-light {
+    border-color: var(--dd-hairline);
+    background-color: var(--dd-surface-2);
+    box-shadow: none;
+    color: var(--dd-ink);
+}
+
+.ftk .alert-secondary,
+[id*=admin-setting-format_toolkit] .modal .alert-secondary,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-secondary,
+[id*=admin-setting-tool_sectionroles] .modal .alert-secondary,
+.path-course-format-toolkit .modal .alert-secondary,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-secondary,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-secondary,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-secondary,
+.path-course-format-toolkit #user-notifications .alert-secondary {
+    background-color: color-mix(in srgb, var(--dd-c) 13%, var(--dd-surface));
+}
+
+.ftk .alert-dark,
+[id*=admin-setting-format_toolkit] .modal .alert-dark,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-dark,
+[id*=admin-setting-tool_sectionroles] .modal .alert-dark,
+.path-course-format-toolkit .modal .alert-dark,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-dark,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-dark,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-dark,
+.path-course-format-toolkit #user-notifications .alert-dark {
+    border-color: var(--dd-ink);
+    background-color: var(--dd-ink);
+    box-shadow: none;
+    color: var(--dd-surface);
+}
+
+.ftk .alert-dark .alert-link,
+.ftk .alert-dark .alert-heading,
+[id*=admin-setting-format_toolkit] .modal .alert-dark .alert-link,
+[id*=admin-setting-format_toolkit] .modal .alert-dark .alert-heading,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-dark .alert-link,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-dark .alert-heading,
+[id*=admin-setting-tool_sectionroles] .modal .alert-dark .alert-link,
+[id*=admin-setting-tool_sectionroles] .modal .alert-dark .alert-heading,
+.path-course-format-toolkit .modal .alert-dark .alert-link,
+.path-course-format-toolkit .modal .alert-dark .alert-heading,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-dark .alert-link,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-dark .alert-heading,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-dark .alert-link,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-dark .alert-heading,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-dark .alert-link,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-dark .alert-heading,
+.path-course-format-toolkit #user-notifications .alert-dark .alert-link,
+.path-course-format-toolkit #user-notifications .alert-dark .alert-heading {
+    color: var(--dd-surface);
+}
+
+.ftk .alert-solid,
+[id*=admin-setting-format_toolkit] .modal .alert-solid,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-solid,
+[id*=admin-setting-tool_sectionroles] .modal .alert-solid,
+.path-course-format-toolkit .modal .alert-solid,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-solid,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-solid,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-solid,
+.path-course-format-toolkit #user-notifications .alert-solid {
+    border-color: var(--dd-c);
+    background-color: var(--dd-c);
+    box-shadow: none;
+    color: #fff;
+}
+
+.ftk .alert-solid .alert-link,
+.ftk .alert-solid .alert-heading,
+[id*=admin-setting-format_toolkit] .modal .alert-solid .alert-link,
+[id*=admin-setting-format_toolkit] .modal .alert-solid .alert-heading,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-solid .alert-link,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-solid .alert-heading,
+[id*=admin-setting-tool_sectionroles] .modal .alert-solid .alert-link,
+[id*=admin-setting-tool_sectionroles] .modal .alert-solid .alert-heading,
+.path-course-format-toolkit .modal .alert-solid .alert-link,
+.path-course-format-toolkit .modal .alert-solid .alert-heading,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-solid .alert-link,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-solid .alert-heading,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-solid .alert-link,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-solid .alert-heading,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-solid .alert-link,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-solid .alert-heading,
+.path-course-format-toolkit #user-notifications .alert-solid .alert-link,
+.path-course-format-toolkit #user-notifications .alert-solid .alert-heading {
+    color: #fff;
+}
+
+.ftk .alert-outline,
+[id*=admin-setting-format_toolkit] .modal .alert-outline,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-outline,
+[id*=admin-setting-tool_sectionroles] .modal .alert-outline,
+.path-course-format-toolkit .modal .alert-outline,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-outline,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-outline,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-outline,
+.path-course-format-toolkit #user-notifications .alert-outline {
+    border-color: var(--dd-c);
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.ftk .alert-flat,
+[id*=admin-setting-format_toolkit] .modal .alert-flat,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-flat,
+[id*=admin-setting-tool_sectionroles] .modal .alert-flat,
+.path-course-format-toolkit .modal .alert-flat,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-flat,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-flat,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-flat,
+.path-course-format-toolkit #user-notifications .alert-flat {
+    box-shadow: none;
+}
+
+.ftk .alert-dismissible,
+[id*=admin-setting-format_toolkit] .modal .alert-dismissible,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-dismissible,
+[id*=admin-setting-tool_sectionroles] .modal .alert-dismissible,
+.path-course-format-toolkit .modal .alert-dismissible,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-dismissible,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-dismissible,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-dismissible,
+.path-course-format-toolkit #user-notifications .alert-dismissible {
+    padding-right: 3.5rem;
+}
+
+.ftk .alert-dismissible .btn-close,
+.ftk .alert-dismissible .close,
+[id*=admin-setting-format_toolkit] .modal .alert-dismissible .btn-close,
+[id*=admin-setting-format_toolkit] .modal .alert-dismissible .close,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-dismissible .btn-close,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-dismissible .close,
+[id*=admin-setting-tool_sectionroles] .modal .alert-dismissible .btn-close,
+[id*=admin-setting-tool_sectionroles] .modal .alert-dismissible .close,
+.path-course-format-toolkit .modal .alert-dismissible .btn-close,
+.path-course-format-toolkit .modal .alert-dismissible .close,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-dismissible .btn-close,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-dismissible .close,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-dismissible .btn-close,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-dismissible .close,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-dismissible .btn-close,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-dismissible .close,
+.path-course-format-toolkit #user-notifications .alert-dismissible .btn-close,
+.path-course-format-toolkit #user-notifications .alert-dismissible .close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+    padding: 0.25rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    line-height: 1;
+    opacity: 0.7;
+    text-shadow: none;
+}
+
+.ftk .alert-dismissible .btn-close:hover,
+.ftk .alert-dismissible .btn-close:focus-visible,
+.ftk .alert-dismissible .close:hover,
+.ftk .alert-dismissible .close:focus-visible,
+[id*=admin-setting-format_toolkit] .modal .alert-dismissible .btn-close:hover,
+[id*=admin-setting-format_toolkit] .modal .alert-dismissible .btn-close:focus-visible,
+[id*=admin-setting-format_toolkit] .modal .alert-dismissible .close:hover,
+[id*=admin-setting-format_toolkit] .modal .alert-dismissible .close:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-dismissible .btn-close:hover,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-dismissible .btn-close:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-dismissible .close:hover,
+[id*=admin-setting-formatsettingtoolkit] .modal .alert-dismissible .close:focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal .alert-dismissible .btn-close:hover,
+[id*=admin-setting-tool_sectionroles] .modal .alert-dismissible .btn-close:focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal .alert-dismissible .close:hover,
+[id*=admin-setting-tool_sectionroles] .modal .alert-dismissible .close:focus-visible,
+.path-course-format-toolkit .modal .alert-dismissible .btn-close:hover,
+.path-course-format-toolkit .modal .alert-dismissible .btn-close:focus-visible,
+.path-course-format-toolkit .modal .alert-dismissible .close:hover,
+.path-course-format-toolkit .modal .alert-dismissible .close:focus-visible,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-dismissible .btn-close:hover,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-dismissible .btn-close:focus-visible,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-dismissible .close:hover,
+[id*=admin-setting-format_toolkit] #user-notifications .alert-dismissible .close:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-dismissible .btn-close:hover,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-dismissible .btn-close:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-dismissible .close:hover,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert-dismissible .close:focus-visible,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-dismissible .btn-close:hover,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-dismissible .btn-close:focus-visible,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-dismissible .close:hover,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert-dismissible .close:focus-visible,
+.path-course-format-toolkit #user-notifications .alert-dismissible .btn-close:hover,
+.path-course-format-toolkit #user-notifications .alert-dismissible .btn-close:focus-visible,
+.path-course-format-toolkit #user-notifications .alert-dismissible .close:hover,
+.path-course-format-toolkit #user-notifications .alert-dismissible .close:focus-visible {
+    opacity: 1;
+}
+
+.ftk .ftk-alert-rich,
+[id*=admin-setting-format_toolkit] .modal .ftk-alert-rich,
+[id*=admin-setting-formatsettingtoolkit] .modal .ftk-alert-rich,
+[id*=admin-setting-tool_sectionroles] .modal .ftk-alert-rich,
+.path-course-format-toolkit .modal .ftk-alert-rich,
+[id*=admin-setting-format_toolkit] #user-notifications .ftk-alert-rich,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .ftk-alert-rich,
+[id*=admin-setting-tool_sectionroles] #user-notifications .ftk-alert-rich,
+.path-course-format-toolkit #user-notifications .ftk-alert-rich {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.875rem;
+}
+
+.ftk .ftk-alert-rich .ftk-alert-body,
+[id*=admin-setting-format_toolkit] .modal .ftk-alert-rich .ftk-alert-body,
+[id*=admin-setting-formatsettingtoolkit] .modal .ftk-alert-rich .ftk-alert-body,
+[id*=admin-setting-tool_sectionroles] .modal .ftk-alert-rich .ftk-alert-body,
+.path-course-format-toolkit .modal .ftk-alert-rich .ftk-alert-body,
+[id*=admin-setting-format_toolkit] #user-notifications .ftk-alert-rich .ftk-alert-body,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .ftk-alert-rich .ftk-alert-body,
+[id*=admin-setting-tool_sectionroles] #user-notifications .ftk-alert-rich .ftk-alert-body,
+.path-course-format-toolkit #user-notifications .ftk-alert-rich .ftk-alert-body {
+    flex: 1 1 16rem;
+    min-width: 0;
+}
+
+.ftk .ftk-alert-rich .ftk-alert-actions,
+[id*=admin-setting-format_toolkit] .modal .ftk-alert-rich .ftk-alert-actions,
+[id*=admin-setting-formatsettingtoolkit] .modal .ftk-alert-rich .ftk-alert-actions,
+[id*=admin-setting-tool_sectionroles] .modal .ftk-alert-rich .ftk-alert-actions,
+.path-course-format-toolkit .modal .ftk-alert-rich .ftk-alert-actions,
+[id*=admin-setting-format_toolkit] #user-notifications .ftk-alert-rich .ftk-alert-actions,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .ftk-alert-rich .ftk-alert-actions,
+[id*=admin-setting-tool_sectionroles] #user-notifications .ftk-alert-rich .ftk-alert-actions,
+.path-course-format-toolkit #user-notifications .ftk-alert-rich .ftk-alert-actions {
+    flex: none;
+}
+
+[id*=admin-setting-format_toolkit] #user-notifications .alert,
+[id*=admin-setting-formatsettingtoolkit] #user-notifications .alert,
+[id*=admin-setting-tool_sectionroles] #user-notifications .alert,
+.path-course-format-toolkit #user-notifications .alert {
+    margin-bottom: 1rem;
 }
 
 /* stylelint-disable declaration-no-important */
 
 .ftk .badge,
-[class*=admin-setting-format_toolkit] .modal .badge,
-[class*=admin-setting-tool_sectionroles] .modal .badge {
+[id*=admin-setting-format_toolkit] .modal .badge,
+[id*=admin-setting-formatsettingtoolkit] .modal .badge,
+[id*=admin-setting-tool_sectionroles] .modal .badge,
+.path-course-format-toolkit .modal .badge {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
@@ -1054,8 +1656,10 @@ body.format-toolkit.single-section-page .course-section {
 }
 
 .ftk .badge.border,
-[class*=admin-setting-format_toolkit] .modal .badge.border,
-[class*=admin-setting-tool_sectionroles] .modal .badge.border {
+[id*=admin-setting-format_toolkit] .modal .badge.border,
+[id*=admin-setting-formatsettingtoolkit] .modal .badge.border,
+[id*=admin-setting-tool_sectionroles] .modal .badge.border,
+.path-course-format-toolkit .modal .badge.border {
     border-color: var(--dd-c) !important;
     background-color: transparent !important;
 }
@@ -1447,34 +2051,62 @@ body.format-toolkit.single-section-page .course-section {
 .ftk select.custom-select:active:focus:not(:focus-visible),
 .ftk select.form-select:focus:not(:focus-visible),
 .ftk select.form-select:active:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal .btn.btn:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal .btn.btn:active:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal .page-link.page-link:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal .page-link.page-link:active:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal .dropdown-item.dropdown-item:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal .dropdown-item.dropdown-item:active:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal .list-group-item-action.list-group-item-action:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal .list-group-item-action.list-group-item-action:active:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal button:is(.form-select, .custom-select):focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal button:is(.form-select, .custom-select):active:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal select.custom-select:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal select.custom-select:active:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal select.form-select:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal select.form-select:active:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal .btn.btn:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal .btn.btn:active:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal .page-link.page-link:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal .page-link.page-link:active:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal .dropdown-item.dropdown-item:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal .dropdown-item.dropdown-item:active:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal .list-group-item-action.list-group-item-action:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal .list-group-item-action.list-group-item-action:active:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal button:is(.form-select, .custom-select):focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal button:is(.form-select, .custom-select):active:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal select.custom-select:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal select.custom-select:active:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal select.form-select:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal select.form-select:active:focus:not(:focus-visible) {
+[id*=admin-setting-format_toolkit] .modal .btn.btn:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal .btn.btn:active:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal .page-link.page-link:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal .page-link.page-link:active:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal .dropdown-item.dropdown-item:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal .dropdown-item.dropdown-item:active:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal .list-group-item-action.list-group-item-action:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal .list-group-item-action.list-group-item-action:active:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal button:is(.form-select, .custom-select):focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal button:is(.form-select, .custom-select):active:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal select.custom-select:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal select.custom-select:active:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal select.form-select:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal select.form-select:active:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal .btn.btn:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal .btn.btn:active:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal .page-link.page-link:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal .page-link.page-link:active:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal .dropdown-item.dropdown-item:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal .dropdown-item.dropdown-item:active:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal .list-group-item-action.list-group-item-action:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal .list-group-item-action.list-group-item-action:active:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal button:is(.form-select, .custom-select):focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal button:is(.form-select, .custom-select):active:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal select.custom-select:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal select.custom-select:active:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal select.form-select:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal select.form-select:active:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal .btn.btn:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal .btn.btn:active:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal .page-link.page-link:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal .page-link.page-link:active:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal .dropdown-item.dropdown-item:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal .dropdown-item.dropdown-item:active:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal .list-group-item-action.list-group-item-action:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal .list-group-item-action.list-group-item-action:active:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal button:is(.form-select, .custom-select):focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal button:is(.form-select, .custom-select):active:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal select.custom-select:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal select.custom-select:active:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal select.form-select:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal select.form-select:active:focus:not(:focus-visible),
+.path-course-format-toolkit .modal .btn.btn:focus:not(:focus-visible),
+.path-course-format-toolkit .modal .btn.btn:active:focus:not(:focus-visible),
+.path-course-format-toolkit .modal .page-link.page-link:focus:not(:focus-visible),
+.path-course-format-toolkit .modal .page-link.page-link:active:focus:not(:focus-visible),
+.path-course-format-toolkit .modal .dropdown-item.dropdown-item:focus:not(:focus-visible),
+.path-course-format-toolkit .modal .dropdown-item.dropdown-item:active:focus:not(:focus-visible),
+.path-course-format-toolkit .modal .list-group-item-action.list-group-item-action:focus:not(:focus-visible),
+.path-course-format-toolkit .modal .list-group-item-action.list-group-item-action:active:focus:not(:focus-visible),
+.path-course-format-toolkit .modal button:is(.form-select, .custom-select):focus:not(:focus-visible),
+.path-course-format-toolkit .modal button:is(.form-select, .custom-select):active:focus:not(:focus-visible),
+.path-course-format-toolkit .modal select.custom-select:focus:not(:focus-visible),
+.path-course-format-toolkit .modal select.custom-select:active:focus:not(:focus-visible),
+.path-course-format-toolkit .modal select.form-select:focus:not(:focus-visible),
+.path-course-format-toolkit .modal select.form-select:active:focus:not(:focus-visible) {
     outline: 0;
     box-shadow: none;
 }
@@ -1486,20 +2118,34 @@ body.format-toolkit.single-section-page .course-section {
 .ftk button:is(.form-select, .custom-select):focus-visible,
 .ftk select.custom-select:focus-visible,
 .ftk select.form-select:focus-visible,
-[class*=admin-setting-format_toolkit] .modal .btn.btn:focus-visible,
-[class*=admin-setting-format_toolkit] .modal .page-link.page-link:focus-visible,
-[class*=admin-setting-format_toolkit] .modal .dropdown-item.dropdown-item:focus-visible,
-[class*=admin-setting-format_toolkit] .modal .list-group-item-action.list-group-item-action:focus-visible,
-[class*=admin-setting-format_toolkit] .modal button:is(.form-select, .custom-select):focus-visible,
-[class*=admin-setting-format_toolkit] .modal select.custom-select:focus-visible,
-[class*=admin-setting-format_toolkit] .modal select.form-select:focus-visible,
-[class*=admin-setting-tool_sectionroles] .modal .btn.btn:focus-visible,
-[class*=admin-setting-tool_sectionroles] .modal .page-link.page-link:focus-visible,
-[class*=admin-setting-tool_sectionroles] .modal .dropdown-item.dropdown-item:focus-visible,
-[class*=admin-setting-tool_sectionroles] .modal .list-group-item-action.list-group-item-action:focus-visible,
-[class*=admin-setting-tool_sectionroles] .modal button:is(.form-select, .custom-select):focus-visible,
-[class*=admin-setting-tool_sectionroles] .modal select.custom-select:focus-visible,
-[class*=admin-setting-tool_sectionroles] .modal select.form-select:focus-visible {
+[id*=admin-setting-format_toolkit] .modal .btn.btn:focus-visible,
+[id*=admin-setting-format_toolkit] .modal .page-link.page-link:focus-visible,
+[id*=admin-setting-format_toolkit] .modal .dropdown-item.dropdown-item:focus-visible,
+[id*=admin-setting-format_toolkit] .modal .list-group-item-action.list-group-item-action:focus-visible,
+[id*=admin-setting-format_toolkit] .modal button:is(.form-select, .custom-select):focus-visible,
+[id*=admin-setting-format_toolkit] .modal select.custom-select:focus-visible,
+[id*=admin-setting-format_toolkit] .modal select.form-select:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal .btn.btn:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal .page-link.page-link:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal .dropdown-item.dropdown-item:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal .list-group-item-action.list-group-item-action:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal button:is(.form-select, .custom-select):focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal select.custom-select:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal select.form-select:focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal .btn.btn:focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal .page-link.page-link:focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal .dropdown-item.dropdown-item:focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal .list-group-item-action.list-group-item-action:focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal button:is(.form-select, .custom-select):focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal select.custom-select:focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal select.form-select:focus-visible,
+.path-course-format-toolkit .modal .btn.btn:focus-visible,
+.path-course-format-toolkit .modal .page-link.page-link:focus-visible,
+.path-course-format-toolkit .modal .dropdown-item.dropdown-item:focus-visible,
+.path-course-format-toolkit .modal .list-group-item-action.list-group-item-action:focus-visible,
+.path-course-format-toolkit .modal button:is(.form-select, .custom-select):focus-visible,
+.path-course-format-toolkit .modal select.custom-select:focus-visible,
+.path-course-format-toolkit .modal select.form-select:focus-visible {
     outline: 0;
     box-shadow: 0 0 0 3px var(--dd-ring);
 }
@@ -1507,21 +2153,31 @@ body.format-toolkit.single-section-page .course-section {
 .ftk select.custom-select:focus:not(:focus-visible),
 .ftk select.form-select:focus:not(:focus-visible),
 .ftk button:is(.form-select, .custom-select):focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal select.custom-select:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal select.form-select:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal button:is(.form-select, .custom-select):focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal select.custom-select:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal select.form-select:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal button:is(.form-select, .custom-select):focus:not(:focus-visible) {
+[id*=admin-setting-format_toolkit] .modal select.custom-select:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal select.form-select:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal button:is(.form-select, .custom-select):focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal select.custom-select:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal select.form-select:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal button:is(.form-select, .custom-select):focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal select.custom-select:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal select.form-select:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal button:is(.form-select, .custom-select):focus:not(:focus-visible),
+.path-course-format-toolkit .modal select.custom-select:focus:not(:focus-visible),
+.path-course-format-toolkit .modal select.form-select:focus:not(:focus-visible),
+.path-course-format-toolkit .modal button:is(.form-select, .custom-select):focus:not(:focus-visible) {
     border-color: var(--dd-line-hover);
 }
 
 .ftk .btn.btn:is([class*=btn-outline-], .btn-link):active:not(:disabled):not(.disabled),
 .ftk .btn.btn:is([class*=btn-outline-], .btn-link).active:not(:disabled):not(.disabled),
-[class*=admin-setting-format_toolkit] .modal .btn.btn:is([class*=btn-outline-], .btn-link):active:not(:disabled):not(.disabled),
-[class*=admin-setting-format_toolkit] .modal .btn.btn:is([class*=btn-outline-], .btn-link).active:not(:disabled):not(.disabled),
-[class*=admin-setting-tool_sectionroles] .modal .btn.btn:is([class*=btn-outline-], .btn-link):active:not(:disabled):not(.disabled),
-[class*=admin-setting-tool_sectionroles] .modal .btn.btn:is([class*=btn-outline-], .btn-link).active:not(:disabled):not(.disabled) {
+[id*=admin-setting-format_toolkit] .modal .btn.btn:is([class*=btn-outline-], .btn-link):active:not(:disabled):not(.disabled),
+[id*=admin-setting-format_toolkit] .modal .btn.btn:is([class*=btn-outline-], .btn-link).active:not(:disabled):not(.disabled),
+[id*=admin-setting-formatsettingtoolkit] .modal .btn.btn:is([class*=btn-outline-], .btn-link):active:not(:disabled):not(.disabled),
+[id*=admin-setting-formatsettingtoolkit] .modal .btn.btn:is([class*=btn-outline-], .btn-link).active:not(:disabled):not(.disabled),
+[id*=admin-setting-tool_sectionroles] .modal .btn.btn:is([class*=btn-outline-], .btn-link):active:not(:disabled):not(.disabled),
+[id*=admin-setting-tool_sectionroles] .modal .btn.btn:is([class*=btn-outline-], .btn-link).active:not(:disabled):not(.disabled),
+.path-course-format-toolkit .modal .btn.btn:is([class*=btn-outline-], .btn-link):active:not(:disabled):not(.disabled),
+.path-course-format-toolkit .modal .btn.btn:is([class*=btn-outline-], .btn-link).active:not(:disabled):not(.disabled) {
     border-color: var(--dd-c);
     background-color: var(--dd-c-soft-2);
     box-shadow: none;
@@ -1529,8 +2185,10 @@ body.format-toolkit.single-section-page .course-section {
 }
 
 .ftk .btn.btn.btn-link:active:not(:disabled):not(.disabled),
-[class*=admin-setting-format_toolkit] .modal .btn.btn.btn-link:active:not(:disabled):not(.disabled),
-[class*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-link:active:not(:disabled):not(.disabled) {
+[id*=admin-setting-format_toolkit] .modal .btn.btn.btn-link:active:not(:disabled):not(.disabled),
+[id*=admin-setting-formatsettingtoolkit] .modal .btn.btn.btn-link:active:not(:disabled):not(.disabled),
+[id*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-link:active:not(:disabled):not(.disabled),
+.path-course-format-toolkit .modal .btn.btn.btn-link:active:not(:disabled):not(.disabled) {
     border-color: transparent;
 }
 
@@ -1540,18 +2198,30 @@ body.format-toolkit.single-section-page .course-section {
 .ftk .btn.btn.btn-success:active:not(:disabled):not(.disabled),
 .ftk .btn.btn.btn-warning:active:not(:disabled):not(.disabled),
 .ftk .btn.btn.btn-info:active:not(:disabled):not(.disabled),
-[class*=admin-setting-format_toolkit] .modal .btn.btn.btn-primary:active:not(:disabled):not(.disabled),
-[class*=admin-setting-format_toolkit] .modal .btn.btn.btn-secondary:active:not(:disabled):not(.disabled),
-[class*=admin-setting-format_toolkit] .modal .btn.btn.btn-danger:active:not(:disabled):not(.disabled),
-[class*=admin-setting-format_toolkit] .modal .btn.btn.btn-success:active:not(:disabled):not(.disabled),
-[class*=admin-setting-format_toolkit] .modal .btn.btn.btn-warning:active:not(:disabled):not(.disabled),
-[class*=admin-setting-format_toolkit] .modal .btn.btn.btn-info:active:not(:disabled):not(.disabled),
-[class*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-primary:active:not(:disabled):not(.disabled),
-[class*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-secondary:active:not(:disabled):not(.disabled),
-[class*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-danger:active:not(:disabled):not(.disabled),
-[class*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-success:active:not(:disabled):not(.disabled),
-[class*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-warning:active:not(:disabled):not(.disabled),
-[class*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-info:active:not(:disabled):not(.disabled) {
+[id*=admin-setting-format_toolkit] .modal .btn.btn.btn-primary:active:not(:disabled):not(.disabled),
+[id*=admin-setting-format_toolkit] .modal .btn.btn.btn-secondary:active:not(:disabled):not(.disabled),
+[id*=admin-setting-format_toolkit] .modal .btn.btn.btn-danger:active:not(:disabled):not(.disabled),
+[id*=admin-setting-format_toolkit] .modal .btn.btn.btn-success:active:not(:disabled):not(.disabled),
+[id*=admin-setting-format_toolkit] .modal .btn.btn.btn-warning:active:not(:disabled):not(.disabled),
+[id*=admin-setting-format_toolkit] .modal .btn.btn.btn-info:active:not(:disabled):not(.disabled),
+[id*=admin-setting-formatsettingtoolkit] .modal .btn.btn.btn-primary:active:not(:disabled):not(.disabled),
+[id*=admin-setting-formatsettingtoolkit] .modal .btn.btn.btn-secondary:active:not(:disabled):not(.disabled),
+[id*=admin-setting-formatsettingtoolkit] .modal .btn.btn.btn-danger:active:not(:disabled):not(.disabled),
+[id*=admin-setting-formatsettingtoolkit] .modal .btn.btn.btn-success:active:not(:disabled):not(.disabled),
+[id*=admin-setting-formatsettingtoolkit] .modal .btn.btn.btn-warning:active:not(:disabled):not(.disabled),
+[id*=admin-setting-formatsettingtoolkit] .modal .btn.btn.btn-info:active:not(:disabled):not(.disabled),
+[id*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-primary:active:not(:disabled):not(.disabled),
+[id*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-secondary:active:not(:disabled):not(.disabled),
+[id*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-danger:active:not(:disabled):not(.disabled),
+[id*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-success:active:not(:disabled):not(.disabled),
+[id*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-warning:active:not(:disabled):not(.disabled),
+[id*=admin-setting-tool_sectionroles] .modal .btn.btn.btn-info:active:not(:disabled):not(.disabled),
+.path-course-format-toolkit .modal .btn.btn.btn-primary:active:not(:disabled):not(.disabled),
+.path-course-format-toolkit .modal .btn.btn.btn-secondary:active:not(:disabled):not(.disabled),
+.path-course-format-toolkit .modal .btn.btn.btn-danger:active:not(:disabled):not(.disabled),
+.path-course-format-toolkit .modal .btn.btn.btn-success:active:not(:disabled):not(.disabled),
+.path-course-format-toolkit .modal .btn.btn.btn-warning:active:not(:disabled):not(.disabled),
+.path-course-format-toolkit .modal .btn.btn.btn-info:active:not(:disabled):not(.disabled) {
     box-shadow: none;
     filter: brightness(0.94);
 }
@@ -1559,12 +2229,18 @@ body.format-toolkit.single-section-page .course-section {
 .ftk input.form-check-input[type]:focus:not(:focus-visible),
 .ftk input[type=checkbox].form-check-input:focus:not(:focus-visible),
 .ftk input[type=radio].form-check-input:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal input.form-check-input[type]:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal input[type=checkbox].form-check-input:focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal input[type=radio].form-check-input:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal input.form-check-input[type]:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal input[type=checkbox].form-check-input:focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal input[type=radio].form-check-input:focus:not(:focus-visible) {
+[id*=admin-setting-format_toolkit] .modal input.form-check-input[type]:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal input[type=checkbox].form-check-input:focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal input[type=radio].form-check-input:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal input.form-check-input[type]:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal input[type=checkbox].form-check-input:focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal input[type=radio].form-check-input:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal input.form-check-input[type]:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal input[type=checkbox].form-check-input:focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal input[type=radio].form-check-input:focus:not(:focus-visible),
+.path-course-format-toolkit .modal input.form-check-input[type]:focus:not(:focus-visible),
+.path-course-format-toolkit .modal input[type=checkbox].form-check-input:focus:not(:focus-visible),
+.path-course-format-toolkit .modal input[type=radio].form-check-input:focus:not(:focus-visible) {
     outline: 0;
     box-shadow: none;
 }
@@ -1572,55 +2248,79 @@ body.format-toolkit.single-section-page .course-section {
 .ftk input.form-check-input[type]:not(:checked):focus:not(:focus-visible),
 .ftk input[type=checkbox].form-check-input:not(:checked):focus:not(:focus-visible),
 .ftk input[type=radio].form-check-input:not(:checked):focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal input.form-check-input[type]:not(:checked):focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal input[type=checkbox].form-check-input:not(:checked):focus:not(:focus-visible),
-[class*=admin-setting-format_toolkit] .modal input[type=radio].form-check-input:not(:checked):focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal input.form-check-input[type]:not(:checked):focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal input[type=checkbox].form-check-input:not(:checked):focus:not(:focus-visible),
-[class*=admin-setting-tool_sectionroles] .modal input[type=radio].form-check-input:not(:checked):focus:not(:focus-visible) {
+[id*=admin-setting-format_toolkit] .modal input.form-check-input[type]:not(:checked):focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal input[type=checkbox].form-check-input:not(:checked):focus:not(:focus-visible),
+[id*=admin-setting-format_toolkit] .modal input[type=radio].form-check-input:not(:checked):focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal input.form-check-input[type]:not(:checked):focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal input[type=checkbox].form-check-input:not(:checked):focus:not(:focus-visible),
+[id*=admin-setting-formatsettingtoolkit] .modal input[type=radio].form-check-input:not(:checked):focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal input.form-check-input[type]:not(:checked):focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal input[type=checkbox].form-check-input:not(:checked):focus:not(:focus-visible),
+[id*=admin-setting-tool_sectionroles] .modal input[type=radio].form-check-input:not(:checked):focus:not(:focus-visible),
+.path-course-format-toolkit .modal input.form-check-input[type]:not(:checked):focus:not(:focus-visible),
+.path-course-format-toolkit .modal input[type=checkbox].form-check-input:not(:checked):focus:not(:focus-visible),
+.path-course-format-toolkit .modal input[type=radio].form-check-input:not(:checked):focus:not(:focus-visible) {
     border-color: var(--dd-line-hover);
 }
 
 .ftk input.form-check-input[type]:active,
 .ftk input[type=checkbox].form-check-input:active,
 .ftk input[type=radio].form-check-input:active,
-[class*=admin-setting-format_toolkit] .modal input.form-check-input[type]:active,
-[class*=admin-setting-format_toolkit] .modal input[type=checkbox].form-check-input:active,
-[class*=admin-setting-format_toolkit] .modal input[type=radio].form-check-input:active,
-[class*=admin-setting-tool_sectionroles] .modal input.form-check-input[type]:active,
-[class*=admin-setting-tool_sectionroles] .modal input[type=checkbox].form-check-input:active,
-[class*=admin-setting-tool_sectionroles] .modal input[type=radio].form-check-input:active {
+[id*=admin-setting-format_toolkit] .modal input.form-check-input[type]:active,
+[id*=admin-setting-format_toolkit] .modal input[type=checkbox].form-check-input:active,
+[id*=admin-setting-format_toolkit] .modal input[type=radio].form-check-input:active,
+[id*=admin-setting-formatsettingtoolkit] .modal input.form-check-input[type]:active,
+[id*=admin-setting-formatsettingtoolkit] .modal input[type=checkbox].form-check-input:active,
+[id*=admin-setting-formatsettingtoolkit] .modal input[type=radio].form-check-input:active,
+[id*=admin-setting-tool_sectionroles] .modal input.form-check-input[type]:active,
+[id*=admin-setting-tool_sectionroles] .modal input[type=checkbox].form-check-input:active,
+[id*=admin-setting-tool_sectionroles] .modal input[type=radio].form-check-input:active,
+.path-course-format-toolkit .modal input.form-check-input[type]:active,
+.path-course-format-toolkit .modal input[type=checkbox].form-check-input:active,
+.path-course-format-toolkit .modal input[type=radio].form-check-input:active {
     filter: none;
 }
 
 .ftk input.form-check-input[type]:focus-visible,
 .ftk input[type=checkbox].form-check-input:focus-visible,
 .ftk input[type=radio].form-check-input:focus-visible,
-[class*=admin-setting-format_toolkit] .modal input.form-check-input[type]:focus-visible,
-[class*=admin-setting-format_toolkit] .modal input[type=checkbox].form-check-input:focus-visible,
-[class*=admin-setting-format_toolkit] .modal input[type=radio].form-check-input:focus-visible,
-[class*=admin-setting-tool_sectionroles] .modal input.form-check-input[type]:focus-visible,
-[class*=admin-setting-tool_sectionroles] .modal input[type=checkbox].form-check-input:focus-visible,
-[class*=admin-setting-tool_sectionroles] .modal input[type=radio].form-check-input:focus-visible {
+[id*=admin-setting-format_toolkit] .modal input.form-check-input[type]:focus-visible,
+[id*=admin-setting-format_toolkit] .modal input[type=checkbox].form-check-input:focus-visible,
+[id*=admin-setting-format_toolkit] .modal input[type=radio].form-check-input:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal input.form-check-input[type]:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal input[type=checkbox].form-check-input:focus-visible,
+[id*=admin-setting-formatsettingtoolkit] .modal input[type=radio].form-check-input:focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal input.form-check-input[type]:focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal input[type=checkbox].form-check-input:focus-visible,
+[id*=admin-setting-tool_sectionroles] .modal input[type=radio].form-check-input:focus-visible,
+.path-course-format-toolkit .modal input.form-check-input[type]:focus-visible,
+.path-course-format-toolkit .modal input[type=checkbox].form-check-input:focus-visible,
+.path-course-format-toolkit .modal input[type=radio].form-check-input:focus-visible {
     outline: 0;
     box-shadow: 0 0 0 3px var(--dd-ring);
 }
 
 .ftk .custom-control-input:focus:not(:focus-visible) ~ .custom-control-label::before,
-[class*=admin-setting-format_toolkit] .modal .custom-control-input:focus:not(:focus-visible) ~ .custom-control-label::before,
-[class*=admin-setting-tool_sectionroles] .modal .custom-control-input:focus:not(:focus-visible) ~ .custom-control-label::before {
+[id*=admin-setting-format_toolkit] .modal .custom-control-input:focus:not(:focus-visible) ~ .custom-control-label::before,
+[id*=admin-setting-formatsettingtoolkit] .modal .custom-control-input:focus:not(:focus-visible) ~ .custom-control-label::before,
+[id*=admin-setting-tool_sectionroles] .modal .custom-control-input:focus:not(:focus-visible) ~ .custom-control-label::before,
+.path-course-format-toolkit .modal .custom-control-input:focus:not(:focus-visible) ~ .custom-control-label::before {
     box-shadow: none;
 }
 
 .ftk .custom-control-input:not(:checked):focus:not(:focus-visible) ~ .custom-control-label::before,
-[class*=admin-setting-format_toolkit] .modal .custom-control-input:not(:checked):focus:not(:focus-visible) ~ .custom-control-label::before,
-[class*=admin-setting-tool_sectionroles] .modal .custom-control-input:not(:checked):focus:not(:focus-visible) ~ .custom-control-label::before {
+[id*=admin-setting-format_toolkit] .modal .custom-control-input:not(:checked):focus:not(:focus-visible) ~ .custom-control-label::before,
+[id*=admin-setting-formatsettingtoolkit] .modal .custom-control-input:not(:checked):focus:not(:focus-visible) ~ .custom-control-label::before,
+[id*=admin-setting-tool_sectionroles] .modal .custom-control-input:not(:checked):focus:not(:focus-visible) ~ .custom-control-label::before,
+.path-course-format-toolkit .modal .custom-control-input:not(:checked):focus:not(:focus-visible) ~ .custom-control-label::before {
     border-color: var(--dd-line-hover);
 }
 
 .ftk .custom-control-input:not(:disabled):active ~ .custom-control-label::before,
-[class*=admin-setting-format_toolkit] .modal .custom-control-input:not(:disabled):active ~ .custom-control-label::before,
-[class*=admin-setting-tool_sectionroles] .modal .custom-control-input:not(:disabled):active ~ .custom-control-label::before {
+[id*=admin-setting-format_toolkit] .modal .custom-control-input:not(:disabled):active ~ .custom-control-label::before,
+[id*=admin-setting-formatsettingtoolkit] .modal .custom-control-input:not(:disabled):active ~ .custom-control-label::before,
+[id*=admin-setting-tool_sectionroles] .modal .custom-control-input:not(:disabled):active ~ .custom-control-label::before,
+.path-course-format-toolkit .modal .custom-control-input:not(:disabled):active ~ .custom-control-label::before {
     border-color: var(--dd-primary);
     background-color: var(--dd-primary-soft);
 }

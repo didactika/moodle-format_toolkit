@@ -1079,18 +1079,24 @@ class feature_manager {
         }
 
         echo $OUTPUT->header();
+        echo \html_writer::start_div('ftk');
         echo $OUTPUT->heading($title);
 
         $stringmap = [
-            'not_installed' => ['feature_not_installed', \core\output\notification::NOTIFY_WARNING],
-            'disabled' => ['feature_disabled', \core\output\notification::NOTIFY_INFO],
-            'pending_upgrade' => ['feature_pending_upgrade', \core\output\notification::NOTIFY_WARNING],
-            'version_blocked' => ['feature_version_blocked', \core\output\notification::NOTIFY_ERROR],
+            'not_installed' => ['feature_not_installed', 'alert-warning', 'i/warning', 'alert'],
+            'disabled' => ['feature_disabled', 'alert-info', 'i/info', 'status'],
+            'pending_upgrade' => ['feature_pending_upgrade', 'alert-warning', 'i/warning', 'alert'],
+            'version_blocked' => ['feature_version_blocked', 'alert-danger', 'i/risk_xss', 'alert'],
         ];
 
-        [$strkey, $notifytype] = $stringmap[$mode];
+        [$strkey, $alertclass, $iconname, $role] = $stringmap[$mode];
         $msg = get_string($strkey, 'format_toolkit', $label);
-        echo $OUTPUT->notification($msg, $notifytype);
+        echo \html_writer::div(
+            \html_writer::span($OUTPUT->pix_icon($iconname, ''), 'icon-box', ['aria-hidden' => 'true'])
+                . \html_writer::div(s($msg), 'ftk-alert-body'),
+            "alert {$alertclass} ftk-alert-rich mb-0",
+            ['role' => $role]
+        );
 
         $buttons = '';
         if ($showmanagebtn) {
@@ -1098,7 +1104,7 @@ class feature_manager {
             $buttons .= \html_writer::link(
                 $manageurl,
                 get_string('goto_subplugins_management', 'format_toolkit'),
-                ['class' => 'btn btn-primary mr-2 mt-2']
+                ['class' => 'btn btn-primary']
             );
         }
 
@@ -1111,12 +1117,13 @@ class feature_manager {
             $backurl,
             get_string('back'),
             [
-                'class' => 'btn btn-secondary mt-2',
+                'class' => 'btn btn-secondary',
                 'onclick' => 'if (window.history.length > 1) { window.history.back(); return false; }',
             ]
         );
 
-        echo \html_writer::div($buttons, 'mt-3 mb-4');
+        echo \html_writer::div($buttons, 'ftk-actions');
+        echo \html_writer::end_div();
         echo $OUTPUT->footer();
     }
 }

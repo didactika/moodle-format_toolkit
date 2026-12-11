@@ -8,7 +8,8 @@
 
 /* stylelint-disable max-line-length */
 
-$ftk-modal: '[class*="admin-setting-format_toolkit"] .modal, [class*="admin-setting-tool_sectionroles"] .modal';
+$ftk-modal: '[id*="admin-setting-format_toolkit"] .modal, [id*="admin-setting-formatsettingtoolkit"] .modal, [id*="admin-setting-tool_sectionroles"] .modal, .path-course-format-toolkit .modal';
+$ftk-notifications: '[id*="admin-setting-format_toolkit"] #user-notifications, [id*="admin-setting-formatsettingtoolkit"] #user-notifications, [id*="admin-setting-tool_sectionroles"] #user-notifications, .path-course-format-toolkit #user-notifications';
 
 @import 'scss/course';
 @import 'scss/tokens';

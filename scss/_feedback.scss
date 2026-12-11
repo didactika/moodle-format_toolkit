@@ -6,7 +6,8 @@
 // @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
 .ftk,
-#{$ftk-modal} {
+#{$ftk-modal},
+#{$ftk-notifications} {
     // Icon tile: rounded square tinted in the colour of its semantic role.
     & .icon-box {
         display: inline-flex;
@@ -17,8 +18,8 @@
         height: 2.75rem;
         padding: 0;
         border-radius: 0.75rem;
-        background-color: var(--dd-c-soft-2);
-        color: var(--dd-c-ink);
+        background-color: var(--dd-c-soft-2, var(--dd-primary-soft-2));
+        color: var(--dd-c-ink, var(--dd-primary-ink));
         font-size: 1.25rem;
         line-height: 1;
 
@@ -124,24 +125,138 @@
         gap: 0.5rem;
     }
 
-    // Alerts inside .ftk keep system radius and avoid stray bottom margin.
+    // Alerts: Didactika soft tint, border and readable role ink (plus flat, outline, solid and dismissible).
     & .alert {
+        position: relative;
         margin-bottom: 0;
-        border-radius: var(--dd-radius);
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--dd-c-line);
+        border-radius: var(--dd-radius-lg);
+        background-color: var(--dd-c-soft);
+        box-shadow: none;
+        color: var(--dd-c-ink);
+        font-size: 0.9375rem;
+        line-height: 1.55;
+
+        & + .alert {
+            margin-top: 0.75rem;
+        }
+
+        & .alert-link {
+            color: inherit;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+
+        & .icon {
+            color: inherit;
+        }
+
+        & .icon-box {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 0.625rem;
+            font-size: 1rem;
+        }
     }
 
-    & .alert-primary {
-        border-color: color-mix(in srgb, var(--dd-primary) 32%, var(--dd-surface));
-        background-color: var(--dd-primary-soft);
-        color: var(--dd-primary-ink);
+    & .alert-heading {
+        margin-bottom: 0.25rem;
+        color: inherit;
+        font-size: 1rem;
+        font-weight: 700;
     }
 
-    & .ftk-upgrade-banner {
+    & .alert-light {
+        border-color: var(--dd-hairline);
+        background-color: var(--dd-surface-2);
+        box-shadow: none;
+        color: var(--dd-ink);
+    }
+
+    & .alert-secondary {
+        background-color: color-mix(in srgb, var(--dd-c) 13%, var(--dd-surface));
+    }
+
+    & .alert-dark {
+        border-color: var(--dd-ink);
+        background-color: var(--dd-ink);
+        box-shadow: none;
+        color: var(--dd-surface);
+
+        & .alert-link,
+        & .alert-heading {
+            color: var(--dd-surface);
+        }
+    }
+
+    & .alert-solid {
+        border-color: var(--dd-c);
+        background-color: var(--dd-c);
+        box-shadow: none;
+        color: #fff;
+
+        & .alert-link,
+        & .alert-heading {
+            color: #fff;
+        }
+    }
+
+    & .alert-outline {
+        border-color: var(--dd-c);
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    & .alert-flat {
+        box-shadow: none;
+    }
+
+    & .alert-dismissible {
+        padding-right: 3.5rem;
+
+        & .btn-close,
+        & .close {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            z-index: 2;
+            padding: 0.25rem;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            line-height: 1;
+            opacity: 0.7;
+            text-shadow: none;
+
+            &:hover,
+            &:focus-visible {
+                opacity: 1;
+            }
+        }
+    }
+
+    & .ftk-alert-rich {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
+        gap: 0.875rem;
+
+        & .ftk-alert-body {
+            flex: 1 1 16rem;
+            min-width: 0;
+        }
+
+        & .ftk-alert-actions {
+            flex: none;
+        }
+    }
+}
+
+#{$ftk-notifications} {
+    & .alert {
+        margin-bottom: 1rem;
     }
 }
 

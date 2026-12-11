@@ -8,7 +8,8 @@
 // @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
 .ftk,
-#{$ftk-modal} {
+#{$ftk-modal},
+#{$ftk-notifications} {
     --dd-primary: var(--bs-primary, var(--primary, #0f6cbf));
     --dd-secondary: var(--bs-secondary, var(--secondary, #6a737b));
     --dd-success: var(--bs-success, var(--success, #357a32));
@@ -41,10 +42,10 @@
 
     color: var(--dd-ink);
 
-    // Role colour derivation for buttons, badges and icon tiles.
+    // Role colour derivation for buttons, badges and alerts.
     & .btn,
     & .badge,
-    & .icon-box {
+    & .alert {
         --dd-c: var(--dd-primary);
     }
 
@@ -72,24 +73,37 @@
         --dd-c: var(--dd-danger);
     }
 
+    & [class*="-light"] {
+        --dd-c: var(--dd-line);
+    }
+
+    & [class*="-dark"] {
+        --dd-c: var(--dd-ink);
+    }
+
     & .btn,
     & .badge,
-    & .icon-box,
+    & .alert,
     & [class*="-primary"],
     & [class*="-secondary"],
     & [class*="-success"],
     & [class*="-info"],
     & [class*="-warning"],
-    & [class*="-danger"] {
+    & [class*="-danger"],
+    & [class*="-light"],
+    & [class*="-dark"] {
         --dd-c-soft: color-mix(in srgb, var(--dd-c) 10%, var(--dd-surface));
         --dd-c-soft-2: color-mix(in srgb, var(--dd-c) 18%, var(--dd-surface));
+        --dd-c-line: color-mix(in srgb, var(--dd-c) 32%, var(--dd-surface));
         --dd-c-ink: color-mix(in srgb, var(--dd-c) 55%, var(--dd-ink));
     }
 
-    // Neutral secondary tones keep slightly higher contrast and stronger soft backgrounds.
-    & [class*="-secondary"] {
+    // Neutral secondary and light tones keep slightly higher contrast and stronger soft backgrounds.
+    & [class*="-secondary"],
+    & [class*="-light"] {
         --dd-c-soft: color-mix(in srgb, var(--dd-c) 24%, var(--dd-surface));
         --dd-c-soft-2: color-mix(in srgb, var(--dd-c) 36%, var(--dd-surface));
+        --dd-c-line: color-mix(in srgb, var(--dd-c) 60%, var(--dd-surface));
         --dd-c-ink: color-mix(in srgb, var(--dd-c) 18%, var(--dd-ink));
     }
 }
