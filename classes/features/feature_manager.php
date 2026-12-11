@@ -275,13 +275,19 @@ class feature_manager {
     }
 
     /**
-     * Checks if a specific feature is enabled.
+     * Checks if a specific feature is enabled and runnable.
+     *
+     * Subplugins pending installation/upgrade or blocked by version constraints always return false.
      *
      * @param string $component The component or legacy name.
      * @return bool
      */
     public static function is_feature_enabled(string $component): bool {
         $canonical = self::normalize_component($component);
+        if (!self::is_feature_runnable($canonical)) {
+            return false;
+        }
+
         $instances = self::get_all_features();
         if (isset($instances[$canonical])) {
             return $instances[$canonical]->is_enabled();

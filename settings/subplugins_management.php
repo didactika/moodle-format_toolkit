@@ -59,14 +59,9 @@ if ($data && confirm_sesskey()) {
     $subplugins = optional_param_array('subplugins', [], PARAM_INT);
     $changed = false;
 
-    $blockedstatuses = [
-        \format_toolkit\features\feature_manager::VERSION_STATUS_DOWNGRADE,
-        \format_toolkit\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
-    ];
-
     foreach ($allsubs as $component => $sub) {
         $vinfo = \format_toolkit\features\feature_manager::get_version_info($component);
-        if (in_array($vinfo->versionstatus, $blockedstatuses, true)) {
+        if ($vinfo->versionstatus !== \format_toolkit\features\feature_manager::VERSION_STATUS_UPTODATE) {
             continue;
         }
 
@@ -198,12 +193,9 @@ $table->data = [];
 
 foreach ($features as $feature) {
     $vstatus = $feature->versionstatus;
-    $isblocked = in_array($vstatus, [
-        \format_toolkit\features\feature_manager::VERSION_STATUS_DOWNGRADE,
-        \format_toolkit\features\feature_manager::VERSION_STATUS_INCOMPATIBLE,
-    ], true);
-    $isactive = $feature->enabled && !$isblocked;
-    $rowclass = ($isactive && $vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_UPTODATE) ? '' : 'dimmed_text';
+    $isrunnable = ($vstatus === \format_toolkit\features\feature_manager::VERSION_STATUS_UPTODATE);
+    $isactive = $feature->enabled && $isrunnable;
+    $rowclass = $isactive ? '' : 'dimmed_text';
 
     if ($feature->type === 'layout' && !empty($feature->iscourseview)) {
         $typedisplay = get_string('subplugintype_layout_view', 'format_toolkit');
@@ -283,7 +275,7 @@ foreach ($features as $feature) {
     if ($isactive) {
         $checkboxattrs['checked'] = 'checked';
     }
-    if ($isblocked) {
+    if (!$isrunnable) {
         $checkboxattrs['disabled'] = 'disabled';
     }
 
