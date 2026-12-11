@@ -347,7 +347,7 @@ class view_manager {
      *
      * @param int[] $priorityids Ordered role IDs (highest priority first).
      * @param int[] $visibleids Role IDs shown as configurable in course settings.
-     * @param array<int|string, string>|null $roledefaults Optional map of roleid => site default view ID.
+     * @param array|null $roledefaults Optional map of roleid => site default view ID.
      * @param string|null $sitedefault Optional global site default view ID.
      */
     public static function save_role_settings(
@@ -407,6 +407,35 @@ class view_manager {
             set_config(self::CONFIG_SITE_DEFAULT, $cleansite, 'format_toolkit');
         }
 
+        self::reset_cache();
+    }
+
+    /**
+     * Updates only the role priority order while preserving visibility and default view settings.
+     *
+     * @param int[] $priorityids Ordered role IDs (highest priority first).
+     */
+    public static function save_role_priority_order(array $priorityids): void {
+        $roles = self::fetch_raw_course_roles();
+        $existingorder = self::get_role_priority_order($roles);
+
+        $cleanpriority = [];
+        $seen = [];
+        foreach ($priorityids as $rawid) {
+            $roleid = (int)$rawid;
+            if ($roleid > 0 && isset($roles[$roleid]) && !isset($seen[$roleid])) {
+                $cleanpriority[] = $roleid;
+                $seen[$roleid] = true;
+            }
+        }
+        foreach ($existingorder as $roleid) {
+            if (!isset($seen[$roleid])) {
+                $cleanpriority[] = $roleid;
+                $seen[$roleid] = true;
+            }
+        }
+
+        set_config(self::CONFIG_ROLE_PRIORITY, implode(',', $cleanpriority), 'format_toolkit');
         self::reset_cache();
     }
 
@@ -587,6 +616,41 @@ class view_manager {
     }
 
     /**
+     * Reorders cohort rules to match the submitted rule ID sequence.
+     *
+     * @param string[] $orderedids Ordered list of cohort rule identifiers.
+     */
+    public static function reorder_cohort_rules(array $orderedids): void {
+        $rules = self::get_cohort_rules();
+        if (empty($rules)) {
+            return;
+        }
+
+        $byid = [];
+        foreach ($rules as $rule) {
+            $byid[$rule['id']] = $rule;
+        }
+
+        $reordered = [];
+        $seen = [];
+        foreach ($orderedids as $rawid) {
+            $id = trim((string)$rawid);
+            if ($id !== '' && isset($byid[$id]) && !isset($seen[$id])) {
+                $reordered[] = $byid[$id];
+                $seen[$id] = true;
+            }
+        }
+        foreach ($rules as $rule) {
+            if (!isset($seen[$rule['id']])) {
+                $reordered[] = $rule;
+                $seen[$rule['id']] = true;
+            }
+        }
+
+        self::save_cohort_rules($reordered);
+    }
+
+    /**
      * Checks whether a user is allowed to select or assign a given view in the given context.
      *
      * @param string $viewid View identifier ('standard' or view component).
@@ -759,7 +823,7 @@ class view_manager {
      *
      * @param course_format $format Course format instance.
      * @param int $userid User ID.
-     * @param array<int, bool> $userroleids Map of role IDs assigned to the user in the course.
+     * @param array $userroleids Map of role IDs assigned to the user in the course.
      * @return string Matched valid view ID, or '' if no rule matched.
      */
     private static function resolve_cohort_rule_view(course_format $format, int $userid, array $userroleids): string {

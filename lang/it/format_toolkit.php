@@ -67,6 +67,7 @@ $string['pluginname'] = 'Formato Toolkit';
 $string['privacy:metadata'] = 'Il plugin del formato Toolkit non memorizza alcun dato personale.';
 $string['restricted'] = 'Riservato';
 $string['role_views_default_view'] = 'Vista predefinita (Sito)';
+$string['role_views_drag_handle'] = 'Trascina per riordinare {$a}';
 $string['role_views_inherit_site_default'] = 'Eredita vista del sito';
 $string['role_views_no_roles'] = 'Nessun ruolo assegnabile a livello di corso trovato.';
 $string['role_views_order_actions'] = 'Ordine';

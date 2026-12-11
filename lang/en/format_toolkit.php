@@ -67,6 +67,7 @@ $string['pluginname'] = 'Toolkit format';
 $string['privacy:metadata'] = 'The Toolkit format plugin does not store any personal data.';
 $string['restricted'] = 'Restricted';
 $string['role_views_default_view'] = 'Default view (Site)';
+$string['role_views_drag_handle'] = 'Drag to reorder {$a}';
 $string['role_views_inherit_site_default'] = 'Inherit site default';
 $string['role_views_no_roles'] = 'No course-assignable roles were found.';
 $string['role_views_order_actions'] = 'Order';

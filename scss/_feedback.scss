@@ -92,14 +92,8 @@
             --dd-c: var(--dd-danger);
         }
 
-        &:not(.disabled):not(:disabled):not(.ftk-icon-plain) {
+        &:not(.disabled):not(:disabled):not(.ftk-drag-handle) {
             background-color: color-mix(in srgb, var(--dd-c) 9%, var(--dd-surface));
-        }
-
-        // Plain icon buttons (e.g. Moodle-style reorder arrows): transparent at rest, no border, subtle tint on hover.
-        &.ftk-icon-plain {
-            background-color: transparent;
-            color: var(--dd-muted);
         }
 
         &:not(.disabled):not(:disabled):hover,
@@ -110,33 +104,15 @@
             transform: translateY(-1px);
         }
 
-        &.ftk-icon-plain:not(.disabled):not(:disabled):hover,
-        &.ftk-icon-plain:not(.disabled):not(:disabled):focus-visible {
-            background-color: var(--dd-surface-3);
-            color: var(--dd-ink);
-        }
-
         &:focus-visible {
             box-shadow: 0 0 0 3px var(--dd-ring);
         }
     }
 
     & [data-column="actions"] {
-        & .btn-icon + .btn-icon,
-        & .ftk-action-slot + .btn-icon,
-        & .btn-icon + .ftk-action-slot,
-        & .ftk-action-slot + .ftk-action-slot {
+        & .btn-icon + .btn-icon {
             margin-left: 0.25rem;
         }
-    }
-
-    // Keeps action slots aligned across rows when an action does not apply.
-    & .ftk-action-slot {
-        display: inline-flex;
-        width: var(--dd-h-sm);
-        height: var(--dd-h-sm);
-        visibility: hidden;
-        vertical-align: middle;
     }
 
     // Action bar (card footers / button groups).
@@ -152,6 +128,12 @@
     & .alert {
         margin-bottom: 0;
         border-radius: var(--dd-radius);
+    }
+
+    & .alert-primary {
+        border-color: color-mix(in srgb, var(--dd-primary) 32%, var(--dd-surface));
+        background-color: var(--dd-primary-soft);
+        color: var(--dd-primary-ink);
     }
 
     & .ftk-upgrade-banner {

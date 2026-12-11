@@ -33,6 +33,8 @@ feature_manager::register_autoloader();
 
 admin_externalpage_setup('format_toolkit_role_views');
 $PAGE->set_pagetype('admin-setting-format_toolkit_role_views');
+$PAGE->requires->js_call_amd('format_toolkit/select_menu', 'init');
+$PAGE->requires->js_call_amd('format_toolkit/table_reorder', 'init');
 
 $pageurl = new moodle_url('/course/format/toolkit/settings/role_views_settings.php');
 
@@ -80,13 +82,25 @@ if (data_submitted() && confirm_sesskey()) {
         );
     }
 
-    $moveupcohortid = optional_param('moveup_cohort_rule', '', PARAM_ALPHANUMEXT);
-    $movedowncohortid = optional_param('movedown_cohort_rule', '', PARAM_ALPHANUMEXT);
-    if ($moveupcohortid !== '') {
-        view_manager::move_cohort_rule($moveupcohortid, -1);
+    if (optional_param('reorder_cohort_rules', 0, PARAM_BOOL)) {
+        $cohortorder = array_values(optional_param_array('cohort_order', [], PARAM_ALPHANUMEXT));
+        view_manager::reorder_cohort_rules($cohortorder);
+        if (optional_param('ajax', 0, PARAM_BOOL)) {
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['status' => 'ok']);
+            exit;
+        }
         redirect($pageurl);
-    } else if ($movedowncohortid !== '') {
-        view_manager::move_cohort_rule($movedowncohortid, 1);
+    }
+
+    if (optional_param('reorder_roles', 0, PARAM_BOOL)) {
+        $order = array_values(optional_param_array('order', [], PARAM_INT));
+        view_manager::save_role_priority_order($order);
+        if (optional_param('ajax', 0, PARAM_BOOL)) {
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['status' => 'ok']);
+            exit;
+        }
         redirect($pageurl);
     }
 
@@ -98,29 +112,7 @@ if (data_submitted() && confirm_sesskey()) {
     $rawroledefaults = optional_param_array('roledefault', [], PARAM_ALPHANUMEXT);
     $sitedefault = optional_param('sitedefault', view_manager::VIEW_STANDARD, PARAM_ALPHANUMEXT);
 
-    $moveupid = optional_param('moveup', 0, PARAM_INT);
-    $movedownid = optional_param('movedown', 0, PARAM_INT);
-
-    if ($moveupid > 0) {
-        $idx = array_search($moveupid, $order, true);
-        if ($idx !== false && $idx > 0) {
-            $tmp = $order[$idx - 1];
-            $order[$idx - 1] = $order[$idx];
-            $order[$idx] = $tmp;
-        }
-    } else if ($movedownid > 0) {
-        $idx = array_search($movedownid, $order, true);
-        if ($idx !== false && $idx < count($order) - 1) {
-            $tmp = $order[$idx + 1];
-            $order[$idx + 1] = $order[$idx];
-            $order[$idx] = $tmp;
-        }
-    }
-
     view_manager::save_role_settings($order, $visible, $rawroledefaults, $sitedefault);
-    if ($moveupid > 0 || $movedownid > 0) {
-        redirect($pageurl);
-    }
     redirect(
         $pageurl,
         get_string('changes_saved_success', 'format_toolkit'),
@@ -146,7 +138,7 @@ echo html_writer::start_div('ftk');
 $header = html_writer::start_tag('header', ['data-region' => 'page-header']);
 $header .= html_writer::start_div('ftk-header-row');
 $header .= html_writer::start_div('ftk-header-main');
-$header .= html_writer::span($OUTPUT->pix_icon('i/permissions', ''), 'icon-box', ['aria-hidden' => 'true']);
+$header .= html_writer::span($OUTPUT->pix_icon('i/role', ''), 'icon-box', ['aria-hidden' => 'true']);
 $header .= html_writer::div(
     html_writer::tag('h2', get_string('role_views_settings', 'format_toolkit'), ['class' => 'h4 ftk-title'])
         . html_writer::tag('p', get_string('role_views_settings_desc', 'format_toolkit'), ['class' => 'ftk-subtitle'])
@@ -159,7 +151,7 @@ echo $header;
 if (empty($roles)) {
     $empty = html_writer::start_tag('section', ['class' => 'card']);
     $empty .= html_writer::start_div('ftk-empty-dashed', ['data-region' => 'empty']);
-    $empty .= html_writer::span($OUTPUT->pix_icon('i/permissions', ''), 'icon-box', ['aria-hidden' => 'true']);
+    $empty .= html_writer::span($OUTPUT->pix_icon('i/role', ''), 'icon-box', ['aria-hidden' => 'true']);
     $empty .= html_writer::tag('p', get_string('role_views_no_roles', 'format_toolkit'), ['class' => 'ftk-empty-title']);
     $empty .= html_writer::end_div();
     $empty .= html_writer::end_tag('section');
@@ -193,32 +185,56 @@ $sitedefaultbox .= html_writer::div($sitedefaultselect, 'ftk-setting-control');
 $sitedefaultbox .= html_writer::end_div();
 $formhtml .= $sitedefaultbox;
 
+$dragicon = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">'
+    . '<circle cx="5.5" cy="3.5" r="1.35"/><circle cx="10.5" cy="3.5" r="1.35"/>'
+    . '<circle cx="5.5" cy="8" r="1.35"/><circle cx="10.5" cy="8" r="1.35"/>'
+    . '<circle cx="5.5" cy="12.5" r="1.35"/><circle cx="10.5" cy="12.5" r="1.35"/>'
+    . '</svg>';
+
+$dragheadercell = new html_table_cell(
+    html_writer::span(get_string('role_views_order_actions', 'format_toolkit'), 'sr-only')
+);
+$dragheadercell->header = true;
+$dragheadercell->attributes['data-column'] = 'drag';
+
 $table = new html_table();
 $table->head = [
+    $dragheadercell,
     get_string('role_views_role', 'format_toolkit'),
     get_string('role_views_default_view', 'format_toolkit'),
     get_string('role_views_visible', 'format_toolkit'),
-    get_string('role_views_order_actions', 'format_toolkit'),
 ];
-$table->align = ['left', 'left', 'center', 'right'];
-$table->attributes['class'] = 'table table-hover mb-0';
+$table->align = ['center', 'left', 'left', 'center'];
+$table->attributes = [
+    'class' => 'table table-hover mb-0',
+    'data-reorder-table' => '1',
+    'data-reorder-url' => $pageurl->out(false),
+    'data-reorder-sesskey' => sesskey(),
+    'data-reorder-action' => 'reorder_roles',
+    'data-reorder-field' => 'order[]',
+];
 $table->data = [];
 
 $rolekeys = array_keys($roles);
-$totalroles = count($rolekeys);
-$actionslot = html_writer::span('', 'ftk-action-slot', ['aria-hidden' => 'true']);
 $roledefaultchoices = ['' => get_string('role_views_inherit_site_default', 'format_toolkit')] + $selectableviews;
-$movebtnclasses = 'btn btn-link btn-icon btn-sm ftk-icon-plain';
 
-foreach ($rolekeys as $position => $roleid) {
+foreach ($rolekeys as $roleid) {
     $role = $roles[$roleid];
-    $isfirst = ($position === 0);
-    $islast = ($position === $totalroles - 1);
     $isvisible = in_array((int)$roleid, $visibleroleids, true);
     $selecteddefault = $roledefaults[(int)$roleid] ?? '';
     if ($selecteddefault !== '' && !isset($selectableviews[$selecteddefault])) {
         $selecteddefault = '';
     }
+
+    $draglabel = get_string('role_views_drag_handle', 'format_toolkit', $role->localname);
+    $dragbtn = html_writer::tag('button', $dragicon, [
+        'type' => 'button',
+        'class' => 'btn btn-link btn-icon btn-sm ftk-drag-handle',
+        'title' => $draglabel,
+        'aria-label' => $draglabel,
+    ]);
+    $dragcell = new html_table_cell($dragbtn);
+    $dragcell->attributes['data-column'] = 'drag';
 
     $roletd = html_writer::tag('strong', s($role->localname))
         . ' ' . html_writer::tag('code', s($role->shortname), ['class' => 'ftk-code'])
@@ -253,47 +269,10 @@ foreach ($rolekeys as $position => $roleid) {
         . html_writer::tag('label', $switchlabel, ['class' => 'custom-control-label', 'for' => $checkboxid])
         . html_writer::end_div();
 
-    $actionstd = '';
-    if (!$isfirst) {
-        $actionstd .= html_writer::tag(
-            'button',
-            $OUTPUT->pix_icon('t/up', get_string('moveup'), '', ['class' => 'iconsmall']),
-            [
-                'type' => 'submit',
-                'name' => 'moveup',
-                'value' => (int)$roleid,
-                'class' => $movebtnclasses,
-                'title' => get_string('moveup'),
-                'aria-label' => get_string('moveup'),
-            ]
-        );
-    } else {
-        $actionstd .= $actionslot;
-    }
-
-    if (!$islast) {
-        $actionstd .= html_writer::tag(
-            'button',
-            $OUTPUT->pix_icon('t/down', get_string('movedown'), '', ['class' => 'iconsmall']),
-            [
-                'type' => 'submit',
-                'name' => 'movedown',
-                'value' => (int)$roleid,
-                'class' => $movebtnclasses,
-                'title' => get_string('movedown'),
-                'aria-label' => get_string('movedown'),
-            ]
-        );
-    } else {
-        $actionstd .= $actionslot;
-    }
-
-    $table->data[] = [
-        $roletd,
-        $roledefaulttd,
-        $visibletd,
-        html_writer::span($actionstd, 'd-inline-flex align-items-center', ['data-column' => 'actions']),
-    ];
+    $row = new html_table_row([$dragcell, $roletd, $roledefaulttd, $visibletd]);
+    $row->attributes['data-drag-row'] = '1';
+    $row->attributes['data-item-id'] = (string)(int)$roleid;
+    $table->data[] = $row;
 }
 
 $formhtml .= html_writer::div(html_writer::table($table), 'table-responsive');
@@ -334,36 +313,63 @@ if (!empty($cohortrules)) {
     $rulesform = html_writer::start_tag('form', ['method' => 'post', 'action' => $pageurl->out(false)]);
     $rulesform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
 
+    $cohortdragheader = new html_table_cell(
+        html_writer::span(get_string('role_views_order_actions', 'format_toolkit'), 'sr-only')
+    );
+    $cohortdragheader->header = true;
+    $cohortdragheader->attributes['data-column'] = 'drag';
+
     $rulestable = new html_table();
     $rulestable->head = [
+        $cohortdragheader,
         get_string('cohort_rules_cohort', 'format_toolkit'),
         get_string('cohort_rules_role', 'format_toolkit'),
         get_string('cohort_rules_category', 'format_toolkit'),
         get_string('cohort_rules_view', 'format_toolkit'),
-        get_string('role_views_order_actions', 'format_toolkit'),
+        get_string('actions'),
     ];
-    $rulestable->align = ['left', 'left', 'left', 'left', 'right'];
-    $rulestable->attributes['class'] = 'table table-hover mb-0';
+    $rulestable->align = ['center', 'left', 'left', 'left', 'left', 'right'];
+    $rulestable->attributes = [
+        'class' => 'table table-hover mb-0',
+        'data-reorder-table' => '1',
+        'data-reorder-url' => $pageurl->out(false),
+        'data-reorder-sesskey' => sesskey(),
+        'data-reorder-action' => 'reorder_cohort_rules',
+        'data-reorder-field' => 'cohort_order[]',
+    ];
     $rulestable->data = [];
 
-    $totalrules = count($cohortrules);
-    foreach ($cohortrules as $idx => $rule) {
+    foreach ($cohortrules as $rule) {
         $cid = (int)$rule['cohortid'];
         if (isset($cohorts[$cid])) {
-            $cohortlabel = html_writer::tag(
-                'strong',
-                format_string($cohorts[$cid]->name, true, ['context' => $systemcontext])
-            );
+            $cohortplaintext = format_string($cohorts[$cid]->name, true, ['context' => $systemcontext]);
+            $cohortlabel = html_writer::tag('strong', $cohortplaintext);
             if (!empty($cohorts[$cid]->idnumber)) {
                 $cohortlabel .= ' ' . html_writer::tag('code', s($cohorts[$cid]->idnumber), ['class' => 'ftk-code']);
             }
         } else {
+            $cohortplaintext = get_string('cohort_rules_missing_cohort', 'format_toolkit', $cid);
             $cohortlabel = html_writer::tag(
                 'span',
-                get_string('cohort_rules_missing_cohort', 'format_toolkit', $cid),
+                $cohortplaintext,
                 ['class' => 'text-danger']
             );
         }
+        $cohortlabel .= html_writer::empty_tag('input', [
+            'type' => 'hidden',
+            'name' => 'cohort_order[]',
+            'value' => s($rule['id']),
+        ]);
+
+        $cohortdraglabel = get_string('role_views_drag_handle', 'format_toolkit', $cohortplaintext);
+        $cohortdragbtn = html_writer::tag('button', $dragicon, [
+            'type' => 'button',
+            'class' => 'btn btn-link btn-icon btn-sm ftk-drag-handle',
+            'title' => $cohortdraglabel,
+            'aria-label' => $cohortdraglabel,
+        ]);
+        $cohortdragcell = new html_table_cell($cohortdragbtn);
+        $cohortdragcell->attributes['data-column'] = 'drag';
 
         $rid = (int)$rule['roleid'];
         $rolelabel = ($rid > 0 && isset($roles[$rid]))
@@ -377,42 +383,7 @@ if (!empty($cohortrules)) {
 
         $viewlabel = html_writer::span(s(view_manager::get_view_display_name($rule['viewid'])), 'badge badge-pill badge-info');
 
-        $ruleactions = '';
-        if ($idx > 0) {
-            $ruleactions .= html_writer::tag(
-                'button',
-                $OUTPUT->pix_icon('t/up', get_string('moveup'), '', ['class' => 'iconsmall']),
-                [
-                    'type' => 'submit',
-                    'name' => 'moveup_cohort_rule',
-                    'value' => s($rule['id']),
-                    'class' => $movebtnclasses,
-                    'title' => get_string('moveup'),
-                    'aria-label' => get_string('moveup'),
-                ]
-            );
-        } else {
-            $ruleactions .= $actionslot;
-        }
-
-        if ($idx < $totalrules - 1) {
-            $ruleactions .= html_writer::tag(
-                'button',
-                $OUTPUT->pix_icon('t/down', get_string('movedown'), '', ['class' => 'iconsmall']),
-                [
-                    'type' => 'submit',
-                    'name' => 'movedown_cohort_rule',
-                    'value' => s($rule['id']),
-                    'class' => $movebtnclasses,
-                    'title' => get_string('movedown'),
-                    'aria-label' => get_string('movedown'),
-                ]
-            );
-        } else {
-            $ruleactions .= $actionslot;
-        }
-
-        $ruleactions .= html_writer::tag(
+        $ruleactions = html_writer::tag(
             'button',
             $OUTPUT->pix_icon('t/delete', get_string('delete'), '', ['class' => 'iconsmall']),
             [
@@ -425,13 +396,17 @@ if (!empty($cohortrules)) {
             ]
         );
 
-        $rulestable->data[] = [
+        $rulerow = new html_table_row([
+            $cohortdragcell,
             $cohortlabel,
             $rolelabel,
             $catlabel,
             $viewlabel,
             html_writer::span($ruleactions, 'd-inline-flex align-items-center', ['data-column' => 'actions']),
-        ];
+        ]);
+        $rulerow->attributes['data-drag-row'] = '1';
+        $rulerow->attributes['data-item-id'] = (string)$rule['id'];
+        $rulestable->data[] = $rulerow;
     }
 
     $rulesform .= html_writer::div(html_writer::table($rulestable), 'table-responsive');
@@ -441,7 +416,7 @@ if (!empty($cohortrules)) {
     $emptycohort = html_writer::start_div('ftk-empty-inline', ['data-region' => 'empty']);
     $emptycohort .= html_writer::span(
         $OUTPUT->pix_icon('i/cohort', ''),
-        'icon-box icon-box-sm text-info',
+        'icon-box icon-box-sm',
         ['aria-hidden' => 'true']
     );
     $emptycohort .= html_writer::tag('span', get_string('cohort_rules_none', 'format_toolkit'), ['class' => 'ftk-empty-text']);
@@ -451,9 +426,10 @@ if (!empty($cohortrules)) {
 
 $cohortfooter = '';
 if (empty($cohorts)) {
-    $cohortfooter = $OUTPUT->notification(
+    $cohortfooter = html_writer::div(
         get_string('cohort_rules_no_cohorts', 'format_toolkit'),
-        \core\output\notification::NOTIFY_INFO
+        'alert alert-primary mb-0',
+        ['role' => 'status']
     );
 } else {
     $cohortoptions = [];

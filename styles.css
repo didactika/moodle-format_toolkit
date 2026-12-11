@@ -545,6 +545,7 @@ body.format-toolkit.single-section-page .course-section {
 }
 
 .ftk {
+    position: relative;
     display: grid;
     gap: 1.25rem;
     min-width: 0;
@@ -728,6 +729,50 @@ body.format-toolkit.single-section-page .course-section {
 
 .ftk .table tbody tr:last-child > * {
     border-bottom: 0;
+}
+
+.ftk .table th[data-column=drag],
+.ftk .table td[data-column=drag],
+.ftk .table td:has(> .ftk-drag-handle) {
+    width: 2.5rem;
+    padding-right: 0.25rem;
+    padding-left: 0.75rem;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.ftk .table .ftk-drag-handle {
+    border: 0;
+    background-color: transparent;
+    color: var(--dd-muted);
+    cursor: grab;
+}
+
+.ftk .table .ftk-drag-handle:hover,
+.ftk .table .ftk-drag-handle:focus-visible {
+    outline: 0;
+    background-color: var(--dd-surface-3);
+    color: var(--dd-ink);
+}
+
+.ftk .table .ftk-drag-handle:active {
+    cursor: grabbing;
+}
+
+.ftk .table .ftk-drag-handle svg {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
+}
+
+.ftk .table tbody tr.ftk-row-dragging > * {
+    background-color: var(--dd-primary-soft);
+    opacity: 0.65;
+}
+
+.ftk .table.ftk-is-dragging {
+    cursor: grabbing;
 }
 
 .ftk .table th[data-column=actions],
@@ -926,17 +971,10 @@ body.format-toolkit.single-section-page .course-section {
     --dd-c: var(--dd-danger);
 }
 
-.ftk .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-icon-plain),
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-icon-plain),
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-icon-plain) {
+.ftk .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle),
+[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle),
+[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon:not(.disabled):not(:disabled):not(.ftk-drag-handle) {
     background-color: color-mix(in srgb, var(--dd-c) 9%, var(--dd-surface));
-}
-
-.ftk .btn-link.btn-icon.ftk-icon-plain,
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon.ftk-icon-plain,
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon.ftk-icon-plain {
-    background-color: transparent;
-    color: var(--dd-muted);
 }
 
 .ftk .btn-link.btn-icon:not(.disabled):not(:disabled):hover,
@@ -951,16 +989,6 @@ body.format-toolkit.single-section-page .course-section {
     transform: translateY(-1px);
 }
 
-.ftk .btn-link.btn-icon.ftk-icon-plain:not(.disabled):not(:disabled):hover,
-.ftk .btn-link.btn-icon.ftk-icon-plain:not(.disabled):not(:disabled):focus-visible,
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon.ftk-icon-plain:not(.disabled):not(:disabled):hover,
-[class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon.ftk-icon-plain:not(.disabled):not(:disabled):focus-visible,
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon.ftk-icon-plain:not(.disabled):not(:disabled):hover,
-[class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon.ftk-icon-plain:not(.disabled):not(:disabled):focus-visible {
-    background-color: var(--dd-surface-3);
-    color: var(--dd-ink);
-}
-
 .ftk .btn-link.btn-icon:focus-visible,
 [class*=admin-setting-format_toolkit] .modal .btn-link.btn-icon:focus-visible,
 [class*=admin-setting-tool_sectionroles] .modal .btn-link.btn-icon:focus-visible {
@@ -968,28 +996,9 @@ body.format-toolkit.single-section-page .course-section {
 }
 
 .ftk [data-column=actions] .btn-icon + .btn-icon,
-.ftk [data-column=actions] .ftk-action-slot + .btn-icon,
-.ftk [data-column=actions] .btn-icon + .ftk-action-slot,
-.ftk [data-column=actions] .ftk-action-slot + .ftk-action-slot,
 [class*=admin-setting-format_toolkit] .modal [data-column=actions] .btn-icon + .btn-icon,
-[class*=admin-setting-format_toolkit] .modal [data-column=actions] .ftk-action-slot + .btn-icon,
-[class*=admin-setting-format_toolkit] .modal [data-column=actions] .btn-icon + .ftk-action-slot,
-[class*=admin-setting-format_toolkit] .modal [data-column=actions] .ftk-action-slot + .ftk-action-slot,
-[class*=admin-setting-tool_sectionroles] .modal [data-column=actions] .btn-icon + .btn-icon,
-[class*=admin-setting-tool_sectionroles] .modal [data-column=actions] .ftk-action-slot + .btn-icon,
-[class*=admin-setting-tool_sectionroles] .modal [data-column=actions] .btn-icon + .ftk-action-slot,
-[class*=admin-setting-tool_sectionroles] .modal [data-column=actions] .ftk-action-slot + .ftk-action-slot {
+[class*=admin-setting-tool_sectionroles] .modal [data-column=actions] .btn-icon + .btn-icon {
     margin-left: 0.25rem;
-}
-
-.ftk .ftk-action-slot,
-[class*=admin-setting-format_toolkit] .modal .ftk-action-slot,
-[class*=admin-setting-tool_sectionroles] .modal .ftk-action-slot {
-    display: inline-flex;
-    width: var(--dd-h-sm);
-    height: var(--dd-h-sm);
-    visibility: hidden;
-    vertical-align: middle;
 }
 
 .ftk .ftk-actions,
@@ -1007,6 +1016,14 @@ body.format-toolkit.single-section-page .course-section {
 [class*=admin-setting-tool_sectionroles] .modal .alert {
     margin-bottom: 0;
     border-radius: var(--dd-radius);
+}
+
+.ftk .alert-primary,
+[class*=admin-setting-format_toolkit] .modal .alert-primary,
+[class*=admin-setting-tool_sectionroles] .modal .alert-primary {
+    border-color: color-mix(in srgb, var(--dd-primary) 32%, var(--dd-surface));
+    background-color: var(--dd-primary-soft);
+    color: var(--dd-primary-ink);
 }
 
 .ftk .ftk-upgrade-banner,
@@ -1060,15 +1077,23 @@ body.format-toolkit.single-section-page .course-section {
     border-color: var(--dd-line-hover);
 }
 
-.ftk :is(.form-control, .form-select, .custom-select):not([type=file]):not([size]):focus,
-.ftk :is(.form-control, .form-select, .custom-select):not([type=file]):not([size])[aria-expanded=true] {
+.ftk :is(.form-control, .form-select, .custom-select):not([type=file]):not([size]):focus {
     border-color: var(--dd-primary);
     outline: 0;
     box-shadow: 0 0 0 3px var(--dd-ring);
 }
 
+.ftk :is(.form-control, .form-select, .custom-select):not([type=file]):not([size])[aria-expanded=true] {
+    border-color: var(--dd-primary);
+    box-shadow: none;
+}
+
 .ftk :is(.form-control, .form-select, .custom-select):not([type=file]):not([size])::placeholder {
     color: var(--dd-muted);
+}
+
+.ftk select:is(.form-select, .custom-select):not([size]) {
+    padding-right: 2.5rem;
 }
 
 .ftk select[size].form-control {
@@ -1095,12 +1120,118 @@ body.format-toolkit.single-section-page .course-section {
 .ftk :is(.form-select, .custom-select).form-select-sm {
     min-height: var(--dd-h-sm);
     padding-top: 0.125rem;
+    padding-right: 2.25rem;
     padding-bottom: 0.125rem;
     font-size: 0.875rem;
 }
 
 .ftk select:is(.form-select, .custom-select):not([size]) {
     cursor: pointer;
+}
+
+.ftk [data-region=select-menu] {
+    position: absolute;
+    z-index: 1060;
+    display: block;
+    min-width: 10rem;
+    max-width: 26rem;
+    max-height: 17rem;
+    margin: 0;
+    padding: 0.375rem;
+    overflow: auto;
+    border: 1px solid var(--dd-hairline);
+    border-radius: var(--dd-radius);
+    background-color: var(--dd-surface);
+    box-shadow: var(--dd-shadow-md);
+    color: var(--dd-ink);
+    font-size: 0.9375rem;
+}
+
+.ftk [data-region=select-menu].show {
+    animation: ftk-pop 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ftk [data-region=select-menu] .dropdown-header {
+    padding: 0.625rem 0.75rem 0.25rem;
+    color: var(--dd-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ftk [data-region=select-menu] .dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--dd-ink);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--dd-ease), color var(--dd-ease);
+}
+
+.ftk [data-region=select-menu] .dropdown-item + .dropdown-item {
+    margin-top: 2px;
+}
+
+.ftk [data-region=select-menu] .dropdown-item:hover {
+    background-color: var(--dd-primary-soft);
+    color: var(--dd-ink);
+}
+
+.ftk [data-region=select-menu] .dropdown-item:focus,
+.ftk [data-region=select-menu] .dropdown-item:focus-visible,
+.ftk [data-region=select-menu] .dropdown-item.is-active {
+    outline: 0;
+    background-color: var(--dd-surface-2);
+    box-shadow: none;
+    color: var(--dd-ink);
+}
+
+.ftk [data-region=select-menu] .dropdown-item[aria-selected=true] {
+    background-color: var(--dd-primary-soft);
+    color: var(--dd-primary-ink);
+    font-weight: 600;
+}
+
+.ftk [data-region=select-menu] .dropdown-item[aria-selected=true]::before {
+    content: none;
+    display: none;
+}
+
+.ftk [data-region=select-menu] .dropdown-item[aria-selected=true]::after {
+    content: "";
+    flex: none;
+    width: 0.3rem;
+    height: 0.6rem;
+    margin-right: 0.25rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translateY(-1px);
+}
+
+.ftk [data-region=select-menu] .dropdown-item[aria-selected=true]:hover,
+.ftk [data-region=select-menu] .dropdown-item[aria-selected=true]:focus,
+.ftk [data-region=select-menu] .dropdown-item[aria-selected=true]:focus-visible,
+.ftk [data-region=select-menu] .dropdown-item[aria-selected=true].is-active {
+    background-color: var(--dd-primary-soft-2);
+    color: var(--dd-primary-ink);
+}
+
+.ftk [data-region=select-menu] .dropdown-item.disabled,
+.ftk [data-region=select-menu] .dropdown-item:disabled {
+    background: none;
+    color: var(--dd-muted);
+    opacity: 0.55;
+    pointer-events: none;
 }
 
 .ftk .ftk-field-label {
@@ -1266,10 +1397,39 @@ body.format-toolkit.single-section-page .course-section {
     display: none;
 }
 
+@keyframes ftk-pop {
+
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ftk [data-region=select-menu],
+    .ftk [data-region=select-menu] .dropdown-item {
+        transition: none;
+        animation: none;
+    }
+}
+
 @media (min-width: 992px) {
 
     .ftk .ftk-rule-form {
         grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .ftk [data-region=select-menu] {
+        max-width: calc(100vw - 2rem);
     }
 }
 
