@@ -542,17 +542,53 @@ class view_manager {
     }
 
     /**
+     * Checks whether a cohort view rule already exists for the same cohort, role filter, and category scope.
+     *
+     * @param int $cohortid Cohort ID.
+     * @param int $roleid Optional role ID filter (0 = any role).
+     * @param int $categoryid Optional category scope ID (0 = entire site).
+     * @param string|null $excluderuleid Optional rule ID to exclude when checking during updates.
+     * @return bool
+     */
+    public static function cohort_rule_exists(
+        int $cohortid,
+        int $roleid,
+        int $categoryid,
+        ?string $excluderuleid = null
+    ): bool {
+        foreach (self::get_cohort_rules() as $rule) {
+            if ($excluderuleid !== null && $rule['id'] === $excluderuleid) {
+                continue;
+            }
+            if (
+                (int)$rule['cohortid'] === $cohortid
+                && (int)$rule['roleid'] === $roleid
+                && (int)$rule['categoryid'] === $categoryid
+            ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Validates and appends a new cohort view rule.
      *
      * @param int $cohortid Cohort ID.
      * @param int $roleid Optional role ID filter (0 = any role).
      * @param int $categoryid Optional category scope ID (0 = entire site).
      * @param string $viewid View ID to apply when matched.
-     * @return bool True if added, false if validation failed.
+     * @return bool True if added, false if validation failed or a duplicate exists.
      */
     public static function add_cohort_rule(int $cohortid, int $roleid, int $categoryid, string $viewid): bool {
         $viewid = trim($viewid);
-        if ($cohortid <= 0 || $roleid < 0 || $categoryid < 0 || !self::is_valid_view_id($viewid)) {
+        if (
+            $cohortid <= 0
+            || $roleid < 0
+            || $categoryid < 0
+            || !self::is_valid_view_id($viewid)
+            || self::cohort_rule_exists($cohortid, $roleid, $categoryid)
+        ) {
             return false;
         }
 
@@ -564,6 +600,58 @@ class view_manager {
             'categoryid' => $categoryid,
             'viewid' => $viewid,
         ];
+        self::save_cohort_rules($rules);
+        return true;
+    }
+
+    /**
+     * Validates and updates an existing cohort view rule in place.
+     *
+     * @param string $ruleid Rule identifier.
+     * @param int $cohortid Cohort ID.
+     * @param int $roleid Optional role ID filter (0 = any role).
+     * @param int $categoryid Optional category scope ID (0 = entire site).
+     * @param string $viewid View ID to apply when matched.
+     * @return bool True if updated, false if validation failed, rule was not found, or duplicate exists.
+     */
+    public static function update_cohort_rule(
+        string $ruleid,
+        int $cohortid,
+        int $roleid,
+        int $categoryid,
+        string $viewid
+    ): bool {
+        $ruleid = trim($ruleid);
+        $viewid = trim($viewid);
+        if (
+            $ruleid === ''
+            || $cohortid <= 0
+            || $roleid < 0
+            || $categoryid < 0
+            || !self::is_valid_view_id($viewid)
+            || self::cohort_rule_exists($cohortid, $roleid, $categoryid, $ruleid)
+        ) {
+            return false;
+        }
+
+        $rules = self::get_cohort_rules();
+        $updated = false;
+        foreach ($rules as &$rule) {
+            if ($rule['id'] === $ruleid) {
+                $rule['cohortid'] = $cohortid;
+                $rule['roleid'] = $roleid;
+                $rule['categoryid'] = $categoryid;
+                $rule['viewid'] = $viewid;
+                $updated = true;
+                break;
+            }
+        }
+        unset($rule);
+
+        if (!$updated) {
+            return false;
+        }
+
         self::save_cohort_rules($rules);
         return true;
     }

@@ -55,6 +55,15 @@ if (data_submitted() && confirm_sesskey()) {
         $cohortcategoryid = optional_param('cohort_categoryid', 0, PARAM_INT);
         $cohortviewid = optional_param('cohort_viewid', '', PARAM_ALPHANUMEXT);
 
+        if (view_manager::cohort_rule_exists($cohortid, $cohortroleid, $cohortcategoryid)) {
+            redirect(
+                $pageurl,
+                get_string('cohort_rules_duplicate', 'format_toolkit'),
+                null,
+                \core\output\notification::NOTIFY_WARNING
+            );
+        }
+
         if (view_manager::add_cohort_rule($cohortid, $cohortroleid, $cohortcategoryid, $cohortviewid)) {
             redirect(
                 $pageurl,
@@ -65,6 +74,38 @@ if (data_submitted() && confirm_sesskey()) {
         }
         redirect(
             $pageurl,
+            get_string('cohort_rules_invalid', 'format_toolkit'),
+            null,
+            \core\output\notification::NOTIFY_WARNING
+        );
+    }
+
+    if (optional_param('update_cohort_rule', 0, PARAM_BOOL)) {
+        $editruleid = optional_param('edit_rule_id', '', PARAM_ALPHANUMEXT);
+        $cohortid = optional_param('cohortid', 0, PARAM_INT);
+        $cohortroleid = optional_param('cohort_roleid', 0, PARAM_INT);
+        $cohortcategoryid = optional_param('cohort_categoryid', 0, PARAM_INT);
+        $cohortviewid = optional_param('cohort_viewid', '', PARAM_ALPHANUMEXT);
+
+        if (view_manager::cohort_rule_exists($cohortid, $cohortroleid, $cohortcategoryid, $editruleid)) {
+            redirect(
+                new moodle_url($pageurl, ['edit_cohort_rule' => $editruleid]),
+                get_string('cohort_rules_duplicate', 'format_toolkit'),
+                null,
+                \core\output\notification::NOTIFY_WARNING
+            );
+        }
+
+        if (view_manager::update_cohort_rule($editruleid, $cohortid, $cohortroleid, $cohortcategoryid, $cohortviewid)) {
+            redirect(
+                $pageurl,
+                get_string('cohort_rules_updated_success', 'format_toolkit'),
+                null,
+                \core\output\notification::NOTIFY_SUCCESS
+            );
+        }
+        redirect(
+            new moodle_url($pageurl, ['edit_cohort_rule' => $editruleid]),
             get_string('cohort_rules_invalid', 'format_toolkit'),
             null,
             \core\output\notification::NOTIFY_WARNING
@@ -128,6 +169,17 @@ $sitedefault = view_manager::get_site_default_view();
 $roledefaults = view_manager::get_role_default_views();
 $selectableviews = view_manager::get_selectable_views($systemcontext);
 $cohortrules = view_manager::get_cohort_rules();
+
+$editcohortruleid = optional_param('edit_cohort_rule', '', PARAM_ALPHANUMEXT);
+$editingrule = null;
+if ($editcohortruleid !== '') {
+    foreach ($cohortrules as $rule) {
+        if ($rule['id'] === $editcohortruleid) {
+            $editingrule = $rule;
+            break;
+        }
+    }
+}
 
 $cohorts = $DB->get_records('cohort', null, 'name ASC', 'id, name, idnumber');
 $categories = class_exists('core_course_category') ? \core_course_category::make_categories_list() : [];
@@ -295,7 +347,7 @@ $formhtml .= html_writer::end_tag('section');
 
 echo $formhtml;
 
-$cohortsection = html_writer::start_tag('section', ['class' => 'card']);
+$cohortsection = html_writer::start_tag('section', ['class' => 'card', 'id' => 'cohort-rules']);
 $cohorttitle = html_writer::tag(
     'h3',
     html_writer::span(get_string('cohort_rules_heading', 'format_toolkit'))
@@ -319,6 +371,10 @@ if (!empty($cohortrules)) {
     $cohortdragheader->header = true;
     $cohortdragheader->attributes['data-column'] = 'drag';
 
+    $cohortactionsheader = new html_table_cell(get_string('actions'));
+    $cohortactionsheader->header = true;
+    $cohortactionsheader->attributes['data-column'] = 'actions';
+
     $rulestable = new html_table();
     $rulestable->head = [
         $cohortdragheader,
@@ -326,7 +382,7 @@ if (!empty($cohortrules)) {
         get_string('cohort_rules_role', 'format_toolkit'),
         get_string('cohort_rules_category', 'format_toolkit'),
         get_string('cohort_rules_view', 'format_toolkit'),
-        get_string('actions'),
+        $cohortactionsheader,
     ];
     $rulestable->align = ['center', 'left', 'left', 'left', 'left', 'right'];
     $rulestable->attributes = [
@@ -383,7 +439,17 @@ if (!empty($cohortrules)) {
 
         $viewlabel = html_writer::span(s(view_manager::get_view_display_name($rule['viewid'])), 'badge badge-pill badge-info');
 
-        $ruleactions = html_writer::tag(
+        $editruleurl = (new moodle_url($pageurl, ['edit_cohort_rule' => $rule['id']]))->out(false) . '#cohort-rules-form';
+        $ruleactions = html_writer::link(
+            $editruleurl,
+            $OUTPUT->pix_icon('t/edit', get_string('edit'), '', ['class' => 'iconsmall']),
+            [
+                'class' => 'btn btn-link btn-icon btn-sm',
+                'title' => get_string('edit'),
+                'aria-label' => get_string('edit'),
+            ]
+        );
+        $ruleactions .= html_writer::tag(
             'button',
             $OUTPUT->pix_icon('t/delete', get_string('delete'), '', ['class' => 'iconsmall']),
             [
@@ -402,10 +468,13 @@ if (!empty($cohortrules)) {
             $rolelabel,
             $catlabel,
             $viewlabel,
-            html_writer::span($ruleactions, 'd-inline-flex align-items-center', ['data-column' => 'actions']),
+            html_writer::span($ruleactions, 'd-inline-flex align-items-center flex-nowrap', ['data-column' => 'actions']),
         ]);
         $rulerow->attributes['data-drag-row'] = '1';
         $rulerow->attributes['data-item-id'] = (string)$rule['id'];
+        if ($editingrule !== null && $editingrule['id'] === $rule['id']) {
+            $rulerow->attributes['class'] = 'table-active';
+        }
         $rulestable->data[] = $rulerow;
     }
 
@@ -449,11 +518,31 @@ if (empty($cohorts)) {
 
     $scopeoptions = [0 => get_string('cohort_rules_entire_site', 'format_toolkit')] + $categories;
 
+    $selectedcohort = $editingrule !== null ? (int)$editingrule['cohortid'] : '';
+    if ($selectedcohort !== '' && $selectedcohort > 0 && !isset($cohortoptions[$selectedcohort])) {
+        $cohortoptions[$selectedcohort] = get_string('cohort_rules_missing_cohort', 'format_toolkit', $selectedcohort);
+    }
+    $selectedrole = $editingrule !== null ? (int)$editingrule['roleid'] : 0;
+    $selectedcategory = $editingrule !== null ? (int)$editingrule['categoryid'] : 0;
+    $selectedview = $editingrule !== null ? (string)$editingrule['viewid'] : '';
+
     $addform = html_writer::start_tag('form', [
+        'id' => 'cohort-rules-form',
         'method' => 'post',
         'action' => $pageurl->out(false),
     ]);
     $addform .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
+    if ($editingrule !== null) {
+        $addform .= html_writer::empty_tag('input', [
+            'type' => 'hidden',
+            'name' => 'edit_rule_id',
+            'value' => s($editingrule['id']),
+        ]);
+        $addform .= html_writer::div(
+            html_writer::span(get_string('cohort_rules_editing', 'format_toolkit'), 'badge badge-pill badge-primary'),
+            'mb-2'
+        );
+    }
     $addform .= html_writer::start_div('ftk-rule-form');
 
     $addform .= html_writer::div(
@@ -461,7 +550,13 @@ if (empty($cohorts)) {
             'label',
             get_string('cohort_rules_cohort', 'format_toolkit'),
             ['for' => 'id_cohortid', 'class' => 'ftk-field-label']
-        ) . html_writer::select($cohortoptions, 'cohortid', '', false, ['id' => 'id_cohortid', 'class' => 'custom-select w-100'])
+        ) . html_writer::select(
+            $cohortoptions,
+            'cohortid',
+            $selectedcohort,
+            false,
+            ['id' => 'id_cohortid', 'class' => 'custom-select w-100']
+        )
     );
     $addform .= html_writer::div(
         html_writer::tag(
@@ -471,7 +566,7 @@ if (empty($cohorts)) {
         ) . html_writer::select(
             $rolefilteroptions,
             'cohort_roleid',
-            0,
+            $selectedrole,
             false,
             ['id' => 'id_cohort_roleid', 'class' => 'custom-select w-100']
         )
@@ -484,7 +579,7 @@ if (empty($cohorts)) {
         ) . html_writer::select(
             $scopeoptions,
             'cohort_categoryid',
-            0,
+            $selectedcategory,
             false,
             ['id' => 'id_cohort_categoryid', 'class' => 'custom-select w-100']
         )
@@ -497,20 +592,31 @@ if (empty($cohorts)) {
         ) . html_writer::select(
             $selectableviews,
             'cohort_viewid',
-            '',
+            $selectedview,
             false,
             ['id' => 'id_cohort_viewid', 'class' => 'custom-select w-100']
         )
     );
-    $addform .= html_writer::div(
-        html_writer::tag('button', get_string('cohort_rules_add_btn', 'format_toolkit'), [
+    if ($editingrule !== null) {
+        $submitcontrols = html_writer::tag('button', get_string('savechanges', 'admin'), [
+            'type' => 'submit',
+            'name' => 'update_cohort_rule',
+            'value' => '1',
+            'class' => 'btn btn-primary mr-2',
+        ]) . html_writer::link(
+            $pageurl->out(false) . '#cohort-rules',
+            get_string('cancel'),
+            ['class' => 'btn btn-outline-secondary']
+        );
+    } else {
+        $submitcontrols = html_writer::tag('button', get_string('cohort_rules_add_btn', 'format_toolkit'), [
             'type' => 'submit',
             'name' => 'add_cohort_rule',
             'value' => '1',
             'class' => 'btn btn-primary',
-        ]),
-        'ftk-rule-submit'
-    );
+        ]);
+    }
+    $addform .= html_writer::div($submitcontrols, 'ftk-rule-submit');
 
     $addform .= html_writer::end_div();
     $addform .= html_writer::end_tag('form');
