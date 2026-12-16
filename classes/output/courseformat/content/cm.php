@@ -28,6 +28,7 @@ namespace format_toolkit\output\courseformat\content;
 use renderer_base;
 use core_courseformat\base as course_format;
 use core_courseformat\output\local\content\cm as cm_base;
+use format_toolkit\output\courseformat\format_toolkit_named_templatable;
 use stdClass;
 use context_course;
 
@@ -40,8 +41,7 @@ use context_course;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class cm extends cm_base {
-    /** @var course_format the course format */
-    protected $format;
+    use format_toolkit_named_templatable;
 
     /**
      * Exports the data required for the activity container's Mustache template.

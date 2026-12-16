@@ -415,7 +415,10 @@ body.format-toolkit.single-section-page .course-section {
     margin-top: 0;
 }
 
-.hide-cmname .instancename {
+.hide-cmname .activityiconcontainer,
+.hide-cmname .instancename,
+.hide-cmname .activity-name-area,
+.hide-cmname .group-view-activityname {
     display: none !important;
 }
 

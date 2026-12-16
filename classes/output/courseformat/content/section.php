@@ -28,6 +28,7 @@ namespace format_toolkit\output\courseformat\content;
 use renderer_base;
 use core_courseformat\base as course_format;
 use core_courseformat\output\local\content\section as section_base;
+use format_toolkit\output\courseformat\format_toolkit_named_templatable;
 use stdClass;
 use context_course;
 
@@ -40,8 +41,7 @@ use context_course;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class section extends section_base {
-    /** @var course_format the course format */
-    protected $format;
+    use format_toolkit_named_templatable;
 
     /**
      * Export this data so it can be used as the context for a mustache template.
