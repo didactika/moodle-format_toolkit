@@ -418,7 +418,8 @@ body.format-toolkit.single-section-page .course-section {
 .hide-cmname .activityiconcontainer,
 .hide-cmname .instancename,
 .hide-cmname .activity-name-area,
-.hide-cmname .group-view-activityname {
+.hide-cmname .group-view-activityname,
+.hide-cmname .group-view-lang-container {
     display: none !important;
 }
 

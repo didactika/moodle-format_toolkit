@@ -26,7 +26,6 @@
 namespace format_toolkit\output\courseformat\content;
 
 use renderer_base;
-use core_courseformat\base as course_format;
 use core_courseformat\output\local\content\cm as cm_base;
 use format_toolkit\output\courseformat\format_toolkit_named_templatable;
 use stdClass;
