@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $callbacks = [
     [
         'hook' => \core\hook\output\before_http_headers::class,
-        'callback' => [\format_toolkit\hook\output\before_http_headers::class, 'execute_subplugins'],
+        'callback' => [\format_toolkit\hook\output\before_http_headers::class, 'execute_features'],
         'priority' => 1000,
     ],
 ];

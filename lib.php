@@ -26,7 +26,6 @@
 defined('MOODLE_INTERNAL') || die();
 require_once($CFG->dirroot . '/course/format/topics/lib.php');
 require_once(__DIR__ . '/constants.php');
-\format_toolkit\features\feature_manager::register_autoloader();
 
 use format_toolkit\features\view_base;
 use format_toolkit\features\view_manager;

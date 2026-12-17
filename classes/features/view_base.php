@@ -23,7 +23,7 @@ use section_info;
 use stdClass;
 
 /**
- * Base abstract class for mutually exclusive course view subplugins (plugintype: layout).
+ * Base abstract class for mutually exclusive course view plugins.
  *
  * Unlike compatible layout extensions, only one course view can be active for a given
  * course and user request.
@@ -35,7 +35,7 @@ use stdClass;
  */
 abstract class view_base extends layout_base {
     /**
-     * Marks this layout subplugin as an exclusive course view.
+     * Marks this layout feature as an exclusive course view.
      *
      * @return bool Always true.
      */
@@ -59,8 +59,8 @@ abstract class view_base extends layout_base {
      */
     public function get_view_name(): string {
         $component = $this->get_component();
-        if (lang_manager::string_exists($component, 'pluginname')) {
-            return lang_manager::get_string($component, 'pluginname');
+        if (get_string_manager()->string_exists('pluginname', $component)) {
+            return get_string('pluginname', $component);
         }
         return ucfirst($this->get_plugin_name());
     }
@@ -72,8 +72,8 @@ abstract class view_base extends layout_base {
      */
     public function get_view_description(): string {
         $component = $this->get_component();
-        if (lang_manager::string_exists($component, 'plugindescription')) {
-            return lang_manager::get_string($component, 'plugindescription');
+        if (get_string_manager()->string_exists('plugindescription', $component)) {
+            return get_string('plugindescription', $component);
         }
         return '';
     }
@@ -92,7 +92,7 @@ abstract class view_base extends layout_base {
     /**
      * Optional capability required to select or assign this view in course settings.
      *
-     * @return string|null Capability name (e.g. 'layout/groupname:use'), or null if unrestricted.
+     * @return string|null Capability name (e.g. 'local/toolkit_groupname:use'), or null if unrestricted.
      */
     public function get_required_capability(): ?string {
         return null;
@@ -108,60 +108,11 @@ abstract class view_base extends layout_base {
     }
 
     /**
-     * Returns CSS stylesheet URLs to enqueue for this view.
-     *
-     * @return \moodle_url[]
-     */
-    public function get_css_urls(): array {
-        $dir = $this->get_directory();
-        if ($dir && file_exists("{$dir}/styles.css")) {
-            return [$this->get_url('styles.css')];
-        }
-        return [];
-    }
-
-    /**
-     * Returns relative AMD module names bundled by this view that should be registered via require.config.
-     *
-     * @return string[]
-     */
-    public function get_amd_modules(): array {
-        return [];
-    }
-
-    /**
-     * Returns relative Mustache template names used client-side via core/templates.
-     *
-     * @return string[]
-     */
-    public function get_js_templates(): array {
-        return [];
-    }
-
-    /**
-     * Enqueues CSS stylesheets, AMD paths, and client-side templates for this view once per page.
+     * Optional hook point to enqueue extra page assets when this view is active.
      *
      * @param moodle_page $page Current Moodle page instance.
      */
     public function load_assets(moodle_page $page): void {
-        static $loaded = [];
-        $component = $this->get_component();
-        $pagehash = spl_object_hash($page);
-
-        if (!isset($loaded[$pagehash])) {
-            $loaded[$pagehash] = [];
-        }
-
-        if (empty($loaded[$pagehash][$component])) {
-            if ($page->state === moodle_page::STATE_BEFORE_HEADER) {
-                foreach ($this->get_css_urls() as $url) {
-                    $page->requires->css($url);
-                }
-            }
-            $this->register_amd_modules($this->get_amd_modules());
-            template_manager::register_js_templates($component, $this->get_js_templates());
-            $loaded[$pagehash][$component] = true;
-        }
     }
 
     /**
@@ -253,6 +204,6 @@ abstract class view_base extends layout_base {
             $this->load_assets($PAGE);
         }
 
-        return $this->render_template('courseindex/drawer', []);
+        return $output->render_from_template("{$this->get_component()}/courseindex/drawer", []);
     }
 }

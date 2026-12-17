@@ -28,7 +28,7 @@ use core\hook\output\before_http_headers as before_http_headers_hook;
 use format_toolkit\features\feature_manager;
 
 /**
- * Hook callback before HTTP headers are sent to execute subplugins and active views.
+ * Hook callback before HTTP headers are sent to execute features and active views.
  *
  * @package    format_toolkit
  * @copyright  2026 Didactika.org
@@ -48,11 +48,11 @@ final class before_http_headers {
     }
 
     /**
-     * Executes the before_http_headers hook across the active course view and subplugins.
+     * Executes the before_http_headers hook across the active course view and features.
      *
      * @param before_http_headers_hook $hook The hook context object.
      */
-    public static function execute_subplugins(before_http_headers_hook $hook): void {
+    public static function execute_features(before_http_headers_hook $hook): void {
         if (!self::is_installed()) {
             return;
         }

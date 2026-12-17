@@ -26,10 +26,7 @@
 require_once(__DIR__ . '/../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
-use format_toolkit\features\feature_manager;
 use format_toolkit\features\view_manager;
-
-feature_manager::register_autoloader();
 
 admin_externalpage_setup('format_toolkit_role_views');
 $PAGE->set_pagetype('admin-setting-format_toolkit_role_views');

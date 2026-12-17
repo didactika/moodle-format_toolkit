@@ -26,5 +26,3 @@ defined('MOODLE_INTERNAL') || die();
 
 $functions = [];
 $services = [];
-
-\format_toolkit\features\service_manager::merge_feature_services($functions, $services);

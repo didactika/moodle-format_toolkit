@@ -43,5 +43,3 @@ $capabilities = [
         ],
     ],
 ];
-
-$capabilities = \format_toolkit\features\capability_manager::merge_feature_capabilities($capabilities);

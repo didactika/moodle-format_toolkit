@@ -74,14 +74,5 @@ if ($hassiteconfig) {
     );
     $ADMIN->add('format_toolkit_category', $roleviewspage);
 
-    \format_toolkit\features\feature_manager::register_autoloader();
-
-    foreach (\format_toolkit\features\feature_manager::get_all_subplugins() as $component => $sub) {
-        $settingsfile = "{$sub->dir}/settings.php";
-        if (file_exists($settingsfile)) {
-            include($settingsfile);
-        }
-    }
-
     $settings = null;
 }

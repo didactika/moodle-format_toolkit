@@ -30,7 +30,16 @@ use stdClass;
  */
 abstract class layout_base extends feature_base {
     /**
-     * Whether this layout subplugin acts as an exclusive course view.
+     * Returns the high-level feature type identifier.
+     *
+     * @return string
+     */
+    public function get_feature_type(): string {
+        return 'layout';
+    }
+
+    /**
+     * Whether this layout extension acts as an exclusive course view.
      *
      * Exclusive course views (view_base) are selectable per course/role and only one can
      * be active at a time. Compatible layout extensions return false.

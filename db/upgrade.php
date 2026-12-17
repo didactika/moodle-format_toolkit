@@ -30,10 +30,5 @@
  * @return bool True on success.
  */
 function xmldb_format_toolkit_upgrade($oldversion) {
-    if ($oldversion < 2026120300) {
-        \format_toolkit\features\feature_manager::install_all_features();
-        upgrade_plugin_savepoint(true, 2026120300, 'format', 'toolkit');
-    }
-
     return true;
 }

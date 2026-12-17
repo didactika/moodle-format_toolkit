@@ -34,6 +34,15 @@ use core_courseformat\base as format_base;
  */
 abstract class tool_base extends feature_base {
     /**
+     * Returns the high-level feature type identifier.
+     *
+     * @return string
+     */
+    public function get_feature_type(): string {
+        return 'tool';
+    }
+
+    /**
      * Alters or extends data exported for an activity (cm) template.
      *
      * @param stdClass $data Template data passed by reference.

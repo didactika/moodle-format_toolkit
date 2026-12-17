@@ -16,14 +16,15 @@
 
 namespace format_toolkit\features;
 
+use core_component;
 use moodle_url;
 use stdClass;
 
 /**
- * Universal base class for format features (subplugins).
+ * Universal base class for format features registered via hooks.
  *
- * Designed to be agnostic to the parent format name so that when the format is renamed,
- * all features and their base types remain valid and operational.
+ * Designed to be agnostic to the plugin type so standalone plugins (e.g. local_*)
+ * can implement toolkit tools, layout extensions, and course views natively.
  *
  * @package    format_toolkit
  * @copyright  2026 Didactika.org
@@ -32,7 +33,7 @@ use stdClass;
  */
 abstract class feature_base {
     /**
-     * Returns the full frankenstyle component name (e.g. 'tool_example', 'layout_example').
+     * Returns the full frankenstyle component name (e.g. 'local_toolkit_coursefilters').
      *
      * @return string
      */
@@ -42,7 +43,16 @@ abstract class feature_base {
     }
 
     /**
-     * Returns the feature type (e.g. 'tool', 'layout').
+     * Returns the high-level feature role ('feature', 'tool', or 'layout').
+     *
+     * @return string
+     */
+    public function get_feature_type(): string {
+        return 'feature';
+    }
+
+    /**
+     * Returns the Moodle plugintype (e.g. 'local').
      *
      * @return string
      */
@@ -53,7 +63,7 @@ abstract class feature_base {
     }
 
     /**
-     * Returns the short feature name (e.g. 'example').
+     * Returns the short plugin name (e.g. 'toolkit_coursefilters').
      *
      * @return string
      */
@@ -64,18 +74,19 @@ abstract class feature_base {
     }
 
     /**
-     * Returns the filesystem directory of the feature.
+     * Returns the filesystem directory of this feature component.
      *
      * @return string|null
      */
     public function get_directory(): ?string {
-        return feature_manager::get_component_directory($this->get_component());
+        $dir = core_component::get_component_directory($this->get_component());
+        return $dir ?: null;
     }
 
     /**
      * Generates a moodle_url for an asset or page inside this feature.
      *
-     * @param string $relativepath Path relative to the feature directory (e.g. 'amd/build', 'settings/manage.php').
+     * @param string $relativepath Path relative to the feature directory.
      * @param array $params Query parameters.
      * @return moodle_url
      */
@@ -92,51 +103,7 @@ abstract class feature_base {
 
         $type = $this->get_plugin_type();
         $name = $this->get_plugin_name();
-        return new moodle_url("/course/format/toolkit/{$type}/{$name}/" . ltrim($relativepath, '/'), $params);
-    }
-
-    /**
-     * Registers require.js module path mappings for AMD modules bundled inside this feature.
-     *
-     * @param string[] $modules Relative AMD module names inside amd/build (without .min.js).
-     */
-    public function register_amd_modules(array $modules): void {
-        global $PAGE;
-        static $registered = [];
-
-        if (empty($modules) || !is_object($PAGE)) {
-            return;
-        }
-        $requires = ($PAGE instanceof \moodle_page) ? $PAGE->requires : ($PAGE->requires ?? null);
-        if (empty($requires)) {
-            return;
-        }
-
-        $pagehash = spl_object_hash($PAGE);
-        if (!isset($registered[$pagehash])) {
-            $registered[$pagehash] = [];
-        }
-
-        $component = $this->get_component();
-        $amdurl = $this->get_url('amd/build')->out(false);
-        $paths = [];
-
-        foreach ($modules as $mod) {
-            $cleanmod = ltrim((string)$mod, '/');
-            if ($cleanmod === '') {
-                continue;
-            }
-            $fullname = "{$component}/{$cleanmod}";
-            if (!isset($registered[$pagehash][$fullname])) {
-                $paths[$fullname] = "{$amdurl}/{$cleanmod}.min";
-                $registered[$pagehash][$fullname] = true;
-            }
-        }
-
-        if (!empty($paths)) {
-            $pathsjson = json_encode($paths, JSON_UNESCAPED_SLASHES);
-            $requires->js_amd_inline("require.config({paths: {$pathsjson}});");
-        }
+        return new moodle_url("/{$type}/{$name}/" . ltrim($relativepath, '/'), $params);
     }
 
     /**
@@ -146,14 +113,7 @@ abstract class feature_base {
      */
     public function is_enabled(): bool {
         $component = $this->get_component();
-        $name = $this->get_plugin_name();
-
-        $enabled = get_config('format_toolkit', "enable_subplugin_{$component}");
-        if ($enabled !== false && $enabled !== null) {
-            return (bool)$enabled;
-        }
-
-        $enabled = get_config('format_toolkit', "enable_feature_{$name}");
+        $enabled = get_config('format_toolkit', "enable_feature_{$component}");
         if ($enabled !== false && $enabled !== null) {
             return (bool)$enabled;
         }
@@ -171,14 +131,15 @@ abstract class feature_base {
     }
 
     /**
-     * Renders a Mustache template belonging to this feature.
+     * Renders a Mustache template belonging to this feature via Moodle's native renderer.
      *
      * @param string $templatename The template name inside templates/ (without .mustache).
      * @param array|stdClass $context Template context data.
      * @return string Rendered HTML.
      */
     public function render_template(string $templatename, array|stdClass $context = []): string {
-        return template_manager::render($this->get_component(), $templatename, $context);
+        global $OUTPUT;
+        return $OUTPUT->render_from_template("{$this->get_component()}/{$templatename}", $context);
     }
 
     /**
@@ -188,7 +149,7 @@ abstract class feature_base {
     }
 
     /**
-     * Resolves a localized string for this feature component.
+     * Resolves a localized string for this feature component using Moodle's native string manager.
      *
      * @param string $identifier String identifier key.
      * @param mixed $a Optional placeholder replacement.
@@ -196,7 +157,10 @@ abstract class feature_base {
      * @return string
      */
     public function get_string(string $identifier, mixed $a = null, ?string $lang = null): string {
-        return lang_manager::get_string($this->get_component(), $identifier, $a, $lang);
+        if ($lang !== null) {
+            return get_string_manager()->get_string($identifier, $this->get_component(), $a, $lang);
+        }
+        return get_string($identifier, $this->get_component(), $a);
     }
 
     /**
@@ -207,6 +171,6 @@ abstract class feature_base {
      * @return string[]
      */
     public function get_strings(array $identifiers, ?string $lang = null): array {
-        return lang_manager::get_strings($this->get_component(), $identifiers, $lang);
+        return get_strings($identifiers, $this->get_component());
     }
 }

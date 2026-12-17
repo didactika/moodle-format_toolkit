@@ -96,23 +96,6 @@ class renderer extends section_renderer {
     }
 
     /**
-     * Renders a template from either a toolkit subplugin component or Moodle's standard template finder.
-     *
-     * @param string $templatename Template name in component/path format.
-     * @param array|\stdClass $context Context data passed to the template.
-     * @return string Rendered HTML.
-     */
-    public function render_from_template($templatename, $context) {
-        if (is_string($templatename) && strpos($templatename, '/') !== false) {
-            [$component, $relative] = explode('/', $templatename, 2);
-            if (\format_toolkit\features\feature_manager::get_component_directory($component) !== null) {
-                return trim(\format_toolkit\features\template_manager::render($component, $relative, $context));
-            }
-        }
-        return parent::render_from_template($templatename, $context);
-    }
-
-    /**
      * Render the enable bulk editing button.
      *
      * @param course_format $format the course format
