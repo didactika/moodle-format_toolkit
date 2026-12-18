@@ -384,50 +384,32 @@ class feature_manager {
             $PAGE->set_context(\context_system::instance());
         }
 
-        echo $OUTPUT->header();
-        echo \html_writer::start_div('ftk');
-        echo $OUTPUT->heading($title);
-
         $stringmap = [
             'not_installed' => ['feature_not_installed', 'alert-warning', 'i/warning', 'alert'],
             'disabled' => ['feature_disabled', 'alert-info', 'i/info', 'status'],
         ];
 
         [$strkey, $alertclass, $iconname, $role] = $stringmap[$mode];
-        $msg = get_string($strkey, 'format_toolkit', $label);
-        echo \html_writer::div(
-            \html_writer::span($OUTPUT->pix_icon($iconname, ''), 'icon-box', ['aria-hidden' => 'true'])
-                . \html_writer::div(s($msg), 'ftk-alert-body'),
-            "alert {$alertclass} ftk-alert-rich mb-0",
-            ['role' => $role]
-        );
-
-        $buttons = '';
-        if ($showmanagebtn) {
-            $manageurl = new \moodle_url('/course/format/toolkit/settings/features_management.php');
-            $buttons .= \html_writer::link(
-                $manageurl,
-                get_string('goto_features_management', 'format_toolkit'),
-                ['class' => 'btn btn-primary']
-            );
-        }
-
+        $manageurl = new \moodle_url('/course/format/toolkit/settings/features_management.php');
         $backurl = new \moodle_url('/admin/settings.php?section=formatsettingtoolkit');
         $ref = function_exists('get_local_referer') ? get_local_referer(false) : '';
         if ($ref) {
             $backurl = new \moodle_url($ref);
         }
-        $buttons .= \html_writer::link(
-            $backurl,
-            get_string('back'),
-            [
-                'class' => 'btn btn-secondary',
-                'onclick' => 'if (window.history.length > 1) { window.history.back(); return false; }',
-            ]
-        );
 
-        echo \html_writer::div($buttons, 'ftk-actions');
-        echo \html_writer::end_div();
+        $context = [
+            'headinghtml' => $OUTPUT->heading($title),
+            'alertclass' => $alertclass,
+            'role' => $role,
+            'iconhtml' => $OUTPUT->pix_icon($iconname, ''),
+            'message' => get_string($strkey, 'format_toolkit', $label),
+            'showmanagebtn' => $showmanagebtn,
+            'manageurl' => $manageurl->out(false),
+            'backurl' => $backurl->out(false),
+        ];
+
+        echo $OUTPUT->header();
+        echo $OUTPUT->render_from_template('format_toolkit/settings/feature_status_notice', $context);
         echo $OUTPUT->footer();
     }
 }

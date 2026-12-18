@@ -1,0 +1,337 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template format_toolkit/settings/role_views_settings
+
+    Administration page for role priority order, visible roles, and cohort rules.
+
+    Example context (json):
+    {
+        "actionurl": "/course/format/toolkit/settings/role_views_settings.php",
+        "cancelruleurl": "/course/format/toolkit/settings/role_views_settings.php#cohort-rules",
+        "sesskey": "abc123",
+        "hasroles": true,
+        "sitedefaultoptions": [
+            {"value": "standard", "label": "Standard view", "selected": true}
+        ],
+        "roles": [
+            {
+                "id": 3,
+                "localname": "Teacher",
+                "shortname": "editingteacher",
+                "draglabel": "Drag to reorder Teacher",
+                "visible": true,
+                "defaultoptions": [
+                    {"value": "", "label": "Inherit site default", "selected": true}
+                ]
+            }
+        ],
+        "hascohortrules": false,
+        "cohortrulecount": 0,
+        "cohortrules": [],
+        "hascohorts": true,
+        "iseditingrule": false,
+        "editruleid": "",
+        "cohortoptions": [],
+        "rolefilteroptions": [],
+        "scopeoptions": [],
+        "cohortviewoptions": []
+    }
+}}
+<div class="ftk">
+    <header data-region="page-header">
+        <div class="ftk-header-row">
+            <div class="ftk-header-main">
+                <span class="icon-box" aria-hidden="true">{{#pix}}i/role, core{{/pix}}</span>
+                <div>
+                    <h2 class="h4 ftk-title">{{#str}}role_views_settings, format_toolkit{{/str}}</h2>
+                    <p class="ftk-subtitle">{{#str}}role_views_settings_desc, format_toolkit{{/str}}</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    {{^hasroles}}
+        <section class="card">
+            <div class="ftk-empty-dashed" data-region="empty">
+                <span class="icon-box" aria-hidden="true">{{#pix}}i/role, core{{/pix}}</span>
+                <p class="ftk-empty-title">{{#str}}role_views_no_roles, format_toolkit{{/str}}</p>
+            </div>
+        </section>
+    {{/hasroles}}
+
+    {{#hasroles}}
+        <section class="card">
+            <form method="post" action="{{actionurl}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <div class="ftk-setting-row">
+                    <div class="ftk-setting-info">
+                        <label for="id_sitedefault" class="ftk-setting-label">{{#str}}role_views_site_default, format_toolkit{{/str}}</label>
+                        <p class="ftk-setting-desc">{{#str}}role_views_site_default_desc, format_toolkit{{/str}}</p>
+                    </div>
+                    <div class="ftk-setting-control">
+                        <select id="id_sitedefault" name="sitedefault" class="custom-select w-auto">
+                            {{#sitedefaultoptions}}
+                                <option value="{{value}}"{{#selected}} selected="selected"{{/selected}}>{{label}}</option>
+                            {{/sitedefaultoptions}}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0"
+                           data-reorder-table="1"
+                           data-reorder-url="{{actionurl}}"
+                           data-reorder-sesskey="{{sesskey}}"
+                           data-reorder-action="reorder_roles"
+                           data-reorder-field="order[]">
+                        <thead>
+                            <tr>
+                                <th class="text-center" scope="col" data-column="drag">
+                                    <span class="sr-only">{{#str}}role_views_order_actions, format_toolkit{{/str}}</span>
+                                </th>
+                                <th class="text-left" scope="col">{{#str}}role_views_role, format_toolkit{{/str}}</th>
+                                <th class="text-left" scope="col">{{#str}}role_views_default_view, format_toolkit{{/str}}</th>
+                                <th class="text-center" scope="col">{{#str}}role_views_visible, format_toolkit{{/str}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#roles}}
+                                <tr data-drag-row="1" data-item-id="{{id}}">
+                                    <td class="text-center" data-column="drag">
+                                        <button type="button"
+                                                class="btn btn-link btn-icon btn-sm ftk-drag-handle"
+                                                title="{{draglabel}}"
+                                                aria-label="{{draglabel}}">
+                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                                <circle cx="5.5" cy="3.5" r="1.35"/><circle cx="10.5" cy="3.5" r="1.35"/>
+                                                <circle cx="5.5" cy="8" r="1.35"/><circle cx="10.5" cy="8" r="1.35"/>
+                                                <circle cx="5.5" cy="12.5" r="1.35"/><circle cx="10.5" cy="12.5" r="1.35"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td class="text-left">
+                                        <strong>{{localname}}</strong>
+                                        <code class="ftk-code">{{shortname}}</code>
+                                        <input type="hidden" name="order[]" value="{{id}}">
+                                    </td>
+                                    <td class="text-left">
+                                        <select name="roledefault[{{id}}]" class="custom-select custom-select-sm w-auto">
+                                            {{#defaultoptions}}
+                                                <option value="{{value}}"{{#selected}} selected="selected"{{/selected}}>{{label}}</option>
+                                            {{/defaultoptions}}
+                                        </select>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="custom-control custom-switch d-inline-block">
+                                            <input type="checkbox"
+                                                   name="visible[]"
+                                                   value="{{id}}"
+                                                   id="role_visible_{{id}}"
+                                                   class="custom-control-input"{{#visible}} checked="checked"{{/visible}}>
+                                            <label class="custom-control-label" for="role_visible_{{id}}">
+                                                <span class="sr-only">{{localname}}</span>
+                                            </label>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {{/roles}}
+                        </tbody>
+                    </table>
+                </div>
+
+                <footer class="card-footer ftk-actions">
+                    <button type="submit" name="reset_defaults" value="1" class="btn btn-outline-secondary">
+                        {{#str}}role_views_reset_btn, format_toolkit{{/str}}
+                    </button>
+                    <button type="submit" name="save_settings" value="1" class="btn btn-primary">
+                        {{#str}}savechanges, admin{{/str}}
+                    </button>
+                </footer>
+            </form>
+        </section>
+
+        <section class="card" id="cohort-rules">
+            <header class="card-header ftk-panel-head">
+                <div>
+                    <h3 class="ftk-panel-title">
+                        <span>{{#str}}cohort_rules_heading, format_toolkit{{/str}}</span>
+                        <span class="badge badge-pill badge-secondary">{{cohortrulecount}}</span>
+                    </h3>
+                    <p class="ftk-panel-desc">{{#str}}cohort_rules_desc, format_toolkit{{/str}}</p>
+                </div>
+            </header>
+
+            {{#hascohortrules}}
+                <form method="post" action="{{actionurl}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0"
+                               data-reorder-table="1"
+                               data-reorder-url="{{actionurl}}"
+                               data-reorder-sesskey="{{sesskey}}"
+                               data-reorder-action="reorder_cohort_rules"
+                               data-reorder-field="cohort_order[]">
+                            <thead>
+                                <tr>
+                                    <th class="text-center" scope="col" data-column="drag">
+                                        <span class="sr-only">{{#str}}role_views_order_actions, format_toolkit{{/str}}</span>
+                                    </th>
+                                    <th class="text-left" scope="col">{{#str}}cohort_rules_cohort, format_toolkit{{/str}}</th>
+                                    <th class="text-left" scope="col">{{#str}}cohort_rules_role, format_toolkit{{/str}}</th>
+                                    <th class="text-left" scope="col">{{#str}}cohort_rules_category, format_toolkit{{/str}}</th>
+                                    <th class="text-left" scope="col">{{#str}}cohort_rules_view, format_toolkit{{/str}}</th>
+                                    <th class="text-right" scope="col" data-column="actions">{{#str}}actions, core{{/str}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#cohortrules}}
+                                    <tr data-drag-row="1" data-item-id="{{id}}"{{#isediting}} class="table-active"{{/isediting}}>
+                                        <td class="text-center" data-column="drag">
+                                            <button type="button"
+                                                    class="btn btn-link btn-icon btn-sm ftk-drag-handle"
+                                                    title="{{draglabel}}"
+                                                    aria-label="{{draglabel}}">
+                                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                                    <circle cx="5.5" cy="3.5" r="1.35"/><circle cx="10.5" cy="3.5" r="1.35"/>
+                                                    <circle cx="5.5" cy="8" r="1.35"/><circle cx="10.5" cy="8" r="1.35"/>
+                                                    <circle cx="5.5" cy="12.5" r="1.35"/><circle cx="10.5" cy="12.5" r="1.35"/>
+                                                </svg>
+                                            </button>
+                                        </td>
+                                        <td class="text-left">
+                                            {{^cohortmissing}}
+                                                <strong>{{cohortname}}</strong>
+                                                {{#hasidnumber}}
+                                                    <code class="ftk-code">{{idnumber}}</code>
+                                                {{/hasidnumber}}
+                                            {{/cohortmissing}}
+                                            {{#cohortmissing}}
+                                                <span class="text-danger">{{cohortname}}</span>
+                                            {{/cohortmissing}}
+                                            <input type="hidden" name="cohort_order[]" value="{{id}}">
+                                        </td>
+                                        <td class="text-left">{{rolelabel}}</td>
+                                        <td class="text-left">{{catlabel}}</td>
+                                        <td class="text-left">
+                                            <span class="badge badge-pill badge-info">{{viewname}}</span>
+                                        </td>
+                                        <td class="text-right" data-column="actions">
+                                            <span class="d-inline-flex align-items-center flex-nowrap" data-column="actions">
+                                                <a href="{{editurl}}"
+                                                   class="btn btn-link btn-icon btn-sm"
+                                                   title="{{#str}}edit, core{{/str}}"
+                                                   aria-label="{{#str}}edit, core{{/str}}">
+                                                    {{#pix}}t/edit, core, {{#str}}edit, core{{/str}}{{/pix}}
+                                                </a>
+                                                <button type="submit"
+                                                        name="delete_cohort_rule"
+                                                        value="{{id}}"
+                                                        class="btn btn-link btn-icon btn-sm text-danger"
+                                                        title="{{#str}}delete, core{{/str}}"
+                                                        aria-label="{{#str}}delete, core{{/str}}">
+                                                    {{#pix}}t/delete, core, {{#str}}delete, core{{/str}}{{/pix}}
+                                                </button>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {{/cohortrules}}
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+            {{/hascohortrules}}
+
+            {{^hascohortrules}}
+                <div class="ftk-empty-inline" data-region="empty">
+                    <span class="icon-box icon-box-sm" aria-hidden="true">{{#pix}}i/cohort, core{{/pix}}</span>
+                    <span class="ftk-empty-text">{{#str}}cohort_rules_none, format_toolkit{{/str}}</span>
+                </div>
+            {{/hascohortrules}}
+
+            <footer class="card-footer">
+                {{^hascohorts}}
+                    <div class="alert alert-primary ftk-alert-rich mb-0" role="status">
+                        <span class="icon-box" aria-hidden="true">{{#pix}}i/info, core{{/pix}}</span>
+                        <div class="ftk-alert-body">{{#str}}cohort_rules_no_cohorts, format_toolkit{{/str}}</div>
+                    </div>
+                {{/hascohorts}}
+
+                {{#hascohorts}}
+                    <form id="cohort-rules-form" method="post" action="{{actionurl}}">
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        {{#iseditingrule}}
+                            <input type="hidden" name="edit_rule_id" value="{{editruleid}}">
+                            <div class="mb-2">
+                                <span class="badge badge-pill badge-primary">{{#str}}cohort_rules_editing, format_toolkit{{/str}}</span>
+                            </div>
+                        {{/iseditingrule}}
+                        <div class="ftk-rule-form">
+                            <div>
+                                <label for="id_cohortid" class="ftk-field-label">{{#str}}cohort_rules_cohort, format_toolkit{{/str}}</label>
+                                <select id="id_cohortid" name="cohortid" class="custom-select w-100">
+                                    {{#cohortoptions}}
+                                        <option value="{{value}}"{{#selected}} selected="selected"{{/selected}}>{{label}}</option>
+                                    {{/cohortoptions}}
+                                </select>
+                            </div>
+                            <div>
+                                <label for="id_cohort_roleid" class="ftk-field-label">{{#str}}cohort_rules_role, format_toolkit{{/str}}</label>
+                                <select id="id_cohort_roleid" name="cohort_roleid" class="custom-select w-100">
+                                    {{#rolefilteroptions}}
+                                        <option value="{{value}}"{{#selected}} selected="selected"{{/selected}}>{{label}}</option>
+                                    {{/rolefilteroptions}}
+                                </select>
+                            </div>
+                            <div>
+                                <label for="id_cohort_categoryid" class="ftk-field-label">{{#str}}cohort_rules_category, format_toolkit{{/str}}</label>
+                                <select id="id_cohort_categoryid" name="cohort_categoryid" class="custom-select w-100">
+                                    {{#scopeoptions}}
+                                        <option value="{{value}}"{{#selected}} selected="selected"{{/selected}}>{{label}}</option>
+                                    {{/scopeoptions}}
+                                </select>
+                            </div>
+                            <div>
+                                <label for="id_cohort_viewid" class="ftk-field-label">{{#str}}cohort_rules_view, format_toolkit{{/str}}</label>
+                                <select id="id_cohort_viewid" name="cohort_viewid" class="custom-select w-100">
+                                    {{#cohortviewoptions}}
+                                        <option value="{{value}}"{{#selected}} selected="selected"{{/selected}}>{{label}}</option>
+                                    {{/cohortviewoptions}}
+                                </select>
+                            </div>
+                            <div class="ftk-rule-submit">
+                                {{#iseditingrule}}
+                                    <button type="submit" name="update_cohort_rule" value="1" class="btn btn-primary mr-2">
+                                        {{#str}}savechanges, admin{{/str}}
+                                    </button>
+                                    <a href="{{cancelruleurl}}" class="btn btn-outline-secondary">
+                                        {{#str}}cancel, core{{/str}}
+                                    </a>
+                                {{/iseditingrule}}
+                                {{^iseditingrule}}
+                                    <button type="submit" name="add_cohort_rule" value="1" class="btn btn-primary">
+                                        {{#str}}cohort_rules_add_btn, format_toolkit{{/str}}
+                                    </button>
+                                {{/iseditingrule}}
+                            </div>
+                        </div>
+                    </form>
+                {{/hascohorts}}
+            </footer>
+        </section>
+    {{/hasroles}}
+</div>

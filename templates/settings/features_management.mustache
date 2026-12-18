@@ -1,0 +1,136 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template format_toolkit/settings/features_management
+
+    Management and overview of features registered with format_toolkit.
+
+    Example context (json):
+    {
+        "actionurl": "/course/format/toolkit/settings/features_management.php",
+        "sesskey": "abc123",
+        "hasfeatures": true,
+        "featurecount": 2,
+        "features": [
+            {
+                "component": "local_toolkit_coursefilters",
+                "displayname": "Course Filters",
+                "version": "2026121700",
+                "description": "Filter and rewrite module output",
+                "type": "tool",
+                "typedisplay": "Tools",
+                "typebadgeclass": "badge-primary",
+                "enabled": true
+            }
+        ]
+    }
+}}
+<div class="ftk">
+    <header data-region="page-header">
+        <div class="ftk-header-row">
+            <div class="ftk-header-main">
+                <span class="icon-box" aria-hidden="true">{{#pix}}i/settings, core{{/pix}}</span>
+                <div>
+                    <div class="ftk-title-row">
+                        <h2 class="h4 ftk-title">{{#str}}features_overview, format_toolkit{{/str}}</h2>
+                        {{#hasfeatures}}
+                            <span class="badge badge-pill badge-secondary">{{featurecount}}</span>
+                        {{/hasfeatures}}
+                    </div>
+                    <p class="ftk-subtitle">{{#str}}features_overview_desc, format_toolkit{{/str}}</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    {{^hasfeatures}}
+        <section class="card">
+            <div class="ftk-empty-dashed" data-region="empty">
+                <span class="icon-box" aria-hidden="true">{{#pix}}i/settings, core{{/pix}}</span>
+                <p class="ftk-empty-title">{{#str}}features_none_installed, format_toolkit{{/str}}</p>
+            </div>
+        </section>
+    {{/hasfeatures}}
+
+    {{#hasfeatures}}
+        <section class="card">
+            <form method="post" action="{{actionurl}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="features[__sent]" value="1">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 features-overview-table">
+                        <thead>
+                            <tr>
+                                <th class="text-left" scope="col">{{#str}}feature_type, format_toolkit{{/str}}</th>
+                                <th class="text-left" scope="col">{{#str}}feature_name, format_toolkit{{/str}}</th>
+                                <th class="text-left" scope="col">{{#str}}feature_component, format_toolkit{{/str}}</th>
+                                <th class="text-center" scope="col">{{#str}}feature_version, format_toolkit{{/str}}</th>
+                                <th class="text-left" scope="col">{{#str}}feature_description, format_toolkit{{/str}}</th>
+                                <th class="text-center" scope="col">{{#str}}feature_status, format_toolkit{{/str}}</th>
+                                <th class="text-center" scope="col">{{#str}}feature_enable, format_toolkit{{/str}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#features}}
+                                <tr{{^enabled}} class="dimmed_text"{{/enabled}}>
+                                    <td class="text-left">
+                                        <span class="badge badge-pill {{typebadgeclass}}">{{typedisplay}}</span>
+                                    </td>
+                                    <td class="text-left">
+                                        <strong>{{displayname}}</strong>
+                                    </td>
+                                    <td class="text-left">
+                                        <code class="ftk-code">{{component}}</code>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="text-monospace">{{version}}</span>
+                                    </td>
+                                    <td class="text-left">
+                                        <span class="text-muted small">{{description}}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        {{#enabled}}
+                                            <span class="badge badge-pill badge-success">{{#str}}feature_status_enabled, format_toolkit{{/str}}</span>
+                                        {{/enabled}}
+                                        {{^enabled}}
+                                            <span class="badge badge-pill badge-secondary">{{#str}}feature_status_disabled, format_toolkit{{/str}}</span>
+                                        {{/enabled}}
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="custom-control custom-switch d-inline-block">
+                                            <input type="checkbox"
+                                                   name="features[{{component}}]"
+                                                   value="1"
+                                                   id="feature_enable_{{component}}"
+                                                   class="custom-control-input"{{#enabled}} checked="checked"{{/enabled}}>
+                                            <label class="custom-control-label" for="feature_enable_{{component}}">
+                                                <span class="sr-only">{{displayname}}</span>
+                                            </label>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {{/features}}
+                        </tbody>
+                    </table>
+                </div>
+                <footer class="card-footer ftk-actions">
+                    <button type="submit" class="btn btn-primary">{{#str}}savechanges, admin{{/str}}</button>
+                </footer>
+            </form>
+        </section>
+    {{/hasfeatures}}
+</div>

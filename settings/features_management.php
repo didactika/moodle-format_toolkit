@@ -59,132 +59,45 @@ if ($data && confirm_sesskey()) {
     redirect($pageurl);
 }
 
-echo $OUTPUT->header();
-
 $features = feature_manager::get_all_features_info();
-
-echo html_writer::start_div('ftk');
-
-$countbadge = !empty($features)
-    ? html_writer::span((string)count($features), 'badge badge-pill badge-secondary')
-    : '';
-$header = html_writer::start_tag('header', ['data-region' => 'page-header']);
-$header .= html_writer::start_div('ftk-header-row');
-$header .= html_writer::start_div('ftk-header-main');
-$header .= html_writer::span($OUTPUT->pix_icon('i/settings', ''), 'icon-box', ['aria-hidden' => 'true']);
-$header .= html_writer::div(
-    html_writer::div(
-        html_writer::tag('h2', get_string('features_overview', 'format_toolkit'), ['class' => 'h4 ftk-title'])
-            . $countbadge,
-        'ftk-title-row'
-    ) . html_writer::tag('p', get_string('features_overview_desc', 'format_toolkit'), ['class' => 'ftk-subtitle'])
-);
-$header .= html_writer::end_div();
-$header .= html_writer::end_div();
-$header .= html_writer::end_tag('header');
-echo $header;
-
-if (empty($features)) {
-    $empty = html_writer::start_tag('section', ['class' => 'card']);
-    $empty .= html_writer::start_div('ftk-empty-dashed', ['data-region' => 'empty']);
-    $empty .= html_writer::span($OUTPUT->pix_icon('i/settings', ''), 'icon-box', ['aria-hidden' => 'true']);
-    $empty .= html_writer::tag('p', get_string('features_none_installed', 'format_toolkit'), ['class' => 'ftk-empty-title']);
-    $empty .= html_writer::end_div();
-    $empty .= html_writer::end_tag('section');
-    echo $empty;
-    echo html_writer::end_div();
-    echo $OUTPUT->footer();
-    exit;
-}
-
-$table = new html_table();
-$table->head = [
-    get_string('feature_type', 'format_toolkit'),
-    get_string('feature_name', 'format_toolkit'),
-    get_string('feature_component', 'format_toolkit'),
-    get_string('feature_version', 'format_toolkit'),
-    get_string('feature_description', 'format_toolkit'),
-    get_string('feature_status', 'format_toolkit'),
-    get_string('feature_enable', 'format_toolkit'),
-];
-$table->align = ['left', 'left', 'left', 'center', 'left', 'center', 'center'];
-$table->attributes['class'] = 'table table-hover mb-0 features-overview-table';
-$table->data = [];
+$featureitems = [];
+$stringmanager = get_string_manager();
 
 foreach ($features as $feature) {
-    $isactive = !empty($feature->enabled);
-    $rowclass = $isactive ? '' : 'dimmed_text';
-
     if ($feature->type === 'layout' && !empty($feature->iscourseview)) {
         $typedisplay = get_string('featuretype_layout_view', 'format_toolkit');
-        $typetd = html_writer::span($typedisplay, 'badge badge-pill badge-info');
+        $typebadgeclass = 'badge-info';
     } else if ($feature->type === 'layout') {
         $typedisplay = get_string('featuretype_layout_extension', 'format_toolkit');
-        $typetd = html_writer::span($typedisplay, 'badge badge-pill badge-primary');
+        $typebadgeclass = 'badge-primary';
     } else {
         $typekey = "featuretype_{$feature->type}";
-        $typedisplay = get_string_manager()->string_exists($typekey, 'format_toolkit')
+        $typedisplay = $stringmanager->string_exists($typekey, 'format_toolkit')
             ? get_string($typekey, 'format_toolkit')
             : ucfirst($feature->type);
-        $typetd = html_writer::span($typedisplay, 'badge badge-pill badge-primary');
+        $typebadgeclass = 'badge-primary';
     }
 
-    $nametd = html_writer::tag('strong', s($feature->displayname));
-    $componenttd = html_writer::tag('code', s($feature->component), ['class' => 'ftk-code']);
-    $versiontd = html_writer::span(s($feature->version), 'text-monospace');
-    $desctd = html_writer::span(s($feature->description), 'text-muted small');
-
-    $badgetd = $isactive
-        ? html_writer::span(get_string('feature_status_enabled', 'format_toolkit'), 'badge badge-pill badge-success')
-        : html_writer::span(get_string('feature_status_disabled', 'format_toolkit'), 'badge badge-pill badge-secondary');
-
-    $checkboxid = "feature_enable_{$feature->component}";
-    $checkboxattrs = [
-        'type' => 'checkbox',
-        'name' => "features[{$feature->component}]",
-        'value' => '1',
-        'id' => $checkboxid,
-        'class' => 'custom-control-input',
+    $featureitems[] = [
+        'component' => $feature->component,
+        'displayname' => $feature->displayname,
+        'version' => $feature->version,
+        'description' => $feature->description,
+        'type' => $feature->type,
+        'typedisplay' => $typedisplay,
+        'typebadgeclass' => $typebadgeclass,
+        'enabled' => !empty($feature->enabled),
     ];
-    if ($isactive) {
-        $checkboxattrs['checked'] = 'checked';
-    }
-
-    $switchlabel = html_writer::span(s($feature->displayname), 'sr-only');
-    $checkboxhtml = html_writer::start_div('custom-control custom-switch d-inline-block')
-        . html_writer::empty_tag('input', $checkboxattrs)
-        . html_writer::tag('label', $switchlabel, ['class' => 'custom-control-label', 'for' => $checkboxid])
-        . html_writer::end_div();
-
-    $row = new html_table_row([
-        $typetd,
-        $nametd,
-        $componenttd,
-        $versiontd,
-        $desctd,
-        $badgetd,
-        $checkboxhtml,
-    ]);
-    if ($rowclass !== '') {
-        $row->attributes['class'] = $rowclass;
-    }
-    $table->data[] = $row;
 }
 
-$formhtml = html_writer::start_tag('section', ['class' => 'card']);
-$formhtml .= html_writer::start_tag('form', ['method' => 'post', 'action' => $pageurl->out(false)]);
-$formhtml .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
-$formhtml .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'features[__sent]', 'value' => '1']);
-$formhtml .= html_writer::div(html_writer::table($table), 'table-responsive');
+$context = [
+    'actionurl' => $pageurl->out(false),
+    'sesskey' => sesskey(),
+    'hasfeatures' => !empty($featureitems),
+    'featurecount' => count($featureitems),
+    'features' => $featureitems,
+];
 
-$savebutton = html_writer::tag('button', get_string('savechanges', 'admin'), [
-    'type' => 'submit',
-    'class' => 'btn btn-primary',
-]);
-$formhtml .= html_writer::tag('footer', $savebutton, ['class' => 'card-footer ftk-actions']);
-$formhtml .= html_writer::end_tag('form');
-$formhtml .= html_writer::end_tag('section');
-
-echo $formhtml;
-echo html_writer::end_div();
+echo $OUTPUT->header();
+echo $OUTPUT->render_from_template('format_toolkit/settings/features_management', $context);
 echo $OUTPUT->footer();

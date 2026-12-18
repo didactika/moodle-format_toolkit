@@ -1,0 +1,52 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template format_toolkit/settings/feature_status_notice
+
+    Standardized status notice page shown when a feature is missing or disabled.
+
+    Example context (json):
+    {
+        "headinghtml": "<h2>Course Filters</h2>",
+        "alertclass": "alert-info",
+        "role": "status",
+        "iconhtml": "<i class=\"icon fa fa-info-circle\"></i>",
+        "message": "The feature \"Course Filters\" is currently disabled.",
+        "showmanagebtn": true,
+        "manageurl": "/course/format/toolkit/settings/features_management.php",
+        "backurl": "/admin/settings.php?section=formatsettingtoolkit"
+    }
+}}
+<div class="ftk">
+    {{{headinghtml}}}
+
+    <div class="alert {{alertclass}} ftk-alert-rich mb-0" role="{{role}}">
+        <span class="icon-box" aria-hidden="true">{{{iconhtml}}}</span>
+        <div class="ftk-alert-body">{{message}}</div>
+    </div>
+
+    <div class="ftk-actions">
+        {{#showmanagebtn}}
+            <a href="{{manageurl}}" class="btn btn-primary">{{#str}}goto_features_management, format_toolkit{{/str}}</a>
+        {{/showmanagebtn}}
+        <a href="{{backurl}}"
+           class="btn btn-secondary"
+           onclick="if (window.history.length > 1) { window.history.back(); return false; }">
+            {{#str}}back, core{{/str}}
+        </a>
+    </div>
+</div>
