@@ -58,13 +58,13 @@ if ($hassiteconfig) {
         $ADMIN->add('format_toolkit_category', $settings);
     }
 
-    $subpluginspage = new admin_externalpage(
-        'format_toolkit_subplugins',
-        get_string('subplugins_overview', 'format_toolkit'),
-        new moodle_url('/course/format/toolkit/settings/subplugins_management.php'),
+    $featurespage = new admin_externalpage(
+        'format_toolkit_features',
+        get_string('features_overview', 'format_toolkit'),
+        new moodle_url('/course/format/toolkit/settings/features_management.php'),
         'moodle/site:config'
     );
-    $ADMIN->add('format_toolkit_category', $subpluginspage);
+    $ADMIN->add('format_toolkit_category', $featurespage);
 
     $roleviewspage = new admin_externalpage(
         'format_toolkit_role_views',

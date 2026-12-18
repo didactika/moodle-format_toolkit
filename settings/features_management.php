@@ -28,15 +28,15 @@ require_once($CFG->libdir . '/adminlib.php');
 
 use format_toolkit\features\feature_manager;
 
-admin_externalpage_setup('format_toolkit_subplugins');
-$PAGE->set_pagetype('admin-setting-format_toolkit_subplugins');
+admin_externalpage_setup('format_toolkit_features');
+$PAGE->set_pagetype('admin-setting-format_toolkit_features');
 
-$pageurl = new moodle_url('/course/format/toolkit/settings/subplugins_management.php');
+$pageurl = new moodle_url('/course/format/toolkit/settings/features_management.php');
 
 $data = data_submitted();
 if ($data && confirm_sesskey()) {
     $registered = feature_manager::get_registered_features();
-    $submitted = optional_param_array('subplugins', [], PARAM_INT);
+    $submitted = optional_param_array('features', [], PARAM_INT);
     $changed = false;
 
     foreach ($registered as $component => $feature) {
@@ -74,10 +74,10 @@ $header .= html_writer::start_div('ftk-header-main');
 $header .= html_writer::span($OUTPUT->pix_icon('i/settings', ''), 'icon-box', ['aria-hidden' => 'true']);
 $header .= html_writer::div(
     html_writer::div(
-        html_writer::tag('h2', get_string('subplugins_overview', 'format_toolkit'), ['class' => 'h4 ftk-title'])
+        html_writer::tag('h2', get_string('features_overview', 'format_toolkit'), ['class' => 'h4 ftk-title'])
             . $countbadge,
         'ftk-title-row'
-    ) . html_writer::tag('p', get_string('subplugins_overview_desc', 'format_toolkit'), ['class' => 'ftk-subtitle'])
+    ) . html_writer::tag('p', get_string('features_overview_desc', 'format_toolkit'), ['class' => 'ftk-subtitle'])
 );
 $header .= html_writer::end_div();
 $header .= html_writer::end_div();
@@ -88,7 +88,7 @@ if (empty($features)) {
     $empty = html_writer::start_tag('section', ['class' => 'card']);
     $empty .= html_writer::start_div('ftk-empty-dashed', ['data-region' => 'empty']);
     $empty .= html_writer::span($OUTPUT->pix_icon('i/settings', ''), 'icon-box', ['aria-hidden' => 'true']);
-    $empty .= html_writer::tag('p', get_string('subplugins_none_installed', 'format_toolkit'), ['class' => 'ftk-empty-title']);
+    $empty .= html_writer::tag('p', get_string('features_none_installed', 'format_toolkit'), ['class' => 'ftk-empty-title']);
     $empty .= html_writer::end_div();
     $empty .= html_writer::end_tag('section');
     echo $empty;
@@ -99,16 +99,16 @@ if (empty($features)) {
 
 $table = new html_table();
 $table->head = [
-    get_string('subplugin_type', 'format_toolkit'),
-    get_string('subplugin_name', 'format_toolkit'),
-    get_string('subplugin_component', 'format_toolkit'),
-    get_string('subplugin_version', 'format_toolkit'),
-    get_string('subplugin_description', 'format_toolkit'),
-    get_string('subplugin_status', 'format_toolkit'),
-    get_string('subplugin_enable', 'format_toolkit'),
+    get_string('feature_type', 'format_toolkit'),
+    get_string('feature_name', 'format_toolkit'),
+    get_string('feature_component', 'format_toolkit'),
+    get_string('feature_version', 'format_toolkit'),
+    get_string('feature_description', 'format_toolkit'),
+    get_string('feature_status', 'format_toolkit'),
+    get_string('feature_enable', 'format_toolkit'),
 ];
 $table->align = ['left', 'left', 'left', 'center', 'left', 'center', 'center'];
-$table->attributes['class'] = 'table table-hover mb-0 subplugins-overview-table';
+$table->attributes['class'] = 'table table-hover mb-0 features-overview-table';
 $table->data = [];
 
 foreach ($features as $feature) {
@@ -116,13 +116,13 @@ foreach ($features as $feature) {
     $rowclass = $isactive ? '' : 'dimmed_text';
 
     if ($feature->type === 'layout' && !empty($feature->iscourseview)) {
-        $typedisplay = get_string('subplugintype_layout_view', 'format_toolkit');
+        $typedisplay = get_string('featuretype_layout_view', 'format_toolkit');
         $typetd = html_writer::span($typedisplay, 'badge badge-pill badge-info');
     } else if ($feature->type === 'layout') {
-        $typedisplay = get_string('subplugintype_layout_extension', 'format_toolkit');
+        $typedisplay = get_string('featuretype_layout_extension', 'format_toolkit');
         $typetd = html_writer::span($typedisplay, 'badge badge-pill badge-primary');
     } else {
-        $typekey = "subplugintype_{$feature->type}";
+        $typekey = "featuretype_{$feature->type}";
         $typedisplay = get_string_manager()->string_exists($typekey, 'format_toolkit')
             ? get_string($typekey, 'format_toolkit')
             : ucfirst($feature->type);
@@ -135,13 +135,13 @@ foreach ($features as $feature) {
     $desctd = html_writer::span(s($feature->description), 'text-muted small');
 
     $badgetd = $isactive
-        ? html_writer::span(get_string('subplugin_enabled', 'format_toolkit'), 'badge badge-pill badge-success')
-        : html_writer::span(get_string('subplugin_disabled', 'format_toolkit'), 'badge badge-pill badge-secondary');
+        ? html_writer::span(get_string('feature_status_enabled', 'format_toolkit'), 'badge badge-pill badge-success')
+        : html_writer::span(get_string('feature_status_disabled', 'format_toolkit'), 'badge badge-pill badge-secondary');
 
-    $checkboxid = "subplugin_enable_{$feature->component}";
+    $checkboxid = "feature_enable_{$feature->component}";
     $checkboxattrs = [
         'type' => 'checkbox',
-        'name' => "subplugins[{$feature->component}]",
+        'name' => "features[{$feature->component}]",
         'value' => '1',
         'id' => $checkboxid,
         'class' => 'custom-control-input',
@@ -174,7 +174,7 @@ foreach ($features as $feature) {
 $formhtml = html_writer::start_tag('section', ['class' => 'card']);
 $formhtml .= html_writer::start_tag('form', ['method' => 'post', 'action' => $pageurl->out(false)]);
 $formhtml .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
-$formhtml .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'subplugins[__sent]', 'value' => '1']);
+$formhtml .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'features[__sent]', 'value' => '1']);
 $formhtml .= html_writer::div(html_writer::table($table), 'table-responsive');
 
 $savebutton = html_writer::tag('button', get_string('savechanges', 'admin'), [

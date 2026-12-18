@@ -45,7 +45,7 @@ class controlmenu extends controlmenu_base {
     protected $section;
 
     /**
-     * We override this method to allow subplugins to inject controls
+     * We override this method to allow features to inject controls
      * after the core has processed the standard controls.
      *
      * @param renderer_base $output The renderer instance.

@@ -277,7 +277,7 @@ final class format_toolkit_test extends \advanced_testcase {
     }
 
     /**
-     * Test that the default active view resolves to standard when no subplugin views are configured.
+     * Test that the default active view resolves to standard when no feature views are configured.
      *
      * @return void
      */

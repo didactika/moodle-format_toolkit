@@ -404,10 +404,10 @@ class feature_manager {
 
         $buttons = '';
         if ($showmanagebtn) {
-            $manageurl = new \moodle_url('/course/format/toolkit/settings/subplugins_management.php');
+            $manageurl = new \moodle_url('/course/format/toolkit/settings/features_management.php');
             $buttons .= \html_writer::link(
                 $manageurl,
-                get_string('goto_subplugins_management', 'format_toolkit'),
+                get_string('goto_features_management', 'format_toolkit'),
                 ['class' => 'btn btn-primary']
             );
         }

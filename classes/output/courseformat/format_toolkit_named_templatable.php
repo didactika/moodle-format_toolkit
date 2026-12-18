@@ -33,7 +33,7 @@ trait format_toolkit_named_templatable {
     /**
      * Get the name of the template to use for this templatable.
      *
-     * Delegates to the active course view subplugin when it provides an override for
+     * Delegates to the active course view feature when it provides an override for
      * the requested template path; otherwise falls back to format_toolkit/standard/.
      *
      * @param renderer_base $renderer The renderer requesting the template name.

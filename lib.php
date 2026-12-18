@@ -58,7 +58,7 @@ class format_toolkit extends format_topics {
     }
 
     /**
-     * Returns the active view subplugin instance, or null when standard view is active.
+     * Returns the active view feature instance, or null when standard view is active.
      *
      * @return view_base|null
      */
